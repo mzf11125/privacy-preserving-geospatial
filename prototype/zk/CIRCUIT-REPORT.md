@@ -57,6 +57,19 @@ bb verify -k target/vk/vk -p target/proof/proof -i target/proof/public_inputs -t
 Solidity verifier (for zk-chain): `bb write_solidity_verifier -k target/vk/vk -t evm -o ...` was NOT run here.
 
 ## Open problems
-- Simplicity of the polygon is not proven (see above).
-- Only one sample was timed, no stress of the worst case polygon. Cost is data independent for a fixed circuit, so the figures should hold.
-- Solidity verifier size and gas are for zk-chain to measure.
+- Simplicity of the polygon is now enforced in-circuit (`geometry::assert_simple`).
+- Only one sample was timed in the original run; `prototype/eval/zk/out/cost.json` adds 5 polygons.
+- Solidity verifier size and gas are measured in `CHAIN-REPORT.md`.
+
+## Hardening update (ZK-HARDEN)
+- **Polygon simplicity (`geometry::assert_simple`)**: For all pairs of non-adjacent active edges among the `n` real edges, exact integer orientation and segment-intersection checks reject any crossing, touching, or collinear overlap; adjacent edges reject collinear fold-back (`dot > 0`) while still allowing repeated adjacent vertices (`degenerate_repeated_vertex`).
+- **5th public input (`binding`)**: `main` now takes `c, r, epoch, n_cells, binding` (`binding.assert_max_bit_size::<253>()`), binding the proof to `(wallet, payee, amount, escrowId)` on-chain.
+- **Tests (`nargo test`)**: 59 passed, 0 failed (42 existing with `self_intersecting_polygon_passes_the_circuit` flipped to `self_intersecting_polygon_fails`, plus 17 new tests covering simplicity, `binding`, and mutant killers).
+- **Hardened measurements (`target/spatial_noloss.json`, `eval/zk/out/cost.json`)**:
+  - ACIR opcodes: `91,811` (up from `72,041`)
+  - UltraHonk gates (`bb gates`): `144,499` (up from `119,178`, `log_n` moves from 17 to 18)
+  - `write_vk` peak memory: `235.03 MiB` (`bb write_vk`)
+  - Prove time (5 polygons, `eval/zk/out/cost.json`): `1.40` to `1.57 s` (up from `0.96` to `1.06 s`), peak RSS `290` to `301 MB`
+  - Proof size: `9,536 bytes` (up from `9,152 bytes` due to `log_n = 18`)
+  - Public inputs: `160 bytes` (5 fields, up from `128 bytes`)
+  - `vk` size: `1,888 bytes` (unchanged)

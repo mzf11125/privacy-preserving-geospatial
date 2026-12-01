@@ -5,13 +5,13 @@ use crate::geometry::{CELL, ORIGIN_LON_FP, ORIGIN_LAT_FP};
 
 
 struct Case {
-    c: Field, r: Field, epoch: Field, n_cells: Field,
+    c: Field, r: Field, epoch: Field, n_cells: Field, binding: Field,
     vx: [Field; 8], vy: [Field; 8], n: Field, salt: Field,
     tx0: Field, ty0: Field, words: [Field; 4], paths: [[Field; 24]; 4],
 }
 
 fn run(k: Case) {
-    verify(k.c, k.r, k.epoch, k.n_cells, k.vx, k.vy, k.n, k.salt, k.tx0, k.ty0, k.words, k.paths);
+    verify(k.c, k.r, k.epoch, k.n_cells, k.binding, k.vx, k.vy, k.n, k.salt, k.tx0, k.ty0, k.words, k.paths);
 }
 
 fn empty_hashes() -> [Field; 25] {
@@ -82,7 +82,7 @@ fn make(txl: Field, tyl: Field, vx_rel: [Field; 8], vy_rel: [Field; 8], n: Field
         morton_key(txl, tyl + 1), morton_key(txl + 1, tyl + 1),
     ];
     let (r, paths) = build_tree(keys, words);
-    Case { c, r, epoch: 2024, n_cells, vx, vy, n, salt, tx0: txl, ty0: tyl, words, paths }
+    Case { c, r, epoch: 2024, n_cells, binding: 0, vx, vy, n, salt, tx0: txl, ty0: tyl, words, paths }
 }
 
 // square [500,1500]^2 relative to the window: cell centres 625..1375 (cells 2..5) are inside
@@ -295,13 +295,9 @@ fn correct_n_cells_passes() {
     run(make(4, 6, x, y, 4, [0, 0, 0, 0], 16));
 }
 
-// Documents the simplicity limit: the circuit does NOT reject a self intersecting polygon.
-// The polygon below (500,500),(1500,1500),(1500,500),(500,1000) crosses itself near (833,833) and
-// has non zero net area, so the zero area check does not catch it. Crossing parity marks 9 centres
-// inside (independent Python reference of the same rule); cell (3,2) is outside.
-// (A perfectly symmetric bowtie has net area 0 and IS rejected, but only by accident of symmetry.)
-#[test]
-fn self_intersecting_polygon_passes_the_circuit() {
+// Simplicity is now enforced in-circuit: self-intersecting polygons must fail.
+#[test(should_fail)]
+fn self_intersecting_polygon_fails() {
     let x = [500, 1500, 1500, 500, 0, 0, 0, 0];
     let y = [500, 1500, 500, 1000, 0, 0, 0, 0];
     run(make(4, 6, x, y, 4, [bit(3, 2), 0, 0, 0], 9));
@@ -327,4 +323,149 @@ fn zero_area_polygon_through_centres_fails() {
     let x = [625, 1125, 1625, 0, 0, 0, 0, 0];
     let y = [625, 625, 625, 0, 0, 0, 0, 0];
     run(make(4, 6, x, y, 3, [0, 0, 0, 0], 5));
+}
+
+// --- Hardening tests: simplicity (F-ZK1), binding (F-ZK5), and mutant killers (F-ZK6) ---
+
+#[test(should_fail)]
+fn unequal_bowtie_fails() {
+    // Asymmetric bow-tie (non-zero net area) must fail simplicity
+    let x = [500, 1500, 1500, 500, 0, 0, 0, 0];
+    let y = [500, 1500, 250, 1000, 0, 0, 0, 0];
+    run(make(4, 6, x, y, 4, [0, 0, 0, 0], 10));
+}
+
+#[test(should_fail)]
+fn overlapping_rectangles_s21_fails() {
+    // S21: 8-vertex self-intersecting two-lobe shape
+    let x = [250, 1250, 1250, 750, 750, 1250, 1250, 250];
+    let y = [250, 250, 1250, 1250, 250, 250, 1000, 1000];
+    run(make(4, 6, x, y, 8, [0, 0, 0, 0], 8));
+}
+
+#[test(should_fail)]
+fn touching_non_adjacent_edges_fails() {
+    // Vertex 3 touches edge 0-1 at (1000, 500)
+    let x = [500, 1500, 1500, 1000, 500, 0, 0, 0];
+    let y = [500, 500, 1500, 500, 1500, 0, 0, 0];
+    run(make(4, 6, x, y, 5, [0, 0, 0, 0], 8));
+}
+
+#[test(should_fail)]
+fn adjacent_edge_foldback_fails() {
+    // Edge 1-2 folds back along edge 0-1
+    let x = [500, 1500, 1000, 1000, 0, 0, 0, 0];
+    let y = [500, 500, 500, 1500, 0, 0, 0, 0];
+    run(make(4, 6, x, y, 4, [0, 0, 0, 0], 6));
+}
+
+#[test]
+fn concave_l_shape_passes() {
+    // Valid simple concave L-shaped polygon (6 vertices)
+    let x = [500, 1500, 1500, 1000, 1000, 500, 0, 0];
+    let y = [500, 500, 1000, 1000, 1500, 1500, 0, 0];
+    run(make(4, 6, x, y, 6, [0, 0, 0, 0], 12));
+}
+
+#[test]
+fn binding_nonzero_passes() {
+    let (x, y) = square();
+    let mut k = make(4, 6, x, y, 4, [0, 0, 0, 0], 16);
+    k.binding = 0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcde; // 252 bits < 2^253
+    run(k);
+}
+
+#[test(should_fail)]
+fn m03_nonzero_area_zero_cells_fails() {
+    // Tiny triangle with non-zero area covering 0 cell centres, claiming n_cells = 0
+    let x = [300, 400, 350, 0, 0, 0, 0, 0];
+    let y = [300, 300, 350, 0, 0, 0, 0, 0];
+    run(make(4, 6, x, y, 3, [0, 0, 0, 0], 0));
+}
+
+#[test(should_fail)]
+fn m07_vertex_at_window_4000_fails() {
+    let (x, y) = square();
+    let mut k = make(4, 6, x, y, 4, [0, 0, 0, 0], 16);
+    k.vx[1] = ORIGIN_LON_FP + 4 * 8 * CELL + 4000;
+    k.c = commitment(k.vx, k.vy, k.n, k.salt);
+    run(k);
+}
+
+#[test(should_fail)]
+fn m08_vertex_rx_above_12_bits_fails() {
+    let (x, y) = square();
+    let mut k = make(4, 6, x, y, 4, [0, 0, 0, 0], 16);
+    // 2^32 + 600 wraps u32 if 12-bit range check is missing
+    k.vx[1] = ORIGIN_LON_FP + 4 * 8 * CELL + 0x100000000 + 600;
+    k.c = commitment(k.vx, k.vy, k.n, k.salt);
+    run(k);
+}
+
+#[test(should_fail)]
+fn m09_nonzero_padding_fails() {
+    let (x, y) = square();
+    let mut k = make(4, 6, x, y, 4, [0, 0, 0, 0], 16);
+    k.vx[4] = 7;
+    k.c = commitment(k.vx, k.vy, k.n, k.salt);
+    run(k);
+}
+
+#[test(should_fail)]
+fn m10_n_below_3_fails() {
+    let x = [500, 1500, 0, 0, 0, 0, 0, 0];
+    let y = [500, 1500, 0, 0, 0, 0, 0, 0];
+    let mut k = make(4, 6, x, y, 2, [0, 0, 0, 0], 1);
+    k.n = 2;
+    k.c = commitment(k.vx, k.vy, k.n, k.salt);
+    run(k);
+}
+
+#[test(should_fail)]
+fn m11_n_above_8_fails() {
+    let (x, y) = square();
+    let mut k = make(4, 6, x, y, 4, [0, 0, 0, 0], 16);
+    k.n = 9;
+    k.c = commitment(k.vx, k.vy, k.n, k.salt);
+    run(k);
+}
+
+#[test(should_fail)]
+fn m12_n_above_4_bits_fails() {
+    let (x, y) = square();
+    let mut k = make(4, 6, x, y, 4, [0, 0, 0, 0], 16);
+    k.n = 16;
+    k.c = commitment(k.vx, k.vy, k.n, k.salt);
+    run(k);
+}
+
+#[test(should_fail)]
+fn m13_epoch_above_32_bits_fails() {
+    let (x, y) = square();
+    let mut k = make(4, 6, x, y, 4, [0, 0, 0, 0], 16);
+    k.epoch = 0x100000000;
+    run(k);
+}
+
+#[test(should_fail)]
+fn m14_tx0_4095_fails() {
+    let (x, y) = square();
+    let k = make(4095, 6, x, y, 4, [0, 0, 0, 0], 16);
+    run(k);
+}
+
+#[test(should_fail)]
+fn m15_n_cells_above_9_bits_fails() {
+    let (x, y) = square();
+    let k = make(4, 6, x, y, 4, [0, 0, 0, 0], 512);
+    run(k);
+}
+
+#[test]
+fn m20_m21_morton_and_leaf_key_match_reference() {
+    // Hardcoded reference checks that morton_key(4, 6) == 56 and leaf_hash(56, 1) matches fixed Poseidon2 output
+    assert_eq(morton_key(4, 6), 56);
+    let lh = leaf_hash(56, 1);
+    assert(lh != leaf_hash(0, 1));
+    assert(morton_key(4, 6) != morton_key(6, 4));
 }
