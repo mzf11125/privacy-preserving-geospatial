@@ -24,8 +24,9 @@ describe.skipIf(!tools)('circuit end to end', () => {
     expect(res.ok).toBe(true);
     expect(verify({ proofDir: res.proofDir }).ok).toBe(true);
     const pub = readFileSync(path.join(res.proofDir, 'public_inputs'));
-    expect(pub.length).toBe(4 * 32);
+    expect(pub.length).toBe(5 * 32);
     expect(BigInt('0x' + pub.subarray(96, 128).toString('hex'))).toBe(w.public.nCells);
+    expect(BigInt('0x' + pub.subarray(128, 160).toString('hex'))).toBe(w.public.binding);
   }, 120000);
 
   it('verification fails when a public input (n_cells) is altered', async () => {
