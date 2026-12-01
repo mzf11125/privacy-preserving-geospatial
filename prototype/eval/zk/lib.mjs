@@ -36,7 +36,7 @@ export async function honestWitness(ctx, { verts, tx0, ty0, salt = 123456789n, e
   const C = await Z.commitment(verts, salt);
   const win = { tx0, ty0 };
   const nCells = countCellsFor(verts, win);
-  return { C, R: ctx.tree.root, epoch: BigInt(epoch), nCells: BigInt(nCells), verts: verts.map(v => [...v]), n: BigInt(verts.length), salt, tx0: BigInt(tx0), ty0: BigInt(ty0), words, paths, keys };
+  return { C, R: ctx.tree.root, epoch: BigInt(epoch), nCells: BigInt(nCells), binding: 0n, verts: verts.map(v => [...v]), n: BigInt(verts.length), salt, tx0: BigInt(tx0), ty0: BigInt(ty0), words, paths, keys };
 }
 export function countCellsFor(verts, win) { return Z.countCells(verts, win); }
 
@@ -47,7 +47,7 @@ export function toml(w) {
   const xs = Array.from({ length: 8 }, (_, i) => w.verts[i]?.[0] ?? 0n);
   const ys = Array.from({ length: 8 }, (_, i) => w.verts[i]?.[1] ?? 0n);
   return [
-    `c = ${f(w.C)}`, `r = ${f(w.R)}`, `epoch = ${f(w.epoch)}`, `n_cells = ${f(w.nCells)}`,
+    `c = ${f(w.C)}`, `r = ${f(w.R)}`, `epoch = ${f(w.epoch)}`, `n_cells = ${f(w.nCells)}`, `binding = ${f(w.binding ?? 0n)}`,
     `vertices_x = ${arr(xs)}`, `vertices_y = ${arr(ys)}`, `n = ${f(w.n)}`, `salt = ${f(w.salt)}`,
     `tx0 = ${f(w.tx0)}`, `ty0 = ${f(w.ty0)}`, `words = ${arr(w.words)}`,
     `paths = [${w.paths.map(arr).join(',\n  ')}]`,

@@ -69,7 +69,7 @@ add('C01', 'control', 'honest plot covering loss cells (2,12),(2,13)', 'reject',
 { // two overlapping rectangles hide the loss cells in the doubly covered region
   const a = V([400, 2900], [1000, 2900], [1000, 3400], [400, 3400]);
   const b = V([400, 3000], [1400, 3000], [1400, 3500], [400, 3500]);
-  const w = await base([...a, ...b]); add('S21', 'simplicity', 'self intersecting polygon: two overlapping rectangles, loss cells in the double covered part have even parity', 'accept-circuit', w); }
+  const w = await base([...a, ...b]); add('S21', 'simplicity', 'self intersecting polygon: two overlapping rectangles, loss cells in the double covered part have even parity', 'reject', w); }
 { const w = await base(V([200, 2800], [1100, 3600], [1100, 2800], [200, 3600])); add('S22', 'simplicity', 'bow tie (unequal area signs) over the loss cells', 'info', w); }
 { const w = clone(hK); w.verts = [...hK.verts, [1n, 1n]]; w.verts = w.verts.slice(0, 4); const full = [...hK.verts.map(v => v.map(Number)), [0, 0], [0, 0], [0, 0], [0, 0]];
   const x = clone(hK); x.verts = [...hK.verts, [7, 9]].map(v => v.map(BigInt)); x.n = 4n; x.C = null;

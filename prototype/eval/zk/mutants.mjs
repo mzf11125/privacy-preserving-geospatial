@@ -64,7 +64,7 @@ async function one([name, file, oldS, newS]) {
 const list = M.filter(m => !only || only.has(m[0].split(' ')[0]));
 let idx = 0;
 async function worker() { while (idx < list.length) { const m = list[idx++]; const r = await one(m); out.push(r); console.error(r.id, r.result, r.caughtByTests === undefined ? '' : `tests failed ${r.testsFailed}`, (r.exploitsAccepted || []).join(',')); } }
-await Promise.all([worker(), worker(), worker()]);
+await worker();
 out.sort((a, b) => a.id.localeCompare(b.id));
 writeFileSync(path.join(HERE, 'out/mutants.json'), JSON.stringify(out, null, 2));
 await closeHash();

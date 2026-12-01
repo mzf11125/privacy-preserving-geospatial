@@ -214,3 +214,20 @@ Scratch copies live in `work/` (safe to delete). `work/ckt` is a copy of `zk/spa
 - Add tests for the 9 mutants nothing catches (range checks, Morton key, `n_cells` bit size).
 - Coverage: the window and vertex limits exclude most plots above a few hectares.
 - Not run: Sepolia, a real bundler or relayer, a bad proof through the userOp path, tile server fetch leakage, the JS end to end tests against the mutants.
+
+## After hardening (ZK-HARDEN)
+
+Hardening addressed F1 (in-circuit polygon simplicity via `geometry::assert_simple`), F2 (calldata gas measurement fix in `PolicyWalletZk.t.sol`), F7 (new `nargo test` mutant killers), F8 (5th public input `binding` tying proofs to `(wallet, payee, amount, escrowId)`), and F9 (`contracts/script/DeployZk.s.sol` tested on fresh Anvil without `--code-size-limit`). F10 (Merkle hash domain separation) was left as a documented limitation: non-empty leaves use `Poseidon2([key, word])` with `key < 2^24` and `word < 2^64`, empty leaves use `Poseidon2([0])`, and internal nodes use `Poseidon2([l, r])`.
+
+| Metric | Before hardening | After hardening | Source |
+|---|---|---|---|
+| ACIR opcodes / UltraHonk gates | 72,041 / 119,178 (`log_n=17`) | 91,811 / 144,499 (`log_n=18`) | `CIRCUIT-REPORT.md` |
+| Prove time (5 polygons) | 0.96 to 1.06 s | 1.40 to 1.57 s (`290` to `301 MB` RSS) | `eval/zk/out/cost.json` |
+| Proof / Public inputs / VK bytes | 9,152 / 128 (4 PI) / 1,888 | 9,536 / 160 (5 PI) / 1,888 | `CIRCUIT-REPORT.md`, `cost.json` |
+| `HonkVerifier` runtime bytes (`runs=1`) | 24,244 (332 under EIP-170) | 24,244 (332 under EIP-170) | `CHAIN-REPORT.md`, `forge build` |
+| `verifier.verify` gas (forge) | 3,162,425 (storage SLOAD) | 2,588,982 (calldata) | `PolicyWalletZk.t.sol` |
+| `settleWithProof` direct gas (forge) | 3,256,952 (storage SLOAD) | 2,681,457 (calldata) | `PolicyWalletZk.t.sol` |
+| Real `EntryPoint` v0.7.0 inner / tx gas | 2,685,807 / 2,857,435 | 2,750,644 / 2,928,904 | `zk/aa/test/RealEntryPointZk.t.sol` |
+| Mutants caught by `nargo test` | 10 of 22 | 13 of 22 (14 incl. `S44`, rest masked by `assert_simple` / `n_cells`) | `eval/zk/out/mutants.json` |
+| Cheats accepted by circuit | 3 (`S21`, `S02`, `S47`) | 2 (`S02`, `S47`; `S21` now rejected) | `eval/zk/out/soundness.json` |
+| `forge test` (contracts) | 113 passed | 116 passed (incl. `WrongBinding`, `otherWallet`) | `CHAIN-REPORT.md` |
