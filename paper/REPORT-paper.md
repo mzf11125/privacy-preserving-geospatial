@@ -156,3 +156,35 @@ The following table traces every empirical value reported in `main.tex` to its a
 - (b) DP2 (L211): "several orders of magnitude" replaced with "roughly 390 times at the median all-layer estimate and about 7,000 times at p95", still stated as lower-bound estimates. grep finds no other "orders of magnitude".
 - (c) Added cite for ERC-7562 only, verified against ercs/ERCS/erc-7562.md header (title, authors, created 2023-09-01, Draft). EIP-712 and EIP-170 not cited: they are EIPs not present in ercs/ERCS, so UNVERIFIED and skipped.
 - Build (pdflatex, bibtex, pdflatex x2): 6 pages, 0 undefined refs, 0 Overfull boxes.
+
+## ZK-PAPER Merge and Source Mapping
+
+Merged the hardened ZK spatial no-loss layer from `paper/zk-section-draft.tex` into `paper/main.tex` under the thesis title *"A Privacy-Preserving Geospatial Compliance Architecture for EUDR-Compliant Palm Oil Supply Chains on Ethereum"*.
+
+* Final Page Count: Exactly 6 pages (`Output written on main.pdf (6 pages, 278412 bytes)`).
+* Build Health: `pdflatex`, `bibtex`, `pdflatex`, `pdflatex` exited 0 with 0 undefined references, 0 warnings, and 0 Overfull hboxes.
+* Prose Lint: 0 semicolons, 0 em dashes, 0 dash punctuation in `paper/main.tex`.
+* Bibliography: Copied 17 `VERIFIED` ZK entries from `lit/refs-B.bib` into `paper/refs-B.bib`; all cited keys resolve to `VERIFIED` entries.
+
+| Value in `main.tex` | Context in Paper | Source File |
+| :--- | :--- | :--- |
+| 133,883 tiles / 3,842,842 cells | Riau loss rasterisation | `prototype/packages/zk/REPORT.md` |
+| 17 tests | `@geotrace/zk` vitest suite | `prototype/packages/zk/REPORT.md` |
+| 59 tests | Hardened `nargo test` suite | `prototype/zk/CIRCUIT-REPORT.md` |
+| 91,811 opcodes / 144,499 gates (`log_n=18`) | Hardened circuit size (vs. 72,041 / 119,178 before) | `prototype/zk/CIRCUIT-REPORT.md` |
+| 438 to 470 ms / 1.40 to 1.57 s / 290 to 301 MB | Execute, prove time, peak RSS across 5 polygons | `prototype/eval/zk/out/cost.json` |
+| 7 to 9 ms | Off-chain `bb verify` time across 5 polygons | `prototype/eval/zk/out/cost.json` |
+| 9,536 / 160 / 1,888 bytes | Hardened proof, 5-field public inputs, vk sizes | `prototype/zk/CIRCUIT-REPORT.md` |
+| 116 tests | Foundry contract suite (49 PolicyWallet, 21 PolicyWalletZk) | `prototype/zk/CHAIN-REPORT.md` |
+| 25,174 / 24,244 bytes (332 under 24,576) | `HonkVerifier` runtime size (`runs=200` vs. `runs=1`) | `prototype/zk/CHAIN-REPORT.md` |
+| 6,108 bytes | `ZKTranscriptLib` runtime size | `prototype/zk/CHAIN-REPORT.md` |
+| 2,588,982 / 2,681,457 gas | Calldata `verifier.verify` and direct `settleWithProof` (vs. 3,162,425 / 3,256,952 storage-inflated) | `prototype/zk/CHAIN-REPORT.md` |
+| 2,750,644 / 2,928,904 gas (10,692 calldata) | Real EntryPoint v0.7.0 inner and estimated tx gas | `prototype/zk/CHAIN-REPORT.md` |
+| 19.8 to 30.8x (30.8x, 24.6x, 20.6x, 19.8x) | ZK vs. oracle path ratios (`87,202`, `109,105`, `141,939`, `147,944`) | `prototype/zk/CHAIN-REPORT.md`, `prototype/REPORT.md` |
+| 60 / 67 (89.6%), 58 agree, 2 false neg (0.0244, 0.0332 ha) | ZK vs. vector on 67-plot corpus | `prototype/eval/zk/out/agree.json` |
+| 98 / 1,500 (6.5%), 1,402 refused (93.5%: 1,128 / 267 / 7) | ZK vs. vector on 1,500 random plots | `prototype/eval/zk/out/agree.json` |
+| 96 agree, 2 false neg (0.0607, 0.0406 ha) | Comparable random plots (0.0772 ha cell) | `prototype/eval/zk/out/agree.json` |
+| 44 / 46 cheats rejected (`S21` rejected; `S02`, `S47` on-chain) | Hardened cheating-prover evaluation | `prototype/zk/REPORT.md`, `prototype/eval/zk/out/soundness.json` |
+| 13 / 22 mutants caught by `nargo test` (`M07` by `S44`) | Hardened circuit mutation testing | `prototype/zk/REPORT.md`, `prototype/eval/zk/out/mutants.json` |
+| 370 flips, last 128 bytes (9024 to 9151), 29.53M gas | Tail-byte gas griefing at 30M tx limit | `prototype/eval/zk/out/proof-attacks.jsonl` |
+| Distinct `C` and proofs, identical `R, epoch, n_cells` | Two-salt unlinkability test | `prototype/eval/zk/out/unlink.json` |

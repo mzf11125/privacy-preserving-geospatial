@@ -13,10 +13,9 @@ This file documents the `TODO` markers in `paper/zk-section-draft.tex` on branch
      - 113 `forge test` cases passing across 6 suites (95 existing plus 18 in `PolicyWalletZk.t.sol`)
      - Replay nullifier `keccak256(abi.encode(C, escrowId))`, `registerPlot(C, n_cells)` trust anchor, bad-proof gas burn (~1.04 billion gas in `test_revert_badProof`), and no Sepolia deployment
 
-2. **`TODO-RESULTS` (Pending)**
-   - **Placeholder text**: `insert end-to-end ZK vs. plaintext baseline comparison and multi-plot evaluation metrics from prototype/zk/REPORT.md and prototype/eval/zk/.`
-   - **Expected source files**: `prototype/zk/REPORT.md` and `prototype/eval/zk/`
-   - **Data needed**: End-to-end ZK vs. plaintext GIS comparison metrics (rasterised vs. vector agreement, witness generation timing, multi-plot evaluation results).
+2. **`TODO-RESULTS` (Resolved)**
+   - **Filled from**: `prototype/zk/REPORT.md` (and `prototype/eval/zk/out/agree.json`, `soundness.json`, `mutants.json`, `unlink.json`)
+   - **Contents integrated**: 60/67 corpus comparable (89.6%, 2 sub-cell disagreements), 98/1,500 random comparable (1,402 refused = 93.5%, 2 sub-cell disagreements), 44/46 genuine cheats rejected in-circuit (`S21` rejected, `S02`/`S47` blocked on-chain), 13/22 mutants caught by `nargo test` (plus `M07` by `S44`), and two-salt unlinkability test.
 
 ## Proof Path vs. Oracle Signature Path Gas Ratio Arithmetic
 
