@@ -1,0 +1,88 @@
+{
+  "corpus": {
+    "plots": 67,
+    "comparable": 60,
+    "refused": 7,
+    "refusedBy": {
+      "zero-area": 4,
+      "outside-grid": 2,
+      "window-too-large": 1
+    },
+    "refusedVectorVerdict": {
+      "loss": 1,
+      "no-loss": 6
+    },
+    "errors": 0,
+    "bothNoLoss": 32,
+    "bothLoss": 26,
+    "vectorLossZkNoLoss": 2,
+    "zkLossVectorNoLoss": 0,
+    "circuitEqualsRaster": 60,
+    "disagreements": [
+      {
+        "id": "boundary_overlap-035",
+        "category": "boundary_overlap",
+        "vector": "loss",
+        "overlapHa": 0.0244,
+        "features": 1,
+        "zk": "no-loss",
+        "covered": 42,
+        "lossCells": 0,
+        "cause": "overlap below one cell (0.0772 ha) and no loss cell centre inside the plot"
+      },
+      {
+        "id": "boundary_overlap-037",
+        "category": "boundary_overlap",
+        "vector": "loss",
+        "overlapHa": 0.0332,
+        "features": 1,
+        "zk": "no-loss",
+        "covered": 20,
+        "lossCells": 0,
+        "cause": "overlap below one cell (0.0772 ha) and no loss cell centre inside the plot"
+      }
+    ]
+  },
+  "random": {
+    "plots": 1500,
+    "comparable": 98,
+    "refused": 1402,
+    "refusedBy": {
+      "window-too-large": 1128,
+      "too-many-vertices": 267,
+      "outside-grid": 7
+    },
+    "refusedVectorVerdict": {
+      "loss": 932,
+      "no-loss": 470
+    },
+    "errors": 0,
+    "bothNoLoss": 55,
+    "bothLoss": 41,
+    "vectorLossZkNoLoss": 2,
+    "zkLossVectorNoLoss": 0,
+    "circuitEqualsRaster": 98,
+    "disagreements": [
+      {
+        "id": "rand-0085",
+        "vector": "loss",
+        "overlapHa": 0.0607,
+        "features": 1,
+        "zk": "no-loss",
+        "covered": 44,
+        "lossCells": 0,
+        "cause": "overlap below one cell (0.0772 ha) and no loss cell centre inside the plot"
+      },
+      {
+        "id": "rand-0165",
+        "vector": "loss",
+        "overlapHa": 0.0406,
+        "features": 1,
+        "zk": "no-loss",
+        "covered": 38,
+        "lossCells": 0,
+        "cause": "overlap below one cell (0.0772 ha) and no loss cell centre inside the plot"
+      }
+    ]
+  }
+}

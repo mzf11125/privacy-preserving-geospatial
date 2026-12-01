@@ -37,10 +37,10 @@ export function placeWindow(verts) {
   const cxMin = Math.min(...cxs), cxMax = Math.max(...cxs), cyMin = Math.min(...cys), cyMax = Math.max(...cys);
   if (cxMin < 0 || cyMin < 0) throw new WitnessError('outside-grid', 'plot lies south or west of the grid origin (lon 100.0, lat -1.2)');
   const tx0 = cxMin >> 3, ty0 = cyMin >> 3;
-  if ((cxMax >> 3) - tx0 > 1 || (cyMax >> 3) - ty0 > 1) {
+  if ((cxMax >> 3) - tx0 > G.WINDOW_TILES - 1 || (cyMax >> 3) - ty0 > G.WINDOW_TILES - 1) {
     throw new WitnessError(
       'window-too-large',
-      `plot spans cells x ${cxMin}..${cxMax} (${cxMax - cxMin + 1}) and y ${cyMin}..${cyMax} (${cyMax - cyMin + 1}); it must fit one 2x2 tile window (16x16 cells, aligned to the 8-cell tile grid)`,
+      `plot spans cells x ${cxMin}..${cxMax} (${cxMax - cxMin + 1}) and y ${cyMin}..${cyMax} (${cyMax - cyMin + 1}); it must fit one 4x4 tile window (32x32 cells, aligned to the 8-cell tile grid)`,
     );
   }
   return { tx0, ty0, cxMin, cxMax, cyMin, cyMax };
@@ -59,8 +59,8 @@ export function signedArea2(verts) {
 /** Number of window cell centres inside the polygon (boundary inclusive): the circuit's public n_cells. */
 export function countCells(verts, win) {
   let n = 0;
-  for (let cy = win.ty0 * 8; cy < win.ty0 * 8 + 16; cy++) {
-    for (let cx = win.tx0 * 8; cx < win.tx0 * 8 + 16; cx++) if (insideFixed(G.centreFpX(cx), G.centreFpY(cy), verts)) n++;
+  for (let cy = win.ty0 * 8; cy < win.ty0 * 8 + G.WINDOW_CELLS; cy++) {
+    for (let cx = win.tx0 * 8; cx < win.tx0 * 8 + G.WINDOW_CELLS; cx++) if (insideFixed(G.centreFpX(cx), G.centreFpY(cy), verts)) n++;
   }
   return n;
 }
@@ -82,8 +82,8 @@ export async function buildWitness(ring, ctx) {
   const C = await commitment(verts, salt);
 
   const words = [], paths = [], keys = [];
-  for (let j = 0; j < 4; j++) {
-    const tx = win.tx0 + (j & 1), ty = win.ty0 + (j >> 1); // j = ty_local*2 + tx_local
+  for (let j = 0; j < G.N_WINDOW_TILES; j++) {
+    const tx = win.tx0 + (j % G.WINDOW_TILES), ty = win.ty0 + Math.floor(j / G.WINDOW_TILES); // j = ty_local*4 + tx_local
     const key = morton(tx, ty);
     keys.push(key);
     words.push(ctx.tiles.get(key) ?? 0n);

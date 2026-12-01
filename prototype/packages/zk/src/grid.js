@@ -18,8 +18,11 @@ export const ORIGIN_LAT_FP = -1_200_000 + FP_OFFSET;
 export const TILE_CELLS = 8;
 export const TREE_DEPTH = 24;
 export const KEY_BITS = 24;
-export const MAX_VERTICES = 8;
-export const WINDOW_TILES = 2; // 2x2 tiles = 16x16 cells
+export const MAX_VERTICES = 16;
+export const WINDOW_TILES = 4; // 4x4 tiles = 32x32 cells (v2; v1 was 2x2 and 8 vertices)
+export const WINDOW_CELLS = WINDOW_TILES * TILE_CELLS;
+export const WINDOW_FP = WINDOW_CELLS * CELL_FP; // 8000
+export const N_WINDOW_TILES = WINDOW_TILES * WINDOW_TILES;
 
 export const toFp = (deg) => Math.round(deg * FP_SCALE) + FP_OFFSET;
 export const fromFp = (fp) => (fp - FP_OFFSET) / FP_SCALE;
