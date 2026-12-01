@@ -33,8 +33,8 @@ contract CheatChain is Test {
 
     function _pi(string memory id) internal view returns (bytes32[] memory x) {
         bytes memory raw = _unhex(string.concat(OUTD, "chain/", id, ".pi"));
-        x = new bytes32[](4);
-        for (uint256 i; i < 4; i++) {
+        x = new bytes32[](5);
+        for (uint256 i; i < 5; i++) {
             bytes32 w;
             assembly {
                 w := mload(add(add(raw, 32), mul(i, 32)))
@@ -195,9 +195,9 @@ contract ProofAttacks is CheatChain {
         // honest proof and pi, the proof with one extra byte
         // non canonical public inputs: pi[i] + p
         uint256 P = 21888242871839275222246405745257275088548364400416034343698204186575808495617;
-        for (uint256 i; i < 4; i++) {
-            bytes32[] memory y = new bytes32[](4);
-            for (uint256 k; k < 4; k++) y[k] = x[k];
+        for (uint256 i; i < 5; i++) {
+            bytes32[] memory y = new bytes32[](5);
+            for (uint256 k; k < 5; k++) y[k] = x[k];
             y[i] = bytes32(uint256(x[i]) + P);
             (string memory r, uint256 g) = _tryV(proof, y, 30_000_000);
             _w("noncanonical", string.concat("pi[", vm.toString(i), "] + p, verifier only"), r, g);

@@ -1,0 +1,7 @@
+verifier runtime bytes 24244 wallet runtime bytes 12303
+eth_estimateGas (good proof): 2847325
+bad-last-byte | tx gas limit 3000000 | status 0x0 | gasUsed 2956346
+bad-last-byte | tx gas limit 5000000 | status 0x0 | gasUsed 4924708
+bad-last-byte | tx gas limit 16777216 | status 0x0 | gasUsed 16515074
+bad-last-byte | tx gas limit 30000000 | status 0x0 | gasUsed 29528075
+good-proof | tx gas limit 4000000 | status 0x1 | gasUsed 2847325
