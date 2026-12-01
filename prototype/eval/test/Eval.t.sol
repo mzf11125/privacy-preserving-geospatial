@@ -19,6 +19,10 @@ contract EvalBase is Test {
     bytes32 constant ESCROW = keccak256("escrow-1");
     bytes32 constant EVIDENCE = keccak256("evidence-bundle-1");
     bytes32 constant RULESET = keccak256("EUDR-ID-HONESTY-1.0.0");
+
+    function _prm() internal pure returns (PolicyWallet.Params memory) {
+        return PolicyWallet.Params({rulesetVersion: RULESET, maxValidity: 1 days, rotationDelay: 2 days, refundDelay: 30 days});
+    }
     uint64 constant EPOCH = 1;
 
     PolicyWallet wallet;
@@ -41,7 +45,7 @@ contract EvalBase is Test {
         payees[0] = mill;
         uint64[] memory epochs = new uint64[](1);
         epochs[0] = EPOCH;
-        w = new PolicyWallet(address(ep), owner, oracle_, payees, epochs);
+        w = new PolicyWallet(address(ep), owner, oracle_, payees, epochs, _prm());
     }
 
     function _s(address payee, uint256 amount, bytes32 ev) internal pure returns (PolicyWallet.Settlement memory) {
@@ -109,8 +113,9 @@ contract EvalWalletTest is EvalBase {
         (PolicyWallet.Settlement memory s, EUDRVerdictVerifier.EUDRComplianceVerdict memory v, bytes memory sig) = _good(1 ether);
         vm.prank(owner);
         wallet.settle(s, v, sig);
-        v.expiry = uint64(bound(expiry2, block.timestamp, type(uint64).max));
-        v.rulesetVersion = ruleset2;
+        v.expiry = uint64(bound(expiry2, block.timestamp, block.timestamp + 1 days));
+        ruleset2; // the ruleset is pinned now, so only the pinned value can reach the replay check
+        v.rulesetVersion = RULESET;
         bytes memory sig2 = _sig(wallet, v, oracleKey);
         vm.prank(owner);
         vm.expectRevert(abi.encodeWithSelector(PolicyWallet.AttestationReplay.selector, v.payloadHash));
@@ -131,28 +136,28 @@ contract EvalWalletTest is EvalBase {
     function test_epochSupersededAfterSigning() public {
         (PolicyWallet.Settlement memory s, EUDRVerdictVerifier.EUDRComplianceVerdict memory v, bytes memory sig) = _good(1 ether);
         vm.prank(owner);
-        wallet.setEpochValid(EPOCH, false);
+        wallet.supersedeEpoch(EPOCH);
         vm.prank(owner);
         vm.expectRevert(abi.encodeWithSelector(PolicyWallet.SupersededDatasetEpoch.selector, EPOCH));
         wallet.settle(s, v, sig);
     }
 
-    /// OWNER FLIPPING EPOCHS: the owner can re-enable a superseded epoch, so stale-dataset verdicts
-    /// become spendable again. The contract does not stop this (documented residual risk).
-    function test_ownerCanResurrectSupersededEpoch() public {
+    /// FIX-B F4: a superseded epoch can never be re-enabled, and only a strictly newer epoch can be enabled.
+    function test_ownerCannotResurrectSupersededEpoch() public {
         (PolicyWallet.Settlement memory s, EUDRVerdictVerifier.EUDRComplianceVerdict memory v, bytes memory sig) = _good(1 ether);
         vm.startPrank(owner);
-        wallet.setEpochValid(EPOCH, false);
-        wallet.setEpochValid(EPOCH, true);
+        wallet.supersedeEpoch(EPOCH);
+        vm.expectRevert(abi.encodeWithSelector(PolicyWallet.EpochNotNewer.selector, EPOCH, EPOCH));
+        wallet.enableEpoch(EPOCH);
+        vm.expectRevert(abi.encodeWithSelector(PolicyWallet.SupersededDatasetEpoch.selector, EPOCH));
         wallet.settle(s, v, sig);
         vm.stopPrank();
-        assertEq(mill.balance, 1 ether);
+        assertEq(mill.balance, 0);
     }
 
-    function test_ownerCanEnableAnyFutureEpoch() public {
-        // Owner enables epoch 999 and a (hypothetical) verdict computed against it settles.
+    function test_ownerCanEnableOnlyNewerEpoch() public {
         vm.prank(owner);
-        wallet.setEpochValid(999, true);
+        wallet.enableEpoch(999);
         PolicyWallet.Settlement memory s = _s(mill, 1 ether, EVIDENCE);
         EUDRVerdictVerifier.EUDRComplianceVerdict memory v = _v(wallet, s, 0, 999, uint64(block.timestamp + 1));
         bytes memory sig = _sig(wallet, v, oracleKey);
@@ -161,11 +166,26 @@ contract EvalWalletTest is EvalBase {
         assertEq(mill.balance, 1 ether);
     }
 
-    function testFuzz_nonOwnerCannotFlipEpoch(address who, uint64 epoch, bool val) public {
+    function testFuzz_nonOwnerCannotChangeEpochs(address who, uint64 epoch) public {
         vm.assume(who != owner);
         vm.prank(who);
         vm.expectRevert();
-        wallet.setEpochValid(epoch, val);
+        wallet.enableEpoch(epoch);
+        vm.prank(who);
+        vm.expectRevert();
+        wallet.supersedeEpoch(epoch);
+    }
+
+    /// Fuzz: once superseded, an epoch is never valid again whatever the owner does.
+    function testFuzz_supersededEpochStaysDead(uint64 later) public {
+        vm.startPrank(owner);
+        wallet.supersedeEpoch(EPOCH);
+        for (uint64 e = 0; e <= 3; e++) {
+            try wallet.enableEpoch(e) {} catch {}
+        }
+        try wallet.enableEpoch(later) {} catch {}
+        vm.stopPrank();
+        assertFalse(wallet.epochValid(EPOCH));
     }
 
     // ---- payee binding ------------------------------------------------------------------------
@@ -196,7 +216,7 @@ contract EvalWalletTest is EvalBase {
         payees[1] = address(0xCAFE);
         uint64[] memory epochs = new uint64[](1);
         epochs[0] = EPOCH;
-        w = new PolicyWallet(address(ep), owner, oracle, payees, epochs);
+        w = new PolicyWallet(address(ep), owner, oracle, payees, epochs, _prm());
         w.escrow().fund{value: 10 ether}(ESCROW);
     }
 
@@ -303,14 +323,15 @@ contract EvalWalletTest is EvalBase {
         which = which % 2;
         if (which == 0) {
             vm.assume(x != v.expiry);
-            v.expiry = uint64(bound(x, block.timestamp, type(uint64).max)); // extend lifetime
+            v.expiry = uint64(bound(x, block.timestamp, block.timestamp + 1 days)); // extend lifetime inside the window
             vm.assume(v.expiry != uint64(block.timestamp + 1 hours));
         } else {
             vm.assume(x != 0);
-            v.rulesetVersion = bytes32(uint256(x));
+            v.rulesetVersion = bytes32(uint256(x)); // pinned ruleset check fires before the signature check
         }
         vm.prank(owner);
-        vm.expectRevert(PolicyWallet.InvalidEUDRVerification.selector);
+        if (which == 0) vm.expectRevert(PolicyWallet.InvalidEUDRVerification.selector);
+        else vm.expectRevert(abi.encodeWithSelector(PolicyWallet.WrongRuleset.selector, v.rulesetVersion, RULESET));
         wallet.settle(s, v, sig);
     }
 
@@ -445,27 +466,27 @@ contract EvalWalletTest is EvalBase {
         bytes32 ha = ep.getUserOpHash(a);
         bytes32 hb = ep.getUserOpHash(b);
         vm.prank(address(ep));
-        assertEq(wallet.validateUserOp(a, ha, 0), 0);
+        assertEq(wallet.validateUserOp(a, ha, 0), uint256(v.expiry) << 160);
         vm.prank(address(ep));
-        assertEq(wallet.validateUserOp(b, hb, 0), 0); // both validate
+        assertEq(wallet.validateUserOp(b, hb, 0), uint256(v.expiry) << 160); // both validate
         ep.handleOp(a);
         vm.expectRevert(abi.encodeWithSelector(PolicyWallet.AttestationReplay.selector, v.payloadHash));
         ep.handleOp(b);
     }
 
-    function test_userOp_shortCallDataPanics() public {
+    function test_userOp_shortCallDataIsCleanRevert() public {
         PackedUserOperation memory op = _op(hex"aabb", ownerKey, 0);
         bytes32 oh = ep.getUserOpHash(op);
         vm.prank(address(ep));
-        vm.expectRevert(); // slice out of bounds, panic rather than UnsupportedCall (harmless, unclean)
+        vm.expectRevert(abi.encodeWithSelector(PolicyWallet.UnsupportedCall.selector, bytes4(0))); // F8: was a slice panic
         wallet.validateUserOp(op, oh, 0);
     }
 
     function test_userOp_otherSelectorRejected() public {
-        PackedUserOperation memory op = _op(abi.encodeWithSelector(PolicyWallet.setEpochValid.selector, uint64(7), true), ownerKey, 0);
+        PackedUserOperation memory op = _op(abi.encodeWithSelector(PolicyWallet.enableEpoch.selector, uint64(7)), ownerKey, 0);
         bytes32 oh = ep.getUserOpHash(op);
         vm.prank(address(ep));
-        vm.expectRevert(abi.encodeWithSelector(PolicyWallet.UnsupportedCall.selector, PolicyWallet.setEpochValid.selector));
+        vm.expectRevert(abi.encodeWithSelector(PolicyWallet.UnsupportedCall.selector, PolicyWallet.enableEpoch.selector));
         wallet.validateUserOp(op, oh, 0);
     }
 
@@ -478,17 +499,16 @@ contract EvalWalletTest is EvalBase {
         wallet.validateUserOp(op, oh, 0);
     }
 
-    /// validateUserOp depends on block.timestamp (expiry). ERC-4337 validation rules (ERC-7562) ban TIMESTAMP
-    /// in validation unless expressed through validationData. This test documents the behaviour: the stale
-    /// check happens by revert inside validation, not via validationData time-range.
-    function test_userOp_staleRevertsInsideValidation() public {
+    /// FIXED (F2): validateUserOp no longer reads the clock. Expiry is returned as validUntil and the EntryPoint enforces it.
+    function test_userOp_expiryIsInValidationDataNotACheck() public {
         (PolicyWallet.Settlement memory s, EUDRVerdictVerifier.EUDRComplianceVerdict memory v, bytes memory sig) = _good(1 ether);
         PackedUserOperation memory op = _op(_call(s, v, sig), ownerKey, 0);
         vm.warp(v.expiry + 1);
         bytes32 oh = ep.getUserOpHash(op);
         vm.prank(address(ep));
-        vm.expectRevert(abi.encodeWithSelector(PolicyWallet.StaleAttestation.selector, v.expiry, uint256(v.expiry) + 1));
-        wallet.validateUserOp(op, oh, 0);
+        assertEq(wallet.validateUserOp(op, oh, 0), uint256(v.expiry) << 160); // no revert, validUntil carries the expiry
+        vm.expectRevert(abi.encodeWithSelector(MockEntryPoint.ValidationExpired.selector, uint48(v.expiry), block.timestamp));
+        ep.handleOp(op); // the (mock) EntryPoint enforces validUntil
     }
 }
 
@@ -525,33 +545,35 @@ contract EvalCompromisedOracleTest is EvalBase {
         assertEq(mill.balance, 10 ether); // entire escrow released against attacker-chosen evidence
     }
 
-    /// NOT PROTECTED: no on-chain upper bound on expiry, so a key thief can mint attestations valid for ~584 billion years.
-    function test_stolenOracleCanMintImmortalAttestation() public {
+    /// FIXED (F3): the wallet refuses an expiry further than maxValidity ahead, so a key thief cannot mint an immortal attestation.
+    function test_stolenOracleCannotMintImmortalAttestation() public {
         PolicyWallet.Settlement memory s = _s(mill, 1 ether, EVIDENCE);
         EUDRVerdictVerifier.EUDRComplianceVerdict memory v = _v(wallet, s, 0, EPOCH, type(uint64).max);
         bytes memory sig = _sig(wallet, v, oracleKey);
         vm.warp(block.timestamp + 365 days * 50);
         vm.prank(owner);
+        vm.expectRevert(abi.encodeWithSelector(PolicyWallet.ValidityWindowTooLong.selector, type(uint64).max, block.timestamp + 1 days));
         wallet.settle(s, v, sig);
-        assertEq(mill.balance, 1 ether);
+        assertEq(mill.balance, 0);
     }
 
-    /// NOT PROTECTED: rulesetVersion is signed but never compared to anything on chain.
-    function testFuzz_anyRulesetVersionAccepted(bytes32 ruleset) public {
+    /// FIXED (F3): the wallet pins rulesetVersion. Any other value is refused.
+    function testFuzz_onlyPinnedRulesetAccepted(bytes32 ruleset) public {
+        vm.assume(ruleset != RULESET);
         PolicyWallet.Settlement memory s = _s(mill, 1 ether, EVIDENCE);
         EUDRVerdictVerifier.EUDRComplianceVerdict memory v = _v(wallet, s, 0, EPOCH, uint64(block.timestamp + 1));
         v.rulesetVersion = ruleset;
         bytes memory sig = _sig(wallet, v, oracleKey);
         vm.prank(owner);
+        vm.expectRevert(abi.encodeWithSelector(PolicyWallet.WrongRuleset.selector, ruleset, RULESET));
         wallet.settle(s, v, sig);
-        assertEq(mill.balance, 1 ether);
     }
 
-    /// NOT PROTECTED: key rotation is impossible (oracle immutable), so a compromised key cannot be
-    /// replaced. The only kill-switch is the owner clearing every valid epoch.
+    /// Key rotation exists now but is timelocked, so the fast kill-switch is still the owner superseding the epoch
+    /// (immediate, irreversible). A rotation then replaces the key after the delay.
     function test_killSwitchIsEpochClearing() public {
         vm.prank(owner);
-        wallet.setEpochValid(EPOCH, false);
+        wallet.supersedeEpoch(EPOCH);
         PolicyWallet.Settlement memory s = _s(mill, 1 ether, EVIDENCE);
         EUDRVerdictVerifier.EUDRComplianceVerdict memory v = _v(wallet, s, 0, EPOCH, uint64(block.timestamp + 1));
         bytes memory sig = _sig(wallet, v, oracleKey);
@@ -560,14 +582,21 @@ contract EvalCompromisedOracleTest is EvalBase {
         wallet.settle(s, v, sig);
     }
 
-    /// Funds liveness: with the oracle offline or key lost, escrowed funds have no exit at all.
-    function test_noRefundPath() public {
-        // Nothing in Escrow or PolicyWallet can return funds to the funder. Prove by trying every caller we have.
+    receive() external payable {}
+
+    /// FIXED (F3): funds liveness. The owner still cannot release, but the payer can take the escrow back after the deadline.
+    function test_payerRefundAfterDeadline_ownerStillCannotRelease() public {
         vm.startPrank(owner);
         vm.expectRevert();
         escrow.release(ESCROW, owner, 1 ether);
         vm.stopPrank();
         assertEq(address(escrow).balance, 10 ether);
+        vm.expectRevert(abi.encodeWithSelector(Escrow.RefundNotYetAvailable.selector, escrow.refundAfter(ESCROW), block.timestamp));
+        escrow.refund(ESCROW);
+        vm.warp(block.timestamp + 30 days);
+        uint256 before = address(this).balance;
+        escrow.refund(ESCROW);
+        assertEq(address(this).balance, before + 10 ether);
     }
 }
 
@@ -597,7 +626,7 @@ contract ReentrantPayee {
         } else if (mode == 3) {
             try escrow.fund{value: 1}(bytes32(uint256(1))) {} catch {}
         } else if (mode == 4) {
-            try wallet.setEpochValid(1, true) {} catch {}
+            try wallet.enableEpoch(1) {} catch {}
         }
     }
 }
@@ -613,7 +642,7 @@ contract EvalReentrancyTest is EvalBase {
         payees[1] = address(evil);
         uint64[] memory epochs = new uint64[](1);
         epochs[0] = EPOCH;
-        wallet = new PolicyWallet(address(ep), owner, oracle, payees, epochs);
+        wallet = new PolicyWallet(address(ep), owner, oracle, payees, epochs, _prm());
         escrow = wallet.escrow();
         escrow.fund{value: 10 ether}(ESCROW);
     }
@@ -643,7 +672,7 @@ contract EvalReentrancyTest is EvalBase {
         payees[0] = address(rp);
         uint64[] memory epochs = new uint64[](1);
         epochs[0] = EPOCH;
-        PolicyWallet w = new PolicyWallet(address(ep), owner, oracle, payees, epochs);
+        PolicyWallet w = new PolicyWallet(address(ep), owner, oracle, payees, epochs, _prm());
         w.escrow().fund{value: 1 ether}(ESCROW);
         PolicyWallet.Settlement memory s = _s(address(rp), 1 ether, EVIDENCE);
         EUDRVerdictVerifier.EUDRComplianceVerdict memory v = _v(w, s, 0, EPOCH, uint64(block.timestamp + 1));
@@ -664,7 +693,7 @@ contract EvalReentrancyOwnerPayeeTest is EvalBase {
         payees[0] = address(evil);
         uint64[] memory epochs = new uint64[](1);
         epochs[0] = EPOCH;
-        PolicyWallet w = new PolicyWallet(address(ep), address(evil), oracle, payees, epochs);
+        PolicyWallet w = new PolicyWallet(address(ep), address(evil), oracle, payees, epochs, _prm());
         w.escrow().fund{value: 10 ether}(ESCROW);
         PolicyWallet.Settlement memory s = _s(address(evil), 3 ether, EVIDENCE);
         EUDRVerdictVerifier.EUDRComplianceVerdict memory v = _v(w, s, 0, EPOCH, uint64(block.timestamp + 1));
@@ -717,7 +746,7 @@ contract Handler is EvalBase {
 
     function flipEpoch(uint8 e, bool v) external {
         vm.prank(owner);
-        wallet.setEpochValid(e % 3, v);
+        if (v) { try wallet.enableEpoch(e % 5) {} catch {} } else { wallet.supersedeEpoch(e % 3); }
     }
 
     /// attempts one settlement with fuzz-chosen parameters, signed by the oracle OR by a random key.

@@ -32,7 +32,7 @@ contract RealEntryPointTest is Test {
         payees[0] = mill;
         uint64[] memory epochs = new uint64[](1);
         epochs[0] = 1;
-        wallet = new PolicyWallet(address(ep), owner, oracle, payees, epochs);
+        wallet = new PolicyWallet(address(ep), owner, oracle, payees, epochs, PolicyWallet.Params({rulesetVersion: keccak256("EUDR-ID-HONESTY-1.0.0"), maxValidity: 1 days, rotationDelay: 2 days, refundDelay: 30 days}));
         wallet.escrow().fund{value: 10 ether}(ESCROW);
         vm.deal(bundler, 10 ether);
     }
@@ -94,6 +94,31 @@ contract RealEntryPointTest is Test {
         console2.log("REAL_EP wallet-prefunded handleOps inner gas   :", inner);
         console2.log("REAL_EP estimated tx gas (21000+calldata+inner):", tx_);
         console2.log("REAL_EP calldata bytes                         :", len);
+    }
+
+    /// FIX-B F2: with expiry carried in validationData, the REAL EntryPoint rejects an expired verdict (AA22),
+    /// and validateUserOp itself read no clock.
+    function test_realEntryPoint_expiredIsRejectedByEntryPoint() public {
+        (PolicyWallet.Settlement memory s, EUDRVerdictVerifier.EUDRComplianceVerdict memory v, bytes memory sig) = _mk(2 ether);
+        ep.depositTo{value: 1 ether}(address(wallet));
+        AAOp[] memory ops = new AAOp[](1);
+        ops[0] = _op(abi.encodeCall(PolicyWallet.settle, (s, v, sig)));
+        vm.warp(uint256(v.expiry) + 1);
+        vm.prank(bundler);
+        vm.expectRevert(abi.encodeWithSignature("FailedOp(uint256,string)", 0, "AA22 expired or not due"));
+        ep.handleOps(ops, payable(bundler));
+        assertEq(mill.balance, 0);
+    }
+
+    function test_realEntryPoint_validWithinWindow() public {
+        (PolicyWallet.Settlement memory s, EUDRVerdictVerifier.EUDRComplianceVerdict memory v, bytes memory sig) = _mk(2 ether);
+        ep.depositTo{value: 1 ether}(address(wallet));
+        AAOp[] memory ops = new AAOp[](1);
+        ops[0] = _op(abi.encodeCall(PolicyWallet.settle, (s, v, sig)));
+        vm.warp(uint256(v.expiry)); // boundary: validUntil is inclusive
+        vm.prank(bundler);
+        ep.handleOps(ops, payable(bundler));
+        assertEq(mill.balance, 2 ether);
     }
 
     function test_directOwnerSettle() public {

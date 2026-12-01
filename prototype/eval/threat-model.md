@@ -24,15 +24,15 @@ Adversaries: A1 supplier (controls manifest and plots), A2 prompt injector (cont
 | C6 | A3 | Expiry boundary | `ts == expiry` accepted, `ts == expiry+1` rejected (fuzz) | Expiry has no on-chain upper bound (see K3) |
 | C7 | A1, A3 | Change payee, amount, escrow or evidence after signing | Blocked, including swap between two whitelisted payees and amount inflation | None |
 | C8 | A1 | Non-Pass signed verdict | Blocked, `VerdictNotPass` | None |
-| C9 | A3 | Stranger calls settle, release, setEpochValid | Blocked (fuzz over addresses) | None |
-| C10 | A6 | Reenter settle, release, fund, setEpochValid from payee `receive` | No double payment. Also tested with payee equal to owner, where only consume-before-release helps | Escrow `release` pushes ETH to a payee that can revert, which blocks only that settlement |
+| C9 | A3 | Stranger calls settle, release, enableEpoch, supersedeEpoch | Blocked (fuzz over addresses) | None |
+| C10 | A6 | Reenter settle, release, fund, setEpochValid from payee `receive` (original text named setEpochValid, now enableEpoch) | No double payment. Also tested with payee equal to owner, where only consume-before-release helps | Escrow `release` pushes ETH to a payee that can revert, which blocks only that settlement |
 | C11 | A4 | Owner key stolen, oracle honest | Cannot pay a non-whitelisted payee or without a valid oracle signature | Owner can re-enable any epoch (O1) |
-| O1 | A4 | Owner flips epochs: `setEpochValid(old,true)` resurrects stale verdicts, enables unknown epochs | Succeeds, tested as expected behaviour | Stale-dataset verdicts become spendable again. No timelock, no event guard, no multisig |
+| O1 | A4 | Owner flips epochs. FIXED in fix-eval (F4): `supersedeEpoch` is one way and `enableEpoch` accepts only an epoch higher than every epoch ever seen | Resurrecting an old epoch reverts with `EpochNotNewer` (was: succeeded) | The owner can still enable a NEWER epoch immediately (no timelock on enabling). No multisig |
 | K1 | A5 | Oracle key stolen: pay non-whitelisted payee | Blocked | Payee whitelist is the protection |
 | K2 | A5 | Oracle key stolen: attest Pass for deforested lot to whitelisted payee | NOT protected, entire escrow released (`test_stolenOracleCanAttestFalsePass...`) | Owner must still submit. Detection relies on epoch kill switch |
-| K3 | A5 | Immortal attestation (expiry = 2^64-1) | NOT protected | Add on-chain max validity |
-| K4 | A5 | Any rulesetVersion accepted | NOT protected, field is signed but never compared | Wallet does not pin the ruleset |
-| K5 | A5 | Key rotation | Impossible, oracle is immutable. Kill switch is clearing every epoch | Lost or stolen key freezes escrow, there is no refund path (`test_noRefundPath`) |
+| K3 | A5 | Immortal attestation (expiry = 2^64-1) | FIXED (F3): `ValidityWindowTooLong` when expiry is more than `maxValidity` ahead | Within the window a stolen key still works, so a false Pass inside it still pays (K2) |
+| K4 | A5 | Any rulesetVersion accepted | FIXED (F3): the wallet pins `rulesetVersion` (`WrongRuleset`) | A new ruleset needs a timelocked rotation |
+| K5 | A5 | Key rotation | FIXED (F3): owner proposes, waits `rotationDelay`, activates, can cancel. The fast kill switch is `supersedeEpoch` (immediate, irreversible). Escrow has a payer refund after a deadline | During the delay a stolen key still works unless the epoch is superseded. Owner key compromise is not addressed |
 
 ## ERC-4337 path
 | ID | Attack | Result | Residual risk |

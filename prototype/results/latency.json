@@ -20,103 +20,103 @@
   "gisByPolygonCount": {
     "1": {
       "n": 15,
-      "median_ms": 0.47,
-      "p95_ms": 3.26,
-      "min_ms": 0.38,
-      "max_ms": 3.26
+      "median_ms": 0.55,
+      "p95_ms": 3.6,
+      "min_ms": 0.47,
+      "max_ms": 3.6
     },
     "5": {
       "n": 15,
-      "median_ms": 2.39,
-      "p95_ms": 4.39,
-      "min_ms": 2.24,
-      "max_ms": 4.39
+      "median_ms": 2.99,
+      "p95_ms": 5.19,
+      "min_ms": 2.72,
+      "max_ms": 5.19
     },
     "10": {
       "n": 15,
-      "median_ms": 7.66,
-      "p95_ms": 16.42,
-      "min_ms": 6.83,
-      "max_ms": 16.42
+      "median_ms": 9.21,
+      "p95_ms": 18.17,
+      "min_ms": 8.39,
+      "max_ms": 18.17
     },
     "25": {
       "n": 15,
-      "median_ms": 20.89,
-      "p95_ms": 32.64,
-      "min_ms": 20.2,
-      "max_ms": 32.64
+      "median_ms": 26.39,
+      "p95_ms": 33.65,
+      "min_ms": 24.31,
+      "max_ms": 33.65
     },
     "50": {
       "n": 15,
-      "median_ms": 49.19,
-      "p95_ms": 68.61,
-      "min_ms": 42.08,
-      "max_ms": 68.61
+      "median_ms": 53.71,
+      "p95_ms": 59.99,
+      "min_ms": 50.5,
+      "max_ms": 59.99
     },
     "100": {
       "n": 15,
-      "median_ms": 86.78,
-      "p95_ms": 93.13,
-      "min_ms": 78.96,
-      "max_ms": 93.13
+      "median_ms": 95.51,
+      "p95_ms": 107.18,
+      "min_ms": 90.94,
+      "max_ms": 107.18
     }
   },
   "gisByVertexCount": {
     "4": {
       "n": 15,
       "median_ms": 0.36,
-      "p95_ms": 0.39,
+      "p95_ms": 0.44,
       "min_ms": 0.34,
-      "max_ms": 0.39,
+      "max_ms": 0.44,
       "status": "compliant"
     },
     "16": {
       "n": 15,
-      "median_ms": 0.41,
-      "p95_ms": 0.53,
+      "median_ms": 0.42,
+      "p95_ms": 0.51,
       "min_ms": 0.37,
-      "max_ms": 0.53,
+      "max_ms": 0.51,
       "status": "compliant"
     },
     "64": {
       "n": 15,
-      "median_ms": 0.61,
-      "p95_ms": 0.68,
-      "min_ms": 0.55,
-      "max_ms": 0.68,
+      "median_ms": 0.6,
+      "p95_ms": 0.72,
+      "min_ms": 0.54,
+      "max_ms": 0.72,
       "status": "compliant"
     },
     "256": {
       "n": 15,
-      "median_ms": 2.36,
-      "p95_ms": 4.17,
-      "min_ms": 2.21,
-      "max_ms": 4.17,
+      "median_ms": 2.8,
+      "p95_ms": 4.27,
+      "min_ms": 2.47,
+      "max_ms": 4.27,
       "status": "compliant"
     },
     "1024": {
       "n": 5,
-      "median_ms": 28.13,
-      "p95_ms": 30.07,
-      "min_ms": 27.36,
-      "max_ms": 30.07,
+      "median_ms": 28.86,
+      "p95_ms": 33.05,
+      "min_ms": 27.87,
+      "max_ms": 33.05,
       "status": "compliant"
     },
     "4096": {
       "n": 5,
-      "median_ms": 262.83,
-      "p95_ms": 309.16,
-      "min_ms": 259.04,
-      "max_ms": 309.16,
+      "median_ms": 272.68,
+      "p95_ms": 316.32,
+      "min_ms": 263.17,
+      "max_ms": 316.32,
       "status": "compliant"
     }
   },
   "gisNaiveFullScan": {
     "n": 3,
-    "median_ms": 1232.07,
-    "p95_ms": 1469.62,
-    "min_ms": 1197.25,
-    "max_ms": 1469.62,
+    "median_ms": 1221.19,
+    "p95_ms": 1494.31,
+    "min_ms": 1204.32,
+    "max_ms": 1494.31,
     "features": {
       "post2020Loss": 13838,
       "forestBaselines": 12260,
@@ -127,34 +127,34 @@
   "roundTripByPolygonCount": {
     "1": {
       "n": 15,
-      "median_ms": 5.93,
-      "p95_ms": 6.82,
-      "min_ms": 4.94,
-      "max_ms": 6.82,
+      "median_ms": 5.54,
+      "p95_ms": 7.3,
+      "min_ms": 4.86,
+      "max_ms": 7.3,
       "signed": true
     },
     "10": {
       "n": 15,
-      "median_ms": 14.36,
-      "p95_ms": 16.07,
-      "min_ms": 12.17,
-      "max_ms": 16.07,
+      "median_ms": 12.54,
+      "p95_ms": 14.41,
+      "min_ms": 10.87,
+      "max_ms": 14.41,
       "signed": true
     },
     "50": {
       "n": 15,
-      "median_ms": 57.09,
-      "p95_ms": 64.44,
-      "min_ms": 52.54,
-      "max_ms": 64.44,
+      "median_ms": 48.76,
+      "p95_ms": 52.92,
+      "min_ms": 47.23,
+      "max_ms": 52.92,
       "signed": true
     }
   },
   "signOnly": {
     "n": 15,
-    "median_ms": 0.48,
+    "median_ms": 0.44,
     "p95_ms": 0.74,
-    "min_ms": 0.45,
+    "min_ms": 0.41,
     "max_ms": 0.74
   }
 }

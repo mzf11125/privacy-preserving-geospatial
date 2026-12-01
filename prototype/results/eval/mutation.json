@@ -6,6 +6,8 @@
    "testFuzz_replayRejected(uint96)",
    "testFuzz_resignedSamePayloadStillReplay(uint64,bytes32)",
    "test_ownerPayeeReentersSettle()",
+   "test_revert_replay()",
+   "test_userOp_replayAfterSettlement()",
    "test_userOp_sameAttestationTwice_secondFailsAtExecution()"
   ]
  },
@@ -17,16 +19,19 @@
    "testFuzz_unknownEpochRejected(uint64)",
    "test_epochSupersededAfterSigning()",
    "test_killSwitchIsEpochClearing()",
-   "test_stolenOracleCannotUseSupersededEpoch()"
+   "test_ownerCannotResurrectSupersededEpoch()",
+   "test_revert_epochSupersededAfterSigning()"
   ]
  },
  {
   "mutant": "M3 drop payee whitelist",
   "result": "KILLED",
   "caught_by": [
-   "[FAIL: assertion failed: 3030 != 0]",
+   "[FAIL: assertion failed: 58225538 != 0]",
    "[FAIL: assertion failed]",
+   "test_revert_wrongPayee_evenWithValidSignatureForThatPayee()",
    "test_stolenOracleCannotPayNonWhitelisted()",
+   "test_userOp_policyFailsInValidation()",
    "test_userOp_stolenOwnerKeyBoundByPolicy()"
   ]
  },
@@ -36,7 +41,8 @@
   "caught_by": [
    "testFuzz_amountInflationRejected(uint96)",
    "testFuzz_escrowAndEvidenceBound(bytes32,bytes32)",
-   "testFuzz_swapBetweenWhitelistedPayeesRejected()"
+   "testFuzz_swapBetweenWhitelistedPayeesRejected()",
+   "test_revert_payloadRewrittenAfterSigning()"
   ]
  },
  {
@@ -46,6 +52,7 @@
    "testFuzz_expiryBoundary(uint64)",
    "testFuzz_resignedSamePayloadStillReplay(uint64,bytes32)",
    "testFuzz_tamperedFieldRejected(uint8,uint64)",
+   "test_expiryBoundaryIsInclusive()",
    "test_expiryExactAndPlusOne()"
   ]
  },
@@ -54,10 +61,10 @@
   "result": "KILLED",
   "caught_by": [
    "testFuzz_expiryBoundary(uint64)",
-   "testFuzz_tamperedFieldRejected(uint8,uint64)",
    "test_expiryExactAndPlusOne()",
-   "test_stolenOracleCanMintImmortalAttestation()",
-   "test_userOp_staleRevertsInsideValidation()"
+   "test_revert_immortalExpiry()",
+   "test_revert_stale()",
+   "test_stolenOracleCannotMintImmortalAttestation()"
   ]
  },
  {
@@ -77,7 +84,8 @@
   "result": "KILLED",
   "caught_by": [
    "[FAIL: assertion failed]",
-   "testFuzz_nonPassNeverSettles(uint8)"
+   "testFuzz_nonPassNeverSettles(uint8)",
+   "test_revert_verdictNotPass()"
   ]
  },
  {
@@ -87,7 +95,9 @@
    "testFuzz_replayRejected(uint96)",
    "testFuzz_resignedSamePayloadStillReplay(uint64,bytes32)",
    "test_ownerPayeeReentersSettle()",
-   "test_userOp_sameAttestationTwice_secondFailsAtExecution()"
+   "test_revert_replay()",
+   "test_settlesDirectly()",
+   "test_userOp_replayAfterSettlement()"
   ]
  },
  {
@@ -102,6 +112,7 @@
   "result": "KILLED",
   "caught_by": [
    "testFuzz_strangerCannotReleaseEscrow(address,uint96)",
+   "test_escrowOnlySettler()",
    "test_noRefundPath()"
   ]
  },
@@ -109,14 +120,17 @@
   "mutant": "M12 owner check missing in settle",
   "result": "KILLED",
   "caught_by": [
-   "testFuzz_strangerCannotSettle(address)"
+   "testFuzz_strangerCannotSettle(address)",
+   "test_revert_unauthorizedCaller()"
   ]
  },
  {
-  "mutant": "M13 setEpochValid open to anyone",
+  "mutant": "M13 epoch and rotation admin open to anyone",
   "result": "KILLED",
   "caught_by": [
-   "testFuzz_nonOwnerCannotFlipEpoch(address,uint64,bool)"
+   "testFuzz_nonOwnerCannotChangeEpochs(address,uint64)",
+   "test_revert_setEpochNotOwner()",
+   "test_rotation_revertPaths()"
   ]
  },
  {
@@ -124,6 +138,7 @@
   "result": "KILLED",
   "caught_by": [
    "test_userOp_attackerSignedRejected()",
+   "test_userOp_badOwnerSignature()",
    "test_userOp_callDataSwapBreaksOwnerSig()"
   ]
  },
@@ -133,7 +148,9 @@
   "caught_by": [
    "testFuzz_crossChainRejected(uint64)",
    "test_crossWalletRejected()",
-   "test_forkChainIdRecomputed()"
+   "test_forkChainIdRecomputed()",
+   "test_revert_signatureForOtherWallet()",
+   "test_revert_wrongChainId()"
   ]
  },
  {
@@ -147,7 +164,78 @@
   "mutant": "M17 amount not in payloadHash",
   "result": "KILLED",
   "caught_by": [
-   "testFuzz_amountInflationRejected(uint96)"
+   "testFuzz_amountInflationRejected(uint96)",
+   "test_revert_payloadRewrittenAfterSigning()"
+  ]
+ },
+ {
+  "mutant": "M18 drop max validity window",
+  "result": "KILLED",
+  "caught_by": [
+   "test_revert_immortalExpiry()",
+   "test_revert_validityWindowTooLong()",
+   "test_stolenOracleCannotMintImmortalAttestation()"
+  ]
+ },
+ {
+  "mutant": "M19 drop ruleset pin",
+  "result": "KILLED",
+  "caught_by": [
+   "testFuzz_onlyPinnedRulesetAccepted(bytes32)",
+   "testFuzz_tamperedFieldRejected(uint8,uint64)",
+   "test_revert_wrongRuleset()",
+   "test_userOp_wrongRulesetFailsInValidation()"
+  ]
+ },
+ {
+  "mutant": "M20 allow re-enabling an old epoch",
+  "result": "KILLED",
+  "caught_by": [
+   "testFuzz_supersededEpochStaysDead(uint64)",
+   "test_epoch_cannotEnableAnAlreadySupersededNewerEpoch()",
+   "test_epoch_newerCanBeEnabledAndOlderStaysDead()",
+   "test_epoch_supersededNeverReturns()",
+   "test_ownerCannotResurrectSupersededEpoch()"
+  ]
+ },
+ {
+  "mutant": "M21 skip rotation timelock",
+  "result": "KILLED",
+  "caught_by": [
+   "test_rotation_timelocked()"
+  ]
+ },
+ {
+  "mutant": "M22 refund before deadline",
+  "result": "KILLED",
+  "caught_by": [
+   "test_payerRefundAfterDeadline_ownerStillCannotRelease()",
+   "test_revert_refundTooEarly()"
+  ]
+ },
+ {
+  "mutant": "M23 refund open to anyone",
+  "result": "KILLED",
+  "caught_by": [
+   "test_revert_refundByNonPayer()"
+  ]
+ },
+ {
+  "mutant": "M24 zero expiry allowed into validUntil",
+  "result": "KILLED",
+  "caught_by": [
+   "test_userOp_zeroExpiryNeverBecomesUnlimitedValidUntil()"
+  ]
+ },
+ {
+  "mutant": "M25 validateUserOp returns 0 instead of validUntil",
+  "result": "KILLED",
+  "caught_by": [
+   "test_userOp_expiredIsRejectedByEntryPointViaValidUntil()",
+   "test_userOp_expiryIsInValidationDataNotACheck()",
+   "test_userOp_returnsExpiryAsValidUntil()",
+   "test_userOp_sameAttestationTwice_secondFailsAtExecution()",
+   "test_userOp_validationIgnoresTheClock()"
   ]
  }
 ]
