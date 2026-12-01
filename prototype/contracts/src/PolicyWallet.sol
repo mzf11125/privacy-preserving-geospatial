@@ -78,12 +78,12 @@ contract PolicyWallet is EUDRVerdictVerifier {
     IHonkVerifier public zkVerifier;
     /// @notice dataset epoch => Merkle root R of the loss raster that epoch was built from. Set once per epoch.
     mapping(uint64 => bytes32) public epochRoot;
-    /// @notice plot commitment C => number of 30 m cells the registered plot covers (n_cells, 0 = unregistered).
+    /// @notice plot commitment C => coarse area class + 1 (0 = unregistered, 1..4 = areaClass 0..3).
     /// TRUST ANCHOR: the circuit proves "no loss in the cells of the polygon committed in C" and that the polygon
-    /// covers exactly n_cells cell centres. Nothing on chain ties C to the real plot except this registration,
+    /// belongs to coarse areaClass (0..3). Nothing on chain ties C to the real plot except this registration,
     /// which the owner (acting as registrar) makes after checking the plot off chain. A wrong registration
     /// (a commitment to a different, cleaner polygon) is not detectable by the proof.
-    mapping(bytes32 => uint32) public registeredCells;
+    mapping(bytes32 => uint8) public registeredClass;
     /// @notice nullifier keccak256(abi.encode(C, escrowId)) => used. One proof settlement per (plot, escrow).
     mapping(bytes32 => bool) public nullifierUsed;
 
@@ -100,7 +100,7 @@ contract PolicyWallet is EUDRVerdictVerifier {
     event RotationCancelled();
     event ZkVerifierSet(address verifier);
     event EpochRootSet(uint64 indexed epoch, bytes32 root);
-    event PlotRegistered(bytes32 indexed commitment, uint32 nCells);
+    event PlotRegistered(bytes32 indexed commitment, uint8 areaClass);
     event SettledWithProof(bytes32 indexed nullifier, bytes32 indexed escrowId, address indexed payee, uint256 amount);
 
     error NotEntryPoint(address caller);
@@ -130,14 +130,16 @@ contract PolicyWallet is EUDRVerdictVerifier {
     error EpochOutOfRange(uint256 epoch);
     error WrongRoot(bytes32 given, bytes32 expected);
     error UnregisteredCommitment(bytes32 commitment);
-    error WrongCellCount(uint256 given, uint32 expected);
+    error WrongAreaClass(uint256 given, uint8 expected);
     error NullifierReplay(bytes32 nullifier);
     error InvalidProof();
-    error ZeroCells();
+    error AreaClassOutOfRange(uint8 areaClass);
     error WrongBinding(bytes32 given, bytes32 expected);
 
     /// @dev 253-bit mask so keccak256(abi.encode(wallet, payee, amount, escrowId)) fits in the BN254 field (< 2^253).
     uint256 internal constant BINDING_MASK_253 = (uint256(1) << 253) - 1;
+    /// @dev Maximum coarse area class index (classes 0..3).
+    uint8 internal constant MAX_AREA_CLASS = 3;
 
     constructor(
         address entryPoint_,
@@ -203,12 +205,13 @@ contract PolicyWallet is EUDRVerdictVerifier {
         emit EpochRootSet(epoch, root);
     }
 
-    /// @notice Register a plot commitment with the number of cells it covers. This is the trust anchor binding C to
-    /// the real plot (see `registeredCells`). Re-registering overwrites, so a mistaken entry can be corrected.
-    function registerPlot(bytes32 commitment, uint32 nCells) external onlyOwner {
-        if (nCells == 0) revert ZeroCells();
-        registeredCells[commitment] = nCells;
-        emit PlotRegistered(commitment, nCells);
+    /// @notice Register a plot commitment with its coarse area class (0..3). This is the trust anchor binding C to
+    /// the real plot (see `registeredClass`, stored as areaClass + 1 so 0 means unregistered). Re-registering
+    /// overwrites, so a mistaken entry can be corrected.
+    function registerPlot(bytes32 commitment, uint8 areaClass) external onlyOwner {
+        if (areaClass > MAX_AREA_CLASS) revert AreaClassOutOfRange(areaClass);
+        registeredClass[commitment] = areaClass + 1;
+        emit PlotRegistered(commitment, areaClass);
     }
 
     function nullifierOf(bytes32 commitment, bytes32 escrowId) public pure returns (bytes32) {
@@ -278,7 +281,7 @@ contract PolicyWallet is EUDRVerdictVerifier {
     }
 
     /// @dev Time-independent checks of the proof path, in a fixed order so each failure has one exact error.
-    /// publicInputs = (C, R, epoch, n_cells, binding), the circuit order.
+    /// publicInputs = (C, R, epoch, areaClass, binding), the circuit order.
     function _checkProofStatic(Settlement memory s, VerdictLite memory v, bytes32[] memory pi)
         internal
         view
@@ -291,9 +294,10 @@ contract PolicyWallet is EUDRVerdictVerifier {
         if (!epochValid[epoch]) revert SupersededDatasetEpoch(epoch);
         bytes32 root = epochRoot[epoch];
         if (root == bytes32(0) || pi[1] != root) revert WrongRoot(pi[1], root);
-        uint32 expected = registeredCells[pi[0]];
-        if (expected == 0) revert UnregisteredCommitment(pi[0]);
-        if (uint256(pi[3]) != expected) revert WrongCellCount(uint256(pi[3]), expected);
+        uint8 stored = registeredClass[pi[0]];
+        if (stored == 0) revert UnregisteredCommitment(pi[0]);
+        uint8 expected = stored - 1;
+        if (uint256(pi[3]) != expected) revert WrongAreaClass(uint256(pi[3]), expected);
         if (!payeeWhitelisted[s.payee]) revert UnauthorizedPayee(s.payee);
         bytes32 expectedBinding = bindingOf(s.payee, s.amount, s.escrowId);
         if (pi[4] != expectedBinding) revert WrongBinding(pi[4], expectedBinding);
@@ -304,9 +308,10 @@ contract PolicyWallet is EUDRVerdictVerifier {
 
     /// @notice Settle on a zero knowledge proof of the spatial conjunct instead of an oracle signature.
     /// The proof shows: for the polygon committed in C = publicInputs[0], no cell covered by it is forest loss in the
-    /// raster with root R = publicInputs[1], and the polygon covers publicInputs[3] cells. The wallet requires
-    /// R == epochRoot[epoch], the epoch to be valid (one way), n_cells equal to the registered count for C, a
-    /// whitelisted payee, an unused nullifier keccak256(C, escrowId), the pinned ruleset and an unexpired window.
+    /// raster with root R = publicInputs[1], and the polygon belongs to coarse areaClass = publicInputs[3] (0..3).
+    /// The wallet requires R == epochRoot[epoch], the epoch to be valid (one way), areaClass equal to the registered
+    /// class for C, a whitelisted payee, an unused nullifier keccak256(C, escrowId), the pinned ruleset and an
+    /// unexpired window.
     /// Only the spatial conjunct is proven. It does not attest the other EUDR conditions, and C is only as
     /// trustworthy as `registerPlot`. The proof is not bound to payee or amount, so the owner/EntryPoint gate stays.
     function settleWithProof(

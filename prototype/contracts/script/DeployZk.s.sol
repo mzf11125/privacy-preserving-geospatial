@@ -41,7 +41,9 @@ contract DeployZk is Script {
         );
         w.setZkVerifier(address(v));
         w.setEpochRoot(uint64(uint256(pi[2])), pi[1]);
-        w.registerPlot(pi[0], uint32(uint256(pi[3])));
+        uint256 areaClassRaw = uint256(pi[3]);
+        require(areaClassRaw <= 3, "PI_HEX[3] areaClass > 3");
+        w.registerPlot(pi[0], uint8(areaClassRaw));
         w.escrow().fund{value: 1 ether}(keccak256("escrow-1"));
         vm.stopBroadcast();
         console.log("VERIFIER", address(v));
