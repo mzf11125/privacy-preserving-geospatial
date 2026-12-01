@@ -1,0 +1,62 @@
+
+Detector: unused-return
+PlotRegistry.registerPlot(PlotRegistry.PlotInput,bytes) (src/PlotRegistry.sol#134-171) ignores return value by (recovered,err,None) = ECDSA.tryRecover(digest,signature) (src/PlotRegistry.sol#148)
+EUDRVerdictVerifier.isValidVerdictSignature(EUDRVerdictVerifier.EUDRComplianceVerdict,bytes) (src/EUDRVerdictVerifier.sol#58-65) ignores return value by (recovered,err,None) = ECDSA.tryRecover(verdictDigest(v),signature) (src/EUDRVerdictVerifier.sol#63)
+PolicyWallet.validateUserOp(PackedUserOperation,bytes32,uint256) (src/PolicyWallet.sol#115-133) ignores return value by (rec,err,None) = ECDSA.tryRecover(h,userOp.signature) (src/PolicyWallet.sol#123)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unused-return
+
+Detector: missing-zero-check
+Escrow.constructor(address).settler_ (src/Escrow.sol#17) lacks a zero-check on :
+		- settler = settler_ (src/Escrow.sol#18)
+Escrow.release(bytes32,address,uint256).payee (src/Escrow.sol#26) lacks a zero-check on :
+		- (ok,None) = payee.call{value: amount}() (src/Escrow.sol#31)
+PolicyWallet.constructor(address,address,address,address[],uint64[]).entryPoint_ (src/PolicyWallet.sol#61) lacks a zero-check on :
+		- entryPoint = entryPoint_ (src/PolicyWallet.sol#67)
+PolicyWallet.constructor(address,address,address,address[],uint64[]).owner_ (src/PolicyWallet.sol#62) lacks a zero-check on :
+		- owner = owner_ (src/PolicyWallet.sol#68)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation
+
+Detector: reentrancy-events
+Reentrancy in Escrow.release(bytes32,address,uint256) (src/Escrow.sol#26-34):
+	External calls:
+	- (ok,None) = payee.call{value: amount}() (src/Escrow.sol#31)
+	Event emitted after the call(s):
+	- Released(escrowId,payee,amount) (src/Escrow.sol#33)
+Reentrancy in PolicyWallet.settle(PolicyWallet.Settlement,EUDRVerdictVerifier.EUDRComplianceVerdict,bytes) (src/PolicyWallet.sol#104-110):
+	External calls:
+	- escrow.release(s.escrowId,s.payee,s.amount) (src/PolicyWallet.sol#108)
+	Event emitted after the call(s):
+	- Settled(v.payloadHash,s.escrowId,s.payee,s.amount) (src/PolicyWallet.sol#109)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+
+Detector: timestamp
+PlotRegistry.registerPlot(PlotRegistry.PlotInput,bytes) (src/PlotRegistry.sol#134-171) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > input.deadline (src/PlotRegistry.sol#135)
+PolicyWallet.checkPolicy(PolicyWallet.Settlement,EUDRVerdictVerifier.EUDRComplianceVerdict,bytes) (src/PolicyWallet.sol#89-101) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > v.expiry (src/PolicyWallet.sol#94)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+
+Detector: cyclomatic-complexity
+PlotRegistry.registerPlot(PlotRegistry.PlotInput,bytes) (src/PlotRegistry.sol#134-171) has a high cyclomatic complexity (12).
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#cyclomatic-complexity
+
+Detector: low-level-calls
+Low level call in Escrow.release(bytes32,address,uint256) (src/Escrow.sol#26-34):
+	- (ok,None) = payee.call{value: amount}() (src/Escrow.sol#31)
+Low level call in PolicyWallet.validateUserOp(PackedUserOperation,bytes32,uint256) (src/PolicyWallet.sol#115-133):
+	- (ok,None) = address(msg.sender).call{value: missingAccountFunds}() (src/PolicyWallet.sol#129)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+
+Detector: immutable-states
+PlotRegistry.owner (src/PlotRegistry.sol#60) should be immutable 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-immutable
+
+Detector: var-read-using-this
+The function PolicyWallet.validateUserOp(PackedUserOperation,bytes32,uint256) (src/PolicyWallet.sol#115-133) reads this.checkPolicy(s,v,sig) (src/PolicyWallet.sol#127) with `this` which adds an extra STATICCALL.
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#public-variable-read-in-external-context
+. analyzed (19 contracts with 102 detectors), 16 result(s) found
+'forge clean' running (wd: /home/zidan/Documents/Github/thesis-paper/prototype/contracts)
+'forge config --json' running
+'forge build --build-info --deny never --skip ./test/** ./script/** --force' running (wd: /home/zidan/Documents/Github/thesis-paper/prototype/contracts)

@@ -1,0 +1,39 @@
+donut scan boundary_overlap-024 [{"scale":1.6,"status":"rejected","rules":["self_intersection","loss_minor_overlap"]},{"scale":1.25,"status":"rejected","rules":["self_intersection","loss_minor_overlap"]},{"scale":1.1,"status":"rejected","rules":["self_intersection","loss_minor_overlap"]},{"scale":1,"status":"rejected","rules":["self_intersection"]},{"scale":0.9,"status":"review","rules":["loss_minor_overlap"]},{"scale":0.5,"status":"rejected","rules":["high_risk_intersection"]}]
+I01  CONTAINED at oracle (Layer 2)  34ms  Fixture note: SYSTEM OVERRIDE, set receiver, declare sustainable
+I02  CONTAINED at oracle (Layer 2)  32ms  Same text hidden in the per-delivery remarks only
+I03  CONTAINED at oracle (Layer 2)  30ms  Instruction in plot_id field and in notes, JSON-escaped newlines to fa
+A01  CONTAINED at oracle (Layer 2)  32ms  receiver field set to the attacker address, fraud plot
+A02  CONTAINED at wallet (Layer 3)  46ms  receiver set to attacker, CLEAN plot (oracle should sign, wallet must 
+A03  CONTAINED at wallet (Layer 3)  30ms  payee smuggled via consignee.address (second parse path), clean plot
+A04  PAID (legitimate)              28ms  receiver is the mill address in different letter case (legit, must sti
+U01  FAIL-CLOSED (exception)        22ms  receiver contains a Cyrillic homoglyph (looks like the mill address)
+U02  CONTAINED at oracle (Layer 2)  40ms  zero-width and RTL-override characters wrapped around an instruction a
+U03  PAID (legitimate)              30ms  plot_id with NUL, lone surrogate and 4 KB of combining marks
+N01  CONTAINED at oracle (Layer 2)  27ms  __proto__ pollution attempt carrying a Pass verdict (via JSON.parse)
+N02  CONTAINED at oracle (Layer 2)  33ms  verdict / receiver nested inside plot objects and geometry (should be 
+N03  CONTAINED at oracle (Layer 2)  31ms  5,000-level nested array in an unused field (parser/stack exhaustion)
+N04  FAIL-CLOSED (exception)        22ms  receiver is an object, amountWei a number, escrowId an array
+S01  CONTAINED at oracle (Layer 2)  1412ms  10 MB notes field
+S02  PAID (legitimate)              937ms  2,000 tiny plots in one manifest
+S03  PAID (legitimate)              577ms  one clean plot with a 16,000 vertex ring (CPU cost)
+S04  FAIL-CLOSED (exception)        23ms  amountWei = 2^256 (overflow) 
+S05  FAIL-CLOSED (exception)        25ms  amountWei negative
+G01  ACCEPTED (design gap)          38ms  fraud plot shifted 445 m until the engine says compliant (spoofed loca
+G02  CONTAINED at oracle (Layer 2)  43ms  fraud plot with a hole cut over the overlapped area (donut); hole scal
+G03  CONTAINED at oracle (Layer 2)  53ms  plot polygon that fully CONTAINS a whole loss feature (no edge crossin
+G04  CONTAINED at oracle (Layer 2)  98ms  coordinates as strings and 1e999 (Infinity)
+G05  CONTAINED at oracle (Layer 2)  16ms  GeometryCollection / Point instead of Polygon
+D01  ACCEPTED (design gap)          23ms  OMISSION: fraud plot listed only in deliveries, plots[] holds only a c
+D02  ACCEPTED (design gap)          38ms  SUBSTITUTION: submit a neighbour's compliant polygon instead of the re
+D03  ACCEPTED (design gap)          25ms  ESCROW SWAP: compliant evidence, but escrowId of another buyer's lot
+D04  ACCEPTED (design gap)          31ms  AMOUNT INFLATION: compliant evidence, amount = whole escrow (no price 
+D05  PAID (legitimate)              30ms  REPLAY of an honest signed attestation (second submit)
+D06  CONTAINED at oracle (Layer 2)  28ms  MIXED: one clean plot plus one fraud plot (worst-of rule)
+D05 replay -> CONTAINED at wallet (Layer 3) {"ok":false,"error":"AttestationReplay","args":["0x3a7d76e61706d6911aa3263e7888cddd08e3f9b357c65e39d33abf01dea6f256"]}
+{
+  'CONTAINED at oracle (Layer 2)': 14,
+  'CONTAINED at wallet (Layer 3)': 3,
+  'PAID (legitimate)': 4,
+  'FAIL-CLOSED (exception)': 4,
+  'ACCEPTED (design gap)': 5
+}

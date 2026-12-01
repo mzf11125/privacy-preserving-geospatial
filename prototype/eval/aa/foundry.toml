@@ -1,0 +1,17 @@
+[profile.default]
+src = "../vendor/aa/contracts/core"
+test = "test"
+out = "out"
+cache_path = "cache"
+libs = []
+allow_paths = ["../../contracts", "../vendor"]
+remappings = [
+  "@gt/=../../contracts/src/",
+  "@openzeppelin/contracts/=../../contracts/lib/openzeppelin-contracts/contracts/",
+  "forge-std/=../../contracts/lib/forge-std/src/",
+  "@aa/=../vendor/aa/contracts/",
+]
+optimizer = true
+optimizer_runs = 1000000
+via_ir = true
+evm_version = "cancun"

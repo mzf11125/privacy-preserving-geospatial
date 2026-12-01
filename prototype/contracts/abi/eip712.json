@@ -1,0 +1,138 @@
+{
+  "_comment": "Exact EIP-712 definitions matching PlotRegistry.sol / AttestationLedger.sol. Domain: name+version fixed, chainId = target chain, verifyingContract = deployed address of THAT contract. Verdict enum: Pass=0, Review=1, Fail=2. locationHash = keccak256(utf8(location)); shipmentIdHash/verdictHash = keccak256(utf8(string)). uint256/uint32/uint16 values may be bigint or decimal strings in viem.",
+  "verdict": {
+    "Pass": 0,
+    "Review": 1,
+    "Fail": 2
+  },
+  "PlotRegistry": {
+    "domain": {
+      "name": "GeoTracePlotRegistry",
+      "version": "1",
+      "chainId": "<chainId>",
+      "verifyingContract": "<PlotRegistry address>"
+    },
+    "primaryType": "PlotAttestation",
+    "types": {
+      "PlotAttestation": [
+        {
+          "name": "plotId",
+          "type": "bytes32"
+        },
+        {
+          "name": "geoHash",
+          "type": "bytes32"
+        },
+        {
+          "name": "areaHa100",
+          "type": "uint32"
+        },
+        {
+          "name": "locationHash",
+          "type": "bytes32"
+        },
+        {
+          "name": "verdict",
+          "type": "uint8"
+        },
+        {
+          "name": "riskScore",
+          "type": "uint16"
+        },
+        {
+          "name": "evidenceHash",
+          "type": "bytes32"
+        },
+        {
+          "name": "overrideReasonHash",
+          "type": "bytes32"
+        },
+        {
+          "name": "registrant",
+          "type": "address"
+        },
+        {
+          "name": "nonce",
+          "type": "uint256"
+        },
+        {
+          "name": "deadline",
+          "type": "uint256"
+        }
+      ]
+    },
+    "typeString": "PlotAttestation(bytes32 plotId,bytes32 geoHash,uint32 areaHa100,bytes32 locationHash,uint8 verdict,uint16 riskScore,bytes32 evidenceHash,bytes32 overrideReasonHash,address registrant,uint256 nonce,uint256 deadline)",
+    "registerPlotArgs": "registerPlot((bytes32 plotId,bytes32 geoHash,uint32 areaHa100,string location,uint8 verdict,uint16 riskScore,bytes32 evidenceHash,bytes32 overrideReasonHash,address registrant,uint256 nonce,uint256 deadline) input, bytes signature)"
+  },
+  "AttestationLedger": {
+    "domain": {
+      "name": "GeoTraceAttestationLedger",
+      "version": "1",
+      "chainId": "<chainId>",
+      "verifyingContract": "<AttestationLedger address>"
+    },
+    "primaryType": "DossierAttestation",
+    "types": {
+      "DossierAttestation": [
+        {
+          "name": "dossierHash",
+          "type": "bytes32"
+        },
+        {
+          "name": "shipmentIdHash",
+          "type": "bytes32"
+        },
+        {
+          "name": "verdictHash",
+          "type": "bytes32"
+        },
+        {
+          "name": "plotCount",
+          "type": "uint256"
+        },
+        {
+          "name": "deadline",
+          "type": "uint256"
+        }
+      ]
+    },
+    "typeString": "DossierAttestation(bytes32 dossierHash,bytes32 shipmentIdHash,bytes32 verdictHash,uint256 plotCount,uint256 deadline)",
+    "anchorArgs": "anchor(bytes32 dossierHash, string shipmentId, string verdict, uint256 plotCount, uint256 deadline, bytes signature)"
+  },
+  "EUDRComplianceVerdict": {
+    "_comment": "Paper B. Matches contracts/src/EUDRVerdictVerifier.sol. Domain verifyingContract = the PolicyWallet that will consume the verdict. payloadHash = keccak256(abi.encode(PAYLOAD_TYPEHASH, evidenceHash, escrowId, payee, amount)).",
+    "domain": {
+      "name": "GeoTraceEUDRVerdict",
+      "version": "1",
+      "chainId": "<chainId>",
+      "verifyingContract": "<PolicyWallet address>"
+    },
+    "primaryType": "EUDRComplianceVerdict",
+    "types": {
+      "EUDRComplianceVerdict": [
+        {
+          "name": "payloadHash",
+          "type": "bytes32"
+        },
+        {
+          "name": "verdict",
+          "type": "uint8"
+        },
+        {
+          "name": "rulesetVersion",
+          "type": "bytes32"
+        },
+        {
+          "name": "datasetEpoch",
+          "type": "uint64"
+        },
+        {
+          "name": "expiry",
+          "type": "uint64"
+        }
+      ]
+    },
+    "typeString": "EUDRComplianceVerdict(bytes32 payloadHash,uint8 verdict,bytes32 rulesetVersion,uint64 datasetEpoch,uint64 expiry)",
+    "payloadTypeString": "SettlementPayload(bytes32 evidenceHash,bytes32 escrowId,address payee,uint256 amount)"
+  }
+}

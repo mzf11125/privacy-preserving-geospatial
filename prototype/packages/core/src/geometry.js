@@ -1,0 +1,231 @@
+import turfArea from '@turf/area';
+import booleanIntersects from '@turf/boolean-intersects';
+import booleanValid from '@turf/boolean-valid';
+import cleanCoords from '@turf/clean-coords';
+import kinks from '@turf/kinks';
+import rewind from '@turf/rewind';
+import truncate from '@turf/truncate';
+import turfIntersect from '@turf/intersect';
+import { feature, featureCollection } from '@turf/helpers';
+
+/** [minLng, minLat, maxLng, maxLat] with a small margin around the archipelago. */
+export const INDONESIA_BBOX = [94.5, -11.5, 141.5, 6.5];
+
+export const DEFAULT_LIMITS = {
+  minAreaHa: 0.01,
+  maxAreaHa: 5000,
+  minDistinctVertices: 3,
+};
+
+/** Intersections smaller than this (ha) are treated as edge-touching, not overlap. */
+export const MIN_OVERLAP_HA = 0.0001;
+
+const HA = 10000;
+const round6 = (n) => Math.round(n * 1e6) / 1e6;
+
+// @turf/area integrates on a sphere of radius R, but PostGIS `ST_Area(geom::geography)`
+// (our area authority) is geodesic on the WGS84 ellipsoid. Near the equator the
+// sphere overstates area by ~0.45%. Correct the spherical result by the local
+// ellipsoid/sphere area-element ratio M·N / R² at the polygon's mean latitude.
+// For plot-sized polygons (up to several km) this matches GeographicLib to ~1e-6,
+// comfortably inside our 0.1% accuracy budget.
+const WGS84_A = 6378137;
+const WGS84_E2 = 0.00669437999014;
+const TURF_R = 6371008.8;
+
+/** WGS84 M·N / R² at a latitude (degrees) — the single area correction factor. */
+export function ellipsoidScale(latDeg) {
+  const s = Math.sin((latDeg * Math.PI) / 180);
+  const w = 1 - WGS84_E2 * s * s;
+  const M = (WGS84_A * (1 - WGS84_E2)) / w ** 1.5;
+  const N = WGS84_A / Math.sqrt(w);
+  return (M * N) / (TURF_R * TURF_R);
+}
+
+const isPosition = (p) => Array.isArray(p) && p.length >= 2 && Number.isFinite(p[0]) && Number.isFinite(p[1]);
+
+/** A "ring" argument is an array of positions; a geometry is an object. */
+const isRing = (v) => Array.isArray(v) && v.length > 0 && Array.isArray(v[0]) && typeof v[0][0] === 'number';
+
+function asGeometry(input) {
+  if (isRing(input)) return { type: 'Polygon', coordinates: [input] };
+  if (input?.type === 'Feature') return input.geometry;
+  return input;
+}
+
+/** Polygons of a (Multi)Polygon as arrays of rings, or null if unsupported. */
+export function polygonsOf(geometry) {
+  const g = asGeometry(geometry);
+  if (g?.type === 'Polygon' && Array.isArray(g.coordinates)) return [g.coordinates];
+  if (g?.type === 'MultiPolygon' && Array.isArray(g.coordinates)) return g.coordinates;
+  return null;
+}
+
+export function hasGeometry(geometry) {
+  const polys = polygonsOf(geometry);
+  return Boolean(polys && polys.length > 0 && polys[0]?.[0]);
+}
+
+export function isValidRing(ring) {
+  if (!Array.isArray(ring) || ring.length < 4 || !ring.every(isPosition)) return false;
+  const [fx, fy] = ring[0];
+  const [lx, ly] = ring[ring.length - 1];
+  return fx === lx && fy === ly;
+}
+
+const allRings = (polys) => polys.flatMap(p => p);
+
+/** Close a ring if needed so turf calls never see an open ring. */
+const closeRing = (ring) => {
+  if (ring.length === 0) return ring;
+  const [fx, fy] = ring[0];
+  const [lx, ly] = ring[ring.length - 1];
+  return fx === lx && fy === ly ? ring : [...ring, ring[0]];
+};
+
+/** Canonical geometry: truncated to 6 decimals (~0.1 m), duplicate and collinear
+ * vertices removed, rings wound per RFC 7946 (exterior CCW, holes CW).
+ * Never throws: malformed input falls back to rounding only. */
+export function normalizeGeometry(geometry) {
+  const g = asGeometry(geometry);
+  const polys = polygonsOf(g);
+  if (!polys) return g;
+  const roundOnly = {
+    type: g.type,
+    coordinates: g.type === 'Polygon'
+      ? g.coordinates.map(r => r.map(([x, y]) => [round6(x), round6(y)]))
+      : g.coordinates.map(p => p.map(r => r.map(([x, y]) => [round6(x), round6(y)]))),
+  };
+  try {
+    if (!allRings(polys).every(isValidRing)) return roundOnly;
+    const t = truncate(feature(roundOnly), { precision: 6, coordinates: 2, mutate: false });
+    const cleaned = cleanCoords(t);
+    const wound = rewind(cleaned);
+    const out = wound.geometry;
+    // cleanCoords can collapse a degenerate ring; keep the rounded input then.
+    return allRings(polygonsOf(out) || []).every(isValidRing) ? out : roundOnly;
+  } catch {
+    return roundOnly;
+  }
+}
+
+/** WGS84 geodesic area in m² of a ring, geometry or feature. This is the single
+ *  shared implementation used by the editor and core so signed areaHa100 agrees
+ *  with the server's ST_Area(geom::geography). */
+export function geodesicAreaM2(input) {
+  const g = asGeometry(input);
+  const polys = polygonsOf(g);
+  if (!polys) return 0;
+  try {
+    const coordinates = polys.map(p => p.map(closeRing));
+    const geom = g.type === 'MultiPolygon' ? { type: 'MultiPolygon', coordinates } : { type: 'Polygon', coordinates: coordinates[0] };
+    let sumLat = 0;
+    let count = 0;
+    for (const poly of coordinates) {
+      for (const ring of poly) {
+        for (const [, lat] of ring) { sumLat += lat; count += 1; }
+      }
+    }
+    const meanLat = count ? sumLat / count : 0;
+    return turfArea(feature(geom)) * ellipsoidScale(meanLat);
+  } catch {
+    return 0;
+  }
+}
+
+/** Geodesic area in hectares. Accepts a ring, geometry or feature. */
+export function polygonAreaHa(input) {
+  return geodesicAreaM2(input) / HA;
+}
+
+/** Geodesic overlap area in hectares between two geometries (holes respected). */
+export function intersectionAreaHa(a, b) {
+  try {
+    const out = turfIntersect(featureCollection([feature(asGeometry(a)), feature(asGeometry(b))]));
+    return out ? geodesicAreaM2(out) / HA : 0;
+  } catch {
+    return 0;
+  }
+}
+
+/** True when two geometries share real area (touching edges do not count). */
+export function polygonsIntersect(a, b) {
+  const ga = asGeometry(a);
+  const gb = asGeometry(b);
+  if (!hasGeometry(ga) || !hasGeometry(gb)) return false;
+  try {
+    if (!booleanIntersects(feature(ga), feature(gb))) return false;
+  } catch {
+    return false;
+  }
+  return intersectionAreaHa(ga, gb) > MIN_OVERLAP_HA;
+}
+
+/** Fraction (0-1) of geometry `a`'s area that lies inside `b`. Exact geodesic. */
+export function overlapRatio(a, b) {
+  const area = polygonAreaHa(a);
+  if (area === 0) return 0;
+  return Math.min(1, intersectionAreaHa(a, b) / area);
+}
+
+const inBox = ([x, y], [minX, minY, maxX, maxY]) => x >= minX && x <= maxX && y >= minY && y <= maxY;
+
+/** Every geometry check that does not need reference layers. Returns fired
+ * findings [{ rule, inputs }] using the stable codes of reasons.js. */
+export function inspectGeometry(geometry, limits = {}) {
+  const lim = { ...DEFAULT_LIMITS, ...limits };
+  const found = [];
+  const polys = polygonsOf(geometry);
+  if (!polys || !hasGeometry(geometry)) return [{ rule: 'missing_geometry', inputs: { geometry: 'missing' } }];
+
+  const rings = allRings(polys);
+  const badRing = rings.find(r => !isValidRing(r));
+  if (badRing) return [{ rule: 'invalid_geometry', inputs: { vertices: Array.isArray(badRing) ? badRing.length : 0 } }];
+
+  const positions = rings.flat();
+  if (positions.some(([x, y]) => Math.abs(y) > 90 || Math.abs(x) > 180)) {
+    const swapped = positions.every(([x, y]) => Math.abs(x) <= 90 && Math.abs(y) <= 180 && inBox([y, x], INDONESIA_BBOX));
+    return [swapped
+      ? { rule: 'swapped_lat_lng', inputs: { example: positions[0] } }
+      : { rule: 'coordinate_out_of_range', inputs: { example: positions[0] } }];
+  }
+
+  // Vertex hygiene, measured on the 6-decimal grid the hash uses.
+  let duplicates = 0;
+  let tooFew = null;
+  for (const poly of polys) {
+    for (const [i, ring] of poly.entries()) {
+      const open = ring.slice(0, -1).map(([x, y]) => `${round6(x)},${round6(y)}`);
+      const distinct = new Set(open).size;
+      duplicates += open.length - distinct;
+      if (distinct < lim.minDistinctVertices && !tooFew && i === 0) tooFew = { distinct };
+    }
+  }
+  if (tooFew) return [{ rule: 'too_few_vertices', inputs: tooFew }];
+  if (duplicates > 0) found.push({ rule: 'duplicate_vertices', inputs: { count: duplicates } });
+
+  // Location plausibility.
+  if (!positions.every(p => inBox(p, INDONESIA_BBOX))) {
+    const swapped = positions.every(([x, y]) => inBox([y, x], INDONESIA_BBOX));
+    found.push(swapped
+      ? { rule: 'swapped_lat_lng', inputs: { example: positions[0] } }
+      : { rule: 'outside_indonesia', inputs: { example: positions[0], bbox: INDONESIA_BBOX } });
+  }
+
+  // Topology on the canonical geometry (so cleaned duplicates don't trip kinks).
+  const canonical = normalizeGeometry(geometry);
+  try {
+    const crossings = kinks(feature(canonical)).features.length;
+    if (crossings > 0) found.push({ rule: 'self_intersection', inputs: { count: crossings } });
+    else if (!booleanValid(feature(canonical))) found.push({ rule: 'invalid_polygon', inputs: {} });
+  } catch {
+    found.push({ rule: 'invalid_polygon', inputs: {} });
+  }
+
+  // Area bounds (geodesic).
+  const measured = Math.round(polygonAreaHa(canonical) * 10000) / 10000;
+  if (measured < lim.minAreaHa) found.push({ rule: 'area_too_small', inputs: { measured, min: lim.minAreaHa } });
+  else if (measured > lim.maxAreaHa) found.push({ rule: 'area_too_large', inputs: { measured, max: lim.maxAreaHa } });
+
+  return found;
+}

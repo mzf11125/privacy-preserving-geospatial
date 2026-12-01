@@ -1,0 +1,97 @@
+{
+ "retrieved": "2026-11-30",
+ "tool": "tvly search (Tavily)",
+ "note": "excerpts only; third-party aggregators are NOT primary data",
+ "searches": [
+  {
+   "query": "ERC-4337 EntryPoint v0.7 canonical address 0x0000000071727De22E5E9d8BAf0edAc6f37da032 deployed Base Arbitrum Optimism",
+   "results": [
+    {
+     "url": "https://zelcore.io/academy/security/erc-4337-architecture-explained",
+     "title": "ERC-4337 Architecture: EntryPoint, Bundlers, Paymasters | Zelcore",
+     "excerpt": "Account abstraction on Ethereum has two canonical addresses worth memorizing. EntryPoint v0.6 lives at `0x5FF137D4b0FDCD49DcA30c7CF57E578a026d2789`. EntryPoint v0.7, deployed in early 2024, lives at `0x0000000071727De22E5E9d8BAf0edAc6f37da032`. Every ERC-4337 transaction on mainnet, Arbitrum, Optimism, Base, Polygon, and most other EVM chains routes through one of those two singletons. If you understand what those contracts do, and the five other roles around them, you understand ERC-4337. [...]"
+    },
+    {
+     "url": "https://github.com/eth-infinitism/account-abstraction/releases",
+     "title": "Releases \u00b7 eth-infinitism/account-abstraction \u00b7 GitHub",
+     "excerpt": "Verified\n\nLearn about vigilant mode.\n\n# ERC-4337 Version 0.7.0\n\n## EntryPoint 0.7 address\n\n0x0000000071727De22E5E9d8BAf0edAc6f37da032\n\n## Contract changes:"
+    },
+    {
+     "url": "https://etherscan.io/address/0x0000000071727de22e5e9d8baf0edac6f37da032",
+     "title": "Entry Point 0.7.0 | Address: 0x00000000...6f37da032 | Etherscan",
+     "excerpt": "\ud83e\udd16 Code Reader\n\nGenerate instant answers for your smart contract questions using AI Models. Read more.\n\nLoading...\n\nLoading\n\nLoading...\n\nLoading\n\nOVERVIEW\n\n 0x0000000071727De22E5E9d8BAf0edAc6f37da032\n\n###### Net Worth in USD\n\n$259,838.81\n\n###### Net Worth in ETH\n\n154.616261\n\n###### Token Allocations\n\nETH 85.44%\n\nPOL 6.56%\n\nBNB 4.87%\n\nOthers 3.14%\n\n### Multichain Portfolio | 29 Chains\n\nEthereum (5)\n\n$102,844 (40%)\n\nArbitrum One (3)\n\n$37,996 (15%)\n\nBase (3)\n\n$36,830 (14%)\n\nWorld (9)\n\n$21,920 (8%) ["
+    },
+    {
+     "url": "https://x.com/erc4337/status/1761015846179360780",
+     "title": "erc4337 on X: \"We're thrilled to announce that EntryPoint v0.7 has been deployed onchain: #Ethereum @Optimism @arbitrum @0xPolygon @base @avax @gnosischain @BNBCHAIN https://t.co/z785ZYafTM\" / X",
+     "excerpt": "@erc4337\n\n  We're thrilled to announce that EntryPoint v0.7 has been deployed onchain: #Ethereum @Optimism @arbitrum @0xPolygon @base @avax @gnosischain @BNBCHAIN blockscan.com/address/0x0000\u2026\n\n  1:11 PM \u00b7 Feb 23, 2024234.6KViews\n\n  108\n @erc4337\n\n  erc4337\n\n  @erc4337\n\n  Feb 23, 2024\n\n  This update introduces several changes and optimizations that will improve performance and functionality \u26a1\ufe0f Here are the release notes: [...] Log inSign up\n\n## Post\n\nLog inSign up\n\n# erc4337 on X: \"We're thrille"
+    },
+    {
+     "url": "https://docs.candide.dev/wallet/technical-reference/deployments",
+     "title": "Deployment Addresses for all smart contracts that Candide uses | Candide",
+     "excerpt": "| Version | Address | Release |\n---\n| v0.9 | 0x433709009B8330FDa32311DF1C2AFA402eD8D009 | eth-infinitism/account-abstraction/releases/tag/v0.9.0 |\n| v0.8 | 0x4337084D9E255Ff0702461CF8895CE9E3b5Ff108 | eth-infinitism/account-abstraction/releases/tag/v0.8.0 |\n| v0.7 | 0x0000000071727De22E5E9d8BAf0edAc6f37da032 | eth-infinitism/account-abstraction/releases/tag/v0.7.0 |\n| v0.6 | 0x5FF137D4b0FDCD49DcA30c7CF57E578a026d2789 | eth-infinitism/account-abstraction/releases/tag/v0.6.0 |"
+    }
+   ]
+  },
+  {
+   "query": "Base L2 median transaction fee USD gas price gwei 2026",
+   "results": [
+    {
+     "url": "https://coinstancy.com/academy/guides/what-are-gas-fees",
+     "title": "What Are Gas Fees? Ethereum, L2 and Solana Costs (2026)",
+     "excerpt": "| Network | How fees are set | Gas price, November 10, 2026 | Transfer (21,000 gas) | Swap (~150,000 gas) | Network fees, 30 days |\n---------|\n| Ethereum (L1) | EIP-1559 base fee (burned) plus tip | 0.336 gwei | $0.0148 | $0.106 | $20.1 million |\n| Base (L2 rollup) | L2 execution fee plus L1 data fee | 0.0061 gwei | $0.000268 + data fee | $0.00192 + data fee | $2.5 million | [...] The formula is: Total Fee = Gas Units Used x (Base Fee + Priority Fee). On November 10, 2026, the Ethereum base fee "
+    },
+    {
+     "url": "https://fibo-crypto.fr/en/blog/ethereum-gas-fees-transaction-guide",
+     "title": "Ethereum Gas Fees Explained: 2026 Guide to Costs | Fibo",
+     "excerpt": "Layer 2 solutions offer Ethereum\u2019s security at an even lower cost: in November 2026, the median transaction cost about $0.004 on Arbitrum and $0.002 on Base, against about $0.025 on Ethereum L1 (growthepie):\n\n- Arbitrum: Most adopted, compatible with all Ethereum tools\n- Optimism: Fast and economical, ideal for DeFi\n- Base: Developed by Coinbase, ultra-low fees\n- zkSync Era: zk-rollup technology, very promising\n\n\ud83d\udca1 Tip: Most popular dApps (Uniswap, Aave, Curve) are available on these L2s. [...] |"
+    },
+    {
+     "url": "https://coincraddle.com/en/crypto-gas-fees-in-2026-vs-2024-what-s-changed",
+     "title": "Crypto Gas Fees in 2026 vs 2024: What's Changed",
+     "excerpt": "Ethereum mainnet averaged 2.038 Gwei on September 27, 2026, per YCharts data. A standard 21,000-gas ETH transfer cost about $0.0737 at the September 28 snapshot of 1.328 Gwei.\n\n### Which chain offers the lowest fees for simple transfers right now?\n\nEthereum Layer-2 networks show the lowest costs, with a cross-L2 median fee of 0.09\u00a2 per transaction in August 2026, down from 20\u00a2 in February 2024 before the Dencun upgrade.\n\n### Can Ethereum gas fees spike again despite recent upgrades? [...] Yes. M"
+    },
+    {
+     "url": "https://financefeeds.com/what-is-gwei-understanding-ethereum-gas-prices",
+     "title": "What Is Gwei? Understanding Ethereum Gas Prices",
+     "excerpt": "Layer 2 networks have absorbed much of the retail transaction volume that previously congested the mainnet. Base, the Coinbase-incubated L2, showed gas prices of 0.005 gwei in July 2026, according to BaseScan. Arbitrum and Optimism operate at similarly low levels. The Dencun upgrade, which introduced blob transactions, reduced L2 data posting costs and accelerated this migration. [...] What is a good gwei price for an Ethereum transaction? In mid-2026, a base fee below 10 gwei on mainnet is cons"
+    },
+    {
+     "url": "https://chaingate.dev/gas-tracker/base",
+     "title": "Base Gas Fees Now: 0.006 Gwei (<$0.001) \u26fd Live Gas Price Tracker | ChainGate",
+     "excerpt": "# BaseGas Station & Tracker\n\nCurrent Base gas price in GWei \u2014 live gas fees for Base (BASE), powered by ChainGate.\n\n## What are Base gas fees today?\n\nBase gas fees today, November 25, 2026: 0.006 Gwei at Normal priority, &lt;$0.001 for a standard ETH transfer and ~$0.002 for a token swap. Network congestion is 14%. The figures refresh every block, and the Low tier costs less if you can wait a few minutes.\n\n## Transaction Fees"
+    }
+   ]
+  },
+  {
+   "query": "OP Stack L2 fee L1 data fee calldata after Fusaka blob fees 2026",
+   "results": [
+    {
+     "url": "https://coinpaprika.com/education/why-are-l2-gas-fees-so-cheap",
+     "title": "Why Are L2 Gas Fees So Cheap? Blobs, Dencun & Fusaka Explained | CoinPaprika",
+     "excerpt": "An L2 publishes each transaction's data to Ethereum so anyone can rebuild its state, the record of every balance and contract (ethereum.org, 2026). That is the L1 data fee: calldata gas before March 2024, blob gas since. Dune splits an L2's Ethereum bill into calldata, blob and verification costs, and ZK-rollups pay the verification part to check each validity proof (Dune docs, 2026). The operator keeps the rest. Over the seven days to 4 November 2026, users paid tracked L2s $1.145M in fees and "
+    },
+    {
+     "url": "https://chainscorelabs.com/protocol/optimism-and-op-stack/implementation-and-integration-patterns/understanding-op-stack-fee-mechanics",
+     "title": "OP Stack Fee Mechanics: L1 Data + L2 Execution",
+     "excerpt": "The L1 data fee is calculated using the formula `l1_data_fee = (tx_data_gas  l1_base_fee  l1_fee_scalar) + (l1_blob_fee  l1_blob_base_fee_scalar)`. The `tx_data_gas` component accounts for the calldata cost of the raw transaction bytes, while the `l1_blob_fee` accounts for the cost of posting data in EIP-4844 blobs. The `l1_fee_scalar` and `l1_blob_base_fee_scalar` are governance-controlled parameters that allow the protocol to add a buffer for non-gas L1 costs or to adjust fee revenue. These [."
+    },
+    {
+     "url": "https://onfinality.io/en/learn/op-stack-l1-fee-calculation-rpc-transaction-cost",
+     "title": "OP-Stack L1 Data Fee: Base Transaction Cost via RPC",
+     "excerpt": "The L1 data fee is bytes-sensitive. It prices the data that the transaction publishes to Ethereum L1, so transactions with large calldata\u2014such as contract deployments, batch transfers, or transactions with long revert reasons\u2014pay far more L1 fee than a plain transfer, even when their execution gas is similar. This is because the L1 data fee is proportional to the compressed size of the transaction's calldata, not to the L2 gas used. [...] This separation matters because the two fees are quoted i"
+    },
+    {
+     "url": "https://www.growthepie.com/answers/are-ethereum-l2-fees-getting-cheaper",
+     "title": "Are Ethereum L2 fees getting cheaper over time? | growthepie",
+     "excerpt": "Fusaka \u2014 December 4, 2025. Added PeerDAS (EIP-7594) which lets nodes verify blob availability via sampling, enabling further blob-target increases. BPO1 + BPO2 raised the target to 14 blobs per block by January 2026. Also added EIP-7918, a floor on blob fees that prevented the \"zero-fee blob\" period (where blobs could trade for almost nothing, undermining L1 economics). The 2025-11 \u2192 2026-01 step was 1.0\u00d7 more expensive. See /answers/what-fusaka-upgrade-changed.\n\n## Why fees fell so much"
+    },
+    {
+     "url": "http://blockeden.xyz/forum/t/i-tracked-every-l2s-data-costs-before-and-after-fusaka-heres-the-real-numbers-on-what-peerdas-actually-saved-arbitrum-optimism-and-base/500",
+     "title": "I Tracked Every L2's Data Costs Before and After Fusaka - Here's the Real Numbers on What PeerDAS Actually Saved Arbitrum, Optimism, and Base - General - Web3 Developer Forum",
+     "excerpt": "The blob fee market went from perpetually congested to having real breathing room. Before Fusaka, the minimum blob fee was essentially 1 wei \u2014 basically free when there was space, insanely expensive when congested. EIP-7918 introduced a sane floor at roughly 8,192 gas equivalent (about 1/15.258 of L1 base fee), which means blob fees now sit around ~15 million wei. Still fractions of a cent, but no longer literally nothing. [...] This matters for ETH economics: blob-related burns are projected to"
+    }
+   ]
+  }
+ ]
+}

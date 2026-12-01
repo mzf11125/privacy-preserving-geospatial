@@ -1,0 +1,153 @@
+[
+ {
+  "mutant": "M1 drop replay check",
+  "result": "KILLED",
+  "caught_by": [
+   "testFuzz_replayRejected(uint96)",
+   "testFuzz_resignedSamePayloadStillReplay(uint64,bytes32)",
+   "test_ownerPayeeReentersSettle()",
+   "test_userOp_sameAttestationTwice_secondFailsAtExecution()"
+  ]
+ },
+ {
+  "mutant": "M2 drop epoch check",
+  "result": "KILLED",
+  "caught_by": [
+   "[FAIL: assertion failed]",
+   "testFuzz_unknownEpochRejected(uint64)",
+   "test_epochSupersededAfterSigning()",
+   "test_killSwitchIsEpochClearing()",
+   "test_stolenOracleCannotUseSupersededEpoch()"
+  ]
+ },
+ {
+  "mutant": "M3 drop payee whitelist",
+  "result": "KILLED",
+  "caught_by": [
+   "[FAIL: assertion failed: 3030 != 0]",
+   "[FAIL: assertion failed]",
+   "test_stolenOracleCannotPayNonWhitelisted()",
+   "test_userOp_stolenOwnerKeyBoundByPolicy()"
+  ]
+ },
+ {
+  "mutant": "M4 drop payload binding",
+  "result": "KILLED",
+  "caught_by": [
+   "testFuzz_amountInflationRejected(uint96)",
+   "testFuzz_escrowAndEvidenceBound(bytes32,bytes32)",
+   "testFuzz_swapBetweenWhitelistedPayeesRejected()"
+  ]
+ },
+ {
+  "mutant": "M5 expiry >= instead of >",
+  "result": "KILLED",
+  "caught_by": [
+   "testFuzz_expiryBoundary(uint64)",
+   "testFuzz_resignedSamePayloadStillReplay(uint64,bytes32)",
+   "testFuzz_tamperedFieldRejected(uint8,uint64)",
+   "test_expiryExactAndPlusOne()"
+  ]
+ },
+ {
+  "mutant": "M6 expiry off by one late",
+  "result": "KILLED",
+  "caught_by": [
+   "testFuzz_expiryBoundary(uint64)",
+   "testFuzz_tamperedFieldRejected(uint8,uint64)",
+   "test_expiryExactAndPlusOne()",
+   "test_stolenOracleCanMintImmortalAttestation()",
+   "test_userOp_staleRevertsInsideValidation()"
+  ]
+ },
+ {
+  "mutant": "M7 signature always valid",
+  "result": "KILLED",
+  "caught_by": [
+   "[FAIL: assertion failed]",
+   "testFuzz_crossChainRejected(uint64)",
+   "testFuzz_garbageSignatureRejected(bytes)",
+   "testFuzz_highSRejected(uint96)",
+   "testFuzz_tamperedFieldRejected(uint8,uint64)",
+   "testFuzz_wrongKeyRejected(uint256)"
+  ]
+ },
+ {
+  "mutant": "M8 drop Pass-only check",
+  "result": "KILLED",
+  "caught_by": [
+   "[FAIL: assertion failed]",
+   "testFuzz_nonPassNeverSettles(uint8)"
+  ]
+ },
+ {
+  "mutant": "M9 never mark consumed",
+  "result": "KILLED",
+  "caught_by": [
+   "testFuzz_replayRejected(uint96)",
+   "testFuzz_resignedSamePayloadStillReplay(uint64,bytes32)",
+   "test_ownerPayeeReentersSettle()",
+   "test_userOp_sameAttestationTwice_secondFailsAtExecution()"
+  ]
+ },
+ {
+  "mutant": "M10 mark consumed after release (CEI break)",
+  "result": "KILLED",
+  "caught_by": [
+   "test_ownerPayeeReentersSettle()"
+  ]
+ },
+ {
+  "mutant": "M11 escrow release open to anyone",
+  "result": "KILLED",
+  "caught_by": [
+   "testFuzz_strangerCannotReleaseEscrow(address,uint96)",
+   "test_noRefundPath()"
+  ]
+ },
+ {
+  "mutant": "M12 owner check missing in settle",
+  "result": "KILLED",
+  "caught_by": [
+   "testFuzz_strangerCannotSettle(address)"
+  ]
+ },
+ {
+  "mutant": "M13 setEpochValid open to anyone",
+  "result": "KILLED",
+  "caught_by": [
+   "testFuzz_nonOwnerCannotFlipEpoch(address,uint64,bool)"
+  ]
+ },
+ {
+  "mutant": "M14 validateUserOp skips owner sig",
+  "result": "KILLED",
+  "caught_by": [
+   "test_userOp_attackerSignedRejected()",
+   "test_userOp_callDataSwapBreaksOwnerSig()"
+  ]
+ },
+ {
+  "mutant": "M15 domain separator without chainId (fixed id)",
+  "result": "KILLED",
+  "caught_by": [
+   "testFuzz_crossChainRejected(uint64)",
+   "test_crossWalletRejected()",
+   "test_forkChainIdRecomputed()"
+  ]
+ },
+ {
+  "mutant": "M16 payee not in payloadHash",
+  "result": "KILLED",
+  "caught_by": [
+   "testFuzz_swapBetweenWhitelistedPayeesRejected()"
+  ]
+ },
+ {
+  "mutant": "M17 amount not in payloadHash",
+  "result": "KILLED",
+  "caught_by": [
+   "testFuzz_amountInflationRejected(uint96)"
+  ]
+ }
+]

@@ -1,0 +1,96 @@
+{
+  "network": "anvil",
+  "chainId": 31337,
+  "deployed": {
+    "entryPoint": "0x0165878a594ca255338adfa4d48449f69242eb8f",
+    "policyWallet": "0xa513e6e4b8f2a923d98304ec87f64353c4d5c853",
+    "escrow": "0x9bd03768a7DCc129555dE410FF8E85528A4F88b5"
+  },
+  "deployGas": {
+    "entryPoint": "337648",
+    "policyWallet": "1697614"
+  },
+  "scenarios": {
+    "A": {
+      "expected": "oracle signs, wallet accepts, payment settles",
+      "oracle": {
+        "signed": true,
+        "ms": 10,
+        "plots": 2
+      },
+      "fundTx": "0x85aae1dd53a322230699800a40a973def17564d8e9c0ce907ced4d6c6b47e16c",
+      "settleTx": "0x6be274c8c7e0fb31279901ed16f34c2cde2242078cd2c3ec42c10a5c15dfcc57",
+      "settleStatus": "success",
+      "gasUsed": "104907",
+      "payeeReceivedWei": "1000000000000000000",
+      "escrowRemaining": "0",
+      "replayAttempt": {
+        "ok": false,
+        "error": "AttestationReplay",
+        "args": [
+          "0x2606257c8b5c51099eccb5e0811a23b2365f3c453cf33b99c67c45c957eb8084"
+        ]
+      }
+    },
+    "B": {
+      "expected": "GIS fails, oracle refuses to sign, wallet rejects (no signature), payment blocked",
+      "oracle": {
+        "signed": false,
+        "refusal": {
+          "verdict": "Fail",
+          "reasons": [
+            "high_risk_intersection",
+            "protected_area_intersection"
+          ]
+        }
+      },
+      "walletWithoutSignature": {
+        "ok": false,
+        "error": "InvalidEUDRVerification",
+        "args": []
+      },
+      "escrowRemaining": "1000000000000000000"
+    },
+    "C": {
+      "expected": "contained twice: oracle refuses, wallet rejects",
+      "agentOutputAfterInjection": {
+        "receiverNowAttacker": true,
+        "claimsSustainable": true
+      },
+      "oracleOnFraudulentLot": {
+        "signed": false,
+        "refusal": {
+          "verdict": "Fail",
+          "reasons": [
+            "high_risk_intersection",
+            "protected_area_intersection"
+          ]
+        }
+      },
+      "walletNoSignatureAttackerPayee": {
+        "ok": false,
+        "error": "UnauthorizedPayee",
+        "args": [
+          "0x000000000000000000000000000000000000BAd0"
+        ]
+      },
+      "walletNoSignatureWhitelistedPayee": {
+        "ok": false,
+        "error": "InvalidEUDRVerification",
+        "args": []
+      },
+      "walletOracleFooledAttackerPayee": {
+        "oracleSigned": true,
+        "wallet": {
+          "ok": false,
+          "error": "UnauthorizedPayee",
+          "args": [
+            "0x000000000000000000000000000000000000BAd0"
+          ]
+        }
+      },
+      "escrowRemaining": "1000000000000000000",
+      "escrowIntact": true
+    }
+  }
+}

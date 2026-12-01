@@ -1,0 +1,19 @@
+{
+  "name": "paper-b-prototype",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Paper B prototype: oracle-attested EUDR verdict enforced by a policy wallet. Self-contained.",
+  "engines": { "node": ">=20.10" },
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "test": "npm test --workspaces --if-present && cd contracts && forge test",
+    "test:js": "npm test --workspaces --if-present",
+    "test:sol": "cd contracts && forge test",
+    "corpus": "node scripts/build-corpus.mjs",
+    "scenarios": "node scripts/scenarios.mjs",
+    "measure:latency": "node scripts/measure-latency.mjs",
+    "measure:gas": "node scripts/measure-gas.mjs"
+  },
+  "overrides": { "viem": "2.55.13" }
+}

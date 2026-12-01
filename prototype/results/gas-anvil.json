@@ -1,0 +1,65 @@
+{
+  "network": "anvil",
+  "runs": 5,
+  "rows": [
+    {
+      "run": 0,
+      "viaMockEntryPoint": 109719,
+      "direct": 82141
+    },
+    {
+      "run": 1,
+      "viaMockEntryPoint": 109719,
+      "direct": 82141
+    },
+    {
+      "run": 2,
+      "viaMockEntryPoint": 109695,
+      "direct": 82129
+    },
+    {
+      "run": 3,
+      "viaMockEntryPoint": 109707,
+      "direct": 82141
+    },
+    {
+      "run": 4,
+      "viaMockEntryPoint": 109707,
+      "direct": 82153
+    }
+  ],
+  "medianGas": {
+    "viaMockEntryPoint": 109707,
+    "direct": 82141
+  },
+  "deployGas": {
+    "entryPoint": 337648,
+    "policyWallet": 1697614
+  },
+  "notes": [
+    "gasUsed is from transaction receipts and includes the 21000 intrinsic cost. viaMockEntryPoint uses the MockEntryPoint of this repo, NOT the canonical ERC-4337 EntryPoint, so it omits bundler overhead and EntryPoint gas accounting.",
+    "First settlement of a fresh wallet pays cold SSTOREs for consumed[] and escrow balance; later runs show the same because every run uses a new payloadHash and escrow id.",
+    "Anvil gas equals EVM gas of the same bytecode; USD cost needs a gas price and ETH price, which are assumptions: see usdGrid."
+  ],
+  "usdGrid": {
+    "assumption": "ETH = 3000 USD (ASSUMPTION, override with ETH_USD_ASSUMPTION); gas prices are ASSUMED round numbers, not market data",
+    "rows": [
+      {
+        "gwei": 1,
+        "viaMockEntryPointUsd": 0.3291,
+        "directUsd": 0.2464
+      },
+      {
+        "gwei": 10,
+        "viaMockEntryPointUsd": 3.2912,
+        "directUsd": 2.4642
+      },
+      {
+        "gwei": 30,
+        "viaMockEntryPointUsd": 9.8736,
+        "directUsd": 7.3927
+      }
+    ]
+  },
+  "verifyOnlyEstimateGas": 25500
+}
