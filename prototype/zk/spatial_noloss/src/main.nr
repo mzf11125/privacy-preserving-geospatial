@@ -20,7 +20,7 @@ use geometry::{CELL, WINDOW_CELLS, ORIGIN_LON_FP, ORIGIN_LAT_FP, WINDOW_FP};
 global MAX_V: u32 = 16;
 
 // Public coarse area classes (v2). The exact number of covered cell centres is private. The circuit proves
-// CLASS_LO[class-1] <= count < CLASS_HI[class-1] and publishes only `area_class` in 1..4 (2 bits).
+// CLASS_BOUNDS[class] <= count < CLASS_BOUNDS[class+1] and publishes only `area_class` in 0..3 (2 bits).
 // Bounds are the quartiles (rounded to multiples of 8) of the covered cell counts of the 559 of 1,500 random plots
 // that fit the window, see eval/zk/out/v2-cell-distribution.json.
 pub global CLASS_BOUNDS: [u32; 5] = [1, 80, 176, 312, 1025];
@@ -36,16 +36,14 @@ pub fn commitment(vx: [Field; 16], vy: [Field; 16], n: Field, salt: Field) -> Fi
     poseidon::hash(inp)
 }
 
-/// Assert `count` lies in the half open interval of `area_class` (1..4).
+/// Assert `count` lies in the half open interval of `area_class` (0..3).
 pub fn assert_class(area_class: Field, count: u32) {
-    area_class.assert_max_bit_size::<3>();
+    area_class.assert_max_bit_size::<2>();
     let c = area_class as u32;
-    assert(c >= 1);
-    assert(c <= 4);
     let mut lo: u32 = 0;
     let mut hi: u32 = 0;
     for i in 0..4 {
-        if (i + 1) as u32 == c {
+        if (i as u32) == c {
             lo = CLASS_BOUNDS[i];
             hi = CLASS_BOUNDS[i + 1];
         }

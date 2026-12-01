@@ -90,7 +90,7 @@ export async function buildWitness(ring, ctx) {
     paths.push(ctx.tree.path(key));
   }
   return {
-    public: { C, R: ctx.tree.root, epoch: BigInt(ctx.epoch), areaClass: BigInt(G.areaClassOf(nCells)), binding: BigInt(ctx.binding ?? 0n) },
+    public: { C, R: ctx.tree.root, epoch: BigInt(ctx.epoch), areaClass: BigInt(G.areaClassOf(nCells) ?? G.AREA_CLASS_NONE), binding: BigInt(ctx.binding ?? 0n) },
     private: { nCells, vertices: verts, n: verts.length, salt, tx0: win.tx0, ty0: win.ty0, words, paths, keys },
     window: win,
   };

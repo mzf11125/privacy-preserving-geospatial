@@ -60,12 +60,12 @@ fn build_tree(keys: [Field; 16], words: [Field; 16]) -> (Field, [[Field; 24]; 16
     (val[0], paths)
 }
 
-/// Area class (1..4) of an exact cell count, 0 if the count is 0 (no class contains it).
+/// Area class (0..3) of an exact cell count, 7 (out of range, always rejected) if no class contains it.
 fn class_of(count: u32) -> Field {
-    let mut cl: Field = 0;
+    let mut cl: Field = 7;
     for i in 0..4 {
         if (count >= CLASS_BOUNDS[i]) & (count < CLASS_BOUNDS[i + 1]) {
-            cl = (i + 1) as Field;
+            cl = i as Field;
         }
     }
     cl
@@ -313,7 +313,7 @@ fn wrong_class_too_high() {
 fn wrong_class_too_low() {
     // 100 covered cells (10x10) are class 2, claiming class 1 must fail
     let (x, y) = rect_cells(1, 1, 11, 11);
-    run(make_full(4, 6, x, y, 4, no_words(), 1));
+    run(make_full(4, 6, x, y, 4, no_words(), 0));
 }
 
 #[test]
@@ -482,10 +482,10 @@ fn m14_tx0_4093_fails() {
 }
 
 #[test(should_fail)]
-fn m15_class_above_3_bits_fails() {
+fn m15_class_above_2_bits_fails() {
     let (x, y) = square();
     let mut k = make(4, 6, x, y, 4, [0, 0, 0, 0], 16);
-    k.area_class = 9; // 8 + 1: low three bits would read as class 1 if the bit size check were missing
+    k.area_class = 4; // needs 3 bits: its low two bits would read as class 0 if the bit size check were missing
     run(k);
 }
 
@@ -517,7 +517,7 @@ fn rect_cells(c0: Field, r0: Field, c1: Field, r1: Field) -> ([Field; 16], [Fiel
 fn sixteen_vertex_polygon_passes() {
     let x = [7000, 6772, 6121, 5148, 4000, 2852, 1879, 1228, 1000, 1228, 1879, 2852, 4000, 5148, 6121, 6772];
     let y = [4000, 5148, 6121, 6772, 7000, 6772, 6121, 5148, 4000, 2852, 1879, 1228, 1000, 1228, 1879, 2852];
-    let k = make_full(4, 6, x, y, 16, no_words(), 4);
+    let k = make_full(4, 6, x, y, 16, no_words(), 3);
     run(k);
 }
 
@@ -525,7 +525,7 @@ fn sixteen_vertex_polygon_passes() {
 fn seventeen_vertices_fail_vertex_cap() {
     let x = [7000, 6772, 6121, 5148, 4000, 2852, 1879, 1228, 1000, 1228, 1879, 2852, 4000, 5148, 6121, 6772];
     let y = [4000, 5148, 6121, 6772, 7000, 6772, 6121, 5148, 4000, 2852, 1879, 1228, 1000, 1228, 1879, 2852];
-    let mut k = make_full(4, 6, x, y, 16, no_words(), 4);
+    let mut k = make_full(4, 6, x, y, 16, no_words(), 3);
     k.n = 17; // beyond the 16 vertex cap, commitment recomputed so only the cap can reject it
     k.c = commitment(k.vx, k.vy, k.n, k.salt);
     run(k);
@@ -535,7 +535,7 @@ fn seventeen_vertices_fail_vertex_cap() {
 fn polygon_in_far_corner_tile_passes_when_clean() {
     // cells 25..29 x 25..29 lie in window tile (3,3) = word index 15, 25 cells covered (class 1)
     let (x, y) = rect_cells(25, 25, 30, 30);
-    run(make_full(4, 6, x, y, 4, no_words(), 1));
+    run(make_full(4, 6, x, y, 4, no_words(), 0));
 }
 
 #[test(should_fail)]
@@ -543,7 +543,7 @@ fn loss_in_far_corner_tile_inside_polygon_fails() {
     let (x, y) = rect_cells(25, 25, 30, 30);
     let mut w = no_words();
     w[15] = bit(2, 2); // cell (26, 26) in tile (3,3)
-    run(make_full(4, 6, x, y, 4, w, 1));
+    run(make_full(4, 6, x, y, 4, w, 0));
 }
 
 #[test]
@@ -553,7 +553,7 @@ fn loss_in_far_tiles_outside_polygon_passes() {
     w[15] = bit(0, 0) + bit(7, 7); // cells (24,24) and (31,31) are outside the polygon
     w[12] = 0xFFFFFFFFFFFFFFFF; // whole tile (0,3) lossy but unrelated
     w[3] = 0xFFFFFFFFFFFFFFFF;
-    run(make_full(4, 6, x, y, 4, w, 1));
+    run(make_full(4, 6, x, y, 4, w, 0));
 }
 
 #[test]
@@ -565,7 +565,7 @@ fn vertex_at_last_window_unit_passes() {
     x[1] = 7999; y[1] = 7000;
     x[2] = 7999; y[2] = 7999;
     x[3] = 7000; y[3] = 7999;
-    run(make_full(4, 6, x, y, 4, no_words(), 1));
+    run(make_full(4, 6, x, y, 4, no_words(), 0));
 }
 
 #[test(should_fail)]
@@ -576,7 +576,7 @@ fn window_overflow_x_8000_fails() {
     x[1] = 8000; y[1] = 7000;
     x[2] = 8000; y[2] = 7500;
     x[3] = 7000; y[3] = 7500;
-    run(make_full(4, 6, x, y, 4, no_words(), 1));
+    run(make_full(4, 6, x, y, 4, no_words(), 0));
 }
 
 #[test(should_fail)]
@@ -587,7 +587,7 @@ fn window_overflow_y_8000_fails() {
     x[1] = 7500; y[1] = 7000;
     x[2] = 7500; y[2] = 8000;
     x[3] = 7000; y[3] = 8000;
-    run(make_full(4, 6, x, y, 4, no_words(), 1));
+    run(make_full(4, 6, x, y, 4, no_words(), 0));
 }
 
 #[test(should_fail)]
@@ -599,87 +599,88 @@ fn plot_wider_than_window_fails() {
     x[1] = 8000; y[1] = 500;
     x[2] = 8000; y[2] = 1500;
     x[3] = 0; y[3] = 1500;
-    let mut k = make_full(4, 6, x, y, 4, no_words(), 4);
+    let mut k = make_full(4, 6, x, y, 4, no_words(), 3);
     k.vx[1] = k.vx[1] + 500; // 8500 wide
     k.c = commitment(k.vx, k.vy, k.n, k.salt);
     run(k);
 }
 
-// class boundaries. bounds: 1 | 80 | 176 | 312 | 1025
+// class boundaries. bounds: 1 | 80 | 176 | 312 | 1025 (classes 0..3)
 #[test]
-fn class_1_upper_edge_78_cells() {
+fn class_0_upper_edge_78_cells() {
     let (x, y) = rect_cells(1, 1, 7, 14); // 6 x 13 = 78
-    run(make_full(4, 6, x, y, 4, no_words(), 1));
+    run(make_full(4, 6, x, y, 4, no_words(), 0));
 }
 
 #[test]
-fn class_2_lower_edge_80_cells() {
+fn class_1_lower_edge_80_cells() {
     let (x, y) = rect_cells(1, 1, 9, 11); // 8 x 10 = 80
+    run(make_full(4, 6, x, y, 4, no_words(), 1));
+}
+
+#[test(should_fail)]
+fn count_80_is_not_class_0() {
+    let (x, y) = rect_cells(1, 1, 9, 11);
+    run(make_full(4, 6, x, y, 4, no_words(), 0));
+}
+
+#[test]
+fn class_2_lower_edge_176_cells() {
+    let (x, y) = rect_cells(1, 1, 17, 12); // 16 x 11 = 176
     run(make_full(4, 6, x, y, 4, no_words(), 2));
 }
 
 #[test(should_fail)]
-fn count_80_is_not_class_1() {
-    let (x, y) = rect_cells(1, 1, 9, 11);
+fn count_176_is_not_class_1() {
+    let (x, y) = rect_cells(1, 1, 17, 12);
     run(make_full(4, 6, x, y, 4, no_words(), 1));
 }
 
 #[test]
-fn class_3_lower_edge_176_cells() {
-    let (x, y) = rect_cells(1, 1, 17, 12); // 16 x 11 = 176
-    run(make_full(4, 6, x, y, 4, no_words(), 3));
-}
-
-#[test(should_fail)]
-fn count_176_is_not_class_2() {
-    let (x, y) = rect_cells(1, 1, 17, 12);
+fn class_2_upper_part_308_cells() {
+    let (x, y) = rect_cells(1, 1, 15, 23); // 14 x 22 = 308
     run(make_full(4, 6, x, y, 4, no_words(), 2));
 }
 
 #[test]
-fn class_3_upper_part_308_cells() {
-    let (x, y) = rect_cells(1, 1, 15, 23); // 14 x 22 = 308
-    run(make_full(4, 6, x, y, 4, no_words(), 3));
-}
-
-#[test]
-fn class_4_lower_edge_312_cells() {
+fn class_3_lower_edge_312_cells() {
     let (x, y) = rect_cells(1, 1, 13, 27); // 12 x 26 = 312
-    run(make_full(4, 6, x, y, 4, no_words(), 4));
-}
-
-#[test(should_fail)]
-fn count_312_is_not_class_3() {
-    let (x, y) = rect_cells(1, 1, 13, 27);
     run(make_full(4, 6, x, y, 4, no_words(), 3));
 }
 
+#[test(should_fail)]
+fn count_312_is_not_class_2() {
+    let (x, y) = rect_cells(1, 1, 13, 27);
+    run(make_full(4, 6, x, y, 4, no_words(), 2));
+}
+
 #[test]
-fn class_4_large_plot_30x30_cells() {
+fn class_3_large_plot_30x30_cells() {
     let (x, y) = rect_cells(1, 1, 31, 31); // 900 cells
-    run(make_full(4, 6, x, y, 4, no_words(), 4));
+    run(make_full(4, 6, x, y, 4, no_words(), 3));
 }
 
 #[test(should_fail)]
-fn class_0_fails() {
+fn class_4_fails() {
+    // 16 cells would be class 0, class 4 is out of range 0..3
     let (x, y) = square();
     let mut k = make(4, 6, x, y, 4, [0, 0, 0, 0], 16);
-    k.area_class = 0;
+    k.area_class = 4;
     run(k);
 }
 
 #[test(should_fail)]
-fn class_5_fails() {
+fn class_8_fails() {
     let (x, y) = rect_cells(1, 1, 31, 31);
-    run(make_full(4, 6, x, y, 4, no_words(), 5));
+    run(make_full(4, 6, x, y, 4, no_words(), 8));
 }
 
 #[test(should_fail)]
-fn class_1_claimed_for_zero_cells_fails() {
+fn class_0_claimed_for_zero_cells_fails() {
     // non zero area triangle covering no cell centre: count 0 is below the class 1 lower bound of 1
     let x = [300, 400, 350, 0, 0, 0, 0, 0];
     let y = [300, 300, 350, 0, 0, 0, 0, 0];
-    run(make_full(4, 6, pad8(x), pad8(y), 3, no_words(), 1));
+    run(make_full(4, 6, pad8(x), pad8(y), 3, no_words(), 0));
 }
 
 #[test]
@@ -688,7 +689,7 @@ fn same_class_different_counts_give_identical_public_inputs_except_c() {
     let (xa, ya) = square();
     let ka = make(4, 6, xa, ya, 4, [0, 0, 0, 0], 16);
     let (xb, yb) = rect_cells(1, 1, 7, 14);
-    let kb = make_full(4, 6, xb, yb, 4, no_words(), 1);
+    let kb = make_full(4, 6, xb, yb, 4, no_words(), 0);
     assert_eq(ka.area_class, kb.area_class);
     assert_eq(ka.r, kb.r);
     assert_eq(ka.epoch, kb.epoch);

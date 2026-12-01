@@ -105,7 +105,7 @@ describe('witness on the published tree', () => {
     expect(w.private.nCells).toBe(countCells(verts, w.window));
     expect(w.private.nCells >= 1).toBe(true);
     expect(w.public.areaClass).toBe(BigInt(G.areaClassOf(w.private.nCells)));
-    expect(w.public.areaClass >= 1n && w.public.areaClass <= 4n).toBe(true);
+    expect(w.public.areaClass >= 0n && w.public.areaClass <= 3n).toBe(true);
     expect(toml.match(/0x[0-9a-f]{64}/g)).toBeTruthy();
   }, 60000);
 
@@ -117,7 +117,7 @@ describe('witness on the published tree', () => {
 
   it('area class bounds are the circuit constants and partition 1..1024', () => {
     expect(G.AREA_CLASS_BOUNDS).toEqual([1, 80, 176, 312, 1025]);
-    expect([0, 1, 79, 80, 175, 176, 311, 312, 1024, 1025].map(G.areaClassOf)).toEqual([0, 1, 1, 2, 2, 3, 3, 4, 4, 0]);
+    expect([0, 1, 79, 80, 175, 176, 311, 312, 1024, 1025].map(G.areaClassOf)).toEqual([null, 0, 0, 1, 1, 2, 2, 3, 3, null]);
   });
 
   it('two plots with different exact counts in the same class have identical public inputs apart from C', async () => {
