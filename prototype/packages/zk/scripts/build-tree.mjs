@@ -15,7 +15,8 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const protoRoot = path.resolve(here, '../../..');
 const layer = path.join(protoRoot, 'data/layers/layer_loss.geojson');
 const outDir = path.join(protoRoot, 'data/zk');
-const epoch = Number(process.argv[process.argv.indexOf('--epoch') + 1] || 2024);
+const ei = process.argv.indexOf('--epoch');
+const epoch = ei >= 0 ? Number(process.argv[ei + 1]) : 2024;
 
 mkdirSync(outDir, { recursive: true });
 const t0 = Date.now();
