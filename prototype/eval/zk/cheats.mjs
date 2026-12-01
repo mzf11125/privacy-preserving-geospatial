@@ -107,7 +107,7 @@ for (const [id, nv] of [['S25', 2n], ['S26', 17n], ['S27', 0n], ['S28', 32n], ['
 // ---- v2 far tile cheats: a window whose top right tile (index 15) holds a real loss cell
 {
   let key15 = null, bit = -1;
-  for (const [k, wd] of ctx.tiles) { if (wd !== 0xffffffffffffffffn && wd !== 0n) { const { tx, ty } = unmorton(k); if (tx >= 3 && ty >= 3) { key15 = k; bit = [...Array(64).keys()].find(b => (wd >> BigInt(b)) & 1n); break; } } }
+  for (const [k, wd] of ctx.tiles) { if (wd !== 0xffffffffffffffffn && wd !== 0n) { const { tx, ty } = unmorton(k); if (tx >= 3 && ty >= 3) { const bb = [...Array(64).keys()].find(b => ((wd >> BigInt(b)) & 1n) && (b & 7) >= 1 && (b & 7) <= 5 && (b >> 3) >= 1 && (b >> 3) <= 5); if (bb !== undefined) { key15 = k; bit = bb; break; } } } }
   if (key15 !== null) {
     const { tx, ty } = unmorton(key15); const TX2 = tx - 3, TY2 = ty - 3;
     const lx = 24 + (bit & 7), ly = 24 + (bit >> 3); // window cell of the loss bit
