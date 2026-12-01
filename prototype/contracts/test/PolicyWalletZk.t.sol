@@ -2,37 +2,78 @@
 pragma solidity ^0.8.20;
 
 import {Test} from "forge-std/Test.sol";
-import {PolicyWallet} from "../src/PolicyWallet.sol";
+import {PolicyWallet, IHonkVerifier} from "../src/PolicyWallet.sol";
 import {Escrow} from "../src/Escrow.sol";
 import {MockEntryPoint} from "../src/mocks/MockEntryPoint.sol";
 import {HonkVerifier} from "../src/zk/HonkVerifier.sol";
 
-/// settleWithProof with a REAL UltraHonk proof (fixtures in prototype/zk/fixtures, made by bb from the final circuit).
+/// @dev Mock UltraHonk verifier for the v2 public input layout (C, R, epoch, areaClass, binding)
+/// while prototype/zk/fixtures still hold the v1 (n_cells) proof and public inputs.
+contract MockHonkVerifier is IHonkVerifier {
+    bool public shouldPass = true;
+    bytes32 public expectedProofHash;
+    bool public checkProofHash;
+    bytes32 public expectedC;
+    bool public checkC;
+
+    function setShouldPass(bool v) external {
+        shouldPass = v;
+    }
+
+    function setExpectedProofHash(bytes32 h) external {
+        expectedProofHash = h;
+        checkProofHash = true;
+    }
+
+    function setExpectedC(bytes32 c) external {
+        expectedC = c;
+        checkC = true;
+    }
+
+    function verify(bytes calldata proof, bytes32[] calldata publicInputs) external view returns (bool) {
+        if (!shouldPass) return false;
+        if (checkProofHash && keccak256(proof) != expectedProofHash) return false;
+        if (checkC && (publicInputs.length == 0 || publicInputs[0] != expectedC)) return false;
+        return true;
+    }
+}
+
+/// settleWithProof tests against the v2 public input layout (C, R, epoch, areaClass, binding).
+/// Pending real v2 circuit fixtures: settleWithProof tests use MockHonkVerifier, while
+/// test_gas_verifyOnly_legacyFixture and test_gas_deployVerifier still exercise HonkVerifier on v1 fixtures.
 contract PolicyWalletZkTest is Test {
     uint256 ownerKey = 0xB0B;
     address owner;
     address mill = address(0xBEEF);
     bytes32 constant ESCROW = keccak256("escrow-1");
+    bytes32 constant ESCROW_2 = keccak256("escrow-2");
     bytes32 constant RULESET = keccak256("EUDR-ID-HONESTY-1.0.0");
 
     PolicyWallet wallet;
-    HonkVerifier verifier;
+    MockHonkVerifier mockVerifier;
     bytes proof;
-    bytes32[] pi; // C, R, epoch, n_cells, binding
+    bytes32[] pi; // C, R, epoch, areaClass, binding
+
+    bytes legacyProof;
+    bytes32[] legacyPi; // v1 fixture: C, R, epoch, n_cells, binding
 
     function setUp() public {
         vm.chainId(11155111);
         vm.warp(1_700_000_000);
         owner = vm.addr(ownerKey);
-        proof = vm.parseBytes(string.concat("0x", vm.readFile("../zk/fixtures/proof.hex")));
+        legacyProof = vm.parseBytes(string.concat("0x", vm.readFile("../zk/fixtures/proof.hex")));
         bytes memory raw = vm.parseBytes(string.concat("0x", vm.readFile("../zk/fixtures/public_inputs.hex")));
         for (uint256 i; i < 5; i++) {
             bytes32 w;
             assembly {
                 w := mload(add(add(raw, 32), mul(i, 32)))
             }
+            legacyPi.push(w);
             pi.push(w);
         }
+        // v2 layout replaces n_cells (4 in legacy fixture) with coarse areaClass in 0..3.
+        pi[3] = bytes32(uint256(0));
+
         address[] memory payees = new address[](1);
         payees[0] = mill;
         uint64[] memory epochs = new uint64[](1);
@@ -45,13 +86,18 @@ contract PolicyWalletZkTest is Test {
             epochs,
             PolicyWallet.Params({rulesetVersion: RULESET, maxValidity: 1 days, rotationDelay: 2 days, refundDelay: 30 days})
         );
-        verifier = new HonkVerifier();
+        proof = hex"deadbeef";
+        mockVerifier = new MockHonkVerifier();
+        mockVerifier.setExpectedProofHash(keccak256(proof));
+        mockVerifier.setExpectedC(pi[0]);
+
         vm.startPrank(owner);
-        wallet.setZkVerifier(address(verifier));
+        wallet.setZkVerifier(address(mockVerifier));
         wallet.setEpochRoot(uint64(uint256(pi[2])), pi[1]);
-        wallet.registerPlot(pi[0], uint32(uint256(pi[3])));
+        wallet.registerPlot(pi[0], 0);
         vm.stopPrank();
         wallet.escrow().fund{value: 10 ether}(ESCROW);
+        wallet.escrow().fund{value: 10 ether}(ESCROW_2);
     }
 
     function _s(address payee) internal pure returns (PolicyWallet.Settlement memory) {
@@ -69,11 +115,76 @@ contract PolicyWalletZkTest is Test {
         wallet.settleWithProof(s, v, p, x);
     }
 
-    function test_happyPath_realProof() public {
+    function test_happyPath_mockProof_areaClassZero() public {
+        assertEq(wallet.registeredClass(pi[0]), 1);
         _call(_s(mill), _v(), proof, pi);
         assertEq(mill.balance, 4 ether);
         assertEq(wallet.escrow().balanceOf(ESCROW), 6 ether);
         assertTrue(wallet.nullifierUsed(wallet.nullifierOf(pi[0], ESCROW)));
+    }
+
+    function test_happyPath_allAreaClasses() public {
+        for (uint8 cls = 0; cls <= 3; cls++) {
+            bytes32 commitment = bytes32(uint256(pi[0]) + cls + 10);
+            bytes32 escrowId = keccak256(abi.encode("escrow-class", cls));
+            wallet.escrow().fund{value: 5 ether}(escrowId);
+
+            vm.prank(owner);
+            wallet.registerPlot(commitment, cls);
+            assertEq(wallet.registeredClass(commitment), cls + 1);
+
+            MockHonkVerifier v2 = new MockHonkVerifier();
+            bytes32[] memory x = new bytes32[](5);
+            x[0] = commitment;
+            x[1] = pi[1];
+            x[2] = pi[2];
+            x[3] = bytes32(uint256(cls));
+
+            address[] memory payees = new address[](1);
+            payees[0] = mill;
+            uint64[] memory epochs = new uint64[](1);
+            epochs[0] = uint64(uint256(pi[2]));
+            PolicyWallet w = new PolicyWallet(
+                address(new MockEntryPoint()),
+                owner,
+                address(0x0AC1E),
+                payees,
+                epochs,
+                PolicyWallet.Params({rulesetVersion: RULESET, maxValidity: 1 days, rotationDelay: 2 days, refundDelay: 30 days})
+            );
+            vm.startPrank(owner);
+            w.setZkVerifier(address(v2));
+            w.setEpochRoot(uint64(uint256(pi[2])), pi[1]);
+            w.registerPlot(commitment, cls);
+            vm.stopPrank();
+            w.escrow().fund{value: 5 ether}(escrowId);
+            x[4] = w.bindingOf(mill, 2 ether, escrowId);
+
+            PolicyWallet.Settlement memory s =
+                PolicyWallet.Settlement({escrowId: escrowId, payee: mill, amount: 2 ether, evidenceHash: bytes32(0)});
+            vm.prank(owner);
+            w.settleWithProof(s, _v(), proof, x);
+            assertTrue(w.nullifierUsed(w.nullifierOf(commitment, escrowId)));
+        }
+    }
+
+    function test_revert_areaClassOutOfRange() public {
+        vm.startPrank(owner);
+        vm.expectRevert(abi.encodeWithSelector(PolicyWallet.AreaClassOutOfRange.selector, uint8(4)));
+        wallet.registerPlot(pi[0], 4);
+
+        vm.expectRevert(abi.encodeWithSelector(PolicyWallet.AreaClassOutOfRange.selector, uint8(255)));
+        wallet.registerPlot(pi[0], 255);
+        vm.stopPrank();
+    }
+
+    function test_event_plotRegistered_carriesClassOnly() public {
+        bytes32 commitment = bytes32(uint256(0xCAFE));
+        vm.prank(owner);
+        vm.expectEmit(true, false, false, true);
+        emit PolicyWallet.PlotRegistered(commitment, 2);
+        wallet.registerPlot(commitment, 2);
+        assertEq(wallet.registeredClass(commitment), 3);
     }
 
     function test_revert_badProof() public {
@@ -89,7 +200,7 @@ contract PolicyWalletZkTest is Test {
         bytes32[] memory x = pi;
         x[0] = bytes32(uint256(x[0]) ^ 1);
         vm.prank(owner);
-        wallet.registerPlot(x[0], uint32(uint256(pi[3])));
+        wallet.registerPlot(x[0], 0);
         vm.prank(owner);
         vm.expectRevert(PolicyWallet.InvalidProof.selector);
         wallet.settleWithProof(_s(mill), _v(), proof, x);
@@ -115,17 +226,39 @@ contract PolicyWalletZkTest is Test {
     function test_revert_unregisteredCommitment() public {
         bytes32[] memory x = pi;
         x[0] = bytes32(uint256(x[0]) ^ 1);
+        x[3] = bytes32(uint256(0)); // even with areaClass 0, unregistered sentinel must revert
+        assertEq(wallet.registeredClass(x[0]), 0);
         vm.prank(owner);
         vm.expectRevert(abi.encodeWithSelector(PolicyWallet.UnregisteredCommitment.selector, x[0]));
         wallet.settleWithProof(_s(mill), _v(), proof, x);
     }
 
-    function test_revert_wrongNCells() public {
+    function test_revert_wrongAreaClass() public {
         vm.prank(owner);
-        wallet.registerPlot(pi[0], 5); // registrar says 5 cells, proof says 4
+        wallet.registerPlot(pi[0], 2); // registrar says class 2, proof says class 0
         vm.prank(owner);
-        vm.expectRevert(abi.encodeWithSelector(PolicyWallet.WrongCellCount.selector, uint256(4), uint32(5)));
+        vm.expectRevert(abi.encodeWithSelector(PolicyWallet.WrongAreaClass.selector, uint256(0), uint8(2)));
         wallet.settleWithProof(_s(mill), _v(), proof, pi);
+    }
+
+    function test_revert_twoPlotsDifferentClassesCannotShareC() public {
+        vm.prank(owner);
+        wallet.registerPlot(pi[0], 1);
+
+        // Plot 1 with class 1 settles against ESCROW
+        bytes32[] memory x1 = pi;
+        x1[3] = bytes32(uint256(1));
+        _call(_s(mill), _v(), proof, x1);
+
+        // Plot 2 sharing the same C with class 2 cannot settle even against a fresh escrow
+        bytes32[] memory x2 = pi;
+        x2[3] = bytes32(uint256(2));
+        x2[4] = wallet.bindingOf(mill, 4 ether, ESCROW_2);
+        PolicyWallet.Settlement memory s2 =
+            PolicyWallet.Settlement({escrowId: ESCROW_2, payee: mill, amount: 4 ether, evidenceHash: bytes32(0)});
+        vm.prank(owner);
+        vm.expectRevert(abi.encodeWithSelector(PolicyWallet.WrongAreaClass.selector, uint256(2), uint8(1)));
+        wallet.settleWithProof(s2, _v(), proof, x2);
     }
 
     function test_revert_replayViaNullifier() public {
@@ -222,9 +355,9 @@ contract PolicyWalletZkTest is Test {
             PolicyWallet.Params({rulesetVersion: RULESET, maxValidity: 1 days, rotationDelay: 2 days, refundDelay: 30 days})
         );
         vm.startPrank(owner);
-        w2.setZkVerifier(address(verifier));
+        w2.setZkVerifier(address(mockVerifier));
         w2.setEpochRoot(uint64(uint256(pi[2])), pi[1]);
-        w2.registerPlot(pi[0], uint32(uint256(pi[3])));
+        w2.registerPlot(pi[0], 0);
         vm.stopPrank();
         w2.escrow().fund{value: 10 ether}(ESCROW);
         bytes32 expected = w2.bindingOf(mill, 4 ether, ESCROW);
@@ -233,7 +366,7 @@ contract PolicyWalletZkTest is Test {
         w2.settleWithProof(_s(mill), _v(), proof, pi);
     }
 
-    function test_gas_settleWithProof_direct() public {
+    function test_gas_settleWithProof_mockVerifier() public {
         PolicyWallet.Settlement memory s = _s(mill);
         PolicyWallet.VerdictLite memory v = _v();
         bytes memory p = proof;
@@ -241,15 +374,16 @@ contract PolicyWalletZkTest is Test {
         vm.prank(owner);
         uint256 g = gasleft();
         wallet.settleWithProof(s, v, p, x);
-        emit log_named_uint("settleWithProof direct gas", g - gasleft());
+        emit log_named_uint("settleWithProof mockVerifier gas", g - gasleft());
     }
 
-    function test_gas_verifyOnly() public {
-        bytes memory p = proof;
-        bytes32[] memory x = pi;
+    function test_gas_verifyOnly_legacyFixture() public {
+        HonkVerifier v1 = new HonkVerifier();
+        bytes memory p = legacyProof;
+        bytes32[] memory x = legacyPi;
         uint256 g = gasleft();
-        assertTrue(verifier.verify(p, x));
-        emit log_named_uint("verifier.verify gas", g - gasleft());
+        assertTrue(v1.verify(p, x));
+        emit log_named_uint("HonkVerifier.verify legacy v1 gas", g - gasleft());
     }
 
     function test_gas_deployVerifier() public {
