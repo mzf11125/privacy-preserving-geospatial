@@ -18,18 +18,18 @@ beforeAll(async () => { if (tools) ctx = await loadContext(); }, 60000);
 afterAll(closeHash);
 
 describe.skipIf(!tools)('circuit end to end', () => {
-  it('proves and verifies a compliant plot; n_cells is the 4th public input', async () => {
+  it('proves and verifies a compliant plot; area_class is the 4th public input', async () => {
     const w = await buildWitness(ring('compliant-000'), ctx);
     const res = prove({ proverToml: toProverToml(w), workDir: tmp() });
     expect(res.ok).toBe(true);
     expect(verify({ proofDir: res.proofDir }).ok).toBe(true);
     const pub = readFileSync(path.join(res.proofDir, 'public_inputs'));
     expect(pub.length).toBe(5 * 32);
-    expect(BigInt('0x' + pub.subarray(96, 128).toString('hex'))).toBe(w.public.nCells);
+    expect(BigInt('0x' + pub.subarray(96, 128).toString('hex'))).toBe(w.public.areaClass);
     expect(BigInt('0x' + pub.subarray(128, 160).toString('hex'))).toBe(w.public.binding);
   }, 120000);
 
-  it('verification fails when a public input (n_cells) is altered', async () => {
+  it('verification fails when a public input (area_class) is altered', async () => {
     const w = await buildWitness(ring('compliant-000'), ctx);
     const res = prove({ proverToml: toProverToml(w), workDir: tmp() });
     expect(res.ok).toBe(true);
@@ -42,9 +42,9 @@ describe.skipIf(!tools)('circuit end to end', () => {
     expect(verify({ proofDir: bad }).ok).toBe(false);
   }, 120000);
 
-  it('the prover cannot execute with a wrong n_cells', async () => {
+  it('the prover cannot execute with a wrong area_class', async () => {
     const w = await buildWitness(ring('compliant-000'), ctx);
-    w.public.nCells += 1n;
+    w.public.areaClass = w.public.areaClass === 4n ? 3n : w.public.areaClass + 1n;
     expect(prove({ proverToml: toProverToml(w), workDir: tmp() })).toMatchObject({ ok: false, stage: 'execute' });
   }, 120000);
 

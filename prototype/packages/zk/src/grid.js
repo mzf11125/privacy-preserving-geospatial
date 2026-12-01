@@ -18,8 +18,11 @@ export const ORIGIN_LAT_FP = -1_200_000 + FP_OFFSET;
 export const TILE_CELLS = 8;
 export const TREE_DEPTH = 24;
 export const KEY_BITS = 24;
-export const MAX_VERTICES = 8;
-export const WINDOW_TILES = 2; // 2x2 tiles = 16x16 cells
+export const MAX_VERTICES = 16;
+export const WINDOW_TILES = 4; // 4x4 tiles = 32x32 cells (v2; v1 was 2x2 and 8 vertices)
+export const WINDOW_CELLS = WINDOW_TILES * TILE_CELLS;
+export const WINDOW_FP = WINDOW_CELLS * CELL_FP; // 8000
+export const N_WINDOW_TILES = WINDOW_TILES * WINDOW_TILES;
 
 export const toFp = (deg) => Math.round(deg * FP_SCALE) + FP_OFFSET;
 export const fromFp = (fp) => (fp - FP_OFFSET) / FP_SCALE;
@@ -53,3 +56,14 @@ export function unmorton(key) {
 }
 
 export const bitIndex = (cx, cy) => (cy & 7) * 8 + (cx & 7);
+
+// Public coarse area classes (v2). The exact covered cell count is private; the circuit proves it lies in the
+// half open interval [AREA_CLASS_BOUNDS[k], AREA_CLASS_BOUNDS[k+1]) of the public class k in 0..3 (2 bits leaked).
+// Must equal CLASS_BOUNDS in zk/spatial_noloss/src/main.nr.
+export const AREA_CLASS_BOUNDS = [1, 80, 176, 312, 1025];
+export const AREA_CLASS_NONE = 7; // an out of range class the circuit always rejects, used for counts no class contains
+/** Area class (0..3) of an exact covered cell count, or null if no class contains it (count 0 or above 1024). */
+export function areaClassOf(count) {
+  for (let k = 0; k < 4; k++) if (count >= AREA_CLASS_BOUNDS[k] && count < AREA_CLASS_BOUNDS[k + 1]) return k;
+  return null;
+}

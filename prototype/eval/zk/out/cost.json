@@ -1,83 +1,112 @@
 {
-  "cleanWindow": [
-    100,
-    200
-  ],
-  "results": [
+  "rows": [
     {
-      "name": "P1_tri_3v_small",
-      "desc": "3-vertex triangle covering 1 cell",
+      "name": "tri3_small",
       "vertices": 3,
-      "nCells": 1,
-      "executeMs": 458,
-      "proveMs": 1401,
-      "proveRssKb": 299320,
-      "proveWall": "01.39",
-      "verifyMs": 7,
-      "verifyOk": true,
-      "proofBytes": 9536,
+      "cells": 8,
+      "executeMs": 2756,
+      "proveMs": [
+        7435,
+        7341,
+        7529
+      ],
+      "proveRssKb": [
+        1559684,
+        1559988,
+        1559888
+      ],
+      "proofBytes": 10304,
       "piBytes": 160,
-      "vkBytes": 1888
-    },
-    {
-      "name": "P2_rect_4v_4cells",
-      "desc": "4-vertex rectangle covering 4 cells",
-      "vertices": 4,
-      "nCells": 4,
-      "executeMs": 438,
-      "proveMs": 1457,
-      "proveRssKb": 291052,
-      "proveWall": "01.45",
-      "verifyMs": 8,
-      "verifyOk": true,
-      "proofBytes": 9536,
-      "piBytes": 160,
-      "vkBytes": 1888
-    },
-    {
-      "name": "P3_pent_5v_16cells",
-      "desc": "5-vertex pentagon covering ~16 cells",
-      "vertices": 5,
-      "nCells": 20,
-      "executeMs": 458,
-      "proveMs": 1522,
-      "proveRssKb": 299460,
-      "proveWall": "01.51",
       "verifyMs": 9,
-      "verifyOk": true,
-      "proofBytes": 9536,
-      "piBytes": 160,
-      "vkBytes": 1888
+      "verifyOk": true
     },
     {
-      "name": "P4_hex_6v_36cells",
-      "desc": "6-vertex hexagon covering ~36 cells",
-      "vertices": 6,
-      "nCells": 31,
-      "executeMs": 458,
-      "proveMs": 1501,
-      "proveRssKb": 290040,
-      "proveWall": "01.49",
+      "name": "quad4_36cells",
+      "vertices": 4,
+      "cells": 36,
+      "executeMs": 2534,
+      "proveMs": [
+        7371,
+        7464,
+        7298
+      ],
+      "proveRssKb": [
+        1559972,
+        1559896,
+        1560040
+      ],
+      "proofBytes": 10304,
+      "piBytes": 160,
       "verifyMs": 8,
-      "verifyOk": true,
-      "proofBytes": 9536,
-      "piBytes": 160,
-      "vkBytes": 1888
+      "verifyOk": true
     },
     {
-      "name": "P5_oct_8v_100cells",
-      "desc": "8-vertex octagon covering ~100 cells",
-      "vertices": 8,
-      "nCells": 90,
-      "executeMs": 470,
-      "proveMs": 1566,
-      "proveRssKb": 300840,
-      "proveWall": "01.56",
-      "verifyMs": 7,
-      "verifyOk": true,
-      "proofBytes": 9536,
+      "name": "pent5",
+      "vertices": 5,
+      "cells": 60,
+      "executeMs": 2814,
+      "proveMs": [
+        7726,
+        7557,
+        7646
+      ],
+      "proveRssKb": [
+        1575488,
+        1575484,
+        1575152
+      ],
+      "proofBytes": 10304,
       "piBytes": 160,
-      "vkBytes": 1888
+      "verifyMs": 8,
+      "verifyOk": true
+    },
+    {
+      "name": "hex6",
+      "vertices": 6,
+      "cells": 74,
+      "executeMs": 2769,
+      "proveMs": [
+        7521,
+        7458,
+        7395
+      ],
+      "proveRssKb": [
+        1575184,
+        1575600,
+        1574860
+      ],
+      "proofBytes": 10304,
+      "piBytes": 160,
+      "verifyMs": 8,
+      "verifyOk": true
+    },
+    {
+      "name": "oct8_large",
+      "vertices": 8,
+      "cells": 163,
+      "executeMs": 2849,
+      "proveMs": [
+        7604,
+        7593,
+        7614
+      ],
+      "proveRssKb": [
+        1559780,
+        1560052,
+        1560204
+      ],
+      "proofBytes": 10304,
+      "piBytes": 160,
+      "verifyMs": 8,
+      "verifyOk": true
     }
-  ]
+  ],
+  "writeVk": {
+    "ms": 3873,
+    "rssKb": 1445532,
+    "vkBytes": 1888
+  },
+  "gates": "{\"functions\": [\n  {\n        \"acir_opcodes\": 635002,\n        \"circuit_size\": 976932\n  }\n]}Scheme is: ultra_honk, num threads: 16 (mem: 22.58 MiB)\n",
+  "nargoInfo": "+----------------+----------------------------+--------------+-----------------+\n| Package        | Function                   | ACIR Opcodes | Brillig Opcodes |\n+================+============================+==============+=================+\n| spatial_noloss | main                       | 635002       | 34              |\n+----------------+----------------------------+--------------+-----------------+\n| spatial_noloss | directive_integer_quotient | N/A          | 8               |\n+----------------+----------------------------+--------------+-----------------+\n| spatial_noloss | directive_inve",
+  "cpu": "CPU(s):                                  16\nModel name:                              11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz\nCPU(s) scaling MHz:                      52%\n 19:57:19 up  1:46,  1 user,  load average: 8.22, 5.08, 3.78\n"
 }

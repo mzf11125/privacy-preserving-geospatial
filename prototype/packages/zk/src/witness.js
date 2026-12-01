@@ -37,10 +37,10 @@ export function placeWindow(verts) {
   const cxMin = Math.min(...cxs), cxMax = Math.max(...cxs), cyMin = Math.min(...cys), cyMax = Math.max(...cys);
   if (cxMin < 0 || cyMin < 0) throw new WitnessError('outside-grid', 'plot lies south or west of the grid origin (lon 100.0, lat -1.2)');
   const tx0 = cxMin >> 3, ty0 = cyMin >> 3;
-  if ((cxMax >> 3) - tx0 > 1 || (cyMax >> 3) - ty0 > 1) {
+  if ((cxMax >> 3) - tx0 > G.WINDOW_TILES - 1 || (cyMax >> 3) - ty0 > G.WINDOW_TILES - 1) {
     throw new WitnessError(
       'window-too-large',
-      `plot spans cells x ${cxMin}..${cxMax} (${cxMax - cxMin + 1}) and y ${cyMin}..${cyMax} (${cyMax - cyMin + 1}); it must fit one 2x2 tile window (16x16 cells, aligned to the 8-cell tile grid)`,
+      `plot spans cells x ${cxMin}..${cxMax} (${cxMax - cxMin + 1}) and y ${cyMin}..${cyMax} (${cyMax - cyMin + 1}); it must fit one 4x4 tile window (32x32 cells, aligned to the 8-cell tile grid)`,
     );
   }
   return { tx0, ty0, cxMin, cxMax, cyMin, cyMax };
@@ -56,11 +56,11 @@ export function signedArea2(verts) {
   return a;
 }
 
-/** Number of window cell centres inside the polygon (boundary inclusive): the circuit's public n_cells. */
+/** Number of window cell centres inside the polygon (boundary inclusive). Private in v2, only its area class is public. */
 export function countCells(verts, win) {
   let n = 0;
-  for (let cy = win.ty0 * 8; cy < win.ty0 * 8 + 16; cy++) {
-    for (let cx = win.tx0 * 8; cx < win.tx0 * 8 + 16; cx++) if (insideFixed(G.centreFpX(cx), G.centreFpY(cy), verts)) n++;
+  for (let cy = win.ty0 * 8; cy < win.ty0 * 8 + G.WINDOW_CELLS; cy++) {
+    for (let cx = win.tx0 * 8; cx < win.tx0 * 8 + G.WINDOW_CELLS; cx++) if (insideFixed(G.centreFpX(cx), G.centreFpY(cy), verts)) n++;
   }
   return n;
 }
@@ -68,7 +68,7 @@ export function countCells(verts, win) {
 /**
  * Build the witness.
  * @param ring GeoJSON ring (lon/lat)
- * @param {{tree: SparseTree, tiles: Map<number,bigint>, epoch: number, salt?: bigint}} ctx
+ * @param {{tree?: SparseTree, tiles?: Map<number,bigint>, tileSource?: {fetchWindow: Function}, epoch: number, salt?: bigint}} ctx
  */
 export async function buildWitness(ring, ctx) {
   const verts = ringToFixed(ring);
@@ -81,17 +81,23 @@ export async function buildWitness(ring, ctx) {
   const salt = ctx.salt ?? randomSalt();
   const C = await commitment(verts, salt);
 
-  const words = [], paths = [], keys = [];
-  for (let j = 0; j < 4; j++) {
-    const tx = win.tx0 + (j & 1), ty = win.ty0 + (j >> 1); // j = ty_local*2 + tx_local
-    const key = morton(tx, ty);
-    keys.push(key);
-    words.push(ctx.tiles.get(key) ?? 0n);
-    paths.push(ctx.tree.path(key));
+  let keys, words, paths, root;
+  if (ctx.tileSource) {
+    ({ keys, words, paths, root } = await ctx.tileSource.fetchWindow(win.tx0, win.ty0));
+  } else {
+    words = []; paths = []; keys = [];
+    for (let j = 0; j < G.N_WINDOW_TILES; j++) {
+      const tx = win.tx0 + (j % G.WINDOW_TILES), ty = win.ty0 + Math.floor(j / G.WINDOW_TILES); // j = ty_local*4 + tx_local
+      const key = morton(tx, ty);
+      keys.push(key);
+      words.push(ctx.tiles.get(key) ?? 0n);
+      paths.push(ctx.tree.path(key));
+    }
+    root = ctx.tree.root;
   }
   return {
-    public: { C, R: ctx.tree.root, epoch: BigInt(ctx.epoch), nCells: BigInt(nCells), binding: BigInt(ctx.binding ?? 0n) },
-    private: { vertices: verts, n: verts.length, salt, tx0: win.tx0, ty0: win.ty0, words, paths, keys },
+    public: { C, R: root, epoch: BigInt(ctx.epoch), areaClass: BigInt(G.areaClassOf(nCells) ?? G.AREA_CLASS_NONE), binding: BigInt(ctx.binding ?? 0n) },
+    private: { nCells, vertices: verts, n: verts.length, salt, tx0: win.tx0, ty0: win.ty0, words, paths, keys },
     window: win,
   };
 }
@@ -100,10 +106,10 @@ const f = (n) => `"${hex(n)}"`;
 
 /**
  * Prover.toml text. Field names are the SPEC names; adapt `layout` if the circuit differs.
- * vertices_x / vertices_y: [Field; 8], words: [Field; 4], paths: [[Field; 24]; 4].
+ * vertices_x / vertices_y: [Field; 16], words: [Field; 16], paths: [[Field; 24]; 16].
  */
 export function toProverToml(w, layout = {}) {
-  const L = { x: 'vertices_x', y: 'vertices_y', n: 'n', salt: 'salt', tx0: 'tx0', ty0: 'ty0', words: 'words', paths: 'paths', C: 'c', R: 'r', epoch: 'epoch', nCells: 'n_cells', binding: 'binding', ...layout };
+  const L = { x: 'vertices_x', y: 'vertices_y', n: 'n', salt: 'salt', tx0: 'tx0', ty0: 'ty0', words: 'words', paths: 'paths', C: 'c', R: 'r', epoch: 'epoch', areaClass: 'area_class', binding: 'binding', ...layout };
   const p = w.private;
   const xs = Array.from({ length: G.MAX_VERTICES }, (_, i) => p.vertices[i]?.[0] ?? 0);
   const ys = Array.from({ length: G.MAX_VERTICES }, (_, i) => p.vertices[i]?.[1] ?? 0);
@@ -112,7 +118,7 @@ export function toProverToml(w, layout = {}) {
     `${L.C} = ${f(w.public.C)}`,
     `${L.R} = ${f(w.public.R)}`,
     `${L.epoch} = ${f(w.public.epoch)}`,
-    `${L.nCells} = ${f(w.public.nCells)}`,
+    `${L.areaClass} = ${f(w.public.areaClass)}`,
     `${L.binding} = ${f(w.public.binding ?? 0n)}`,
     `${L.x} = ${arr(xs)}`,
     `${L.y} = ${arr(ys)}`,

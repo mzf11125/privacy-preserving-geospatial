@@ -1,6 +1,6 @@
 // Reference verdicts for one plot:
 //  (a) vector: geometry.js exact overlap against the loss layer polygons (the vector engine)
-//  (b) raster: what the circuit proves (centre-sampled cells in the 16x16 window, boundary inside)
+//  (b) raster: what the circuit proves (centre-sampled cells in the 32x32 window, boundary inside)
 import { readFileSync } from 'node:fs';
 import { intersectionAreaHa, MIN_OVERLAP_HA, polygonsIntersect } from '@geotrace/core/geometry';
 import * as G from './grid.js';
@@ -60,11 +60,11 @@ export function insideFixed(px, py, verts) {
   return c;
 }
 
-/** Raster verdict over the 16x16 window: what the circuit asserts. */
+/** Raster verdict over the 32x32 window: what the circuit asserts. */
 export function rasterVerdict(verts, win, tiles) {
   let covered = 0, lossCells = 0;
-  for (let cy = win.ty0 * 8; cy < win.ty0 * 8 + 16; cy++) {
-    for (let cx = win.tx0 * 8; cx < win.tx0 * 8 + 16; cx++) {
+  for (let cy = win.ty0 * 8; cy < win.ty0 * 8 + G.WINDOW_CELLS; cy++) {
+    for (let cx = win.tx0 * 8; cx < win.tx0 * 8 + G.WINDOW_CELLS; cx++) {
       if (!insideFixed(G.centreFpX(cx), G.centreFpY(cy), verts)) continue;
       covered++;
       const word = tiles.get(G.morton(cx >> 3, cy >> 3)) ?? 0n;

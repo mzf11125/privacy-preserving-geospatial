@@ -15,7 +15,7 @@ const bytecode = path.join(CK, 'target/spatial_noloss.json');
 for (const c of cheats) {
   const r = circ.execute(c.w, c.id);
   const row = { id: c.id, group: c.group, desc: c.desc, expect: c.expect, circuit: r.ok ? 'ACCEPT' : 'REJECT', err: r.err, executeMs: r.ms };
-  const pi = [c.w.C, c.w.R, c.w.epoch, c.w.nCells, c.w.binding ?? 0n].map(x => '0x' + BigInt(x).toString(16).padStart(64, '0'));
+  const pi = [c.w.C, c.w.R, c.w.epoch, c.w.areaClass, c.w.binding ?? 0n].map(x => '0x' + BigInt(x).toString(16).padStart(64, '0'));
   row.pi = pi;
   if (r.ok) {
     const dir = path.join(OUT, 'proofs', c.id); mkdirSync(dir, { recursive: true });

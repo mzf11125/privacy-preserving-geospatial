@@ -64,7 +64,7 @@ contract RealEntryPointZkTest is Test {
         vm.startPrank(owner);
         wallet.setZkVerifier(verifier);
         wallet.setEpochRoot(uint64(uint256(pi[2])), pi[1]);
-        wallet.registerPlot(pi[0], uint32(uint256(pi[3])));
+        wallet.registerPlot(pi[0], uint8(uint256(pi[3])));
         vm.stopPrank();
         wallet.escrow().fund{value: 10 ether}(ESCROW);
         vm.deal(bundler, 10 ether);
