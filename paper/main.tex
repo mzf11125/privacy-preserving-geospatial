@@ -87,12 +87,12 @@ We define three design objectives: \textbf{O1 (Verification)} evaluates parcel g
 \subsection{Framing and Structural Overview}
 The architecture encompasses the three layers in Fig.~\ref{fig:arch}: Layer 1 prepares raw compliance documentation (untrusted), Layer 2 executes geospatial verification and emits cryptographic attestations, and Layer 3 enforces policy constraints on Ethereum to gate settlement.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=0.55\columnwidth]{figures/fig-arch.pdf}
+\includegraphics[width=0.85\textwidth]{figures/fig-arch.pdf}
 \caption{Three-layer EUDR compliance architecture. Layer 1 prepares evidence via a deterministic stub. Layer 2 runs vector GIS (where the oracle sees coordinates) or a Noir UltraHonk ZK circuit (16$\times$16 window, $\le$8 vertices, spatial no-loss only) over a Hansen-derived proxy baseline (target: JRC GFC2020). Layer 3 \texttt{PolicyWallet} validates either EIP-712 attestations (\texttt{settle}) or ZK proofs (\texttt{settleWithProof}) and releases escrow.}
 \label{fig:arch}
-\end{figure}
+\end{figure*}
 
 \subsection{Layer 1: Compliance Data Preparation (Untrusted)}
 Layer 1 converts commercial documents (manifests, mill intakes, scale tickets, GPS surveys) into structured evidence bundles. Software agents perform optical character recognition, table parsing, coordinate normalization, and schema mapping inside an isolated sandbox. Agents possess no financial signing authority, access no operational keys, and cannot modify verification rules. Agent errors can at most submit invalid data to Layer 2, causing verification to fail. Thus, Layer 1 failures degrade liveness but do not compromise settlement soundness, provided the oracle private key remains secure.
@@ -140,7 +140,7 @@ The prototype in \texttt{thesis-paper/prototype} comprises the Node.js GIS and a
 \subsection{Operational Scenarios}
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.55\columnwidth]{figures/fig-scenarios.pdf}
+\includegraphics[width=\columnwidth]{figures/fig-scenarios.pdf}
 \caption{End-to-end operational scenarios. Scenario A illustrates compliant settlement: legal plots pass GIS evaluation and escrow settles. Scenario B blocks deforestation via oracle signature refusal. Scenario C halts a scripted prompt-injection adversary off-chain and reverts on-chain with \texttt{UnauthorizedPayee}.}
 \label{fig:scenarios}
 \end{figure}
