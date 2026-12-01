@@ -27,9 +27,9 @@ contract RealEntryPointZkTest is Test {
         vm.txGasPrice(1 gwei);
         owner = vm.addr(ownerKey);
         ep = new EntryPoint();
-        proof = vm.parseBytes(string.concat("0x", vm.readFile("../fixtures/proof.hex")));
-        bytes memory raw = vm.parseBytes(string.concat("0x", vm.readFile("../fixtures/public_inputs.hex")));
-        for (uint256 i; i < 4; i++) {
+        proof = vm.parseBytes(string.concat("0x", vm.readFile("../fixtures/aa_proof.hex")));
+        bytes memory raw = vm.parseBytes(string.concat("0x", vm.readFile("../fixtures/aa_public_inputs.hex")));
+        for (uint256 i; i < 5; i++) {
             bytes32 w;
             assembly {
                 w := mload(add(add(raw, 32), mul(i, 32)))

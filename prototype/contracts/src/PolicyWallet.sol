@@ -134,6 +134,10 @@ contract PolicyWallet is EUDRVerdictVerifier {
     error NullifierReplay(bytes32 nullifier);
     error InvalidProof();
     error ZeroCells();
+    error WrongBinding(bytes32 given, bytes32 expected);
+
+    /// @dev 253-bit mask so keccak256(abi.encode(wallet, payee, amount, escrowId)) fits in the BN254 field (< 2^253).
+    uint256 internal constant BINDING_MASK_253 = (uint256(1) << 253) - 1;
 
     constructor(
         address entryPoint_,
@@ -268,14 +272,19 @@ contract PolicyWallet is EUDRVerdictVerifier {
         emit Settled(v.payloadHash, s.escrowId, s.payee, s.amount);
     }
 
+    /// @notice Settlement binding public input (pi[4]): keccak256(abi.encode(wallet, payee, amount, escrowId)) masked to 253 bits.
+    function bindingOf(address payee, uint256 amount, bytes32 escrowId) public view returns (bytes32) {
+        return bytes32(uint256(keccak256(abi.encode(address(this), payee, amount, escrowId))) & BINDING_MASK_253);
+    }
+
     /// @dev Time-independent checks of the proof path, in a fixed order so each failure has one exact error.
-    /// publicInputs = (C, R, epoch, n_cells), the circuit order.
+    /// publicInputs = (C, R, epoch, n_cells, binding), the circuit order.
     function _checkProofStatic(Settlement memory s, VerdictLite memory v, bytes32[] memory pi)
         internal
         view
         returns (bytes32 nullifier)
     {
-        if (pi.length != 4) revert BadPublicInputs(pi.length);
+        if (pi.length != 5) revert BadPublicInputs(pi.length);
         if (v.rulesetVersion != rulesetVersion) revert WrongRuleset(v.rulesetVersion, rulesetVersion);
         if (uint256(pi[2]) > type(uint64).max) revert EpochOutOfRange(uint256(pi[2]));
         uint64 epoch = uint64(uint256(pi[2]));
@@ -286,6 +295,8 @@ contract PolicyWallet is EUDRVerdictVerifier {
         if (expected == 0) revert UnregisteredCommitment(pi[0]);
         if (uint256(pi[3]) != expected) revert WrongCellCount(uint256(pi[3]), expected);
         if (!payeeWhitelisted[s.payee]) revert UnauthorizedPayee(s.payee);
+        bytes32 expectedBinding = bindingOf(s.payee, s.amount, s.escrowId);
+        if (pi[4] != expectedBinding) revert WrongBinding(pi[4], expectedBinding);
         nullifier = nullifierOf(pi[0], s.escrowId);
         if (nullifierUsed[nullifier]) revert NullifierReplay(nullifier);
         if (address(zkVerifier) == address(0)) revert ZkVerifierNotSet();

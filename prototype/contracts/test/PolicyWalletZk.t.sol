@@ -18,7 +18,7 @@ contract PolicyWalletZkTest is Test {
     PolicyWallet wallet;
     HonkVerifier verifier;
     bytes proof;
-    bytes32[] pi; // C, R, epoch, n_cells
+    bytes32[] pi; // C, R, epoch, n_cells, binding
 
     function setUp() public {
         vm.chainId(11155111);
@@ -26,7 +26,7 @@ contract PolicyWalletZkTest is Test {
         owner = vm.addr(ownerKey);
         proof = vm.parseBytes(string.concat("0x", vm.readFile("../zk/fixtures/proof.hex")));
         bytes memory raw = vm.parseBytes(string.concat("0x", vm.readFile("../zk/fixtures/public_inputs.hex")));
-        for (uint256 i; i < 4; i++) {
+        for (uint256 i; i < 5; i++) {
             bytes32 w;
             assembly {
                 w := mload(add(add(raw, 32), mul(i, 32)))
@@ -190,16 +190,65 @@ contract PolicyWalletZkTest is Test {
         wallet.registerPlot(bytes32(uint256(1)), 1);
     }
 
+    function test_revert_wrongBinding() public {
+        bytes32[] memory x = pi;
+        bytes32 expected = x[4];
+        x[4] = bytes32(uint256(expected) ^ 1);
+        vm.prank(owner);
+        vm.expectRevert(abi.encodeWithSelector(PolicyWallet.WrongBinding.selector, x[4], expected));
+        wallet.settleWithProof(_s(mill), _v(), proof, x);
+    }
+
+    function test_revert_wrongAmount_binding() public {
+        PolicyWallet.Settlement memory s = _s(mill);
+        s.amount = 3 ether;
+        bytes32 expected = wallet.bindingOf(s.payee, s.amount, s.escrowId);
+        vm.prank(owner);
+        vm.expectRevert(abi.encodeWithSelector(PolicyWallet.WrongBinding.selector, pi[4], expected));
+        wallet.settleWithProof(s, _v(), proof, pi);
+    }
+
+    function test_revert_otherWallet_binding() public {
+        address[] memory payees = new address[](1);
+        payees[0] = mill;
+        uint64[] memory epochs = new uint64[](1);
+        epochs[0] = uint64(uint256(pi[2]));
+        PolicyWallet w2 = new PolicyWallet(
+            address(new MockEntryPoint()),
+            owner,
+            address(0x0AC1E),
+            payees,
+            epochs,
+            PolicyWallet.Params({rulesetVersion: RULESET, maxValidity: 1 days, rotationDelay: 2 days, refundDelay: 30 days})
+        );
+        vm.startPrank(owner);
+        w2.setZkVerifier(address(verifier));
+        w2.setEpochRoot(uint64(uint256(pi[2])), pi[1]);
+        w2.registerPlot(pi[0], uint32(uint256(pi[3])));
+        vm.stopPrank();
+        w2.escrow().fund{value: 10 ether}(ESCROW);
+        bytes32 expected = w2.bindingOf(mill, 4 ether, ESCROW);
+        vm.prank(owner);
+        vm.expectRevert(abi.encodeWithSelector(PolicyWallet.WrongBinding.selector, pi[4], expected));
+        w2.settleWithProof(_s(mill), _v(), proof, pi);
+    }
+
     function test_gas_settleWithProof_direct() public {
+        PolicyWallet.Settlement memory s = _s(mill);
+        PolicyWallet.VerdictLite memory v = _v();
+        bytes memory p = proof;
+        bytes32[] memory x = pi;
         vm.prank(owner);
         uint256 g = gasleft();
-        wallet.settleWithProof(_s(mill), _v(), proof, pi);
+        wallet.settleWithProof(s, v, p, x);
         emit log_named_uint("settleWithProof direct gas", g - gasleft());
     }
 
     function test_gas_verifyOnly() public {
+        bytes memory p = proof;
+        bytes32[] memory x = pi;
         uint256 g = gasleft();
-        assertTrue(verifier.verify(proof, pi));
+        assertTrue(verifier.verify(p, x));
         emit log_named_uint("verifier.verify gas", g - gasleft());
     }
 

@@ -59,6 +59,21 @@ cd ../zk/aa && forge test -vv      # needs ../../contracts/out built first
 The proof was produced with `bb prove` directly (nargo execute then bb prove), not the JS prover wrapper, because `packages/zk` `toProverToml` was the older writer at the time and the committed `Prover.toml` already carries n_cells. Fixtures are the output of the final circuit: proof.hex sha256 prefix 7e81611dc943065b, public_inputs.hex df9cacc1f1c3e682. Public inputs: C 0x1d32efcb..a363, R 0x25046f3b..4245, epoch 2024, n_cells 4.
 
 ## Open problems
-- Registration trust anchor, root set by the owner, no simplicity proof (above).
-- Bad-proof gas burn (above). No gas cap was put on the verifier call.
-- Not deployed on Sepolia. Library linking and the 332 byte margin should be re-checked if the circuit changes, because a new circuit gives a new verifier size.
+- Dataset root set by the owner (`setEpochRoot`); registration trust anchor (`registerPlot`).
+- Bad-proof gas burn on the last 128 bytes (no gas cap was put on the verifier call).
+- Not deployed on Sepolia. `contracts/script/DeployZk.s.sol` deploys cleanly on a fresh local Anvil without any `--code-size-limit` override (`HonkVerifier` 24,244 bytes, `ZKTranscriptLib` 6,108 bytes, `PolicyWallet` 12,575 bytes).
+
+## Hardening and calldata gas fix (ZK-HARDEN)
+- **Gas measurement fix (`PolicyWalletZk.t.sol`)**: Previously `test_gas_verifyOnly` (`3,162,425`) and `test_gas_settleWithProof_direct` (`3,256,952`) read `proof` from contract storage inside the `gasleft()` window (~290 cold SLOADs, inflating gas by ~0.65M). Copying `proof` and `pi` to memory before `gasleft()` passes them as calldata on the external call.
+- **5th public input (`binding`)**: `PolicyWallet.settleWithProof` now requires `pi.length == 5` and `pi[4] == bytes32(uint256(keccak256(abi.encode(address(this), s.payee, s.amount, s.escrowId))) & ((1 << 253) - 1))` (masked to 253 bits so it is strictly `< 2^253 < BN254_FR_MODULUS`, matching Noir's `assert_max_bit_size::<253>()`), reverting with `WrongBinding` otherwise.
+- **Tests**: `116 passed, 0 failed` in `prototype/contracts` (95 earlier + 21 in `PolicyWalletZk.t.sol`, adding `WrongBinding`, wrong amount, and cross-wallet replay tests). `RealEntryPointZkTest` in `prototype/zk/aa` passes (`1 passed`).
+
+| Metric | Before (4 PI, storage SLOAD) | After (5 PI, calldata, `log_n=18`) |
+|---|---|---|
+| `HonkVerifier` runtime bytes (`runs=1`) | 24,244 | 24,244 |
+| `PolicyWallet` runtime bytes (`runs=200`) | 12,271 | 12,575 |
+| `verifier.verify` gas | 3,162,425 (inflated) | 2,588,982 |
+| `settleWithProof` direct gas | 3,256,952 (inflated) | 2,681,457 |
+| Real `EntryPoint` v0.7.0 inner / est. tx gas | 2,685,807 / 2,857,435 | 2,750,644 / 2,928,904 |
+| Calldata bytes (EntryPoint `handleOps`) | 10,276 | 10,692 |
+| Ratio vs. oracle path (`87,202` direct / `141,939` EntryPoint) | ~37.3x / ~20.1x (inflated) | ~30.8x direct / ~20.6x EntryPoint |
