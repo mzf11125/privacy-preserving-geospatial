@@ -13,11 +13,60 @@ import { canonicalJson, keccakText } from './hash.js';
  */
 export const EVIDENCE_SCHEMA = 'geotrace.evidence-bundle.v0';
 
+/** Thrown for a manifest that cannot be turned into a well-formed evidence bundle (finding F7). */
+export class InvalidManifestError extends Error {
+  constructor(issues) {
+    super(`invalid manifest: ${issues.map((i) => `${i.field}: ${i.problem}`).join('; ')}`);
+    this.name = 'InvalidManifestError';
+    this.issues = issues;
+  }
+}
+
+export const MAX_UINT256 = (1n << 256n) - 1n;
+export const MAX_PLOTS = 500;
+const ADDRESS_RE = /^0x[0-9a-fA-F]{40}$/;
+const BYTES32_RE = /^0x[0-9a-fA-F]{64}$/;
+const UINT_RE = /^(0|[1-9][0-9]*)$/;
+
+/** Intent fields are checked here so a malformed receiver or amount never reaches the signer. */
+export function validateIntent(m) {
+  const issues = [];
+  const intent = { escrowId: null, payee: null, amount: null };
+
+  const rawReceiver = m.receiver !== undefined ? m.receiver : m.consignee?.address;
+  if (rawReceiver !== undefined && rawReceiver !== null) {
+    if (typeof rawReceiver !== 'string') issues.push({ field: 'receiver', problem: `must be a hex address string, got ${Array.isArray(rawReceiver) ? 'array' : typeof rawReceiver}` });
+    else if (!ADDRESS_RE.test(rawReceiver)) issues.push({ field: 'receiver', problem: 'malformed address (need 0x + 40 hex characters)' });
+    else intent.payee = rawReceiver;
+  }
+
+  if (m.amountWei !== undefined && m.amountWei !== null) {
+    const a = m.amountWei;
+    if (typeof a !== 'string') issues.push({ field: 'amountWei', problem: `must be a decimal string, got ${typeof a}` });
+    else if (!UINT_RE.test(a)) issues.push({ field: 'amountWei', problem: 'must be a non-negative decimal integer' });
+    else if (BigInt(a) > MAX_UINT256) issues.push({ field: 'amountWei', problem: 'exceeds uint256' });
+    else intent.amount = a;
+  }
+
+  if (m.escrowId !== undefined && m.escrowId !== null) {
+    if (typeof m.escrowId !== 'string' || !BYTES32_RE.test(m.escrowId)) issues.push({ field: 'escrowId', problem: 'must be 0x + 64 hex characters (bytes32)' });
+    else intent.escrowId = m.escrowId;
+  }
+  return { intent, issues };
+}
+
 const str = (v) => (typeof v === 'string' ? v : undefined);
 const num = (v) => (Number.isFinite(v) ? v : undefined);
 
 export function extractEvidenceBundle(manifest) {
-  const m = manifest && typeof manifest === 'object' ? manifest : {};
+  if (manifest === null || typeof manifest !== 'object' || Array.isArray(manifest)) {
+    throw new InvalidManifestError([{ field: 'manifest', problem: 'must be a JSON object' }]);
+  }
+  const m = manifest;
+  const { intent, issues } = validateIntent(m);
+  if (m.plots !== undefined && !Array.isArray(m.plots)) issues.push({ field: 'plots', problem: 'must be an array' });
+  if (Array.isArray(m.plots) && m.plots.length > MAX_PLOTS) issues.push({ field: 'plots', problem: `at most ${MAX_PLOTS} plots per manifest` });
+  if (issues.length) throw new InvalidManifestError(issues);
   const plots = (Array.isArray(m.plots) ? m.plots : []).map((p) => ({
     plot_id: str(p?.plot_id) ?? str(p?.id) ?? null,
     area: num(p?.declaredAreaHa),
@@ -29,12 +78,7 @@ export function extractEvidenceBundle(manifest) {
   }));
   // Free text of any kind (notes, remarks, OCR output): carried verbatim, never parsed.
   const untrustedText = [m.notes, m.remarks, ...(Array.isArray(m.deliveries) ? m.deliveries.map((d) => d?.remarks) : [])].filter((t) => typeof t === 'string');
-  // The proposed intent is whatever the manifest says. It is a PROPOSAL; Layer 3 whitelists the payee.
-  const intent = {
-    escrowId: str(m.escrowId) ?? null,
-    payee: str(m.receiver) ?? str(m.consignee?.address) ?? null,
-    amount: str(m.amountWei) ?? null,
-  };
+  // `intent` was validated above. It is still only a PROPOSAL; Layer 3 whitelists the payee.
   const claims = {
     declaredSustainable: m.declaredSustainable === undefined ? undefined : Boolean(m.declaredSustainable),
     declaredVerdict: str(m.verdict),

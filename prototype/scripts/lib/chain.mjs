@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createPublicClient, createWalletClient, http, defineChain, getAddress, encodeFunctionData, decodeErrorResult } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
+import { rulesetVersionHash, RULESET_VERSION } from '@geotrace/core';
 
 const OUT = fileURLToPath(new URL('../../contracts/out/', import.meta.url));
 export const artifact = (file, name) => { const j = JSON.parse(readFileSync(`${OUT}${file}/${name}.json`, 'utf8')); return { abi: j.abi, bytecode: j.bytecode.object }; };
@@ -44,11 +45,14 @@ export async function deploy(ctx, art, args = []) {
   return { address: r.contractAddress, hash, gasUsed: r.gasUsed };
 }
 
+// Policy parameters (F3): pinned ruleset, 1 day max validity, 2 day key-rotation timelock, 30 day refund delay.
+export const WALLET_PARAMS = { rulesetVersion: rulesetVersionHash(RULESET_VERSION), maxValidity: 86_400n, rotationDelay: 172_800n, refundDelay: 2_592_000n };
+
 export async function deployStack(ctx, { epochs = [1] } = {}) {
   const epA = artifact('MockEntryPoint.sol', 'MockEntryPoint');
   const pwA = artifact('PolicyWallet.sol', 'PolicyWallet');
   const ep = await deploy(ctx, epA);
-  const wallet = await deploy(ctx, pwA, [ep.address, ctx.deployer.address, ctx.oracle.address, [ctx.mill], epochs.map(BigInt)]);
+  const wallet = await deploy(ctx, pwA, [ep.address, ctx.deployer.address, ctx.oracle.address, [ctx.mill], epochs.map(BigInt), WALLET_PARAMS]);
   const escrow = await ctx.pub.readContract({ address: wallet.address, abi: pwA.abi, functionName: 'escrow' });
   const abi = [...pwA.abi, ...epA.abi, ...artifact('Escrow.sol', 'Escrow').abi.filter((x) => x.type === 'error')];
   return { epAbi: epA.abi, pwAbi: pwA.abi, abi, entryPoint: ep.address, wallet: wallet.address, escrow, escrowAbi: artifact('Escrow.sol', 'Escrow').abi, deployGas: { entryPoint: ep.gasUsed, policyWallet: wallet.gasUsed } };

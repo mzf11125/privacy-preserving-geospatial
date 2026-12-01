@@ -2,13 +2,13 @@
   "network": "anvil",
   "chainId": 31337,
   "deployed": {
-    "entryPoint": "0x0165878a594ca255338adfa4d48449f69242eb8f",
-    "policyWallet": "0xa513e6e4b8f2a923d98304ec87f64353c4d5c853",
-    "escrow": "0x9bd03768a7DCc129555dE410FF8E85528A4F88b5"
+    "entryPoint": "0xc5a5c42992decbae36851359345fe25997f5c42d",
+    "policyWallet": "0x67d269191c92caf3cd7723f116c85e6e9bf55933",
+    "escrow": "0xfBD745797A0fb50429f0a2b04581092798Fdf30B"
   },
   "deployGas": {
-    "entryPoint": "337648",
-    "policyWallet": "1697614"
+    "entryPoint": "368343",
+    "policyWallet": "2376245"
   },
   "scenarios": {
     "A": {
@@ -18,17 +18,17 @@
         "ms": 10,
         "plots": 2
       },
-      "fundTx": "0x85aae1dd53a322230699800a40a973def17564d8e9c0ce907ced4d6c6b47e16c",
-      "settleTx": "0x6be274c8c7e0fb31279901ed16f34c2cde2242078cd2c3ec42c10a5c15dfcc57",
+      "fundTx": "0x5a60f25e9d564006f08b127059910c9897397441e8afeeb574afd24c3866fda6",
+      "settleTx": "0x1182c59c7da58bd5377b1305701c9e79b755a03434158a0eb9d63d5de2a7b54c",
       "settleStatus": "success",
-      "gasUsed": "104907",
+      "gasUsed": "107734",
       "payeeReceivedWei": "1000000000000000000",
       "escrowRemaining": "0",
       "replayAttempt": {
         "ok": false,
         "error": "AttestationReplay",
         "args": [
-          "0x2606257c8b5c51099eccb5e0811a23b2365f3c453cf33b99c67c45c957eb8084"
+          "0x8173fd36beedd67f08bbc3550b2a4e4e0d84bd8b15e4b635c402d44e8e8dee58"
         ]
       }
     },
