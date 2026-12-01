@@ -1,25 +1,25 @@
-{"kind":"length","what":"proof length 0 (honest 9152)","result":"ProofLengthWrongWithLogN(uint256,uint256,uint256)","gas":10874}
-{"kind":"length","what":"proof length 1 (honest 9152)","result":"ProofLengthWrongWithLogN(uint256,uint256,uint256)","gas":8377}
 {"kind":"flip","what":"pos 0","result":"ValueGeLimbMax()","gas":33828}
 {"kind":"flip","what":"pos 1","result":"ValueGeLimbMax()","gas":35061}
 {"kind":"flip","what":"pos 2","result":"ValueGeLimbMax()","gas":35474}
 {"kind":"flip","what":"pos 3","result":"ValueGeLimbMax()","gas":35902}
+{"kind":"length","what":"proof length 0 (honest 9152)","result":"ProofLengthWrongWithLogN(uint256,uint256,uint256)","gas":10874}
+{"kind":"length","what":"proof length 1 (honest 9152)","result":"ProofLengthWrongWithLogN(uint256,uint256,uint256)","gas":8377}
 {"kind":"length","what":"proof length 9120 (honest 9152)","result":"ProofLengthWrongWithLogN(uint256,uint256,uint256)","gas":13043}
 {"kind":"length","what":"proof length 9151 (honest 9152)","result":"ProofLengthWrongWithLogN(uint256,uint256,uint256)","gas":14002}
 {"kind":"length","what":"proof length 9153 (honest 9152)","result":"ProofLengthWrongWithLogN(uint256,uint256,uint256)","gas":14484}
+{"kind":"wallet-gas","what":"valid proof | tx gas limit 30000000","result":"ACCEPTED","gas":2621072}
 {"kind":"length","what":"proof length 9184 (honest 9152)","result":"ProofLengthWrongWithLogN(uint256,uint256,uint256)","gas":14911}
 {"kind":"noncanonical","what":"pi[0] + p, verifier only","result":"ValueGeFieldOrder()","gas":296569}
 {"kind":"noncanonical","what":"pi[1] + p, verifier only","result":"ValueGeFieldOrder()","gas":296859}
 {"kind":"noncanonical","what":"pi[2] + p, verifier only","result":"ValueGeFieldOrder()","gas":297306}
 {"kind":"noncanonical","what":"pi[3] + p, verifier only","result":"ValueGeFieldOrder()","gas":297753}
-{"kind":"wallet-gas","what":"valid proof | tx gas limit 30000000","result":"ACCEPTED","gas":2621072}
+{"kind":"wallet-gas","what":"valid proof | tx gas limit 16777216","result":"ACCEPTED","gas":2596551}
 {"kind":"replay","what":"same wallet, first use","result":"ACCEPTED","gas":0}
 {"kind":"replay","what":"same wallet, same escrow, second use","result":"NullifierReplay(bytes32)","gas":0}
-{"kind":"wallet-gas","what":"valid proof | tx gas limit 16777216","result":"ACCEPTED","gas":2596551}
-{"kind":"replay","what":"other wallet that registered the same C (bearer proof, not bound to wallet, payee or amount)","result":"ACCEPTED","gas":0}
-{"kind":"replay","what":"same wallet, same plot C, a different escrow id (new nullifier)","result":"ACCEPTED","gas":0}
 {"kind":"wallet-gas","what":"valid proof | tx gas limit 10000000","result":"ACCEPTED","gas":2596646}
+{"kind":"replay","what":"other wallet that registered the same C (bearer proof, not bound to wallet, payee or amount)","result":"ACCEPTED","gas":0}
 {"kind":"wallet-gas","what":"valid proof | tx gas limit 5000000","result":"ACCEPTED","gas":2596562}
+{"kind":"replay","what":"same wallet, same plot C, a different escrow id (new nullifier)","result":"ACCEPTED","gas":0}
 {"kind":"wallet-gas","what":"valid proof | tx gas limit 3500000","result":"ACCEPTED","gas":2596566}
 {"kind":"wallet-gas","what":"valid proof | tx gas limit 2800000","result":"ACCEPTED","gas":2596572}
 {"kind":"verifier-cap","what":"valid proof | verifier gas cap 3000000","result":"verify=true","gas":2524146}
