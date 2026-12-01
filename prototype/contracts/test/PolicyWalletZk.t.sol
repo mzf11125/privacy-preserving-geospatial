@@ -18,7 +18,7 @@ contract PolicyWalletZkTest is Test {
     PolicyWallet wallet;
     HonkVerifier verifier;
     bytes proof;
-    bytes32[] pi; // C, R, epoch, area_class, binding
+    bytes32[] pi; // C, R, epoch, n_cells, binding
 
     function setUp() public {
         vm.chainId(11155111);
@@ -49,7 +49,7 @@ contract PolicyWalletZkTest is Test {
         vm.startPrank(owner);
         wallet.setZkVerifier(address(verifier));
         wallet.setEpochRoot(uint64(uint256(pi[2])), pi[1]);
-        wallet.registerPlot(pi[0], uint8(uint256(pi[3])));
+        wallet.registerPlot(pi[0], uint32(uint256(pi[3])));
         vm.stopPrank();
         wallet.escrow().fund{value: 10 ether}(ESCROW);
     }
@@ -89,7 +89,7 @@ contract PolicyWalletZkTest is Test {
         bytes32[] memory x = pi;
         x[0] = bytes32(uint256(x[0]) ^ 1);
         vm.prank(owner);
-        wallet.registerPlot(x[0], uint8(uint256(pi[3])));
+        wallet.registerPlot(x[0], uint32(uint256(pi[3])));
         vm.prank(owner);
         vm.expectRevert(PolicyWallet.InvalidProof.selector);
         wallet.settleWithProof(_s(mill), _v(), proof, x);
@@ -120,36 +120,12 @@ contract PolicyWalletZkTest is Test {
         wallet.settleWithProof(_s(mill), _v(), proof, x);
     }
 
-    function test_revert_wrongAreaClass() public {
+    function test_revert_wrongNCells() public {
         vm.prank(owner);
-        wallet.registerPlot(pi[0], 3); // registrar says class 3, proof says class 4
+        wallet.registerPlot(pi[0], 5); // registrar says 5 cells, proof says 4
         vm.prank(owner);
-        vm.expectRevert(abi.encodeWithSelector(PolicyWallet.WrongAreaClass.selector, uint256(4), uint8(3)));
+        vm.expectRevert(abi.encodeWithSelector(PolicyWallet.WrongCellCount.selector, uint256(4), uint32(5)));
         wallet.settleWithProof(_s(mill), _v(), proof, pi);
-    }
-
-    /// the proof is for class 4. A registered and submitted class 3 passes every wallet check, so only the verifier can reject it.
-    function test_revert_flippedAreaClassRejectedByProof() public {
-        bytes32[] memory x = pi;
-        x[3] = bytes32(uint256(3));
-        vm.prank(owner);
-        wallet.registerPlot(x[0], 3);
-        vm.prank(owner);
-        vm.expectRevert(PolicyWallet.InvalidProof.selector);
-        wallet.settleWithProof(_s(mill), _v(), proof, x);
-    }
-
-    function test_revert_registerPlotClassZeroOrAboveFour() public {
-        vm.startPrank(owner);
-        vm.expectRevert(abi.encodeWithSelector(PolicyWallet.BadAreaClass.selector, uint8(0)));
-        wallet.registerPlot(pi[0], 0);
-        vm.expectRevert(abi.encodeWithSelector(PolicyWallet.BadAreaClass.selector, uint8(5)));
-        wallet.registerPlot(pi[0], 5);
-        vm.stopPrank();
-    }
-
-    function test_registerStoresOnlyTheClass() public view {
-        assertEq(wallet.registeredClass(pi[0]), 4);
     }
 
     function test_revert_replayViaNullifier() public {
@@ -248,7 +224,7 @@ contract PolicyWalletZkTest is Test {
         vm.startPrank(owner);
         w2.setZkVerifier(address(verifier));
         w2.setEpochRoot(uint64(uint256(pi[2])), pi[1]);
-        w2.registerPlot(pi[0], uint8(uint256(pi[3])));
+        w2.registerPlot(pi[0], uint32(uint256(pi[3])));
         vm.stopPrank();
         w2.escrow().fund{value: 10 ether}(ESCROW);
         bytes32 expected = w2.bindingOf(mill, 4 ether, ESCROW);
