@@ -21,7 +21,7 @@ for (const [name, feats] of Object.entries(sets)) {
       const w = await buildWitness(ring, ctx);
       row.raster = rasterVerdict(w.private.vertices, w.window, ctx.tiles);
       // run the real circuit on every fitting plot
-      const pw = { C: w.public.C, R: w.public.R, epoch: w.public.epoch, nCells: w.public.nCells, verts: w.private.vertices, n: BigInt(w.private.n), salt: w.private.salt, tx0: BigInt(w.private.tx0), ty0: BigInt(w.private.ty0), words: w.private.words, paths: w.private.paths };
+      const pw = { C: w.public.C, R: w.public.R, epoch: w.public.epoch, areaClass: w.public.areaClass, binding: w.public.binding, verts: w.private.vertices, n: BigInt(w.private.n), salt: w.private.salt, tx0: BigInt(w.private.tx0), ty0: BigInt(w.private.ty0), words: w.private.words, paths: w.private.paths };
       const r = circ.execute(pw, `a${rows.length}`);
       if (r.witness) rmSync(r.witness, { force: true });
       row.circuit = r.ok ? 'accept' : 'reject';

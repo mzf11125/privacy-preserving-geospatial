@@ -45,24 +45,33 @@
   },
   "random": {
     "plots": 1500,
-    "comparable": 98,
-    "refused": 1402,
+    "comparable": 559,
+    "refused": 941,
     "refusedBy": {
-      "window-too-large": 1128,
-      "too-many-vertices": 267,
+      "window-too-large": 934,
       "outside-grid": 7
     },
     "refusedVectorVerdict": {
-      "loss": 932,
-      "no-loss": 470
+      "loss": 674,
+      "no-loss": 267
     },
     "errors": 0,
-    "bothNoLoss": 55,
-    "bothLoss": 41,
-    "vectorLossZkNoLoss": 2,
+    "bothNoLoss": 258,
+    "bothLoss": 290,
+    "vectorLossZkNoLoss": 11,
     "zkLossVectorNoLoss": 0,
-    "circuitEqualsRaster": 98,
+    "circuitEqualsRaster": 559,
     "disagreements": [
+      {
+        "id": "rand-0006",
+        "vector": "loss",
+        "overlapHa": 0.0025,
+        "features": 1,
+        "zk": "no-loss",
+        "covered": 73,
+        "lossCells": 0,
+        "cause": "overlap below one cell (0.0772 ha) and no loss cell centre inside the plot"
+      },
       {
         "id": "rand-0085",
         "vector": "loss",
@@ -74,12 +83,92 @@
         "cause": "overlap below one cell (0.0772 ha) and no loss cell centre inside the plot"
       },
       {
+        "id": "rand-0099",
+        "vector": "loss",
+        "overlapHa": 0.0185,
+        "features": 1,
+        "zk": "no-loss",
+        "covered": 163,
+        "lossCells": 0,
+        "cause": "overlap below one cell (0.0772 ha) and no loss cell centre inside the plot"
+      },
+      {
+        "id": "rand-0163",
+        "vector": "loss",
+        "overlapHa": 0.0047,
+        "features": 1,
+        "zk": "no-loss",
+        "covered": 115,
+        "lossCells": 0,
+        "cause": "overlap below one cell (0.0772 ha) and no loss cell centre inside the plot"
+      },
+      {
         "id": "rand-0165",
         "vector": "loss",
         "overlapHa": 0.0406,
         "features": 1,
         "zk": "no-loss",
         "covered": 38,
+        "lossCells": 0,
+        "cause": "overlap below one cell (0.0772 ha) and no loss cell centre inside the plot"
+      },
+      {
+        "id": "rand-0298",
+        "vector": "loss",
+        "overlapHa": 0.0067,
+        "features": 1,
+        "zk": "no-loss",
+        "covered": 269,
+        "lossCells": 0,
+        "cause": "overlap below one cell (0.0772 ha) and no loss cell centre inside the plot"
+      },
+      {
+        "id": "rand-0460",
+        "vector": "loss",
+        "overlapHa": 0.0178,
+        "features": 1,
+        "zk": "no-loss",
+        "covered": 449,
+        "lossCells": 0,
+        "cause": "overlap below one cell (0.0772 ha) and no loss cell centre inside the plot"
+      },
+      {
+        "id": "rand-0773",
+        "vector": "loss",
+        "overlapHa": 0.0136,
+        "features": 1,
+        "zk": "no-loss",
+        "covered": 469,
+        "lossCells": 0,
+        "cause": "overlap below one cell (0.0772 ha) and no loss cell centre inside the plot"
+      },
+      {
+        "id": "rand-1195",
+        "vector": "loss",
+        "overlapHa": 0.001,
+        "features": 1,
+        "zk": "no-loss",
+        "covered": 208,
+        "lossCells": 0,
+        "cause": "overlap below one cell (0.0772 ha) and no loss cell centre inside the plot"
+      },
+      {
+        "id": "rand-1200",
+        "vector": "loss",
+        "overlapHa": 0.0175,
+        "features": 1,
+        "zk": "no-loss",
+        "covered": 147,
+        "lossCells": 0,
+        "cause": "overlap below one cell (0.0772 ha) and no loss cell centre inside the plot"
+      },
+      {
+        "id": "rand-1307",
+        "vector": "loss",
+        "overlapHa": 0.0061,
+        "features": 1,
+        "zk": "no-loss",
+        "covered": 151,
         "lossCells": 0,
         "cause": "overlap below one cell (0.0772 ha) and no loss cell centre inside the plot"
       }
