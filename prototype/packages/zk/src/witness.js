@@ -68,7 +68,7 @@ export function countCells(verts, win) {
 /**
  * Build the witness.
  * @param ring GeoJSON ring (lon/lat)
- * @param {{tree: SparseTree, tiles: Map<number,bigint>, epoch: number, salt?: bigint}} ctx
+ * @param {{tree?: SparseTree, tiles?: Map<number,bigint>, tileSource?: {fetchWindow: Function}, epoch: number, salt?: bigint}} ctx
  */
 export async function buildWitness(ring, ctx) {
   const verts = ringToFixed(ring);
@@ -81,16 +81,22 @@ export async function buildWitness(ring, ctx) {
   const salt = ctx.salt ?? randomSalt();
   const C = await commitment(verts, salt);
 
-  const words = [], paths = [], keys = [];
-  for (let j = 0; j < 4; j++) {
-    const tx = win.tx0 + (j & 1), ty = win.ty0 + (j >> 1); // j = ty_local*2 + tx_local
-    const key = morton(tx, ty);
-    keys.push(key);
-    words.push(ctx.tiles.get(key) ?? 0n);
-    paths.push(ctx.tree.path(key));
+  let keys, words, paths, root;
+  if (ctx.tileSource) {
+    ({ keys, words, paths, root } = await ctx.tileSource.fetchWindow(win.tx0, win.ty0));
+  } else {
+    words = []; paths = []; keys = [];
+    for (let j = 0; j < 4; j++) {
+      const tx = win.tx0 + (j & 1), ty = win.ty0 + (j >> 1); // j = ty_local*2 + tx_local
+      const key = morton(tx, ty);
+      keys.push(key);
+      words.push(ctx.tiles.get(key) ?? 0n);
+      paths.push(ctx.tree.path(key));
+    }
+    root = ctx.tree.root;
   }
   return {
-    public: { C, R: ctx.tree.root, epoch: BigInt(ctx.epoch), nCells: BigInt(nCells), binding: BigInt(ctx.binding ?? 0n) },
+    public: { C, R: root, epoch: BigInt(ctx.epoch), nCells: BigInt(nCells), binding: BigInt(ctx.binding ?? 0n) },
     private: { vertices: verts, n: verts.length, salt, tx0: win.tx0, ty0: win.ty0, words, paths, keys },
     window: win,
   };
