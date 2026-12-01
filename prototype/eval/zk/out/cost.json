@@ -1,0 +1,112 @@
+{
+  "rows": [
+    {
+      "name": "tri3_small",
+      "vertices": 3,
+      "cells": 8,
+      "executeMs": 423,
+      "proveMs": [
+        1128,
+        1095,
+        1058
+      ],
+      "proveRssKb": [
+        221024,
+        220704,
+        220836
+      ],
+      "proofBytes": 9152,
+      "piBytes": 128,
+      "verifyMs": 7,
+      "verifyOk": true
+    },
+    {
+      "name": "quad4_36cells",
+      "vertices": 4,
+      "cells": 36,
+      "executeMs": 383,
+      "proveMs": [
+        1000,
+        1017,
+        1075
+      ],
+      "proveRssKb": [
+        224468,
+        223644,
+        224036
+      ],
+      "proofBytes": 9152,
+      "piBytes": 128,
+      "verifyMs": 7,
+      "verifyOk": true
+    },
+    {
+      "name": "pent5",
+      "vertices": 5,
+      "cells": 60,
+      "executeMs": 388,
+      "proveMs": [
+        1068,
+        1088,
+        1075
+      ],
+      "proveRssKb": [
+        220704,
+        220948,
+        220692
+      ],
+      "proofBytes": 9152,
+      "piBytes": 128,
+      "verifyMs": 8,
+      "verifyOk": true
+    },
+    {
+      "name": "hex6",
+      "vertices": 6,
+      "cells": 74,
+      "executeMs": 392,
+      "proveMs": [
+        1145,
+        1104,
+        1111
+      ],
+      "proveRssKb": [
+        220904,
+        220208,
+        221040
+      ],
+      "proofBytes": 9152,
+      "piBytes": 128,
+      "verifyMs": 8,
+      "verifyOk": true
+    },
+    {
+      "name": "oct8_large",
+      "vertices": 8,
+      "cells": 163,
+      "executeMs": 436,
+      "proveMs": [
+        1043,
+        1103,
+        1091
+      ],
+      "proveRssKb": [
+        220944,
+        220768,
+        220968
+      ],
+      "proofBytes": 9152,
+      "piBytes": 128,
+      "verifyMs": 8,
+      "verifyOk": true
+    }
+  ],
+  "writeVk": {
+    "ms": 488,
+    "rssKb": 188704,
+    "vkBytes": 1888
+  },
+  "gates": "{\"functions\": [\n  {\n        \"acir_opcodes\": 72041,\n        \"circuit_size\": 119178\n  }\n]}Scheme is: ultra_honk, num threads: 16 (mem: 21.83 MiB)\n",
+  "nargoInfo": "+----------------+----------------------------+--------------+-----------------+\n| Package        | Function                   | ACIR Opcodes | Brillig Opcodes |\n+================+============================+==============+=================+\n| spatial_noloss | main                       | 72041        | 34              |\n+----------------+----------------------------+--------------+-----------------+\n| spatial_noloss | directive_invert           | N/A          | 9               |\n+----------------+----------------------------+--------------+-----------------+\n| spatial_noloss | directive_inte",
+  "cpu": "CPU(s):                                  16\nModel name:                              11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz\nCPU(s) scaling MHz:                      42%\n 13:55:06 up 30 min,  1 user,  load average: 2.12, 7.72, 7.57\n"
+}

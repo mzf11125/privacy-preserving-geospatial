@@ -1,0 +1,6 @@
+cost: P1_tri_3v_small v= 3 cells= 1 proveMs= 1058 rssKb= 221452
+cost: P2_rect_4v_4cells v= 4 cells= 4 proveMs= 972 rssKb= 221076
+cost: P3_pent_5v_16cells v= 5 cells= 20 proveMs= 1007 rssKb= 222900
+cost: P4_hex_6v_36cells v= 6 cells= 31 proveMs= 1066 rssKb= 220624
+cost: P5_oct_8v_100cells v= 8 cells= 90 proveMs= 1007 rssKb= 223264
+unlink: {"samePlotDifferentSalts":true,"saltA":"111111111","saltB":"222222222","cA":"0x2d963bb635e03d3d732a3bba865cbb1083a8863da7e3533a661780fdab880af2","cB":"0x1787e07ae89212509c156d464a025e20a2d13c6edcaffb9449f6f7e20a60fe83","commitmentsDistinct":true,"proofsDistinct":true,"publicInputsTailIdentical":true,"nCellsA":4,"nCellsB":4,"verifyA":true,"verifyB":true,"note":"C and proof bytes are completely distinct; R, epoch, and n_cells remain identical and public."}
