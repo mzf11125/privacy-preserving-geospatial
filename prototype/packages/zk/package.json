@@ -1,0 +1,21 @@
+{
+  "name": "@geotrace/zk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": { ".": "./src/index.js", "./*": "./src/*.js" },
+  "description": "Paper B ZK tooling: loss raster tiles, Poseidon2 Merkle tree, witness builder, prover and verifier wrappers.",
+  "scripts": {
+    "test": "vitest run",
+    "build-tree": "node scripts/build-tree.mjs",
+    "witness": "node scripts/witness.mjs",
+    "prove": "node scripts/prove.mjs",
+    "compare": "node scripts/compare.mjs"
+  },
+  "dependencies": {
+    "@aztec/bb.js": "5.0.0-nightly.20260324",
+    "@geotrace/core": "*"
+  },
+  "devDependencies": { "vitest": "^5.0.5" }
+}
