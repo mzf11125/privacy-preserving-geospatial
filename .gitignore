@@ -10,3 +10,8 @@ broadcast/
 .env
 .env.*
 !.env.example
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.bbl

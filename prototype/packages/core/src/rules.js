@@ -1,5 +1,5 @@
 import {
-  inspectGeometry, hasGeometry, polygonAreaHa, polygonsIntersect, normalizeGeometry, intersectionAreaHa,
+  inspectGeometry, hasGeometry, polygonAreaHa, polygonsIntersect, normalizeGeometry, unionIntersectionAreaHa,
 } from './geometry.js';
 import { reasonSeverity } from './reasons.js';
 
@@ -62,8 +62,8 @@ export function evaluateRules(plot, layers = EMPTY_LAYERS, options = {}) {
   const lossHits = post2020Loss.filter(f => f?.geometry && polygonsIntersect(geometry, f.geometry));
   if (lossHits.length) {
     const plotHa = polygonAreaHa(geometry);
-    const sumHa = lossHits.reduce((s, f) => s + intersectionAreaHa(geometry, f.geometry), 0);
-    const overlapHa = Math.min(sumHa, plotHa);
+    // union of the per-feature intersections: overlapping loss features are counted once (F6)
+    const overlapHa = Math.min(unionIntersectionAreaHa(geometry, lossHits.map(f => f.geometry)), plotHa);
     const overlapPct = plotHa > 0 ? (overlapHa / plotHa) * 100 : 0;
     const { minHa, fraction } = lossThresholds(options.limits);
     const material = overlapHa >= Math.max(minHa, plotHa * fraction);

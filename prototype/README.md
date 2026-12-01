@@ -25,6 +25,14 @@ node scripts/measure-gas.mjs          # gas per settlement -> results/gas-anvil.
 node scripts/measure-latency.mjs 15   # latency / GIS scaling -> results/latency.json
 node scripts/estimate-onchain-gas.mjs # ESTIMATE of on-chain polygon gas -> results/onchain-gas-estimate.json
 ```
+Review suite (adversarial tests, mutants, real EntryPoint v0.7.0, independent shapely check) is in `eval/`,
+see `eval/REPORT.md` for the original review and `FIXES.md` for what was changed in response.
+```
+(cd eval && forge test)                              # 52 reviewer tests
+(cd eval && python3 run_mutants.py)                  # mutation check (copies contracts, runs both suites)
+(cd eval/aa && forge test -vv)                       # real EntryPoint gas and AA22 expiry (needs eval/vendor/aa clone)
+node eval/adversarial.mjs && node eval/measure-feasibility.mjs   # need anvil
+```
 Sepolia: export the variables in `.env.example` in your shell, then run the same scripts. They deploy a
 fresh MockEntryPoint, PolicyWallet and Escrow, so the deployer needs Sepolia ETH. Not run in this session
 (no owner-supplied env).

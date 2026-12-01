@@ -1,0 +1,14 @@
+S1|ERC-3643 T-REX security token compliance
+S2|ERC-1400 security token standard partitions
+S3|ERC-7518 dynamic compliant interop security token
+S4|security token offering smart contract standard regulated tokenization
+S5|palm oil tokenization blockchain
+S6|palm oil blockchain traceability smart contract token
+S7|EUDR geolocation plot polygon traceability
+S8|forest loss map accuracy global forest change validation
+S9|TEE attestation attacks SGX TDX bus interposition
+S10|ERC-4337 account abstraction gas cost measurement
+S11|prompt injection attacks LLM agents blockchain wallet
+S12|ERC-1155 multi-token gas efficiency batch
+S13|EUDR deforestation regulation compliance smallholders cost
+S14|zero-knowledge proof supply chain privacy compliance geolocation

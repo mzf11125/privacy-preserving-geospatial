@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { privateKeyToAccount } from 'viem/accounts';
 import {
   buildComplianceVerdict, buildComplianceVerdictTypedData, payloadHashOf, rulesetVersionHash, recoverVerdictSigner,
-  complianceVerdictDigest, OracleRefusal, PAYLOAD_TYPEHASH, extractEvidenceBundle, computeGeoVerdict, EMPTY_LAYERS, RULESET_VERSION,
+  complianceVerdictDigest, OracleRefusal, PAYLOAD_TYPEHASH, extractEvidenceBundle, InvalidManifestError, validateIntent, computeGeoVerdict, EMPTY_LAYERS, RULESET_VERSION,
 } from '../src/index.js';
 import { square, layers } from './fixtures.js';
 
@@ -96,7 +96,7 @@ describe('Layer 1 stub', () => {
   });
 
   it('tolerates garbage manifests', () => {
-    expect(extractEvidenceBundle(null).bundle.plots).toEqual([]);
+    expect(() => extractEvidenceBundle(null)).toThrow(InvalidManifestError);
     expect(EMPTY_LAYERS).toBeTruthy();
   });
 });

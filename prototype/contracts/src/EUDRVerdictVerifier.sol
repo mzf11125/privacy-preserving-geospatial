@@ -31,10 +31,15 @@ abstract contract EUDRVerdictVerifier is EIP712 {
     bytes32 public constant PAYLOAD_TYPEHASH =
         keccak256("SettlementPayload(bytes32 evidenceHash,bytes32 escrowId,address payee,uint256 amount)");
 
-    /// @notice The oracle key whose signatures are accepted. Immutable policy.
-    address public immutable oracle;
+    /// @notice The oracle key whose signatures are accepted. Changed only by the inheriting contract's
+    /// timelocked rotation (`_setOracle`).
+    address public oracle;
 
     constructor(address oracle_) EIP712("GeoTraceEUDRVerdict", "1") {
+        oracle = oracle_;
+    }
+
+    function _setOracle(address oracle_) internal {
         oracle = oracle_;
     }
 

@@ -1,62 +1,63 @@
 No files changed, compilation skipped
 
 Ran 1 test for test/Eval.t.sol:EvalReentrancyOwnerPayeeTest
-[PASS] test_ownerPayeeReentersSettle() (gas: 2496516)
-Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.35ms (640.71µs CPU time)
+[PASS] test_ownerPayeeReentersSettle() (gas: 3171144)
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 4.98ms (3.73ms CPU time)
+
+Ran 34 tests for test/Eval.t.sol:EvalWalletTest
+[PASS] testFuzz_amountInflationRejected(uint96) (runs: 2000, μ: 31161, ~: 31014)
+[PASS] testFuzz_crossChainRejected(uint64) (runs: 2000, μ: 41352, ~: 41352)
+[PASS] testFuzz_escrowAndEvidenceBound(bytes32,bytes32) (runs: 2000, μ: 31064, ~: 31064)
+[PASS] testFuzz_expiryBoundary(uint64) (runs: 2000, μ: 26207, ~: 23854)
+[PASS] testFuzz_garbageSignatureRejected(bytes) (runs: 2000, μ: 34507, ~: 34489)
+[PASS] testFuzz_highSRejected(uint96) (runs: 2000, μ: 49543, ~: 49397)
+[PASS] testFuzz_nonOwnerCannotChangeEpochs(address,uint64) (runs: 2000, μ: 13500, ~: 13502)
+[PASS] testFuzz_nonPassNeverSettles(uint8) (runs: 2001, μ: 23062, ~: 23110)
+[PASS] testFuzz_payeeAndAmountBound(address,uint96) (runs: 2000, μ: 30927, ~: 30927)
+[PASS] testFuzz_replayRejected(uint96) (runs: 2000, μ: 113941, ~: 113770)
+[PASS] testFuzz_resignedSamePayloadStillReplay(uint64,bytes32) (runs: 2001, μ: 117540, ~: 117579)
+[PASS] testFuzz_strangerCannotReleaseEscrow(address,uint96) (runs: 2000, μ: 12158, ~: 12158)
+[PASS] testFuzz_strangerCannotSettle(address) (runs: 2000, μ: 24860, ~: 24860)
+[PASS] testFuzz_supersededEpochStaysDead(uint64) (runs: 2000, μ: 99034, ~: 101082)
+[PASS] testFuzz_swapBetweenWhitelistedPayeesRejected() (gas: 2291490)
+[PASS] testFuzz_tamperedFieldRejected(uint8,uint64) (runs: 2001, μ: 35209, ~: 41982)
+[PASS] testFuzz_unknownEpochRejected(uint64) (runs: 2000, μ: 28492, ~: 28492)
+[PASS] testFuzz_wrongKeyRejected(uint256) (runs: 2000, μ: 43927, ~: 43904)
+[PASS] test_compactAndOverlongSignatureRejected() (gas: 42601)
+[PASS] test_crossWalletRejected() (gas: 2369435)
+[PASS] test_epochSupersededAfterSigning() (gas: 29377)
+[PASS] test_expiryExactAndPlusOne() (gas: 39646)
+[PASS] test_forkChainIdRecomputed() (gas: 33599)
+[PASS] test_ownerCanEnableOnlyNewerEpoch() (gas: 135470)
+[PASS] test_ownerCannotResurrectSupersededEpoch() (gas: 35944)
+[PASS] test_userOpHappy() (gas: 136608)
+[PASS] test_userOp_attackerSignedRejected() (gas: 37714)
+[PASS] test_userOp_callDataSwapBreaksOwnerSig() (gas: 42745)
+[PASS] test_userOp_expiryIsInValidationDataNotACheck() (gas: 76764)
+[PASS] test_userOp_otherSelectorRejected() (gas: 24797)
+[PASS] test_userOp_sameAttestationTwice_secondFailsAtExecution() (gas: 191931)
+[PASS] test_userOp_shortCallDataIsCleanRevert() (gas: 24240)
+[PASS] test_userOp_stolenOwnerKeyBoundByPolicy() (gas: 46392)
+[PASS] test_userOp_validateOnlyEntryPoint() (gas: 37084)
+Suite result: ok. 34 passed; 0 failed; 0 skipped; finished in 3.92s (21.92s CPU time)
 
 Ran 7 tests for test/Eval.t.sol:EvalCompromisedOracleTest
-[PASS] testFuzz_anyRulesetVersionAccepted(bytes32) (runs: 2000, μ: 101971, ~: 101971)
-[PASS] test_killSwitchIsEpochClearing() (gas: 25332)
-[PASS] test_noRefundPath() (gas: 11798)
-[PASS] test_stolenOracleCanAttestFalsePassToWhitelistedPayee() (gas: 97089)
-[PASS] test_stolenOracleCanMintImmortalAttestation() (gas: 102347)
-[PASS] test_stolenOracleCannotPayNonWhitelisted() (gas: 27010)
-[PASS] test_stolenOracleCannotUseSupersededEpoch() (gas: 24528)
-Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 1.17s (916.83ms CPU time)
-
-Ran 33 tests for test/Eval.t.sol:EvalWalletTest
-[PASS] testFuzz_amountInflationRejected(uint96) (runs: 2000, μ: 28120, ~: 27966)
-[PASS] testFuzz_crossChainRejected(uint64) (runs: 2000, μ: 36227, ~: 36227)
-[PASS] testFuzz_escrowAndEvidenceBound(bytes32,bytes32) (runs: 2000, μ: 27972, ~: 27972)
-[PASS] testFuzz_expiryBoundary(uint64) (runs: 2000, μ: 25883, ~: 24122)
-[PASS] testFuzz_garbageSignatureRejected(bytes) (runs: 2000, μ: 31493, ~: 31478)
-[PASS] testFuzz_highSRejected(uint96) (runs: 2000, μ: 46479, ~: 46325)
-[PASS] testFuzz_nonOwnerCannotFlipEpoch(address,uint64,bool) (runs: 2000, μ: 11926, ~: 11928)
-[PASS] testFuzz_nonPassNeverSettles(uint8) (runs: 2000, μ: 23007, ~: 23058)
-[PASS] testFuzz_payeeAndAmountBound(address,uint96) (runs: 2000, μ: 27918, ~: 27918)
-[PASS] testFuzz_replayRejected(uint96) (runs: 2000, μ: 107780, ~: 107629)
-[PASS] testFuzz_resignedSamePayloadStillReplay(uint64,bytes32) (runs: 2000, μ: 111077, ~: 111363)
-[PASS] testFuzz_strangerCannotReleaseEscrow(address,uint96) (runs: 2000, μ: 12189, ~: 12191)
-[PASS] testFuzz_strangerCannotSettle(address) (runs: 2000, μ: 24830, ~: 24830)
-[PASS] testFuzz_swapBetweenWhitelistedPayeesRejected() (gas: 1616592)
-[PASS] testFuzz_tamperedFieldRejected(uint8,uint64) (runs: 2000, μ: 36311, ~: 36457)
-[PASS] testFuzz_unknownEpochRejected(uint64) (runs: 2000, μ: 25273, ~: 25273)
-[PASS] testFuzz_wrongKeyRejected(uint256) (runs: 2000, μ: 38794, ~: 38767)
-[PASS] test_compactAndOverlongSignatureRejected() (gas: 40386)
-[PASS] test_crossWalletRejected() (gas: 1689458)
-[PASS] test_epochSupersededAfterSigning() (gas: 26227)
-[PASS] test_expiryExactAndPlusOne() (gas: 34544)
-[PASS] test_forkChainIdRecomputed() (gas: 31445)
-[PASS] test_ownerCanEnableAnyFutureEpoch() (gas: 125265)
-[PASS] test_ownerCanResurrectSupersededEpoch() (gas: 108178)
-[PASS] test_userOpHappy() (gas: 133750)
-[PASS] test_userOp_attackerSignedRejected() (gas: 37483)
-[PASS] test_userOp_callDataSwapBreaksOwnerSig() (gas: 42425)
-[PASS] test_userOp_otherSelectorRejected() (gas: 24600)
-[PASS] test_userOp_sameAttestationTwice_secondFailsAtExecution() (gas: 195430)
-[PASS] test_userOp_shortCallDataPanics() (gas: 23769)
-[PASS] test_userOp_staleRevertsInsideValidation() (gas: 44021)
-[PASS] test_userOp_stolenOwnerKeyBoundByPolicy() (gas: 45994)
-[PASS] test_userOp_validateOnlyEntryPoint() (gas: 37013)
-Suite result: ok. 33 passed; 0 failed; 0 skipped; finished in 1.32s (13.87s CPU time)
+[PASS] testFuzz_onlyPinnedRulesetAccepted(bytes32) (runs: 2000, μ: 26167, ~: 26167)
+[PASS] test_killSwitchIsEpochClearing() (gas: 28534)
+[PASS] test_payerRefundAfterDeadline_ownerStillCannotRelease() (gas: 31770)
+[PASS] test_stolenOracleCanAttestFalsePassToWhitelistedPayee() (gas: 102197)
+[PASS] test_stolenOracleCannotMintImmortalAttestation() (gas: 25904)
+[PASS] test_stolenOracleCannotPayNonWhitelisted() (gas: 30114)
+[PASS] test_stolenOracleCannotUseSupersededEpoch() (gas: 27688)
+Suite result: ok. 7 passed; 0 failed; 0 skipped; finished in 4.75s (2.00s CPU time)
 
 Ran 5 tests for test/Eval.t.sol:EvalReentrancyTest
-[PASS] test_reenterFund() (gas: 540515)
-[PASS] test_reenterRelease() (gas: 509939)
-[PASS] test_reenterSetEpoch() (gas: 510154)
-[PASS] test_reenterSettle() (gas: 512956)
-[PASS] test_rejectingPayeeRevertsCleanly() (gas: 1674901)
-Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 4.40s (2.90ms CPU time)
+[PASS] test_reenterFund() (gas: 590469)
+[PASS] test_reenterRelease() (gas: 515189)
+[PASS] test_reenterSetEpoch() (gas: 515336)
+[PASS] test_reenterSettle() (gas: 518129)
+[PASS] test_rejectingPayeeRevertsCleanly() (gas: 2349879)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 4.75s (3.43ms CPU time)
 
 Ran 5 tests for test/Eval.t.sol:EvalInvariantTest
 [PASS] invariant_conservation() (runs: 256, calls: 15360, reverts: 0)
@@ -64,13 +65,13 @@ Ran 5 tests for test/Eval.t.sol:EvalInvariantTest
 ╭----------+-----------+-------+---------+----------╮
 | Contract | Selector  | Calls | Reverts | Discards |
 +===================================================+
-| Handler  | flipEpoch | 3129  | 0       | 0        |
+| Handler  | flipEpoch | 3058  | 0       | 0        |
 |----------+-----------+-------+---------+----------|
-| Handler  | fund      | 2999  | 0       | 0        |
+| Handler  | fund      | 3161  | 0       | 0        |
 |----------+-----------+-------+---------+----------|
-| Handler  | settle    | 6144  | 0       | 0        |
+| Handler  | settle    | 6120  | 0       | 0        |
 |----------+-----------+-------+---------+----------|
-| Handler  | warp      | 3088  | 0       | 0        |
+| Handler  | warp      | 3021  | 0       | 0        |
 ╰----------+-----------+-------+---------+----------╯
 
 [PASS] invariant_noSettlementOutsidePolicy() (runs: 256, calls: 15360, reverts: 0)
@@ -78,13 +79,13 @@ Ran 5 tests for test/Eval.t.sol:EvalInvariantTest
 ╭----------+-----------+-------+---------+----------╮
 | Contract | Selector  | Calls | Reverts | Discards |
 +===================================================+
-| Handler  | flipEpoch | 3007  | 0       | 0        |
+| Handler  | flipEpoch | 3083  | 0       | 0        |
 |----------+-----------+-------+---------+----------|
-| Handler  | fund      | 3063  | 0       | 0        |
+| Handler  | fund      | 3113  | 0       | 0        |
 |----------+-----------+-------+---------+----------|
-| Handler  | settle    | 6276  | 0       | 0        |
+| Handler  | settle    | 6167  | 0       | 0        |
 |----------+-----------+-------+---------+----------|
-| Handler  | warp      | 3014  | 0       | 0        |
+| Handler  | warp      | 2997  | 0       | 0        |
 ╰----------+-----------+-------+---------+----------╯
 
 [PASS] invariant_onlyWhitelistedPaid() (runs: 256, calls: 15360, reverts: 0)
@@ -92,13 +93,13 @@ Ran 5 tests for test/Eval.t.sol:EvalInvariantTest
 ╭----------+-----------+-------+---------+----------╮
 | Contract | Selector  | Calls | Reverts | Discards |
 +===================================================+
-| Handler  | flipEpoch | 3064  | 0       | 0        |
+| Handler  | flipEpoch | 3111  | 0       | 0        |
 |----------+-----------+-------+---------+----------|
-| Handler  | fund      | 3059  | 0       | 0        |
+| Handler  | fund      | 3041  | 0       | 0        |
 |----------+-----------+-------+---------+----------|
-| Handler  | settle    | 6224  | 0       | 0        |
+| Handler  | settle    | 6099  | 0       | 0        |
 |----------+-----------+-------+---------+----------|
-| Handler  | warp      | 3013  | 0       | 0        |
+| Handler  | warp      | 3109  | 0       | 0        |
 ╰----------+-----------+-------+---------+----------╯
 
 [PASS] invariant_settleOnce() (runs: 256, calls: 15360, reverts: 0)
@@ -106,13 +107,13 @@ Ran 5 tests for test/Eval.t.sol:EvalInvariantTest
 ╭----------+-----------+-------+---------+----------╮
 | Contract | Selector  | Calls | Reverts | Discards |
 +===================================================+
-| Handler  | flipEpoch | 3083  | 0       | 0        |
+| Handler  | flipEpoch | 3136  | 0       | 0        |
 |----------+-----------+-------+---------+----------|
-| Handler  | fund      | 3055  | 0       | 0        |
+| Handler  | fund      | 3082  | 0       | 0        |
 |----------+-----------+-------+---------+----------|
-| Handler  | settle    | 6196  | 0       | 0        |
+| Handler  | settle    | 6052  | 0       | 0        |
 |----------+-----------+-------+---------+----------|
-| Handler  | warp      | 3026  | 0       | 0        |
+| Handler  | warp      | 3090  | 0       | 0        |
 ╰----------+-----------+-------+---------+----------╯
 
 [PASS] invariant_zz_reachability_info() (runs: 256, calls: 15360, reverts: 0)
@@ -120,15 +121,15 @@ Ran 5 tests for test/Eval.t.sol:EvalInvariantTest
 ╭----------+-----------+-------+---------+----------╮
 | Contract | Selector  | Calls | Reverts | Discards |
 +===================================================+
-| Handler  | flipEpoch | 3134  | 0       | 0        |
+| Handler  | flipEpoch | 3065  | 0       | 0        |
 |----------+-----------+-------+---------+----------|
-| Handler  | fund      | 3069  | 0       | 0        |
+| Handler  | fund      | 3133  | 0       | 0        |
 |----------+-----------+-------+---------+----------|
-| Handler  | settle    | 6128  | 0       | 0        |
+| Handler  | settle    | 6077  | 0       | 0        |
 |----------+-----------+-------+---------+----------|
-| Handler  | warp      | 3029  | 0       | 0        |
+| Handler  | warp      | 3085  | 0       | 0        |
 ╰----------+-----------+-------+---------+----------╯
 
-Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 4.49s (15.96s CPU time)
+Suite result: ok. 5 passed; 0 failed; 0 skipped; finished in 4.75s (20.17s CPU time)
 
-Ran 5 test suites in 4.49s (11.40s CPU time): 51 tests passed, 0 failed, 0 skipped (51 total tests)
+Ran 5 test suites in 4.76s (18.18s CPU time): 52 tests passed, 0 failed, 0 skipped (52 total tests)

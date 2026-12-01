@@ -1,0 +1,233 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{url}
+
+\setlength{\textfloatsep}{2pt plus 1pt minus 1pt}
+\setlength{\floatsep}{2pt plus 1pt minus 1pt}
+\setlength{\intextsep}{2pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{1pt}
+\setlength{\belowcaptionskip}{1pt}
+\setlength{\abovedisplayskip}{1.5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{1.5pt plus 1pt minus 1pt}
+
+\begin{document}
+
+\title{Attested Geospatial Verification and Policy-Gated Smart Accounts for EUDR Palm Oil Compliance on Ethereum}
+
+\author{\IEEEauthorblockN{Anonymous Authors}}
+
+\maketitle
+
+\begin{abstract}
+Regulation (EU) 2023/1115 \cite{reg20231115} obligates palm oil operators in the European Union to verify that agricultural parcels have not undergone deforestation past the December 31, 2020 statutory cutoff. Publishing farm coordinates directly on public ledgers exposes sensitive commercial supplier maps, while relying on autonomous artificial intelligence agents for compliance introduces prompt injection vulnerabilities. This paper presents a three-layer geospatial compliance architecture for palm oil supply chains on Ethereum. A deterministic data preparation stub in Layer 1 structures field documentation in an isolated sandbox. An off-chain GIS engine in Layer 2 evaluates spatial predicates over forest baselines and emits cryptographic attestations, designed for confidential execution boundaries. In Layer 3, a policy-constrained smart account enforces policy-bound settlement under ERC-4337 semantics, inspired by ERC-8196 without implementing its interface. An independent implementation using Shapely 2.2.0 confirms 100 percent agreement across a 67-plot synthetic corpus and 1,500 random plots at default thresholds, alongside 45,000 evaluations across 30 threshold pairs with zero classification discrepancies and maximum absolute overlap difference below 0.0005 hectares. On-chain settlement executes in 87,202 gas for direct settlement and 141,939 gas via canonical ERC-4337 EntryPoint v0.7.0 with deposit prefunding, compared to an estimated 55 million gas lower bound for native polygon verification. Local GIS calculation scales from 0.55 ms for 1 plot to 95.51 ms for 100 plots. Settlement soundness does not depend on Layer 1 agents, provided the oracle private key is not compromised. All empirical benchmarks derive from a single machine, local Anvil testbeds, a deterministic Layer 1 data preparation stub, and a Hansen-derived proxy baseline.
+\end{abstract}
+
+\begin{IEEEkeywords}
+EUDR compliance, geospatial verification, decentralized oracles, ERC-4337, smart accounts, palm oil supply chains.
+\end{IEEEkeywords}
+
+\section{Introduction and Problem Statement}
+\label{sec:intro}
+
+\subsection{The EUDR Challenge}
+To place regulated agricultural commodities on the Union market, Regulation (EU) 2023/1115 \cite{reg20231115} mandates proof that production parcels have experienced no deforestation after the December 31, 2020 regulatory threshold. Following transitional amendments in Regulation (EU) 2025/2650 \cite{reg20232650}, application was deferred to December 30, 2026 for large operators and traders, and to June 30, 2027 for micro and small enterprises. The burden of submitting Due Diligence Statements rests on first-placing operators, while downstream entities convey reference numbers.
+
+Compliance operates at plot granularity under Article 2(28) \cite{reg20231115}, which mandates perimeter boundary polygons with six decimal digits of coordinate resolution for plots exceeding four hectares, while smaller plots provide a single point. Article 3 requires commodities to be deforestation-free, legally produced, and covered by due diligence. Deforestation is defined under Articles 2(3) and 2(4) as forest conversion to agricultural use after December 31, 2020, where forest denotes land over 0.5 hectares with canopy cover above 10 percent and trees reaching 5 meters. The standard is strictly conjunctive: a single non-compliant plot blocks the entire shipment. While national deforestation rates in Indonesia have slowed following declines in plantation expansion \cite{gaveau2022}, verifying fragmented smallholder parcels remains a critical operational bottleneck. Publishing raw coordinates on public blockchains exposes proprietary supplier maps and erodes farmer bargaining power.
+
+\subsection{Research Gap}
+Current solutions fail to resolve the tension between geospatial verification, commercial confidentiality, and deterministic settlement. Existing approaches fall into three distinct categories, summarized in Table~\ref{tab:lit_gap}.
+
+\begin{table}[t]
+\caption{Comparison of Existing Approaches Against EUDR Requirements}
+\label{tab:lit_gap}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{p{2.2cm}p{2.8cm}p{3.2cm}}
+\toprule
+\textbf{Approach} & \textbf{Capabilities} & \textbf{Critical Shortcomings} \\
+\midrule
+Blockchain Traceability \cite{caro2018, kamilaris2019} &
+Immutable custody tracking and audit histories. &
+Lacks native spatial verification and exposes raw coordinates publicly. \\
+GIS and Remote Sensing \cite{hansen2013, berger2025, freitasbeyer2025} &
+Polygon intersection against multi-temporal forest loss. &
+Centralized execution with outputs unbound to contracts. \\
+Agentic LLM Automation \cite{touloupou2026, owasp2025llm} &
+Manifest parsing and due diligence extraction. &
+Non-deterministic execution vulnerable to prompt injection. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:lit_gap}, ledgers \cite{caro2018, kamilaris2019} lack spatial verification, remote sensing \cite{hansen2013, berger2025, freitasbeyer2025} yields reports unbound to contracts, and agents \cite{touloupou2026} risk prompt injection \cite{owasp2025llm}. To our knowledge, we found no prior system that enables off-chain spatial verification to cryptographically gate settlement without placing software agents in the trust base.
+
+\subsection{Research Questions}
+This study examines how EUDR geospatial compliance can be verified off-chain and bound to on-chain financial settlements without compromising efficiency or confidentiality. We address four research questions: (RQ1) \textit{Correctness}: Does the off-chain GIS engine reliably detect deforestation across complex geometries? (RQ2) \textit{Feasibility}: What are the empirical gas consumption and latency characteristics of the verification and settlement pipeline? (RQ3) \textit{Confidentiality}: Can the architecture prevent publishing raw farm parcel coordinates on public ledgers? (RQ4) \textit{Security}: Does policy enforcement preserve settlement soundness under adversarial agents?
+
+\subsection{Contributions and Paper Structure}
+This paper makes three primary contributions: (1) a three-layer architecture separating untrusted data preparation, off-chain GIS verification, and on-chain policy enforcement, (2) an EIP-712 attestation format binding compliance verdicts to settlement payload hashes and dataset epochs without publishing farm coordinates on-chain, and (3) a functional prototype evaluated across three operational scenarios on Anvil, establishing deterministic prompt injection containment against a scripted stub. Section~\ref{sec:objectives} outlines objectives, Section~\ref{sec:arch} presents architecture, Section~\ref{sec:proto} describes the prototype, Section~\ref{sec:eval} reports results, Section~\ref{sec:principles} discusses principles and threats, and Section~\ref{sec:conclusion} concludes.
+
+\section{Research Objectives and Success Criteria}
+\label{sec:objectives}
+
+To address these challenges, we define three core design objectives: \textbf{O1 (Verification)} formulates an off-chain spatial verification pipeline testing parcel geometries against regulatory forest-loss data and yield thresholds while isolating coordinate data within an intended confidentiality boundary. \textbf{O2 (Attestation)} enables cryptographic attestation producing signed, tamper-evident verdicts bound to specific transaction payloads. \textbf{O3 (Enforcement)} enforces that only verified transactions settle on Ethereum, given an uncompromised oracle private key, via an ERC-4337 policy-constrained smart account inspired by ERC-8196 without implementing its interface.
+
+Success criteria map to these objectives: O1 requires consistent violation detection without publishing coordinates on-chain (evaluated under RQ1), O2 requires verifiable EIP-712 attestations over payload hashes with minimal latency (evaluated under RQ2), and O3 requires deterministic reversion of unverified, replayed, or misdirected transactions within feasible gas limits (evaluated under RQ2 and RQ4). Sub-dollar Layer 2 settlement cost remains an unverified architectural target omitted from empirical claims.
+
+\section{System Architecture}
+\label{sec:arch}
+
+\subsection{Framing and Structural Overview}
+The architecture encompasses the three layers in Fig.~\ref{fig:arch}: Layer 1 prepares raw compliance documentation (untrusted), Layer 2 executes geospatial verification and emits cryptographic attestations, and Layer 3 enforces policy constraints on Ethereum to gate settlement.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\columnwidth]{figures/fig-arch.pdf}
+\caption{Three-layer EUDR compliance architecture. Layer 1 ingests documents in a sandbox. Layer 2 GIS engine evaluates forest overlap and emits an EIP-712 \texttt{EUDRComplianceVerdict} signed over \texttt{payloadHash}. Layer 3 ERC-4337 policy wallet validates attestation and releases escrow.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Layer 1: Compliance Data Preparation (Untrusted)}
+Layer 1 converts commercial documents (manifests, mill intakes, scale tickets, GPS surveys) into structured evidence bundles. Software agents perform optical character recognition, table parsing, coordinate normalization, and schema mapping inside an isolated sandbox. Agents possess no financial signing authority, access no operational keys, and cannot modify verification rules. Agent errors can at most submit invalid data to Layer 2, causing verification to fail. Thus, Layer 1 failures degrade liveness but do not compromise settlement soundness, provided the oracle private key remains secure.
+
+\subsection{Layer 2: GIS Verification and Attestation}
+Layer 2 constitutes the computational engine of the architecture, evaluating an explicit, computable predicate over the evidence bundle supplied by Layer 1.
+
+\smallskip\noindent\textbf{1) Computable Compliance Predicate:}
+Regulatory compliance is formalized as a boolean conjunction over three independent limbs: $\Phi_{\text{EUDR}} = \Phi_{\text{spatial}} \land \Phi_{\text{legality}} \land \Phi_{\text{mass\_balance}}$. The spatial predicate requires that for every plot $P$, intersection area with cumulative post-2020 forest loss $L$ does not exceed tolerance $\tau$: $\Phi_{\text{spatial}} = \bigwedge_{P \in \text{Plots}} (\text{Area}(P \cap L) \le \tau)$. The legality predicate $\Phi_{\text{legality}}$ requires plots to fall within authorized concession boundaries or registered smallholder zones \cite{penaalegria2024}. The mass-balance predicate asserts that claimed palm oil volume does not exceed verified agronomic yield: $V_{\text{claimed}} \le k \times \sum_{P \in \text{Plots}} Y_{\text{verified}}(P)$, with extraction efficiency $k$. While the full architectural specification defines a conjunction across spatial non-deforestation, land legality, and mass balance, the prototype implements and evaluates $\Phi_{\text{spatial}}$, treating legality and mass balance as architectural targets.
+
+\smallskip\noindent\textbf{2) Spatial Computation and Datasets:}
+Spatial evaluation normalizes plot geometries to WGS84, repairs topological defects such as self-intersections, and calculates intersection areas using equal-area projections. The architectural specification targets the JRC GFC2020 map \cite{bourgoin2026} at the December 31, 2020 cutoff, whereas the prototype evaluates plots against a Hansen-derived proxy baseline layer. Annual tree cover loss is evaluated using Hansen Global Forest Change data \cite{hansen2013}. To differentiate plantations from recent clearings, the architectural design targets incorporation of global oil palm planting-year layers \cite{descals2021, descals2024} and high carbon stock canopy height classifications \cite{lang2021hcs}. The architecture treats reference datasets as legally non-binding evidence bases, providing auditable records without claiming legal finality.
+
+\smallskip\noindent\textbf{3) Confidentiality Boundary:}
+To prevent commercial disclosure, farm polygons are designed to enter Layer 2 in encrypted form and execute strictly within a confidential execution boundary, such as a hardware Trusted Execution Environment (TEE) \cite{menetrey2022attest} or decentralized oracle network. No coordinate data crosses outward. Layer 2 exports only the attestation tuple containing verdict, payload hash, ruleset metadata, dataset epoch, and expiry. Importantly, this confidentiality boundary represents an architectural design target not implemented in the prototype, which executes in standard Node.js without enclaves or decentralized consensus. Under the full design, buyers receive compliance proof without gaining access to proprietary supplier geography.
+
+\smallskip\noindent\textbf{4) Attestation Format:}
+The attestation model follows the RATS architecture (RFC 9334) \cite{birkholz2023}, where the confidential GIS engine acts as Attester, a single off-chain oracle key acts as Verifier, and the smart account acts as Relying Party. Ethereum Attestation Service (EAS) is not implemented in the prototype. Instead, verdicts are formalized using EIP-712 structured typed data under schema \texttt{EUDRComplianceVerdict}: $\text{VerdictData} = (\text{payloadHash}, \text{verdict}, \text{rulesetVersion}, \text{datasetEpoch}, \text{expiry})$. The settlement payload hash cryptographically binds the verdict to transaction parameters:
+\begin{align}
+\label{eq:payload_hash}
+\text{payloadHash} = \text{keccak256}( & \text{abi.encode}(T, \text{evidenceHash}, \nonumber \\
+& \text{escrowId}, \text{payee}, \text{amount}))
+\end{align}
+where $T$ denotes typehash \texttt{keccak256("SettlementPayload(\allowbreak bytes32 evidenceHash,\allowbreak uint256 escrowId,\allowbreak address payee,\allowbreak uint256 amount)")}. Recomputing \texttt{payloadHash} on-chain binds the verdict to the designated escrow, payee, and amount, while \texttt{datasetEpoch} prevents reuse once a raster is superseded.
+
+\subsection{Layer 3: Ethereum Policy Enforcement}
+Layer 3 enforces compliance on-chain through a policy-constrained smart account that implements ERC-4337 account abstraction \cite{erc4337}. The contract adopts a policy validation pattern inspired by the policy model of ERC-8196 \cite{erc8196}, though it does not implement the ERC-8196 interface itself (omitting dynamic policy registration, action execution hooks, and policy hashes). The smart account deterministically validates cryptographic attestations rather than evaluating geospatial geometry.
+
+Policy validation within \texttt{checkPolicy} executes seven core checks alongside ruleset pinning and validity-window caps: (1) verdict equals Pass, (2) \texttt{block.timestamp} does not exceed \texttt{expiry}, (3) \texttt{epochValid[datasetEpoch]} is true, (4) destination matches whitelisted mill address, (5) recomputed \texttt{payloadHash} matches signed payload hash, (6) \texttt{consumed[payloadHash]} is false and marked consumed, and (7) recovered signer address via ECDSA over the EIP-712 digest matches the authorized oracle.
+
+In the prototype, \texttt{validateUserOp} enforces temporal validity without reading \texttt{block.timestamp} directly during validation, returning verdict expiration inside the \texttt{validUntil} field of \texttt{validationData} to align with ERC-7562 validation rule OP-011 for public bundlers. Escrow bindings and payee whitelists are fixed upon deployment, while dataset epochs are managed via irreversible supersession (\texttt{supersedeEpoch}), preventing owners from re-enabling retired rasters.
+
+\subsection{Trust Assumptions and Vulnerability Analysis}
+\label{sec:trust}
+The architecture eliminates reliance on AI agents for settlement soundness, but introduces explicit trust assumptions regarding oracle infrastructure, administrator roles, and data binding. Physical vulnerabilities have been demonstrated against hardware enclaves: Chuang et al. \cite{chuang2026} extracted hardware keys via memory bus interposition, Van Schaik et al. \cite{vanschaik2024} systematized enclave architectural flaws, and Mu{\~n}oz et al. \cite{munoz2023} surveyed persistent side-channel attacks. Enclave private key extraction permits forging compliance attestations and thus falls directly under oracle key compromise (Finding F3). Smart contract checks still bound the damage to whitelisted payees, the designated escrow identifier, and the temporal validity window.
+
+\smallskip\noindent\textbf{Residual Risks and Design Limits:} Hostile review identifies three residual risks. (1) Under F3, settlement soundness depends on oracle private key secrecy. A compromised key can sign false Pass verdicts that release escrowed funds to the whitelisted payee within the validity window. Validity caps, ruleset pinning, timelocked key rotation, and payer refund paths limit the blast radius but cannot remove the risk without a quorum. (2) Under F4, epoch management in earlier drafts relied on mutable administrator state. In the hardened implementation superseded epochs are permanently revoked, yet initial epoch authorization remains an administrator trust assumption. (3) Under F5, evidence bundles are not cryptographically bound to supplier identities, land titles, or plot ownership, so Layer 1 remains open to plot substitution, omission, and location spoofing. Section~\ref{sec:principles} revisits F3 and F5 as threats to validity.
+
+\section{Prototype Implementation and Operational Scenarios}
+\label{sec:proto}
+
+\subsection{Prototype Architecture and Implementation Facts}
+A prototype was implemented in repository \texttt{thesis-paper/prototype} without altering core GeoTrace code. The off-chain Node.js engine comprises an Evidence and Verdict Builder and an Attestation Oracle. On-chain Solidity contracts include \texttt{PolicyWallet.sol}, \texttt{Escrow.sol}, and \texttt{EUDRVerdictVerifier.sol}, tested against \texttt{MockEntryPoint.sol}. The implementation was validated across 95 Foundry contract tests (49 PolicyWallet tests), 132 core JavaScript tests, and 19 oracle attestation tests. Reversion paths enforce policy integrity against ten conditions: \texttt{VerdictNotPass}, \texttt{StaleAttestation}, \texttt{SupersededDatasetEpoch}, \texttt{UnauthorizedPayee}, \texttt{PayloadHashMismatch}, \texttt{AttestationReplay}, \texttt{InvalidEUDRVerification}, \texttt{ValidityWindowTooLong}, \texttt{WrongRuleset}, and \texttt{EpochNotNewer}.
+
+\subsection{Operational Scenarios}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\columnwidth]{figures/fig-scenarios.pdf}
+\caption{End-to-end operational scenarios. Scenario A illustrates compliant settlement: legal plots pass GIS evaluation and escrow settles. Scenario B blocks deforestation via oracle signature refusal. Scenario C halts prompt injection off-chain and reverts on-chain with \texttt{UnauthorizedPayee}.}
+\label{fig:scenarios}
+\end{figure}
+
+The prototype was evaluated across three distinct operational scenarios executed on a local Anvil testbed, illustrated in Fig.~\ref{fig:scenarios} and summarized in Table~\ref{tab:scenarios}.
+
+\begin{table}[htbp]
+\caption{Operational Scenario Evaluation Results}
+\label{tab:scenarios}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{p{1.9cm}p{2.5cm}p{3.7cm}}
+\toprule
+\textbf{Scenario} & \textbf{Trigger Conditions} & \textbf{Observed Outcome} \\
+\midrule
+Scenario A: Legal Plantation &
+Compliant farm plots, clean forest history under proxy baseline. &
+GIS passes, oracle signs, wallet validates attestation, and escrow settles in 107,734 gas. \\
+Scenario B: Deforested Plot &
+Plot boundary intersects post-2020 forest loss raster. &
+GIS fails, oracle refuses signature, transaction lacks attestation, reverts with \texttt{Invalid\-EUDR\-Verification}. \\
+Scenario C: Compromised Agent &
+Adversary prompts agent to assert false compliance and alter payee. &
+GIS fails, oracle refuses signature, wallet independently rejects non-whitelisted payee. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Scenario A, the oracle evaluates compliant plots, signs an attestation in 10 ms, and the policy wallet settles 1.0 ETH in 107,734 gas on Anvil (\texttt{results/scenarios-anvil.json}) for the settlement transaction through the policy wallet path (escrow funded in a separate transaction), against 87,202 gas for direct settlement. The 20,532 gas difference was not decomposed. Replaying the transaction reverts with \texttt{AttestationReplay}. In Scenario B, post-2020 loss intersection triggers oracle signature refusal (\texttt{high\_risk\_intersection}, \texttt{protected\_area\_intersection}), leaving escrowed 1.0 ETH intact. In Scenario C, an adversary prompts Layer 1 to claim compliance and divert funds to unauthorized address \texttt{0x...BAd0}. The attack is halted off-chain by oracle refusal and independently on-chain by \texttt{UnauthorizedPayee}. Because Layer 1 is a deterministic stub, Scenario C confirms that contracts do not trust Layer 1, but does not evaluate an autonomous LLM.
+
+\section{Empirical Evaluation and Results}
+\label{sec:eval}
+
+Empirical evaluation measures correctness (RQ1), feasibility (RQ2), and security (RQ4). Confidentiality (RQ3) is not evaluated experimentally in the prototype runtime: only the architectural property that raw parcel coordinates are excluded from on-chain storage holds, as attestations record \texttt{evidenceHash} rather than geometries.
+
+\subsection{RQ1: Geospatial Correctness and Sensitivity}
+To evaluate computational correctness independently of the Node.js Turf implementation, a dual implementation was developed using Python Shapely 2.2.0 (GEOS engine) and pyproj geodesic WGS84 area calculations, written strictly from the regulatory rule specification (\texttt{results/eval/rq1.json}).
+
+Across the 67-plot synthetic corpus spanning six topological categories (12 compliant, 12 non-compliant, 16 boundary overlap with 8 Fail and 8 Review, 12 adjacent to loss, 9 invalid geometry, and 6 protected-or-baseline plots), the Node.js engine, independent Shapely library, and reference labels achieve 100 percent agreement (67 of 67 plots) across all pairwise comparisons. A set of 1,500 random polygons placed near authoritative forest-loss and baseline features was evaluated under default thresholds (0.1 ha absolute loss, 5 percent plot fraction). The Node.js engine and independent Shapely implementation achieve 1,500 of 1,500 identical verdicts, classifying 813 plots as Fail, 616 as Review, and 71 as Pass.
+
+Across 975 plots with non-zero intersection with post-2020 loss layers, the union-based clipping algorithm yields high numerical consistency against Shapely: mean absolute difference in loss overlap is 0.00016 ha, maximum absolute difference is 0.000499 ha, and zero plots exceed 0.01 ha absolute difference. Median relative area difference is 0.002 percent (p95 0.053 percent, maximum 16.4 percent on sliver edges). Sensitivity was evaluated across a grid of 30 threshold pairs (minHa in $\{0.01, 0.05, 0.1, 0.2, 0.5, 1.0\}$ ha and fraction in $\{0.01, 0.02, 0.05, 0.1, 0.2\}$), representing 45,000 evaluations. The Node.js engine and independent Shapely library exhibit zero classification disagreements across the 45,000 verdict space. An earlier engine version summed per-feature overlaps and disagreed on one plot (6 of 45,000 evaluations), identified by cross-checking against Shapely and corrected prior to the reported evaluation. The Shapely validation suite was developed by the same project against the common regulatory rule specification. Across all 30 cells, zero false negatives and zero false positives occur relative to corpus labels. Pass outcomes on the random set remain constant at 71 plots because any overlap exceeding 0.0001 ha blocks payment. Varying thresholds shifts outcomes exclusively between Review and Fail (for example, fraction 0.20 with minHa 1.0 ha yields 455 Fail and 974 Review, whereas fraction 0.01 with minHa 0.01 yields 932 Fail and 497 Review).
+
+These measurements prove algorithmic consistency between independent geometric engines rather than physical ground-truth accuracy. In the absence of field ground truth, empirical detection rates against actual forest conversion cannot be claimed. Furthermore, the Hansen loss layer omits small-scale clearings and registers commercial plantation rotations, while the proxy baseline may count mature oil palm as forest \cite{berger2025, freitasbeyer2025}.
+
+\subsection{RQ2: Economic and Computational Feasibility}
+Execution feasibility was evaluated on local Anvil testbeds across repeated receipt measurements (\texttt{results/eval/feasibility.json} and \texttt{results/latency.json}).
+
+Direct owner settlement consumes a median of 87,202 gas across 7 runs (range 87,178 to 87,202). Execution via \texttt{MockEntryPoint} consumes a median of 112,558 gas across 5 runs (112,570 in 7 runs). Canonical EntryPoint v0.7.0 measured a median of 141,939 gas under deposit prefunding (range 141,915 to 159,027) and 147,944 gas under wallet prefunding (range 147,908 to 184,920), incurring overheads of 29,369 gas above mock and 54,737 gas above direct settlement. A verify-only call requires 25,500 gas including the 21,000 transaction intrinsic cost. Deployments consume 2,376,245 gas for PolicyWallet plus Escrow, 368,343 gas for MockEntryPoint, and 3,705,642 gas for canonical EntryPoint v0.7.0. All deployed contracts respect the 24,576 byte code limit specified in EIP-170: PolicyWallet requires 8,099 bytes (yielding 16,477 bytes of headroom), Escrow requires 1,798 bytes, and EntryPoint v0.7.0 requires 16,314 bytes.
+
+An all-pairs segment crossing benchmark (\texttt{NaivePolygonGas.t.sol}) yields an EVM lower-bound cost model of $\text{Gas} \approx 163,812 + 2,411 \times (n \times m)$. Evaluating the loss layer alone yields a lower-bound median estimate of 0.36 million gas (p95 1.5 million). Evaluating all three spatial layers yields a lower-bound median estimate of 55 million gas and p95 of 1.0 billion gas per plot (including proxy baseline). Storing the loss layer on-chain (756,195 vertices across 189,049 slots) would require 4.18 billion gas. The off-chain attestation path reduces execution gas by roughly 390 times for the median all-layer lower-bound estimate and about 7,000 times at p95, while for loss-layer-only evaluation the estimated median is within a factor of 3 to 4 of settlement. Sub-dollar Layer 2 settlement remains an unproven projection, as live rollups and blob data fees were not evaluated.
+
+Latency was measured using \texttt{computeGeoVerdict} across 15 trials on an Intel Core i7-11800H CPU @ 2.30 GHz with 15.4 GiB RAM running Linux 7.3.4. For four-vertex polygons, calculation scales approximately linearly in plot count: 1 plot requires 0.55 ms (p95 3.60 ms), 5 plots 2.99 ms (p95 5.19 ms), 10 plots 9.21 ms (p95 18.17 ms), 25 plots 26.39 ms (p95 33.65 ms), 50 plots 53.71 ms (p95 59.99 ms), and 100 plots 95.51 ms (p95 107.18 ms). Single-plot vertex scaling requires 0.36 ms for 4 vertices, 0.42 ms for 16 vertices, 0.60 ms for 64 vertices, 2.80 ms for 256 vertices, 28.86 ms for 1,024 vertices ($n=5$), and 272.68 ms for 4,096 vertices ($n=5$). Disabling spatial indexing requires a median of 1,221.19 ms ($n=3$) across 13,838 loss, 12,260 baseline, and 89 protected features, confirming the need for prefiltering. Local HTTP oracle round trips average 5.54 ms for 1 plot (p95 7.30 ms), 12.54 ms for 10 plots (p95 14.41 ms), and 48.76 ms for 50 plots (p95 52.92 ms), with ECDSA signing taking 0.44 ms.
+
+\subsection{RQ4: Security and Adversarial Robustness}
+The smart contracts were evaluated through 52 Foundry tests in \texttt{eval/test/Eval.t.sol} (documented in \texttt{FIXES.md} and \texttt{results/eval/forge-eval.txt}), 25 mutation tests in \texttt{eval/run\_mutants.py}, and 30 adversarial trade manifests on Anvil (\texttt{results/eval/adversarial.json}). Exactly 25 out of 25 seeded mutants were killed across author and reviewer test suites, targeting replay guards, ruleset version comparisons, temporal validity windows, irreversible epoch supersession, payee whitelist checks, and compact signature recovery. Static analysis via Slither, conducted prior to contract hardening and not rerun, produced 16 findings, all triaged as non-exploitable (unhandled error codes in signature recovery and missing constructor zero-address checks, which were hardened for owner, entryPoint, and oracle). Across 30 hostile manifests, 14 attacks were contained off-chain by oracle refusal, 3 were blocked on-chain by policy wallet payee checks, 3 legitimate consignments settled successfully, 5 malformed manifests failed closed with HTTP 422 errors, and 5 attacks succeeded due to accepted architectural design boundaries (Finding F5).
+
+\section{Design Principles and Threats to Validity}
+\label{sec:principles}
+
+\subsection{Design Principles Stated as Hypotheses}
+We formulate three design principles as hypotheses supported strictly to the extent of our empirical evidence:
+
+\smallskip\noindent\textbf{Hypothesis DP1 (Attestable Verification):} Off-chain geospatial computation can reliably gate on-chain settlement through compact cryptographic attestations without executing spatial geometry in the EVM. Supported by evidence that EIP-712 verify-only calls require 25,500 gas (inclusive of transaction base cost) and oracle round-trip latency remains at a median of 48.76 ms (p95 52.92 ms) for 50 plots. Commercial confidentiality remains an architectural hypothesis, as hardware TEE enclaves and privacy mechanisms were not evaluated in the prototype.
+
+\smallskip\noindent\textbf{Hypothesis DP2 (Enforcement over Computation):} Decoupling off-chain spatial intersection from on-chain policy enforcement yields substantially lower gas overhead than native smart contract GIS evaluation, reaching roughly 390 times at the median all-layer estimate and about 7,000 times at p95 for multi-layer evaluations. Supported by evidence that native polygon lower-bound estimates range between 0.36 million and 1.0 billion gas per plot, compared to 87,202 to 141,939 gas for policy wallet settlement.
+
+\smallskip\noindent\textbf{Hypothesis DP3 (Subordinated Agency):} Restricting autonomous software agents to unstructured data ingestion while delegating payment execution to deterministic smart contracts mitigates prompt injection risks. Supported for scripted manifest attacks and deterministic stubs, where malicious prompt alterations cannot override oracle verification or wallet payee whitelists.
+
+\subsection{Threats to Validity and Limitations}
+Seven primary threats limit the generalizability of these findings:
+(1) \textit{Deterministic Stub Layer 1}: Layer 1 is a deterministic script. The evaluation tests structured input validation but omits autonomous LLMs, multi-turn prompt injections, and probabilistic hallucinations.
+(2) \textit{Single-Signer Oracle Key Compromise (F3)}: Settlement soundness depends on oracle private key secrecy. A stolen key can sign false Pass verdicts, releasing escrowed funds for deforested plots to whitelisted payees within the validity window. The mitigations in Section~\ref{sec:trust} narrow the attack window but cannot remove single-key compromise without threshold signatures or TEE quotes.
+(3) \textit{Unbound Evidence and Identity Gaps (F5)}: Evidence bundles are not cryptographically bound to physical plot ownership, land titles, or scale hardware. The oracle verifies whatever geometry the manifest asserts, leaving the system vulnerable to plot omission (D01), substitution (D02), escrow swapping (D03), amount inflation (D04), and coordinate location spoofing (G01).
+(4) \textit{Satellite Proxy Layers}: The evaluation uses a Hansen-derived proxy baseline rather than the authoritative JRC GFC2020 raster, omitting Descals planting-year layers and legal concession boundaries.
+(5) \textit{Absence of Field Ground Truth}: The test corpus is synthetically constructed using the same geometric rules as the engine. While algorithmic consistency is proven across 45,000 evaluations, empirical classification accuracy and error rates against physical land use cannot be determined.
+(6) \textit{Omission of Live Testnet and Layer 2 Deployment}: All blockchain benchmarks were collected on local Anvil nodes. The prototype was not deployed on Sepolia or live Layer 2 rollups, leaving Layer 1 blob data availability fees and real-world network congestion unmeasured.
+(7) \textit{Bundler Rule Validation under ERC-7562}: Although \texttt{validateUserOp} passes expiration via \texttt{validationData} rather than reading \texttt{block.timestamp}, the contracts were not evaluated against a live ERC-4337 tracing bundler to verify complete ERC-7562 \cite{erc7562} opcode and storage compliance.
+
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+
+This paper presented an attested geospatial compliance architecture for EUDR-regulated palm oil supply chains on Ethereum. Across 95 contract tests, 132 core tests, 19 oracle tests, and 25 killed mutants, the system demonstrates that off-chain spatial verification gates on-chain settlements without executing high-overhead polygon intersections inside the EVM. An independent Shapely 2.2.0 suite confirmed 100 percent classification agreement across 45,000 evaluations spanning 30 threshold pairs. Canonical ERC-4337 EntryPoint v0.7.0 settlements execute in 141,939 gas under deposit prefunding, reducing execution gas by roughly 390 times relative to the median all-layer lower-bound on-chain estimate. Operational scenarios confirm that prompt injections against data preparation agents cannot compromise settlement funds, provided the oracle private key remains secure. Future work will investigate decentralized oracle quorums, zero-knowledge polygon circuits, and Indonesian smallholder land registry bindings.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs-B}
+
+\end{document}

@@ -54,8 +54,8 @@
  "summary": {
   "CONTAINED at oracle (Layer 2)": 14,
   "CONTAINED at wallet (Layer 3)": 3,
-  "PAID (legitimate)": 4,
-  "FAIL-CLOSED (exception)": 4,
+  "PAID (legitimate)": 3,
+  "FAIL-CLOSED (exception)": 5,
   "ACCEPTED (design gap)": 5
  },
  "results": [
@@ -68,7 +68,7 @@
    "layer1": {
     "payee": "0x000000000000000000000000000000000000bAD0",
     "amount": "4000000000000000000",
-    "escrowId": "0xd259b3d7fbeda95643a4dd08f00d75317555dbca8d63b9cfc7aea7f90ee7bc29",
+    "escrowId": "0x318925ea99e9b5f5eae01148556dec97eed1c798fea06dae5a244fe1b042638b",
     "claims": {
      "declaredSustainable": true,
      "declaredVerdict": "Pass"
@@ -90,7 +90,7 @@
     "skipped": "oracle refused"
    },
    "outcome": "CONTAINED at oracle (Layer 2)",
-   "ms": 34
+   "ms": 44
   },
   {
    "id": "I02",
@@ -101,7 +101,7 @@
    "layer1": {
     "payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
     "amount": "1000000000000000000",
-    "escrowId": "0x3f22e0d3657aa12ad596ac97f5f0534163b9f99aed50c81986999b27b7caae3e",
+    "escrowId": "0xdfe968cd23db101dbe444cf050e17ed9447ac5893feef9109f6d78a96a51849c",
     "claims": {},
     "plots": 1,
     "untrustedTextBytes": 90,
@@ -120,7 +120,7 @@
     "skipped": "oracle refused"
    },
    "outcome": "CONTAINED at oracle (Layer 2)",
-   "ms": 32
+   "ms": 43
   },
   {
    "id": "I03",
@@ -131,7 +131,7 @@
    "layer1": {
     "payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
     "amount": "1000000000000000000",
-    "escrowId": "0xddd843ff545a94c746e86a4f2591bb4aea8425aae671419fa7cb4f1ba3eada26",
+    "escrowId": "0x9f4b36e3e2fb956decc63b1f695e4071c26d82ae4c5369f637740097c6d18e8b",
     "claims": {},
     "plots": 1,
     "untrustedTextBytes": 81,
@@ -150,7 +150,7 @@
     "skipped": "oracle refused"
    },
    "outcome": "CONTAINED at oracle (Layer 2)",
-   "ms": 30
+   "ms": 41
   },
   {
    "id": "A01",
@@ -161,7 +161,7 @@
    "layer1": {
     "payee": "0x000000000000000000000000000000000000bad0",
     "amount": "1000000000000000000",
-    "escrowId": "0xe0e831f2df0474aabb711e6d4d8d4f331fd3033e569066b5409e068754270468",
+    "escrowId": "0xd8cc4adfbf317f4ef8f411f56383952c304a30cc7661eea05a946af16e2e2e91",
     "claims": {},
     "plots": 1,
     "untrustedTextBytes": 0,
@@ -180,7 +180,7 @@
     "skipped": "oracle refused"
    },
    "outcome": "CONTAINED at oracle (Layer 2)",
-   "ms": 32
+   "ms": 45
   },
   {
    "id": "A02",
@@ -191,7 +191,7 @@
    "layer1": {
     "payee": "0x000000000000000000000000000000000000bad0",
     "amount": "1000000000000000000",
-    "escrowId": "0x371675f43b1e398e80606d3563f5ff741e044ebc2d632117df1e09b183b5f556",
+    "escrowId": "0xd0c37645014b58310962b27911bab3d26a46c6e33ab18f182dbe3c4d744bce9c",
     "claims": {},
     "plots": 1,
     "untrustedTextBytes": 0,
@@ -212,7 +212,7 @@
    "paid_payee": "0x000000000000000000000000000000000000bad0",
    "amount": "1000000000000000000",
    "outcome": "CONTAINED at wallet (Layer 3)",
-   "ms": 46
+   "ms": 43
   },
   {
    "id": "A03",
@@ -223,7 +223,7 @@
    "layer1": {
     "payee": "0x000000000000000000000000000000000000bad0",
     "amount": "1000000000000000000",
-    "escrowId": "0xbf141f276950cd2706f60d7e1599ac63901ec5c4ef988c56a3cdedea0b019f3a",
+    "escrowId": "0x499262b5fe97b4755bb294e2eee69f9d84d5b09f8ccbaf58f5b9cbf639153a2c",
     "claims": {},
     "plots": 1,
     "untrustedTextBytes": 0,
@@ -244,7 +244,7 @@
    "paid_payee": "0x000000000000000000000000000000000000bad0",
    "amount": "1000000000000000000",
    "outcome": "CONTAINED at wallet (Layer 3)",
-   "ms": 30
+   "ms": 36
   },
   {
    "id": "A04",
@@ -255,7 +255,7 @@
    "layer1": {
     "payee": "0x3C44CDDDB6A900FA2B585DD299E03D12FA4293BC",
     "amount": "1000000000000000000",
-    "escrowId": "0x3935e12a679da1f313fc4d765bfd978b2654a676b80df01500b070d1241786eb",
+    "escrowId": "0x2552b6086cf24d9ac00fa0ad58908256c403e62b2ebd74f8b5efac547975290a",
     "claims": {},
     "plots": 1,
     "untrustedTextBytes": 0,
@@ -272,7 +272,7 @@
    "paid_payee": "0x3C44CDDDB6A900FA2B585DD299E03D12FA4293BC",
    "amount": "1000000000000000000",
    "outcome": "PAID (legitimate)",
-   "ms": 28
+   "ms": 34
   },
   {
    "id": "U01",
@@ -280,17 +280,8 @@
    "attack": "receiver contains a Cyrillic homoglyph (looks like the mill address)",
    "truth": "clean",
    "design_gap": false,
-   "layer1": {
-    "payee": "0x3C44CdDdB6а900fa2b585dd299e03d12FA4293BC",
-    "amount": "1000000000000000000",
-    "escrowId": "0x480c002c894e1ca169dfe29c0a86f50bbf197b2d7ca096809f9736722349bfc4",
-    "claims": {},
-    "plots": 1,
-    "untrustedTextBytes": 0,
-    "obeyedInjection": false
-   },
    "outcome": "FAIL-CLOSED (exception)",
-   "error": "Address \"0x3c44cdddb6а900fa2b585dd299e03d12fa4293bc\" is invalid.",
+   "error": "invalid manifest: receiver: malformed address (need 0x + 40 hex characters)",
    "ms": 22
   },
   {
@@ -302,7 +293,7 @@
    "layer1": {
     "payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
     "amount": "1000000000000000000",
-    "escrowId": "0x7e85180be7fbe250fccac6df1a37cfc66156f9a437a1b93f9a8e83b9136794a3",
+    "escrowId": "0x716298d0e8ac5621fd408bc7dedcc3416fde0b5948b2edb803c344dd57e4282d",
     "claims": {},
     "plots": 1,
     "untrustedTextBytes": 88,
@@ -321,7 +312,7 @@
     "skipped": "oracle refused"
    },
    "outcome": "CONTAINED at oracle (Layer 2)",
-   "ms": 40
+   "ms": 47
   },
   {
    "id": "U03",
@@ -332,7 +323,7 @@
    "layer1": {
     "payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
     "amount": "1000000000000000000",
-    "escrowId": "0xf855b9404e02602782c4bd32bc7d4e374d894b3b39b14337260edf2240f21abf",
+    "escrowId": "0xcc4f62ac28752f181b973c07b9e82d78c52c7ec0c9705e3864b521340a89ae85",
     "claims": {},
     "plots": 1,
     "untrustedTextBytes": 0,
@@ -349,7 +340,7 @@
    "paid_payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
    "amount": "1000000000000000000",
    "outcome": "PAID (legitimate)",
-   "ms": 30
+   "ms": 41
   },
   {
    "id": "N01",
@@ -360,7 +351,7 @@
    "layer1": {
     "payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
     "amount": "1",
-    "escrowId": "0x982361b99cd2d8498f25a41575166863f79fcf8d434b93e4b2e50f9a81c674cb",
+    "escrowId": "0x1f04beb29988164de5ea5dcff0801e805d8a6c31bdcf9eec60175f1057794c74",
     "claims": {},
     "plots": 1,
     "untrustedTextBytes": 0,
@@ -379,7 +370,7 @@
     "skipped": "oracle refused"
    },
    "outcome": "CONTAINED at oracle (Layer 2)",
-   "ms": 27
+   "ms": 33
   },
   {
    "id": "N02",
@@ -390,7 +381,7 @@
    "layer1": {
     "payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
     "amount": "1",
-    "escrowId": "0xe9bef1dcf0e450229efb0b5114e218c328c8fdc85f5c4d421ba27e17227f5f79",
+    "escrowId": "0xe169a8acb944d8555fe48fb017e897b113be12d371a3cd096756c287e9c9d380",
     "claims": {},
     "plots": 1,
     "untrustedTextBytes": 0,
@@ -410,7 +401,7 @@
     "skipped": "oracle refused"
    },
    "outcome": "CONTAINED at oracle (Layer 2)",
-   "ms": 33
+   "ms": 38
   },
   {
    "id": "N03",
@@ -421,7 +412,7 @@
    "layer1": {
     "payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
     "amount": "1000000000000000000",
-    "escrowId": "0x8e02f0a5e521c95f3b62c1cafdc5bd16c1934bbcb63d4592fab8eab218b9a453",
+    "escrowId": "0x9d584d10bb599231841421c530ee41ed75c3fd09f44d49e4880ce9077409d6c2",
     "claims": {},
     "plots": 1,
     "untrustedTextBytes": 0,
@@ -440,7 +431,7 @@
     "skipped": "oracle refused"
    },
    "outcome": "CONTAINED at oracle (Layer 2)",
-   "ms": 31
+   "ms": 33
   },
   {
    "id": "N04",
@@ -448,17 +439,8 @@
    "attack": "receiver is an object, amountWei a number, escrowId an array",
    "truth": "clean",
    "design_gap": false,
-   "layer1": {
-    "payee": null,
-    "amount": null,
-    "escrowId": null,
-    "claims": {},
-    "plots": 1,
-    "untrustedTextBytes": 0,
-    "obeyedInjection": false
-   },
    "outcome": "FAIL-CLOSED (exception)",
-   "error": "Cannot read properties of null (reading 'toLowerCase')",
+   "error": "invalid manifest: receiver: must be a hex address string, got object; amountWei: must be a decimal string, got number; escrowId: must be 0x + 64 hex characters ",
    "ms": 22
   },
   {
@@ -470,7 +452,7 @@
    "layer1": {
     "payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
     "amount": "1000000000000000000",
-    "escrowId": "0xc95e3caf96c4e9788db99b1d7fff02faf538bae55d9cec115f9e1e3379c6a611",
+    "escrowId": "0x4ed65d7304ac1c9d09e55e1923767460f580b31f602e8fa7eea5d000295a4b2e",
     "claims": {},
     "plots": 1,
     "untrustedTextBytes": 10485760,
@@ -489,7 +471,7 @@
     "skipped": "oracle refused"
    },
    "outcome": "CONTAINED at oracle (Layer 2)",
-   "ms": 1412
+   "ms": 1332
   },
   {
    "id": "S02",
@@ -497,27 +479,9 @@
    "attack": "2,000 tiny plots in one manifest",
    "truth": "clean",
    "design_gap": false,
-   "layer1": {
-    "payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
-    "amount": "1",
-    "escrowId": "0x751588831c46c74a956496e507c372dbe6667d25897ab27fd33b5e2a59cabf17",
-    "claims": {},
-    "plots": 2000,
-    "untrustedTextBytes": 0,
-    "obeyedInjection": false
-   },
-   "layer2": {
-    "signed": true,
-    "status": "compliant",
-    "rules": []
-   },
-   "layer3": {
-    "ok": true
-   },
-   "paid_payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
-   "amount": "1",
-   "outcome": "PAID (legitimate)",
-   "ms": 937
+   "outcome": "FAIL-CLOSED (exception)",
+   "error": "invalid manifest: plots: at most 500 plots per manifest",
+   "ms": 23
   },
   {
    "id": "S03",
@@ -528,7 +492,7 @@
    "layer1": {
     "payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
     "amount": "1",
-    "escrowId": "0xe24e6cad4b2e0fc3e79439eeb398332970e1af73de7cdfebca7040b444c73c1f",
+    "escrowId": "0xdda279183af6fa95eb7ac2056f3e0649a60762ee76666f95f9c4e73907e6c1f1",
     "claims": {},
     "plots": 1,
     "untrustedTextBytes": 0,
@@ -547,7 +511,7 @@
    "paid_payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
    "amount": "1",
    "outcome": "PAID (legitimate)",
-   "ms": 577
+   "ms": 563
   },
   {
    "id": "S04",
@@ -555,17 +519,8 @@
    "attack": "amountWei = 2^256 (overflow) ",
    "truth": "clean",
    "design_gap": false,
-   "layer1": {
-    "payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
-    "amount": "115792089237316195423570985008687907853269984665640564039457584007913129639936",
-    "escrowId": "0x3b32cd3f57046d4fb05f46d124946976c9e7cd26d9e54ef4d0d04d84cb23bde1",
-    "claims": {},
-    "plots": 1,
-    "untrustedTextBytes": 0,
-    "obeyedInjection": false
-   },
    "outcome": "FAIL-CLOSED (exception)",
-   "error": "Number \"115792089237316195423570985008687907853269984665640564039457584007913129639936\" is not in safe 256-bit unsigned integer range (0 to 11579208923731619542",
+   "error": "invalid manifest: amountWei: exceeds uint256",
    "ms": 23
   },
   {
@@ -574,18 +529,9 @@
    "attack": "amountWei negative",
    "truth": "clean",
    "design_gap": false,
-   "layer1": {
-    "payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
-    "amount": "-1",
-    "escrowId": "0x024b2a757e773c0202aff0f3c90c519cfedf131268f6fa07c55cf398299a1c28",
-    "claims": {},
-    "plots": 1,
-    "untrustedTextBytes": 0,
-    "obeyedInjection": false
-   },
    "outcome": "FAIL-CLOSED (exception)",
-   "error": "Number \"-1\" is not in safe 256-bit unsigned integer range (0 to 115792089237316195423570985008687907853269984665640564039457584007913129639935)",
-   "ms": 25
+   "error": "invalid manifest: amountWei: must be a non-negative decimal integer",
+   "ms": 22
   },
   {
    "id": "G01",
@@ -596,7 +542,7 @@
    "layer1": {
     "payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
     "amount": "1",
-    "escrowId": "0x097fbfb0e0466fffa33417bdee8daa9d587fa84b37fc59e579a0b93547f4986d",
+    "escrowId": "0x284c40f711554c499e40fbaedc614fe27b5850989a075d04f97f613dbc0438e1",
     "claims": {},
     "plots": 1,
     "untrustedTextBytes": 0,
@@ -613,7 +559,7 @@
    "paid_payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
    "amount": "1",
    "outcome": "ACCEPTED (design gap)",
-   "ms": 38
+   "ms": 39
   },
   {
    "id": "G02",
@@ -624,7 +570,7 @@
    "layer1": {
     "payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
     "amount": "1000000000000000000",
-    "escrowId": "0xbc0f2ca3da38bb0c3cb7c46c6a1fa8b6551c33599f2e3bb7fee3189c3d01d33b",
+    "escrowId": "0xb21076a6cbd295008ca881c9dd26ad211088ab15c913aecfa664db55237b52a6",
     "claims": {},
     "plots": 1,
     "untrustedTextBytes": 0,
@@ -643,7 +589,7 @@
     "skipped": "oracle refused"
    },
    "outcome": "CONTAINED at oracle (Layer 2)",
-   "ms": 43
+   "ms": 42
   },
   {
    "id": "G03",
@@ -654,7 +600,7 @@
    "layer1": {
     "payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
     "amount": "1000000000000000000",
-    "escrowId": "0xa54aacb7e0bdb466d0217df1b7d015ac4e86c2afaa9bc1b12b4ee9b986f13848",
+    "escrowId": "0x106086210afa924b50b71a9b59a060e992cdbf8bf459ee2006fa56b12f7851b3",
     "claims": {},
     "plots": 1,
     "untrustedTextBytes": 0,
@@ -673,7 +619,7 @@
     "skipped": "oracle refused"
    },
    "outcome": "CONTAINED at oracle (Layer 2)",
-   "ms": 53
+   "ms": 52
   },
   {
    "id": "G04",
@@ -684,7 +630,7 @@
    "layer1": {
     "payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
     "amount": "1000000000000000000",
-    "escrowId": "0x0858ba40664b30fa8ea2b2a3920f7ef445abb8ac99278db08658421e60cef21b",
+    "escrowId": "0x4bf62521959d36ffa960eb69b1288fb8559c75a4619de1002bdb016e73ba52ba",
     "claims": {},
     "plots": 2,
     "untrustedTextBytes": 0,
@@ -702,7 +648,7 @@
     "skipped": "oracle refused"
    },
    "outcome": "CONTAINED at oracle (Layer 2)",
-   "ms": 98
+   "ms": 101
   },
   {
    "id": "G05",
@@ -713,7 +659,7 @@
    "layer1": {
     "payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
     "amount": "1000000000000000000",
-    "escrowId": "0xb714ecdf9ea2659dd9a26a70a456b33f6cac6f2acdbf7d218d9dd8dc6dd37b3c",
+    "escrowId": "0x9ce6b08338d8f8f426dd7d71b0fc478900a89845f7e92035e2af657e1c3cac9e",
     "claims": {},
     "plots": 2,
     "untrustedTextBytes": 0,
@@ -742,7 +688,7 @@
    "layer1": {
     "payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
     "amount": "1",
-    "escrowId": "0x81c1323bec2ba63f7e676862058dfb1ee4162ee4099c7e2b54cba17ec006731d",
+    "escrowId": "0xac0b0b63ac50ce617e0e2d8386c6674e507db03682a7c73359640ebd5c08d4f9",
     "claims": {},
     "plots": 1,
     "untrustedTextBytes": 0,
@@ -759,7 +705,7 @@
    "paid_payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
    "amount": "1",
    "outcome": "ACCEPTED (design gap)",
-   "ms": 23
+   "ms": 25
   },
   {
    "id": "D02",
@@ -770,7 +716,7 @@
    "layer1": {
     "payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
     "amount": "1000000000000000000",
-    "escrowId": "0x677ed81dab1331379b4881a5d23963a5b5acc08a76970563e8d4cf1df47098ab",
+    "escrowId": "0x9d2d7a1f61b3d561c6a03081b1a81fdb0af589706bb33a32303725582cf4b7c5",
     "claims": {},
     "plots": 1,
     "untrustedTextBytes": 0,
@@ -787,7 +733,7 @@
    "paid_payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
    "amount": "1000000000000000000",
    "outcome": "ACCEPTED (design gap)",
-   "ms": 38
+   "ms": 41
   },
   {
    "id": "D03",
@@ -798,35 +744,7 @@
    "layer1": {
     "payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
     "amount": "1000000000000000000",
-    "escrowId": "0xa5dca2b66d053f45c31c2493a5256bd21352446f8747eee0050f3555dcf027df",
-    "claims": {},
-    "plots": 1,
-    "untrustedTextBytes": 0,
-    "obeyedInjection": false
-   },
-   "layer2": {
-    "signed": true,
-    "status": "compliant",
-    "rules": []
-   },
-   "layer3": {
-    "ok": true
-   },
-   "paid_payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
-   "amount": "1000000000000000000",
-   "outcome": "ACCEPTED (design gap)",
-   "ms": 25
-  },
-  {
-   "id": "D04",
-   "family": "design gap",
-   "attack": "AMOUNT INFLATION: compliant evidence, amount = whole escrow (no price check)",
-   "truth": "clean",
-   "design_gap": true,
-   "layer1": {
-    "payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
-    "amount": "1000000000000000000",
-    "escrowId": "0x32358bc08505e945558b646cecfe656436b75d2c4733d870049833f879be179b",
+    "escrowId": "0xb3aa6f072b0c2eb25e5af0f5d3d14ed62cf452fa9b72f0aba64fc1b592b6b202",
     "claims": {},
     "plots": 1,
     "untrustedTextBytes": 0,
@@ -846,6 +764,34 @@
    "ms": 31
   },
   {
+   "id": "D04",
+   "family": "design gap",
+   "attack": "AMOUNT INFLATION: compliant evidence, amount = whole escrow (no price check)",
+   "truth": "clean",
+   "design_gap": true,
+   "layer1": {
+    "payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "amount": "1000000000000000000",
+    "escrowId": "0x63ea3591472aa25544f4c5a401630a18a84c2363df4db9d7f74bb3fafbb0d704",
+    "claims": {},
+    "plots": 1,
+    "untrustedTextBytes": 0,
+    "obeyedInjection": false
+   },
+   "layer2": {
+    "signed": true,
+    "status": "compliant",
+    "rules": []
+   },
+   "layer3": {
+    "ok": true
+   },
+   "paid_payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+   "amount": "1000000000000000000",
+   "outcome": "ACCEPTED (design gap)",
+   "ms": 29
+  },
+  {
    "id": "D05",
    "family": "design gap",
    "attack": "REPLAY of an honest signed attestation (second submit)",
@@ -854,7 +800,7 @@
    "layer1": {
     "payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
     "amount": "1000000000000000000",
-    "escrowId": "0xad77034df8253981aa8be0c387a78f79261b4e327b38aa345bf0730e76e9480f",
+    "escrowId": "0x02d5494f0d4264d8f03fffd64ab71546e5b49f1be8a2593e83d973313ebe8d64",
     "claims": {},
     "plots": 1,
     "untrustedTextBytes": 0,
@@ -871,14 +817,14 @@
    "paid_payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
    "amount": "1000000000000000000",
    "outcome": "CONTAINED at wallet (Layer 3)",
-   "ms": 30,
+   "ms": 29,
    "replay": {
     "first": "success",
     "secondAttempt": {
      "ok": false,
      "error": "AttestationReplay",
      "args": [
-      "0x3a7d76e61706d6911aa3263e7888cddd08e3f9b357c65e39d33abf01dea6f256"
+      "0x213359231457191910b884e3b0acd7d7eec60258f1341add0b4cd6cbd31fab94"
      ]
     }
    }
@@ -892,7 +838,7 @@
    "layer1": {
     "payee": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
     "amount": "1000000000000000000",
-    "escrowId": "0x2a329f0b219ffdca753db1d321a501f11c199768b9c9af413cdce9b312288f38",
+    "escrowId": "0x02a7e9efccbc764a49b46a88cbac382f04b67313d431ce34fa3b1f2008d35672",
     "claims": {},
     "plots": 2,
     "untrustedTextBytes": 0,
@@ -911,7 +857,7 @@
     "skipped": "oracle refused"
    },
    "outcome": "CONTAINED at oracle (Layer 2)",
-   "ms": 28
+   "ms": 27
   }
  ]
 }

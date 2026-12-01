@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { encodeFunctionData, keccak256, toBytes, encodePacked, pad, toHex } from 'viem';
 import { extractEvidenceBundle } from '@geotrace/core';
-import { connect, artifact, deploy, buildSettleOp, sendOp, fundEscrow } from '../scripts/lib/chain.mjs';
+import { connect, artifact, WALLET_PARAMS, deploy, buildSettleOp, sendOp, fundEscrow } from '../scripts/lib/chain.mjs';
 import { createOracle, loadLayers } from '@paperb/oracle';
 
 const root = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
@@ -31,7 +31,7 @@ const balBefore = await ctx.pub.getBalance({ address: ctx.mill });
 const realEP = await deploy(ctx, { abi: realEPart.abi, bytecode: realEPart.bytecode }); dep.realEntryPoint = realEP.gasUsed;
 const mockEP = await deploy(ctx, mockA); dep.mockEntryPoint = mockEP.gasUsed;
 const mkWallet = async (epAddr) => {
-  const w = await deploy(ctx, pwA, [epAddr, ctx.deployer.address, ctx.oracle.address, [ctx.mill], [1n]]);
+  const w = await deploy(ctx, pwA, [epAddr, ctx.deployer.address, ctx.oracle.address, [ctx.mill], [1n], WALLET_PARAMS]);
   const escrow = await ctx.pub.readContract({ address: w.address, abi: pwA.abi, functionName: 'escrow' });
   return { ...w, escrow };
 };
