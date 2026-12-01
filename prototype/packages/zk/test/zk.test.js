@@ -89,28 +89,49 @@ describe('witness on the published tree', () => {
   it('builds a witness whose four paths all verify against R', async () => {
     const f = corpus.features.find((x) => x.id === 'non_compliant-012') ?? corpus.features.find((x) => x.properties.category === 'non_compliant');
     const w = await buildWitness(f.geometry.coordinates[0], { ...ctx, salt: 42n });
-    expect(w.private.paths).toHaveLength(4);
-    for (let j = 0; j < 4; j++) {
+    expect(w.private.paths).toHaveLength(16);
+    for (let j = 0; j < 16; j++) {
       const k = w.private.keys[j];
       expect(await rootFromPath(await leafHash(k, w.private.words[j]), k, w.private.paths[j])).toBe(ctx.tree.root);
     }
     expect(w.public.C).toBe(await commitment(ringToFixed(f.geometry.coordinates[0]), 42n));
     const toml = toProverToml(w);
     expect(toml).toContain('paths = [');
-    // public order c, r, epoch, n_cells, and n_cells equals the raster covered-cell count
-    expect(toml.split('\n').slice(0, 4).map((l) => l.split(' ')[0])).toEqual(['c', 'r', 'epoch', 'n_cells']);
+    // public order c, r, epoch, area_class, binding. The exact count is private, only its class is public.
+    expect(toml.split('\n').slice(0, 5).map((l) => l.split(' ')[0])).toEqual(['c', 'r', 'epoch', 'area_class', 'binding']);
+    expect(toml).not.toMatch(/n_cells/);
     const verts = ringToFixed(f.geometry.coordinates[0]);
-    expect(w.public.nCells).toBe(BigInt(rasterVerdict(verts, w.window, ctx.tiles).coveredCells));
-    expect(w.public.nCells).toBe(BigInt(countCells(verts, w.window)));
-    expect(w.public.nCells >= 1n).toBe(true);
+    expect(w.private.nCells).toBe(rasterVerdict(verts, w.window, ctx.tiles).coveredCells);
+    expect(w.private.nCells).toBe(countCells(verts, w.window));
+    expect(w.private.nCells >= 1).toBe(true);
+    expect(w.public.areaClass).toBe(BigInt(G.areaClassOf(w.private.nCells)));
+    expect(w.public.areaClass >= 1n && w.public.areaClass <= 4n).toBe(true);
     expect(toml.match(/0x[0-9a-f]{64}/g)).toBeTruthy();
   }, 60000);
 
-  it('refuses a plot larger than the 16x16 window with a clear error', async () => {
+  it('refuses a plot larger than the 32x32 window with a clear error', async () => {
     const big = [[101.0, 0.0], [101.01, 0.0], [101.01, 0.01], [101.0, 0.01], [101.0, 0.0]];
-    await expect(buildWitness(big, ctx)).rejects.toThrow(/2x2 tile window/);
+    await expect(buildWitness(big, ctx)).rejects.toThrow(/4x4 tile window/);
     await expect(buildWitness(big, ctx)).rejects.toBeInstanceOf(WitnessError);
   });
+
+  it('area class bounds are the circuit constants and partition 1..1024', () => {
+    expect(G.AREA_CLASS_BOUNDS).toEqual([1, 80, 176, 312, 1025]);
+    expect([0, 1, 79, 80, 175, 176, 311, 312, 1024, 1025].map(G.areaClassOf)).toEqual([0, 1, 1, 2, 2, 3, 3, 4, 4, 0]);
+  });
+
+  it('two plots with different exact counts in the same class have identical public inputs apart from C', async () => {
+    const mk = (cells) => { const d = cells * 0.00025; return [[101.0, 0.5], [101.0 + d, 0.5], [101.0 + d, 0.5 + 0.0025], [101.0, 0.5 + 0.0025], [101.0, 0.5]]; };
+    const a = await buildWitness(mk(4), { ...ctx, salt: 7n });
+    const b = await buildWitness(mk(7), { ...ctx, salt: 7n });
+    expect(a.private.nCells).not.toBe(b.private.nCells);
+    expect(a.public.areaClass).toBe(b.public.areaClass);
+    expect(a.window.tx0).toBe(b.window.tx0);
+    const strip = (t) => t.split('\n').filter((l) => /^(r|epoch|area_class|binding) =/.test(l)).join('\n');
+    expect(strip(toProverToml(a))).toBe(strip(toProverToml(b)));
+    expect(a.public.C).not.toBe(b.public.C);
+    expect(a.public).not.toHaveProperty('nCells');
+  }, 60000);
 
   it('refuses a plot that covers no cell centre', async () => {
     const tiny = [[101.0, 0.5], [101.00001, 0.5], [101.00001, 0.50001], [101.0, 0.5]];
@@ -122,8 +143,8 @@ describe('witness on the published tree', () => {
     await expect(buildWitness(bow, ctx)).rejects.toMatchObject({ code: 'zero-area' });
   });
 
-  it('refuses more than 8 vertices and plots west of the grid', async () => {
-    const poly = Array.from({ length: 9 }, (_, i) => [101 + 0.0004 * Math.cos((i / 9) * 6.283), 0.5 + 0.0004 * Math.sin((i / 9) * 6.283)]);
+  it('refuses more than 16 vertices and plots west of the grid', async () => {
+    const poly = Array.from({ length: 17 }, (_, i) => [101 + 0.0004 * Math.cos((i / 17) * 6.283), 0.5 + 0.0004 * Math.sin((i / 17) * 6.283)]);
     await expect(buildWitness([...poly, poly[0]], ctx)).rejects.toMatchObject({ code: 'too-many-vertices' });
     await expect(buildWitness([[99, 0], [99.0005, 0], [99.0005, 0.0005], [99, 0]], ctx)).rejects.toMatchObject({ code: 'outside-grid' });
   });

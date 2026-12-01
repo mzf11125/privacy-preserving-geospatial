@@ -56,7 +56,7 @@ export function signedArea2(verts) {
   return a;
 }
 
-/** Number of window cell centres inside the polygon (boundary inclusive): the circuit's public n_cells. */
+/** Number of window cell centres inside the polygon (boundary inclusive). Private in v2, only its area class is public. */
 export function countCells(verts, win) {
   let n = 0;
   for (let cy = win.ty0 * 8; cy < win.ty0 * 8 + G.WINDOW_CELLS; cy++) {
@@ -90,8 +90,8 @@ export async function buildWitness(ring, ctx) {
     paths.push(ctx.tree.path(key));
   }
   return {
-    public: { C, R: ctx.tree.root, epoch: BigInt(ctx.epoch), nCells: BigInt(nCells), binding: BigInt(ctx.binding ?? 0n) },
-    private: { vertices: verts, n: verts.length, salt, tx0: win.tx0, ty0: win.ty0, words, paths, keys },
+    public: { C, R: ctx.tree.root, epoch: BigInt(ctx.epoch), areaClass: BigInt(G.areaClassOf(nCells)), binding: BigInt(ctx.binding ?? 0n) },
+    private: { nCells, vertices: verts, n: verts.length, salt, tx0: win.tx0, ty0: win.ty0, words, paths, keys },
     window: win,
   };
 }
@@ -100,10 +100,10 @@ const f = (n) => `"${hex(n)}"`;
 
 /**
  * Prover.toml text. Field names are the SPEC names; adapt `layout` if the circuit differs.
- * vertices_x / vertices_y: [Field; 8], words: [Field; 4], paths: [[Field; 24]; 4].
+ * vertices_x / vertices_y: [Field; 16], words: [Field; 16], paths: [[Field; 24]; 16].
  */
 export function toProverToml(w, layout = {}) {
-  const L = { x: 'vertices_x', y: 'vertices_y', n: 'n', salt: 'salt', tx0: 'tx0', ty0: 'ty0', words: 'words', paths: 'paths', C: 'c', R: 'r', epoch: 'epoch', nCells: 'n_cells', binding: 'binding', ...layout };
+  const L = { x: 'vertices_x', y: 'vertices_y', n: 'n', salt: 'salt', tx0: 'tx0', ty0: 'ty0', words: 'words', paths: 'paths', C: 'c', R: 'r', epoch: 'epoch', areaClass: 'area_class', binding: 'binding', ...layout };
   const p = w.private;
   const xs = Array.from({ length: G.MAX_VERTICES }, (_, i) => p.vertices[i]?.[0] ?? 0);
   const ys = Array.from({ length: G.MAX_VERTICES }, (_, i) => p.vertices[i]?.[1] ?? 0);
@@ -112,7 +112,7 @@ export function toProverToml(w, layout = {}) {
     `${L.C} = ${f(w.public.C)}`,
     `${L.R} = ${f(w.public.R)}`,
     `${L.epoch} = ${f(w.public.epoch)}`,
-    `${L.nCells} = ${f(w.public.nCells)}`,
+    `${L.areaClass} = ${f(w.public.areaClass)}`,
     `${L.binding} = ${f(w.public.binding ?? 0n)}`,
     `${L.x} = ${arr(xs)}`,
     `${L.y} = ${arr(ys)}`,

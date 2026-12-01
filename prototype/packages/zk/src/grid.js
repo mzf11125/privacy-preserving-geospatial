@@ -56,3 +56,13 @@ export function unmorton(key) {
 }
 
 export const bitIndex = (cx, cy) => (cy & 7) * 8 + (cx & 7);
+
+// Public coarse area classes (v2). The exact covered cell count is private; the circuit proves it lies in the
+// half open interval [AREA_CLASS_BOUNDS[k-1], AREA_CLASS_BOUNDS[k]) of the public class k in 1..4 (2 bits leaked).
+// Must equal CLASS_BOUNDS in zk/spatial_noloss/src/main.nr.
+export const AREA_CLASS_BOUNDS = [1, 80, 176, 312, 1025];
+/** Area class (1..4) of an exact covered cell count, or 0 if no class contains it (count 0 or above 1024). */
+export function areaClassOf(count) {
+  for (let k = 1; k <= 4; k++) if (count >= AREA_CLASS_BOUNDS[k - 1] && count < AREA_CLASS_BOUNDS[k]) return k;
+  return 0;
+}

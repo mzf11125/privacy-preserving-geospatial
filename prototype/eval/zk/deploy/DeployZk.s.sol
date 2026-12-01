@@ -19,7 +19,7 @@ contract DeployZk is Script {
             PolicyWallet.Params({rulesetVersion: keccak256("EUDR-ID-HONESTY-1.0.0"), maxValidity: 1 days, rotationDelay: 2 days, refundDelay: 30 days}));
         w.setZkVerifier(address(v));
         w.setEpochRoot(uint64(uint256(pi[2])), pi[1]);
-        w.registerPlot(pi[0], uint32(uint256(pi[3])));
+        w.registerPlot(pi[0], uint8(uint256(pi[3])));
         w.escrow().fund{value: 1 ether}(keccak256("escrow-1"));
         vm.stopBroadcast();
         console.log("VERIFIER", address(v));
