@@ -461,7 +461,8 @@ fn m11_n_above_16_fails() {
 fn m12_n_above_5_bits_fails() {
     let (x, y) = square();
     let mut k = make(4, 6, x, y, 4, [0, 0, 0, 0], 16);
-    k.n = 32;
+    // 2^32 + 4 truncates to 4 under `as u32` if the 5 bit range check is missing
+    k.n = 0x100000004;
     k.c = commitment(k.vx, k.vy, k.n, k.salt);
     run(k);
 }
