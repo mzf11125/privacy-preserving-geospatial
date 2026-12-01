@@ -1,0 +1,15 @@
+{
+  "samePlotDifferentSalts": true,
+  "saltA": "111111111",
+  "saltB": "222222222",
+  "cA": "0x2d963bb635e03d3d732a3bba865cbb1083a8863da7e3533a661780fdab880af2",
+  "cB": "0x1787e07ae89212509c156d464a025e20a2d13c6edcaffb9449f6f7e20a60fe83",
+  "commitmentsDistinct": true,
+  "proofsDistinct": true,
+  "publicInputsTailIdentical": true,
+  "nCellsA": 4,
+  "nCellsB": 4,
+  "verifyA": true,
+  "verifyB": true,
+  "note": "C and proof bytes are completely distinct; R, epoch, and n_cells remain identical and public."
+}

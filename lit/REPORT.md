@@ -49,3 +49,22 @@ python3 lit/search.py lit/queries.txt out.json
 - Read the three regulations on EUR-Lex in a browser, check whether the 2026 benchmarking review changed Indonesia's category.
 - Candidates cut for the 35 cap: Zabel 2025, WireTap, TDXdown, Pramudya x2, ZK location privacy (SP 2025), AWS Labs.
 - Nothing is committed yet. `git commit` failed because GPG signing needs a pinentry prompt that an agent cannot answer. The files are staged on branch `lit/w0-references` (only `lit/`). Run the commit yourself, or tell me to commit unsigned.
+
+# ZK-LIT report (2026-12-01, branch zk-confidentiality)
+
+## Done
+- 25 entries added to `refs-B.bib` (17 VERIFIED, 8 UNVERIFIED). File total 62, 47 VERIFIED, 15 UNVERIFIED. No duplicate keys.
+- `zk-search-log.md` (16 Tavily searches, Crossref lookups, decisions) and `zk-lit-matrix.md` (source, shows, claim, limits).
+
+## Measured versus assumed
+- Measured: every VERIFIED entry had a page opened (ePrint, USENIX, arXiv, CEUR, Wiley, JISIS, EIP, docs).
+- UNVERIFIED: IEEE, Springer and Taylor and Francis pages block automated fetch, so these rest on Crossref only.
+- EIP-170 and EIP-712 are not in the local ERCS checkout. Both were opened on eips.ethereum.org. EIP-712 status was not printed in the extract.
+
+## Open problems
+- No Noir paper, no Honk paper, no peer-reviewed UltraHonk gas benchmark, no ZK plus EUDR paper found. Measure gas ourselves.
+- The IBM page for Sahai 2020 returned a different abstract, so that entry stays UNVERIFIED.
+- Poseidon(2)b (IACR CiC 2026) and Groth 2016 were seen and not added.
+
+## Reproduce
+`python3 lit/cr.py doi <doi>`, `tvly search "<query>" --json`, `tvly extract "<url>" --json`.

@@ -332,7 +332,7 @@
   note_check = {arXiv 2204.06790 resolves (HTTP 200), 7 pages. No Crossref DOI found. A longer follow-up, arXiv 2206.03780 (DAIS 2022), overlaps substantially.}
 }
 
-@misc{reg20232650,
+@misc{reg20252650,
   author = {{European Parliament and Council}},
   title = {{Regulation ({EU}) 2025/2650 amending Regulation ({EU}) 2023/1115 as regards certain obligations of operators and traders}},
   howpublished = {Official Journal of the European Union},
@@ -431,4 +431,195 @@
   url = {https://eips.ethereum.org/EIPS/eip-7562},
   status = {VERIFIED},
   note_check = {Draft, created 2023-09-01. Authors and title checked against local spec header in ercs/ERCS/erc-7562.md.}
+}
+
+@inproceedings{grassi2021poseidon,
+  author = {Grassi, Lorenzo and Khovratovich, Dmitry and Rechberger, Christian and Roy, Arnab and Schofnegger, Markus},
+  title = {{Poseidon: A New Hash Function for Zero-Knowledge Proof Systems}},
+  booktitle = {30th USENIX Security Symposium (USENIX Security 21)},
+  year = {2021},
+  pages = {519--535},
+  url = {https://www.usenix.org/conference/usenixsecurity21/presentation/grassi},
+  status = {VERIFIED},
+  note_check = {USENIX presentation page opened, five authors and title match. IACR ePrint 2019/458 lists the publication as USENIX Security 21. Pages 519-535 and ISBN read from the BibTeX block on the USENIX page.}
+}
+
+@inproceedings{grassi2023poseidon2,
+  author = {Grassi, Lorenzo and Khovratovich, Dmitry and Schofnegger, Markus},
+  title = {{Poseidon2: A Faster Version of the Poseidon Hash Function}},
+  booktitle = {Progress in Cryptology -- AFRICACRYPT 2023},
+  series = {Lecture Notes in Computer Science},
+  year = {2023},
+  pages = {177--203},
+  doi = {10.1007/978-3-031-37679-5_8},
+  status = {VERIFIED},
+  note_check = {ePrint 2023/323 page opened (title, three authors, 'AFRICACRYPT 2023'). Crossref confirms the DOI, LNCS pages 177-203. Springer page blocked.}
+}
+
+@inproceedings{chen2023hyperplonk,
+  author = {Chen, Binyi and B{\"u}nz, Benedikt and Boneh, Dan and Zhang, Zhenfei},
+  title = {{HyperPlonk: Plonk with Linear-Time Prover and High-Degree Custom Gates}},
+  booktitle = {Advances in Cryptology -- EUROCRYPT 2023},
+  series = {Lecture Notes in Computer Science},
+  year = {2023},
+  pages = {499--530},
+  doi = {10.1007/978-3-031-30617-4_17},
+  status = {VERIFIED},
+  note_check = {ePrint 2022/1355 page opened (title, 'minor revision of an IACR publication in EUROCRYPT 2023', sumcheck keywords). Crossref confirms DOI and pages. Not the Honk paper itself: Aztec's Honk is a sumcheck-based system documented in the Barretenberg source, see aztec2026uhonk.}
+}
+
+@misc{gabizon2019plonk,
+  author = {Gabizon, Ariel and Williamson, Zachary J. and Ciobotaru, Oana},
+  title = {{PLONK: Permutations over Lagrange-bases for Oecumenical Noninteractive arguments of Knowledge}},
+  howpublished = {Cryptology ePrint Archive, Paper 2019/953},
+  year = {2019},
+  url = {https://eprint.iacr.org/2019/953},
+  status = {VERIFIED},
+  note_check = {ePrint page opened: three authors, 'Preprint', 44 revisions, last 2025-07-17. No peer-reviewed venue is listed there, cite as ePrint.}
+}
+
+@misc{gabizon2020plookup,
+  author = {Gabizon, Ariel and Williamson, Zachary J.},
+  title = {{plookup: A simplified polynomial protocol for lookup tables}},
+  howpublished = {Cryptology ePrint Archive, Paper 2020/315},
+  year = {2020},
+  url = {https://eprint.iacr.org/2020/315},
+  status = {VERIFIED},
+  note_check = {ePrint page opened: two authors, 'Preprint. MINOR revision'.}
+}
+
+@misc{aztec2026uhonk,
+  author = {{Aztec Labs}},
+  title = {{Ultra Honk: README of the ultra\_honk module in Barretenberg}},
+  howpublished = {AztecProtocol/aztec-packages, barretenberg/cpp/src/barretenberg/ultra\_honk/README.md},
+  year = {2026},
+  url = {https://github.com/AztecProtocol/aztec-packages/tree/next/barretenberg/cpp/src/barretenberg/ultra_honk},
+  note = {Accessed 2026-12-01},
+  status = {VERIFIED},
+  note_check = {Raw README opened. It states 'Honk is a Sumcheck-based SNARK for general-purpose circuits expressed in the Ultra and Mega arithmetizations' and that KZG polynomial commitments verify the evaluations (Gemini, Shplonk). No peer-reviewed Honk paper was found. Cite the source README, not a paper. Year is the access year, the file is a moving target (branch next).}
+}
+
+@misc{aztec2026bb,
+  author = {{Aztec Labs}},
+  title = {{Barretenberg documentation}},
+  howpublished = {Documentation site},
+  year = {2026},
+  url = {https://barretenberg.aztec.network/docs},
+  note = {Accessed 2026-12-01},
+  status = {VERIFIED},
+  note_check = {Page opened. Lists UltraPlonk as legacy and UltraHonk as the newer proving system with smaller proofs and lower memory, plus a Solidity verifier guide. Vendor documentation, not peer reviewed. The statement about efficiency is the vendor's claim.}
+}
+
+@misc{aztec2026bbsolidity,
+  author = {{Aztec Labs}},
+  title = {{Generate a Solidity Verifier (Barretenberg how-to guide)}},
+  howpublished = {Documentation site},
+  year = {2026},
+  url = {https://barretenberg.aztec.network/docs/how_to_guides/how-to-solidity-verifier},
+  note = {Accessed 2026-12-01},
+  status = {VERIFIED},
+  note_check = {Page opened. Says verification run as a call costs no gas, a state-changing use costs calldata and execution gas, and requires ecMul, ecAdd, ecPairing precompiles. It gives no gas figure in the text read. Do not quote a number from it.}
+}
+
+@misc{noir2026docs,
+  author = {{Noir Authors}},
+  title = {{Noir documentation}},
+  howpublished = {Documentation site},
+  year = {2026},
+  url = {https://noir-lang.org/docs/},
+  note = {Accessed 2026-12-01},
+  status = {VERIFIED},
+  note_check = {Page opened. Defines Noir as an open-source domain-specific language for privacy-preserving programs using zero-knowledge proofs. The author field is a placeholder, the page names none. No peer-reviewed Noir paper was found in Crossref or in the web results.}
+}
+
+@inproceedings{ernstberger2025zklp,
+  author = {Ernstberger, Jens and Zhang, Chengru and Ciprian, Luca and Jovanovic, Philipp and Steinhorst, Sebastian},
+  title = {{Zero-Knowledge Location Privacy via Accurate Floating-Point SNARKs}},
+  booktitle = {2025 IEEE Symposium on Security and Privacy (SP)},
+  year = {2025},
+  pages = {3440--3459},
+  doi = {10.1109/sp61157.2025.00057},
+  status = {VERIFIED},
+  note_check = {ePrint 2024/1842 opened: same title, five authors, defines ZKLP (prove presence in a region without revealing location). Venue, year and pages from Crossref, IEEE page blocked.}
+}
+
+@misc{lee2025spatial,
+  author = {Lee, Sungmin and Lee, Kichang and Han, Gyeongmin and Ko, JeongGil},
+  title = {{Spatial Discretization for Fine-Grain Zone Checks with STARKs}},
+  howpublished = {arXiv:2512.24238},
+  year = {2025},
+  doi = {10.48550/arXiv.2512.24238},
+  status = {VERIFIED},
+  note_check = {arXiv abs page opened, four authors, 30 Dec 2025, preprint. Abstract: grid lookup tables for private point-in-polygon, distance-aware encoding gives up to 60 percentage points accuracy gain on coarse grids at about 1.4x verification overhead. Preprint, not peer reviewed.}
+}
+
+@article{jurayeva2026zksc,
+  author = {Jurayeva, Sadoqat and Juraev, Vokhid and Abduazimova, Zarina and Meliyev, Xamidilla and Allaberganov, Sirojali and Usanov, Mehriddin and Shokirov, Polat},
+  title = {{Zero-Knowledge Proof Protocols for Enhancing Economic Security in Global Decentralized Supply Chain Networks}},
+  journal = {Journal of Internet Services and Information Security},
+  year = {2026},
+  volume = {16},
+  number = {1},
+  pages = {455--471},
+  doi = {10.58346/JISIS.2026.I1.026},
+  status = {VERIFIED},
+  note_check = {Full PDF opened via the DOI, title and seven authors match Crossref. Journal quality not assessed, treat as weak. Not about EUDR or location.}
+}
+
+@misc{petkus2024nonmembership,
+  author = {Petkus, Maksym},
+  title = {{Efficient (Non-)Membership Tree from Multicollision-Resistance with Applications to Zero-Knowledge Proofs}},
+  howpublished = {Cryptology ePrint Archive, Paper 2024/1259},
+  year = {2024},
+  url = {https://eprint.iacr.org/2024/1259},
+  status = {VERIFIED},
+  note_check = {ePrint page opened. Title matches, 'Preprint'. The page's citation_author tags list exactly one author, Maksym Petkus.}
+}
+
+@article{oude2024review,
+  author = {Oude Roelink, Bjorn and El-Hajj, Mohammed and Sarmah, Dipti},
+  title = {{Systematic review: Comparing zk-SNARK, zk-STARK, and bulletproof protocols for privacy-preserving authentication}},
+  journal = {Security and Privacy},
+  year = {2024},
+  volume = {7},
+  number = {5},
+  pages = {e401},
+  doi = {10.1002/spy2.401},
+  status = {VERIFIED},
+  note_check = {Wiley full text opened: title matches, abstract says 41 works from 2015 to April 2023. Authors and venue from Crossref. Mentions Ethereum gas costs only in per-system summaries, so it is a qualitative source for gas, not a benchmark.}
+}
+
+@inproceedings{tortola2024zksnarklibs,
+  author = {Tortola, Domenico and Pelosi, Andrea and Russo, Giuseppe Gabriele and Mori, Paolo and Ricci, Laura},
+  title = {{zkSNARKs Libraries for Blockchains: a Comparative Study}},
+  booktitle = {Proceedings of the 6th Distributed Ledger Technology Workshop (DLT 2024)},
+  series = {CEUR Workshop Proceedings},
+  volume = {3791},
+  year = {2024},
+  url = {https://ceur-ws.org/Vol-3791/paper7.pdf},
+  note = {Turin, Italy, 14-15 May 2024. Article 7 of the volume},
+  status = {VERIFIED},
+  note_check = {Full PDF opened and the CEUR volume index checked. Compares ZoKrates and Circom on age verification, Sudoku and Hamiltonian cycle, measuring verifier contract gas and storage. Says Circom is cheaper in every tested scenario. Groth16-era libraries, not Noir or UltraHonk. Gas figures not extracted here, read the paper before quoting a number.}
+}
+
+@misc{eip170,
+  author = {Buterin, Vitalik},
+  title = {{EIP-170: Contract code size limit}},
+  howpublished = {Ethereum Improvement Proposals},
+  year = {2016},
+  url = {https://eips.ethereum.org/EIPS/eip-170},
+  note = {Status Final, Standards Track Core, created 2016-11-04. Spurious Dragon. MAX\_CODE\_SIZE 0x6000 = 24576 bytes},
+  status = {VERIFIED},
+  note_check = {Opened on eips.ethereum.org. The 24576 byte limit and fork parameters read from the page. Not in the local ERCS checkout (that holds ERC-type EIPs only).}
+}
+
+@misc{erc712,
+  author = {Bloemen, Remco and Logvinov, Leonid and Evans, Jacob},
+  title = {{EIP-712: Typed structured data hashing and signing}},
+  howpublished = {Ethereum Improvement Proposals},
+  year = {2017},
+  url = {https://eips.ethereum.org/EIPS/eip-712},
+  note = {Created 2017-09-12, requires EIP-155 and EIP-191},
+  status = {VERIFIED},
+  note_check = {Opened on eips.ethereum.org, authors and creation date read. The status line was not printed in the extracted text, so the status (believed Final) is not verified here. Not in the local ERCS checkout (ls shows erc-191 and erc-4337 but no erc-712).}
 }

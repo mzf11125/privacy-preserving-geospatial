@@ -1,0 +1,83 @@
+{
+  "cleanWindow": [
+    100,
+    200
+  ],
+  "results": [
+    {
+      "name": "P1_tri_3v_small",
+      "desc": "3-vertex triangle covering 1 cell",
+      "vertices": 3,
+      "nCells": 1,
+      "executeMs": 458,
+      "proveMs": 1401,
+      "proveRssKb": 299320,
+      "proveWall": "01.39",
+      "verifyMs": 7,
+      "verifyOk": true,
+      "proofBytes": 9536,
+      "piBytes": 160,
+      "vkBytes": 1888
+    },
+    {
+      "name": "P2_rect_4v_4cells",
+      "desc": "4-vertex rectangle covering 4 cells",
+      "vertices": 4,
+      "nCells": 4,
+      "executeMs": 438,
+      "proveMs": 1457,
+      "proveRssKb": 291052,
+      "proveWall": "01.45",
+      "verifyMs": 8,
+      "verifyOk": true,
+      "proofBytes": 9536,
+      "piBytes": 160,
+      "vkBytes": 1888
+    },
+    {
+      "name": "P3_pent_5v_16cells",
+      "desc": "5-vertex pentagon covering ~16 cells",
+      "vertices": 5,
+      "nCells": 20,
+      "executeMs": 458,
+      "proveMs": 1522,
+      "proveRssKb": 299460,
+      "proveWall": "01.51",
+      "verifyMs": 9,
+      "verifyOk": true,
+      "proofBytes": 9536,
+      "piBytes": 160,
+      "vkBytes": 1888
+    },
+    {
+      "name": "P4_hex_6v_36cells",
+      "desc": "6-vertex hexagon covering ~36 cells",
+      "vertices": 6,
+      "nCells": 31,
+      "executeMs": 458,
+      "proveMs": 1501,
+      "proveRssKb": 290040,
+      "proveWall": "01.49",
+      "verifyMs": 8,
+      "verifyOk": true,
+      "proofBytes": 9536,
+      "piBytes": 160,
+      "vkBytes": 1888
+    },
+    {
+      "name": "P5_oct_8v_100cells",
+      "desc": "8-vertex octagon covering ~100 cells",
+      "vertices": 8,
+      "nCells": 90,
+      "executeMs": 470,
+      "proveMs": 1566,
+      "proveRssKb": 300840,
+      "proveWall": "01.56",
+      "verifyMs": 7,
+      "verifyOk": true,
+      "proofBytes": 9536,
+      "piBytes": 160,
+      "vkBytes": 1888
+    }
+  ]
+}

@@ -1,0 +1,782 @@
+{
+  "summary": {
+    "circuitDir": "/home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss",
+    "plots": 67,
+    "refused": 7,
+    "run": 60,
+    "circuitAccepted": 34,
+    "circuitRejected": 26,
+    "consistentWithRaster": 60,
+    "inconsistent": [],
+    "medianMs": {
+      "nargoExecute": 389,
+      "writeVk": 531,
+      "prove": 1178
+    }
+  },
+  "rows": [
+    {
+      "id": "compliant-000",
+      "category": "compliant",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 509,
+        "writeVkMs": 621,
+        "proveMs": 1391
+      },
+      "consistent": true
+    },
+    {
+      "id": "compliant-001",
+      "category": "compliant",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 466,
+        "writeVkMs": 697,
+        "proveMs": 1356
+      },
+      "consistent": true
+    },
+    {
+      "id": "compliant-002",
+      "category": "compliant",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 484,
+        "writeVkMs": 554,
+        "proveMs": 1280
+      },
+      "consistent": true
+    },
+    {
+      "id": "compliant-003",
+      "category": "compliant",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 443,
+        "writeVkMs": 557,
+        "proveMs": 1216
+      },
+      "consistent": true
+    },
+    {
+      "id": "compliant-004",
+      "category": "compliant",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 392,
+        "writeVkMs": 518,
+        "proveMs": 1166
+      },
+      "consistent": true
+    },
+    {
+      "id": "compliant-005",
+      "category": "compliant",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 394,
+        "writeVkMs": 511,
+        "proveMs": 1149
+      },
+      "consistent": true
+    },
+    {
+      "id": "compliant-006",
+      "category": "compliant",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 377,
+        "writeVkMs": 562,
+        "proveMs": 1193
+      },
+      "consistent": true
+    },
+    {
+      "id": "compliant-007",
+      "category": "compliant",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 414,
+        "writeVkMs": 511,
+        "proveMs": 1160
+      },
+      "consistent": true
+    },
+    {
+      "id": "compliant-008",
+      "category": "compliant",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 408,
+        "writeVkMs": 492,
+        "proveMs": 1172
+      },
+      "consistent": true
+    },
+    {
+      "id": "compliant-009",
+      "category": "compliant",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 414,
+        "writeVkMs": 509,
+        "proveMs": 1162
+      },
+      "consistent": true
+    },
+    {
+      "id": "compliant-010",
+      "category": "compliant",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 394,
+        "writeVkMs": 531,
+        "proveMs": 1222
+      },
+      "consistent": true
+    },
+    {
+      "id": "compliant-011",
+      "category": "compliant",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 389,
+        "writeVkMs": 536,
+        "proveMs": 1216
+      },
+      "consistent": true
+    },
+    {
+      "id": "non_compliant-012",
+      "category": "non_compliant",
+      "raster": "loss",
+      "vector": "loss",
+      "circuit": "rejected",
+      "timings": {
+        "nargoExecuteMs": 361
+      },
+      "consistent": true
+    },
+    {
+      "id": "non_compliant-013",
+      "category": "non_compliant",
+      "raster": "loss",
+      "vector": "loss",
+      "circuit": "rejected",
+      "timings": {
+        "nargoExecuteMs": 361
+      },
+      "consistent": true
+    },
+    {
+      "id": "non_compliant-014",
+      "category": "non_compliant",
+      "raster": "loss",
+      "vector": "loss",
+      "circuit": "rejected",
+      "timings": {
+        "nargoExecuteMs": 345
+      },
+      "consistent": true
+    },
+    {
+      "id": "non_compliant-015",
+      "category": "non_compliant",
+      "raster": "loss",
+      "vector": "loss",
+      "circuit": "rejected",
+      "timings": {
+        "nargoExecuteMs": 344
+      },
+      "consistent": true
+    },
+    {
+      "id": "non_compliant-016",
+      "category": "non_compliant",
+      "raster": "loss",
+      "vector": "loss",
+      "circuit": "rejected",
+      "timings": {
+        "nargoExecuteMs": 355
+      },
+      "consistent": true
+    },
+    {
+      "id": "non_compliant-017",
+      "category": "non_compliant",
+      "raster": "loss",
+      "vector": "loss",
+      "circuit": "rejected",
+      "timings": {
+        "nargoExecuteMs": 338
+      },
+      "consistent": true
+    },
+    {
+      "id": "non_compliant-018",
+      "category": "non_compliant",
+      "raster": "loss",
+      "vector": "loss",
+      "circuit": "rejected",
+      "timings": {
+        "nargoExecuteMs": 340
+      },
+      "consistent": true
+    },
+    {
+      "id": "non_compliant-019",
+      "category": "non_compliant",
+      "raster": "loss",
+      "vector": "loss",
+      "circuit": "rejected",
+      "timings": {
+        "nargoExecuteMs": 355
+      },
+      "consistent": true
+    },
+    {
+      "id": "non_compliant-020",
+      "category": "non_compliant",
+      "raster": "loss",
+      "vector": "loss",
+      "circuit": "rejected",
+      "timings": {
+        "nargoExecuteMs": 340
+      },
+      "consistent": true
+    },
+    {
+      "id": "non_compliant-021",
+      "category": "non_compliant",
+      "raster": "loss",
+      "vector": "loss",
+      "circuit": "rejected",
+      "timings": {
+        "nargoExecuteMs": 351
+      },
+      "consistent": true
+    },
+    {
+      "id": "non_compliant-022",
+      "category": "non_compliant",
+      "raster": "loss",
+      "vector": "loss",
+      "circuit": "rejected",
+      "timings": {
+        "nargoExecuteMs": 357
+      },
+      "consistent": true
+    },
+    {
+      "id": "non_compliant-023",
+      "category": "non_compliant",
+      "raster": "loss",
+      "vector": "loss",
+      "circuit": "rejected",
+      "timings": {
+        "nargoExecuteMs": 400
+      },
+      "consistent": true
+    },
+    {
+      "id": "boundary_overlap-024",
+      "category": "boundary_overlap",
+      "raster": "loss",
+      "vector": "loss",
+      "circuit": "rejected",
+      "timings": {
+        "nargoExecuteMs": 371
+      },
+      "consistent": true
+    },
+    {
+      "id": "boundary_overlap-025",
+      "category": "boundary_overlap",
+      "raster": "loss",
+      "vector": "loss",
+      "circuit": "rejected",
+      "timings": {
+        "nargoExecuteMs": 344
+      },
+      "consistent": true
+    },
+    {
+      "id": "boundary_overlap-026",
+      "category": "boundary_overlap",
+      "raster": "loss",
+      "vector": "loss",
+      "circuit": "rejected",
+      "timings": {
+        "nargoExecuteMs": 361
+      },
+      "consistent": true
+    },
+    {
+      "id": "boundary_overlap-027",
+      "category": "boundary_overlap",
+      "raster": "loss",
+      "vector": "loss",
+      "circuit": "rejected",
+      "timings": {
+        "nargoExecuteMs": 354
+      },
+      "consistent": true
+    },
+    {
+      "id": "boundary_overlap-028",
+      "category": "boundary_overlap",
+      "raster": "loss",
+      "vector": "loss",
+      "circuit": "rejected",
+      "timings": {
+        "nargoExecuteMs": 384
+      },
+      "consistent": true
+    },
+    {
+      "id": "boundary_overlap-029",
+      "category": "boundary_overlap",
+      "raster": "loss",
+      "vector": "loss",
+      "circuit": "rejected",
+      "timings": {
+        "nargoExecuteMs": 370
+      },
+      "consistent": true
+    },
+    {
+      "id": "boundary_overlap-030",
+      "category": "boundary_overlap",
+      "raster": "loss",
+      "vector": "loss",
+      "circuit": "rejected",
+      "timings": {
+        "nargoExecuteMs": 362
+      },
+      "consistent": true
+    },
+    {
+      "id": "boundary_overlap-031",
+      "category": "boundary_overlap",
+      "raster": "loss",
+      "vector": "loss",
+      "circuit": "rejected",
+      "timings": {
+        "nargoExecuteMs": 349
+      },
+      "consistent": true
+    },
+    {
+      "id": "boundary_overlap-032",
+      "category": "boundary_overlap",
+      "raster": "loss",
+      "vector": "loss",
+      "circuit": "rejected",
+      "timings": {
+        "nargoExecuteMs": 338
+      },
+      "consistent": true
+    },
+    {
+      "id": "boundary_overlap-033",
+      "category": "boundary_overlap",
+      "raster": "loss",
+      "vector": "loss",
+      "circuit": "rejected",
+      "timings": {
+        "nargoExecuteMs": 360
+      },
+      "consistent": true
+    },
+    {
+      "id": "boundary_overlap-034",
+      "category": "boundary_overlap",
+      "raster": "loss",
+      "vector": "loss",
+      "circuit": "rejected",
+      "timings": {
+        "nargoExecuteMs": 370
+      },
+      "consistent": true
+    },
+    {
+      "id": "boundary_overlap-035",
+      "category": "boundary_overlap",
+      "raster": "no-loss",
+      "vector": "loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 396,
+        "writeVkMs": 549,
+        "proveMs": 1169
+      },
+      "consistent": true
+    },
+    {
+      "id": "boundary_overlap-036",
+      "category": "boundary_overlap",
+      "raster": "loss",
+      "vector": "loss",
+      "circuit": "rejected",
+      "timings": {
+        "nargoExecuteMs": 376
+      },
+      "consistent": true
+    },
+    {
+      "id": "boundary_overlap-037",
+      "category": "boundary_overlap",
+      "raster": "no-loss",
+      "vector": "loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 417,
+        "writeVkMs": 539,
+        "proveMs": 1237
+      },
+      "consistent": true
+    },
+    {
+      "id": "boundary_overlap-038",
+      "category": "boundary_overlap",
+      "raster": "loss",
+      "vector": "loss",
+      "circuit": "rejected",
+      "timings": {
+        "nargoExecuteMs": 384
+      },
+      "consistent": true
+    },
+    {
+      "id": "boundary_overlap-039",
+      "category": "boundary_overlap",
+      "raster": "loss",
+      "vector": "loss",
+      "circuit": "rejected",
+      "timings": {
+        "nargoExecuteMs": 369
+      },
+      "consistent": true
+    },
+    {
+      "id": "adjacent_to_loss-040",
+      "category": "adjacent_to_loss",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 415,
+        "writeVkMs": 572,
+        "proveMs": 1216
+      },
+      "consistent": true
+    },
+    {
+      "id": "adjacent_to_loss-041",
+      "category": "adjacent_to_loss",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 415,
+        "writeVkMs": 581,
+        "proveMs": 1217
+      },
+      "consistent": true
+    },
+    {
+      "id": "adjacent_to_loss-042",
+      "category": "adjacent_to_loss",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 477,
+        "writeVkMs": 609,
+        "proveMs": 1195
+      },
+      "consistent": true
+    },
+    {
+      "id": "adjacent_to_loss-043",
+      "category": "adjacent_to_loss",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 385,
+        "writeVkMs": 539,
+        "proveMs": 1166
+      },
+      "consistent": true
+    },
+    {
+      "id": "adjacent_to_loss-044",
+      "category": "adjacent_to_loss",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 397,
+        "writeVkMs": 532,
+        "proveMs": 1179
+      },
+      "consistent": true
+    },
+    {
+      "id": "adjacent_to_loss-045",
+      "category": "adjacent_to_loss",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 403,
+        "writeVkMs": 521,
+        "proveMs": 1178
+      },
+      "consistent": true
+    },
+    {
+      "id": "adjacent_to_loss-046",
+      "category": "adjacent_to_loss",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 417,
+        "writeVkMs": 512,
+        "proveMs": 1178
+      },
+      "consistent": true
+    },
+    {
+      "id": "adjacent_to_loss-047",
+      "category": "adjacent_to_loss",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 410,
+        "writeVkMs": 491,
+        "proveMs": 1130
+      },
+      "consistent": true
+    },
+    {
+      "id": "adjacent_to_loss-048",
+      "category": "adjacent_to_loss",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 388,
+        "writeVkMs": 509,
+        "proveMs": 1162
+      },
+      "consistent": true
+    },
+    {
+      "id": "adjacent_to_loss-049",
+      "category": "adjacent_to_loss",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 423,
+        "writeVkMs": 522,
+        "proveMs": 1140
+      },
+      "consistent": true
+    },
+    {
+      "id": "adjacent_to_loss-050",
+      "category": "adjacent_to_loss",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 380,
+        "writeVkMs": 511,
+        "proveMs": 1205
+      },
+      "consistent": true
+    },
+    {
+      "id": "adjacent_to_loss-051",
+      "category": "adjacent_to_loss",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 414,
+        "writeVkMs": 529,
+        "proveMs": 1224
+      },
+      "consistent": true
+    },
+    {
+      "id": "invalid_geometry-052",
+      "category": "invalid_geometry",
+      "refused": "zero-area"
+    },
+    {
+      "id": "invalid_geometry-053",
+      "category": "invalid_geometry",
+      "refused": "zero-area"
+    },
+    {
+      "id": "invalid_geometry-054",
+      "category": "invalid_geometry",
+      "refused": "zero-area"
+    },
+    {
+      "id": "invalid_geometry-055",
+      "category": "invalid_geometry",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 433,
+        "writeVkMs": 513,
+        "proveMs": 1196
+      },
+      "consistent": true
+    },
+    {
+      "id": "invalid_geometry-056",
+      "category": "invalid_geometry",
+      "refused": "zero-area"
+    },
+    {
+      "id": "invalid_geometry-057",
+      "category": "invalid_geometry",
+      "refused": "outside-grid"
+    },
+    {
+      "id": "invalid_geometry-058",
+      "category": "invalid_geometry",
+      "refused": "window-too-large"
+    },
+    {
+      "id": "invalid_geometry-059",
+      "category": "invalid_geometry",
+      "refused": "outside-grid"
+    },
+    {
+      "id": "invalid_geometry-060",
+      "category": "invalid_geometry",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 393,
+        "writeVkMs": 543,
+        "proveMs": 1189
+      },
+      "consistent": true
+    },
+    {
+      "id": "protected_or_baseline-061",
+      "category": "protected_or_baseline",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 429,
+        "writeVkMs": 508,
+        "proveMs": 1161
+      },
+      "consistent": true
+    },
+    {
+      "id": "protected_or_baseline-062",
+      "category": "protected_or_baseline",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 408,
+        "writeVkMs": 507,
+        "proveMs": 1168
+      },
+      "consistent": true
+    },
+    {
+      "id": "protected_or_baseline-063",
+      "category": "protected_or_baseline",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 405,
+        "writeVkMs": 546,
+        "proveMs": 1140
+      },
+      "consistent": true
+    },
+    {
+      "id": "protected_or_baseline-064",
+      "category": "protected_or_baseline",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 403,
+        "writeVkMs": 492,
+        "proveMs": 1156
+      },
+      "consistent": true
+    },
+    {
+      "id": "protected_or_baseline-065",
+      "category": "protected_or_baseline",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 383,
+        "writeVkMs": 506,
+        "proveMs": 1152
+      },
+      "consistent": true
+    },
+    {
+      "id": "protected_or_baseline-066",
+      "category": "protected_or_baseline",
+      "raster": "no-loss",
+      "vector": "no-loss",
+      "circuit": "no-loss",
+      "timings": {
+        "nargoExecuteMs": 391,
+        "writeVkMs": 538,
+        "proveMs": 1158
+      },
+      "consistent": true
+    }
+  ]
+}

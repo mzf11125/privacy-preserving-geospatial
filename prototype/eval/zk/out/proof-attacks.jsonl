@@ -1,0 +1,9 @@
+{"kind":"flip","what":"pos 0","result":"ValueGeLimbMax()","gas":34211}
+{"kind":"flip","what":"pos 1","result":"ValueGeLimbMax()","gas":35542}
+{"kind":"flip","what":"pos 2","result":"ValueGeLimbMax()","gas":35988}
+{"kind":"flip","what":"pos 3","result":"ValueGeLimbMax()","gas":36449}
+{"kind":"flip","what":"pos 9532","result":"ShpleminiFailed()","gas":5170372}
+{"kind":"flip","what":"pos 9533","result":"ShpleminiFailed()","gas":5170302}
+{"kind":"flip","what":"pos 9534","result":"ShpleminiFailed()","gas":5170764}
+{"kind":"flip","what":"pos 9535","result":"ShpleminiFailed()","gas":5171225}
+{"kind":"flip-summary","what":"tried 376 accepted 0 burned the whole 5M cap 128 first/last burning pos 9408/9535","result":"done","gas":0}

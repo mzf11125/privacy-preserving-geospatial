@@ -1,0 +1,6 @@
+[package]
+name = "spatial_noloss"
+type = "bin"
+authors = [""]
+
+[dependencies]

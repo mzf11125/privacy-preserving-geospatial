@@ -5,6 +5,11 @@ import {ECDSA} from "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
 import {EUDRVerdictVerifier} from "./EUDRVerdictVerifier.sol";
 import {Escrow} from "./Escrow.sol";
 
+/// @dev Minimal interface of the bb-generated UltraHonk verifier (src/zk/HonkVerifier.sol).
+interface IHonkVerifier {
+    function verify(bytes calldata proof, bytes32[] calldata publicInputs) external view returns (bool);
+}
+
 /// @dev ERC-4337 v0.7 packed user operation (field layout only; no dependency on the account-abstraction repo).
 struct PackedUserOperation {
     address sender;
@@ -68,11 +73,35 @@ contract PolicyWallet is EUDRVerdictVerifier {
     mapping(uint64 => bool) public epochValid;
     mapping(bytes32 => bool) public consumed;
 
+    // ---- ZK path (settleWithProof). The spatial conjunct is proven, not attested. ----
+    /// @notice The UltraHonk verifier of the spatial no-loss circuit. Set once by the owner.
+    IHonkVerifier public zkVerifier;
+    /// @notice dataset epoch => Merkle root R of the loss raster that epoch was built from. Set once per epoch.
+    mapping(uint64 => bytes32) public epochRoot;
+    /// @notice plot commitment C => number of 30 m cells the registered plot covers (n_cells, 0 = unregistered).
+    /// TRUST ANCHOR: the circuit proves "no loss in the cells of the polygon committed in C" and that the polygon
+    /// covers exactly n_cells cell centres. Nothing on chain ties C to the real plot except this registration,
+    /// which the owner (acting as registrar) makes after checking the plot off chain. A wrong registration
+    /// (a commitment to a different, cleaner polygon) is not detectable by the proof.
+    mapping(bytes32 => uint32) public registeredCells;
+    /// @notice nullifier keccak256(abi.encode(C, escrowId)) => used. One proof settlement per (plot, escrow).
+    mapping(bytes32 => bool) public nullifierUsed;
+
+    /// @dev Unsigned parameters of the proof path (no oracle signature exists on this path).
+    struct VerdictLite {
+        bytes32 rulesetVersion; // must equal the pinned ruleset
+        uint64 expiry; // unix seconds, same window rules as the signed path (declared by the submitter, not signed)
+    }
+
     event Settled(bytes32 indexed payloadHash, bytes32 indexed escrowId, address indexed payee, uint256 amount);
     event EpochSet(uint64 indexed epoch, bool valid);
     event RotationProposed(address indexed oracle, bytes32 rulesetVersion, uint64 eta);
     event RotationActivated(address indexed oracle, bytes32 rulesetVersion);
     event RotationCancelled();
+    event ZkVerifierSet(address verifier);
+    event EpochRootSet(uint64 indexed epoch, bytes32 root);
+    event PlotRegistered(bytes32 indexed commitment, uint32 nCells);
+    event SettledWithProof(bytes32 indexed nullifier, bytes32 indexed escrowId, address indexed payee, uint256 amount);
 
     error NotEntryPoint(address caller);
     error NotOwnerOrEntryPoint(address caller);
@@ -93,6 +122,22 @@ contract PolicyWallet is EUDRVerdictVerifier {
     error EpochNotNewer(uint64 epoch, uint64 highest);
     error NoRotationPending();
     error RotationNotReady(uint64 eta, uint256 nowTs);
+    error ZkVerifierAlreadySet();
+    error ZkVerifierNotSet();
+    error EpochRootAlreadySet(uint64 epoch);
+    error ZeroRoot();
+    error BadPublicInputs(uint256 length);
+    error EpochOutOfRange(uint256 epoch);
+    error WrongRoot(bytes32 given, bytes32 expected);
+    error UnregisteredCommitment(bytes32 commitment);
+    error WrongCellCount(uint256 given, uint32 expected);
+    error NullifierReplay(bytes32 nullifier);
+    error InvalidProof();
+    error ZeroCells();
+    error WrongBinding(bytes32 given, bytes32 expected);
+
+    /// @dev 253-bit mask so keccak256(abi.encode(wallet, payee, amount, escrowId)) fits in the BN254 field (< 2^253).
+    uint256 internal constant BINDING_MASK_253 = (uint256(1) << 253) - 1;
 
     constructor(
         address entryPoint_,
@@ -140,6 +185,34 @@ contract PolicyWallet is EUDRVerdictVerifier {
         highestEpoch = epoch;
         epochValid[epoch] = true;
         emit EpochSet(epoch, true);
+    }
+
+    /// @notice Bind the spatial no-loss verifier. Once only: replacing it would replace the circuit.
+    function setZkVerifier(address verifier) external onlyOwner {
+        if (verifier == address(0)) revert ZeroAddress();
+        if (address(zkVerifier) != address(0)) revert ZkVerifierAlreadySet();
+        zkVerifier = IHonkVerifier(verifier);
+        emit ZkVerifierSet(verifier);
+    }
+
+    /// @notice Record the loss raster Merkle root R of an epoch. Once per epoch, so a root cannot be swapped later.
+    function setEpochRoot(uint64 epoch, bytes32 root) external onlyOwner {
+        if (root == bytes32(0)) revert ZeroRoot();
+        if (epochRoot[epoch] != bytes32(0)) revert EpochRootAlreadySet(epoch);
+        epochRoot[epoch] = root;
+        emit EpochRootSet(epoch, root);
+    }
+
+    /// @notice Register a plot commitment with the number of cells it covers. This is the trust anchor binding C to
+    /// the real plot (see `registeredCells`). Re-registering overwrites, so a mistaken entry can be corrected.
+    function registerPlot(bytes32 commitment, uint32 nCells) external onlyOwner {
+        if (nCells == 0) revert ZeroCells();
+        registeredCells[commitment] = nCells;
+        emit PlotRegistered(commitment, nCells);
+    }
+
+    function nullifierOf(bytes32 commitment, bytes32 escrowId) public pure returns (bytes32) {
+        return keccak256(abi.encode(commitment, escrowId));
     }
 
     function proposeRotation(address newOracle, bytes32 newRulesetVersion) external onlyOwner {
@@ -199,6 +272,67 @@ contract PolicyWallet is EUDRVerdictVerifier {
         emit Settled(v.payloadHash, s.escrowId, s.payee, s.amount);
     }
 
+    /// @notice Settlement binding public input (pi[4]): keccak256(abi.encode(wallet, payee, amount, escrowId)) masked to 253 bits.
+    function bindingOf(address payee, uint256 amount, bytes32 escrowId) public view returns (bytes32) {
+        return bytes32(uint256(keccak256(abi.encode(address(this), payee, amount, escrowId))) & BINDING_MASK_253);
+    }
+
+    /// @dev Time-independent checks of the proof path, in a fixed order so each failure has one exact error.
+    /// publicInputs = (C, R, epoch, n_cells, binding), the circuit order.
+    function _checkProofStatic(Settlement memory s, VerdictLite memory v, bytes32[] memory pi)
+        internal
+        view
+        returns (bytes32 nullifier)
+    {
+        if (pi.length != 5) revert BadPublicInputs(pi.length);
+        if (v.rulesetVersion != rulesetVersion) revert WrongRuleset(v.rulesetVersion, rulesetVersion);
+        if (uint256(pi[2]) > type(uint64).max) revert EpochOutOfRange(uint256(pi[2]));
+        uint64 epoch = uint64(uint256(pi[2]));
+        if (!epochValid[epoch]) revert SupersededDatasetEpoch(epoch);
+        bytes32 root = epochRoot[epoch];
+        if (root == bytes32(0) || pi[1] != root) revert WrongRoot(pi[1], root);
+        uint32 expected = registeredCells[pi[0]];
+        if (expected == 0) revert UnregisteredCommitment(pi[0]);
+        if (uint256(pi[3]) != expected) revert WrongCellCount(uint256(pi[3]), expected);
+        if (!payeeWhitelisted[s.payee]) revert UnauthorizedPayee(s.payee);
+        bytes32 expectedBinding = bindingOf(s.payee, s.amount, s.escrowId);
+        if (pi[4] != expectedBinding) revert WrongBinding(pi[4], expectedBinding);
+        nullifier = nullifierOf(pi[0], s.escrowId);
+        if (nullifierUsed[nullifier]) revert NullifierReplay(nullifier);
+        if (address(zkVerifier) == address(0)) revert ZkVerifierNotSet();
+    }
+
+    /// @notice Settle on a zero knowledge proof of the spatial conjunct instead of an oracle signature.
+    /// The proof shows: for the polygon committed in C = publicInputs[0], no cell covered by it is forest loss in the
+    /// raster with root R = publicInputs[1], and the polygon covers publicInputs[3] cells. The wallet requires
+    /// R == epochRoot[epoch], the epoch to be valid (one way), n_cells equal to the registered count for C, a
+    /// whitelisted payee, an unused nullifier keccak256(C, escrowId), the pinned ruleset and an unexpired window.
+    /// Only the spatial conjunct is proven. It does not attest the other EUDR conditions, and C is only as
+    /// trustworthy as `registerPlot`. The proof is not bound to payee or amount, so the owner/EntryPoint gate stays.
+    function settleWithProof(
+        Settlement calldata s,
+        VerdictLite calldata v,
+        bytes calldata proof,
+        bytes32[] calldata publicInputs
+    ) external {
+        if (msg.sender != entryPoint && msg.sender != owner) revert NotOwnerOrEntryPoint(msg.sender);
+        if (block.timestamp > v.expiry) revert StaleAttestation(v.expiry, block.timestamp);
+        if (v.expiry > block.timestamp + maxValidity) {
+            revert ValidityWindowTooLong(v.expiry, block.timestamp + maxValidity);
+        }
+        bytes32 nullifier = _checkProofStatic(s, v, publicInputs);
+        bool ok;
+        try zkVerifier.verify(proof, publicInputs) returns (bool r) {
+            ok = r;
+        } catch {
+            ok = false;
+        }
+        if (!ok) revert InvalidProof();
+        nullifierUsed[nullifier] = true;
+        escrow.release(s.escrowId, s.payee, s.amount);
+        emit SettledWithProof(nullifier, s.escrowId, s.payee, s.amount);
+    }
+
     /// @notice ERC-4337 validation. userOp.callData must be `settle(...)`; the time-independent policy is enforced
     /// here, so a non-compliant settlement is rejected before execution. Expiry is NOT compared with the clock here:
     /// it is returned as validUntil in validationData and the EntryPoint enforces it (F2). The maximum validity
@@ -210,10 +344,21 @@ contract PolicyWallet is EUDRVerdictVerifier {
         if (msg.sender != entryPoint) revert NotEntryPoint(msg.sender);
         if (userOp.callData.length < 4) revert UnsupportedCall(bytes4(0));
         bytes4 sel = bytes4(userOp.callData[:4]);
-        if (sel != this.settle.selector) revert UnsupportedCall(sel);
+        if (sel != this.settle.selector && sel != this.settleWithProof.selector) revert UnsupportedCall(sel);
         bytes32 h = keccak256(abi.encodePacked("\x19Ethereum Signed Message:\n32", userOpHash));
         (address rec, ECDSA.RecoverError err,) = ECDSA.tryRecover(h, userOp.signature);
         if (err != ECDSA.RecoverError.NoError || rec != owner) revert InvalidOwnerSignature();
+        if (sel == this.settleWithProof.selector) {
+            (Settlement memory ps, VerdictLite memory pv,, bytes32[] memory pi) =
+                abi.decode(userOp.callData[4:], (Settlement, VerdictLite, bytes, bytes32[]));
+            if (pv.expiry == 0 || pv.expiry > type(uint48).max) revert StaleAttestation(pv.expiry, 0);
+            _checkProofStatic(ps, pv, pi); // the proof itself is verified at execution
+            if (missingAccountFunds > 0) {
+                (bool pok,) = payable(msg.sender).call{value: missingAccountFunds}("");
+                if (!pok) revert PrefundFailed();
+            }
+            return uint256(uint48(pv.expiry)) << 160;
+        }
         (Settlement memory s, EUDRComplianceVerdict memory v, bytes memory sig) =
             abi.decode(userOp.callData[4:], (Settlement, EUDRComplianceVerdict, bytes));
         if (v.verdict != Verdict.Pass) revert VerdictNotPass(uint8(v.verdict));
