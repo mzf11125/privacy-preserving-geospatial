@@ -6,3 +6,4 @@ export * from './witness.js';
 export * from './reference.js';
 export * from './prove.js';
 export * from './context.js';
+export * from './tile-source.js';
