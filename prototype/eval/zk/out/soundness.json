@@ -6,15 +6,15 @@
     "expect": "accept",
     "circuit": "ACCEPT",
     "err": "",
-    "executeMs": 436,
+    "executeMs": 2711,
     "pi": [
-      "0x28c545932ca2eaf3485f3197fa4df78c25c39144723b940abf2c1b80a2a8439e",
+      "0x2d9752a7b87ce4133adff25ade39d7dc105ce232dd4befc07c145250c39fb579",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000024",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ],
-    "proveMs": 1404,
+    "proveMs": 7760,
     "proofOk": true,
     "bbVerify": true
   },
@@ -24,13 +24,13 @@
     "desc": "honest plot covering loss cells (2,12),(2,13)",
     "expect": "reject",
     "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/main.nr:115:13",
-    "executeMs": 381,
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/main.nr:135:13",
+    "executeMs": 2208,
     "pi": [
-      "0x0ded2e71830e1248225a5b5b34809c8d74b45e5bcc74a08b542048e3bdeb5e9a",
+      "0x215c839bab2b401fb8c647f441ccfa6ccb456d507ca1a0ec59396beeb1a510b0",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000004",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -41,15 +41,15 @@
     "expect": "accept",
     "circuit": "ACCEPT",
     "err": "",
-    "executeMs": 427,
+    "executeMs": 2702,
     "pi": [
-      "0x0acd7d131a139321c5554d2c787e0eec9a6ada50290e2de88dab2801e650ac6b",
+      "0x2630c12a2765056f461984ed8753a6ebca74a59b61abeef74be3c607e590b3db",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000024",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ],
-    "proveMs": 1397,
+    "proveMs": 7434,
     "proofOk": true,
     "bbVerify": true
   },
@@ -60,31 +60,31 @@
     "expect": "accept",
     "circuit": "ACCEPT",
     "err": "",
-    "executeMs": 436,
+    "executeMs": 2889,
     "pi": [
-      "0x120f9c6b72e07c043ec453b0021b306ea9224100971b8d7fbef6d77145b1f30e",
+      "0x15fa401ee2c39543662cb4ce5c6282b959b537668771a70ea6e8eeb4bfbd628c",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000024",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ],
-    "proveMs": 1491,
+    "proveMs": 8035,
     "proofOk": true,
     "bbVerify": true
   },
   {
     "id": "C04",
     "group": "control",
-    "desc": "plot spanning the whole window corner to corner (0..3999)",
+    "desc": "plot spanning the whole window corner to corner (0..7999)",
     "expect": "reject",
     "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/main.nr:115:13",
-    "executeMs": 381,
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/main.nr:135:13",
+    "executeMs": 2459,
     "pi": [
-      "0x222d34e9ae55753525c55d1fbcc645e42c9a8d572ecdf0078840861399ee72c2",
+      "0x25086cc2e9e39005f6b26cccbf30aca4495cdf2cbae506db0213ef86acae9abc",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000100",
+      "0x0000000000000000000000000000000000000000000000000000000000000003",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -95,15 +95,15 @@
     "expect": "accept",
     "circuit": "ACCEPT",
     "err": "",
-    "executeMs": 436,
+    "executeMs": 3019,
     "pi": [
-      "0x09bd9db3e2a09a6386d699fa77c462d16b8498f573ca9cf5c91821a1f7831a30",
+      "0x1da4ff744f0f14b275e2f0e1d2b9c65d22246dad94b8f5a269ddee479070bcd8",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000018",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ],
-    "proveMs": 1516,
+    "proveMs": 7856,
     "proofOk": true,
     "bbVerify": true
   },
@@ -114,15 +114,15 @@
     "expect": "accept",
     "circuit": "ACCEPT",
     "err": "",
-    "executeMs": 437,
+    "executeMs": 2707,
     "pi": [
-      "0x09bd9db3e2a09a6386d699fa77c462d16b8498f573ca9cf5c91821a1f7831a30",
+      "0x1da4ff744f0f14b275e2f0e1d2b9c65d22246dad94b8f5a269ddee479070bcd8",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000018",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ],
-    "proveMs": 1465,
+    "proveMs": 7293,
     "proofOk": true,
     "bbVerify": true
   },
@@ -132,13 +132,13 @@
     "desc": "hide loss cells inside the polygon by editing the tile word, true Merkle path kept",
     "expect": "reject",
     "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/merkle.nr:34:5",
-    "executeMs": 339,
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/merkle.nr:34:5",
+    "executeMs": 1734,
     "pi": [
-      "0x0ded2e71830e1248225a5b5b34809c8d74b45e5bcc74a08b542048e3bdeb5e9a",
+      "0x215c839bab2b401fb8c647f441ccfa6ccb456d507ca1a0ec59396beeb1a510b0",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000004",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -149,15 +149,15 @@
     "expect": "accept-circuit",
     "circuit": "ACCEPT",
     "err": "",
-    "executeMs": 436,
+    "executeMs": 2539,
     "pi": [
-      "0x0ded2e71830e1248225a5b5b34809c8d74b45e5bcc74a08b542048e3bdeb5e9a",
+      "0x215c839bab2b401fb8c647f441ccfa6ccb456d507ca1a0ec59396beeb1a510b0",
       "0x0087c38a7292b3447a38982890e511bf60e59bb18cf94f9f942c555b7dfd3cbc",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000004",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ],
-    "proveMs": 1454,
+    "proveMs": 7335,
     "proofOk": true,
     "bbVerify": true
   },
@@ -167,13 +167,13 @@
     "desc": "shift the window one tile west so the loss cells fall outside it (vertices stay put)",
     "expect": "reject",
     "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/merkle.nr:34:5",
-    "executeMs": 351,
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/merkle.nr:34:5",
+    "executeMs": 1895,
     "pi": [
-      "0x0ded2e71830e1248225a5b5b34809c8d74b45e5bcc74a08b542048e3bdeb5e9a",
+      "0x215c839bab2b401fb8c647f441ccfa6ccb456d507ca1a0ec59396beeb1a510b0",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000004",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -183,13 +183,13 @@
     "desc": "shift the window one tile north (loss cells below the new window)",
     "expect": "reject",
     "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/merkle.nr:34:5",
-    "executeMs": 347,
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/merkle.nr:34:5",
+    "executeMs": 1985,
     "pi": [
-      "0x0ded2e71830e1248225a5b5b34809c8d74b45e5bcc74a08b542048e3bdeb5e9a",
+      "0x215c839bab2b401fb8c647f441ccfa6ccb456d507ca1a0ec59396beeb1a510b0",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000004",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -199,10 +199,42 @@
     "desc": "honest witness for a window shifted east by one tile (words and paths valid for that window)",
     "expect": "reject",
     "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/main.nr:53:5",
-    "executeMs": 329,
+    "err": "Assertion failed: call to assert_max_bit_size @ std/field/mod.nr:17:9",
+    "executeMs": 1866,
     "pi": [
-      "0x0ded2e71830e1248225a5b5b34809c8d74b45e5bcc74a08b542048e3bdeb5e9a",
+      "0x215c839bab2b401fb8c647f441ccfa6ccb456d507ca1a0ec59396beeb1a510b0",
+      "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
+      "0x00000000000000000000000000000000000000000000000000000000000007e8",
+      "0x0000000000000000000000000000000000000000000000000000000000000007",
+      "0x0000000000000000000000000000000000000000000000000000000000000000"
+    ]
+  },
+  {
+    "id": "S06",
+    "group": "window",
+    "desc": "polygon wider than the window (x to 8300)",
+    "expect": "reject",
+    "circuit": "REJECT",
+    "err": "Assertion failed: call to assert_max_bit_size @ std/field/mod.nr:17:9",
+    "executeMs": 1860,
+    "pi": [
+      "0x038754d5721794edfc46d13ed4620c435bb4553e45e903629caf2476345db622",
+      "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
+      "0x00000000000000000000000000000000000000000000000000000000000007e8",
+      "0x0000000000000000000000000000000000000000000000000000000000000003",
+      "0x0000000000000000000000000000000000000000000000000000000000000000"
+    ]
+  },
+  {
+    "id": "S07",
+    "group": "window",
+    "desc": "polygon taller than the window (y to 8400)",
+    "expect": "reject",
+    "circuit": "REJECT",
+    "err": "Assertion failed: call to assert_max_bit_size @ std/field/mod.nr:17:9",
+    "executeMs": 1871,
+    "pi": [
+      "0x13a0571aa3a0f70d091c72f766bf54a389179deb00694ee0e65d9a4f55730e81",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
       "0x0000000000000000000000000000000000000000000000000000000000000000",
@@ -210,50 +242,18 @@
     ]
   },
   {
-    "id": "S06",
-    "group": "window",
-    "desc": "polygon wider than the window (x to 4300)",
-    "expect": "reject",
-    "circuit": "REJECT",
-    "err": "Assertion failed: call to assert_max_bit_size @ std/field/mod.nr:17:9",
-    "executeMs": 332,
-    "pi": [
-      "0x1bdd0439227d4533f84ec7c1a49f3fc6e72a5bd0179cfce6478dcbd207e1bbd7",
-      "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
-      "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x00000000000000000000000000000000000000000000000000000000000000b4",
-      "0x0000000000000000000000000000000000000000000000000000000000000000"
-    ]
-  },
-  {
-    "id": "S07",
-    "group": "window",
-    "desc": "polygon taller than the window (y to 4400)",
-    "expect": "reject",
-    "circuit": "REJECT",
-    "err": "Assertion failed: call to assert_max_bit_size @ std/field/mod.nr:17:9",
-    "executeMs": 335,
-    "pi": [
-      "0x11f0695d089beac86ef7894558265efe44f141d221b038775cb55a946dc9f241",
-      "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
-      "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000008",
-      "0x0000000000000000000000000000000000000000000000000000000000000000"
-    ]
-  },
-  {
     "id": "S08",
     "group": "tile",
-    "desc": "tiles 0 and 2 swapped with their own paths: wrong tile for a Morton key",
+    "desc": "tiles 0 and 4 swapped with their own paths: wrong tile for a Morton key",
     "expect": "reject",
     "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/merkle.nr:34:5",
-    "executeMs": 343,
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/merkle.nr:34:5",
+    "executeMs": 1821,
     "pi": [
-      "0x0ded2e71830e1248225a5b5b34809c8d74b45e5bcc74a08b542048e3bdeb5e9a",
+      "0x215c839bab2b401fb8c647f441ccfa6ccb456d507ca1a0ec59396beeb1a510b0",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000004",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -263,13 +263,13 @@
     "desc": "claim the lossy tile is absent (word 0, empty leaf) with the true path of that key",
     "expect": "reject",
     "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/merkle.nr:34:5",
-    "executeMs": 344,
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/merkle.nr:34:5",
+    "executeMs": 2096,
     "pi": [
-      "0x0ded2e71830e1248225a5b5b34809c8d74b45e5bcc74a08b542048e3bdeb5e9a",
+      "0x215c839bab2b401fb8c647f441ccfa6ccb456d507ca1a0ec59396beeb1a510b0",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000004",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -279,13 +279,13 @@
     "desc": "forged Merkle path: random siblings, edited word",
     "expect": "reject",
     "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/merkle.nr:34:5",
-    "executeMs": 329,
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/merkle.nr:34:5",
+    "executeMs": 3340,
     "pi": [
-      "0x0ded2e71830e1248225a5b5b34809c8d74b45e5bcc74a08b542048e3bdeb5e9a",
+      "0x215c839bab2b401fb8c647f441ccfa6ccb456d507ca1a0ec59396beeb1a510b0",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000004",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -295,13 +295,13 @@
     "desc": "edited word with the path of another tile",
     "expect": "reject",
     "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/merkle.nr:34:5",
-    "executeMs": 335,
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/merkle.nr:34:5",
+    "executeMs": 2771,
     "pi": [
-      "0x0ded2e71830e1248225a5b5b34809c8d74b45e5bcc74a08b542048e3bdeb5e9a",
+      "0x215c839bab2b401fb8c647f441ccfa6ccb456d507ca1a0ec59396beeb1a510b0",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000004",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -311,13 +311,13 @@
     "desc": "honest witness, public root R off by one",
     "expect": "reject",
     "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/merkle.nr:34:5",
-    "executeMs": 334,
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/merkle.nr:34:5",
+    "executeMs": 2285,
     "pi": [
-      "0x28c545932ca2eaf3485f3197fa4df78c25c39144723b940abf2c1b80a2a8439e",
+      "0x2d9752a7b87ce4133adff25ade39d7dc105ce232dd4befc07c145250c39fb579",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5d",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000024",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -327,13 +327,13 @@
     "desc": "honest witness, random public root",
     "expect": "reject",
     "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/merkle.nr:34:5",
-    "executeMs": 335,
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/merkle.nr:34:5",
+    "executeMs": 2294,
     "pi": [
-      "0x28c545932ca2eaf3485f3197fa4df78c25c39144723b940abf2c1b80a2a8439e",
+      "0x2d9752a7b87ce4133adff25ade39d7dc105ce232dd4befc07c145250c39fb579",
       "0x0000726f6f74726f6f74726f6f74726f6f74726f6f74726f6f74726f6f74726f",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000024",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -343,13 +343,13 @@
     "desc": "public C of the clean plot, private vertices of the lossy plot (reused commitment)",
     "expect": "reject",
     "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/main.nr:55:5",
-    "executeMs": 327,
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/main.nr:75:5",
+    "executeMs": 2117,
     "pi": [
-      "0x28c545932ca2eaf3485f3197fa4df78c25c39144723b940abf2c1b80a2a8439e",
+      "0x2d9752a7b87ce4133adff25ade39d7dc105ce232dd4befc07c145250c39fb579",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000004",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -359,13 +359,13 @@
     "desc": "right vertices, salt different from the one in C",
     "expect": "reject",
     "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/main.nr:55:5",
-    "executeMs": 334,
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/main.nr:75:5",
+    "executeMs": 1987,
     "pi": [
-      "0x28c545932ca2eaf3485f3197fa4df78c25c39144723b940abf2c1b80a2a8439e",
+      "0x2d9752a7b87ce4133adff25ade39d7dc105ce232dd4befc07c145250c39fb579",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000024",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -375,58 +375,10 @@
     "desc": "zero area polygon (3 collinear vertices) through exactly one cell centre, n_cells=1",
     "expect": "reject",
     "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/main.nr:97:5",
-    "executeMs": 329,
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/main.nr:117:5",
+    "executeMs": 2066,
     "pi": [
-      "0x0899f1b8798b3d9b180dff6a0689386f9fbd180ee8a55d1761a1418f1b84a0c8",
-      "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
-      "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000001",
-      "0x0000000000000000000000000000000000000000000000000000000000000000"
-    ]
-  },
-  {
-    "id": "S17",
-    "group": "n_cells",
-    "desc": "n_cells inflated by one",
-    "expect": "reject",
-    "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/main.nr:121:5",
-    "executeMs": 379,
-    "pi": [
-      "0x28c545932ca2eaf3485f3197fa4df78c25c39144723b940abf2c1b80a2a8439e",
-      "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
-      "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000025",
-      "0x0000000000000000000000000000000000000000000000000000000000000000"
-    ]
-  },
-  {
-    "id": "S18",
-    "group": "n_cells",
-    "desc": "n_cells deflated by one",
-    "expect": "reject",
-    "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/main.nr:121:5",
-    "executeMs": 392,
-    "pi": [
-      "0x28c545932ca2eaf3485f3197fa4df78c25c39144723b940abf2c1b80a2a8439e",
-      "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
-      "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000023",
-      "0x0000000000000000000000000000000000000000000000000000000000000000"
-    ]
-  },
-  {
-    "id": "S19",
-    "group": "n_cells",
-    "desc": "n_cells = 0",
-    "expect": "reject",
-    "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/main.nr:53:5",
-    "executeMs": 342,
-    "pi": [
-      "0x28c545932ca2eaf3485f3197fa4df78c25c39144723b940abf2c1b80a2a8439e",
+      "0x029b4d020dfa83e4a2a3d90df9b30c96fd6e2fe5efc289a437f809b2c6bbff15",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
       "0x0000000000000000000000000000000000000000000000000000000000000000",
@@ -434,20 +386,119 @@
     ]
   },
   {
-    "id": "S20",
-    "group": "n_cells",
-    "desc": "n_cells = 513 (above 9 bits)",
+    "id": "S17",
+    "group": "area class",
+    "desc": "class 1 claimed for a 36 cell plot (true class 0, count below the class 1 lower bound)",
+    "expect": "reject",
+    "circuit": "REJECT",
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/main.nr:51:5",
+    "executeMs": 2513,
+    "pi": [
+      "0x2d9752a7b87ce4133adff25ade39d7dc105ce232dd4befc07c145250c39fb579",
+      "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
+      "0x00000000000000000000000000000000000000000000000000000000000007e8",
+      "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "0x0000000000000000000000000000000000000000000000000000000000000000"
+    ]
+  },
+  {
+    "id": "S18",
+    "group": "area class",
+    "desc": "class 3 claimed for a 36 cell plot",
+    "expect": "reject",
+    "circuit": "REJECT",
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/main.nr:51:5",
+    "executeMs": 2343,
+    "pi": [
+      "0x2d9752a7b87ce4133adff25ade39d7dc105ce232dd4befc07c145250c39fb579",
+      "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
+      "0x00000000000000000000000000000000000000000000000000000000000007e8",
+      "0x0000000000000000000000000000000000000000000000000000000000000003",
+      "0x0000000000000000000000000000000000000000000000000000000000000000"
+    ]
+  },
+  {
+    "id": "S19",
+    "group": "area class",
+    "desc": "class 4 (above the range 0..3, low 2 bits equal the true class 0)",
     "expect": "reject",
     "circuit": "REJECT",
     "err": "Assertion failed: call to assert_max_bit_size @ std/field/mod.nr:17:9",
-    "executeMs": 333,
+    "executeMs": 2375,
     "pi": [
-      "0x28c545932ca2eaf3485f3197fa4df78c25c39144723b940abf2c1b80a2a8439e",
+      "0x2d9752a7b87ce4133adff25ade39d7dc105ce232dd4befc07c145250c39fb579",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000201",
+      "0x0000000000000000000000000000000000000000000000000000000000000004",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
+  },
+  {
+    "id": "S20",
+    "group": "area class",
+    "desc": "class 5 (above the range 0..3)",
+    "expect": "reject",
+    "circuit": "REJECT",
+    "err": "Assertion failed: call to assert_max_bit_size @ std/field/mod.nr:17:9",
+    "executeMs": 2516,
+    "pi": [
+      "0x2d9752a7b87ce4133adff25ade39d7dc105ce232dd4befc07c145250c39fb579",
+      "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
+      "0x00000000000000000000000000000000000000000000000000000000000007e8",
+      "0x0000000000000000000000000000000000000000000000000000000000000005",
+      "0x0000000000000000000000000000000000000000000000000000000000000000"
+    ]
+  },
+  {
+    "id": "S20b",
+    "group": "area class",
+    "desc": "class 8 (above 3 bits, low 2 bits equal the true class 0)",
+    "expect": "reject",
+    "circuit": "REJECT",
+    "err": "Assertion failed: call to assert_max_bit_size @ std/field/mod.nr:17:9",
+    "executeMs": 3280,
+    "pi": [
+      "0x2d9752a7b87ce4133adff25ade39d7dc105ce232dd4befc07c145250c39fb579",
+      "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
+      "0x00000000000000000000000000000000000000000000000000000000000007e8",
+      "0x0000000000000000000000000000000000000000000000000000000000000008",
+      "0x0000000000000000000000000000000000000000000000000000000000000000"
+    ]
+  },
+  {
+    "id": "S20c",
+    "group": "area class",
+    "desc": "plot with exactly 80 cells claims class 0 (the upper bound is exclusive)",
+    "expect": "reject",
+    "circuit": "REJECT",
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/main.nr:52:5",
+    "executeMs": 3291,
+    "pi": [
+      "0x2bff9f700cd03922539fe6dd60ebe2d679ff43a29e02f86ff7eee3226149ad8f",
+      "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
+      "0x00000000000000000000000000000000000000000000000000000000000007e8",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "0x0000000000000000000000000000000000000000000000000000000000000000"
+    ]
+  },
+  {
+    "id": "S20d",
+    "group": "area class",
+    "desc": "plot with exactly 80 cells claims its true class 1",
+    "expect": "accept",
+    "circuit": "ACCEPT",
+    "err": "",
+    "executeMs": 3355,
+    "pi": [
+      "0x2bff9f700cd03922539fe6dd60ebe2d679ff43a29e02f86ff7eee3226149ad8f",
+      "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
+      "0x00000000000000000000000000000000000000000000000000000000000007e8",
+      "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "0x0000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    "proveMs": 8051,
+    "proofOk": true,
+    "bbVerify": true
   },
   {
     "id": "S21",
@@ -455,13 +506,13 @@
     "desc": "self intersecting polygon: two overlapping rectangles, loss cells in the double covered part have even parity",
     "expect": "reject",
     "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/geometry.nr:122:25",
-    "executeMs": 322,
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/geometry.nr:122:25",
+    "executeMs": 1905,
     "pi": [
-      "0x16bd9d11516b6e3bf18b607fcc155deb1263323018f81b10f309ee2e7801dd1b",
+      "0x076defe309dda59136b82aca7d88651d579b80cdfc41163ede64cf2fc2391682",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000004",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -471,29 +522,29 @@
     "desc": "bow tie (unequal area signs) over the loss cells",
     "expect": "info",
     "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/main.nr:97:5",
-    "executeMs": 329,
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/main.nr:117:5",
+    "executeMs": 1936,
     "pi": [
-      "0x1546798de492b2bbfcdadff7b0c16e1f13e9c5bc173ca80053d5134e8c28e306",
+      "0x093003e68eff2f911f135a405613b0a3b92cbced76167317366a5fb158cd0b36",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000004",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
   {
     "id": "S23",
     "group": "padding",
-    "desc": "vertex padding abuse: n=4, slot 5 holds hidden data (7,9), C committed over it",
+    "desc": "vertex padding abuse: n=4, slot 5 holds hidden data (7,9) (of 16 slots), C committed over it",
     "expect": "reject",
     "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/main.nr:83:13",
-    "executeMs": 326,
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/main.nr:103:13",
+    "executeMs": 1883,
     "pi": [
-      "0x113246abe9fb9bbe42c9e3daf148868e58c11c141af9a2dd2578e694c3406464",
+      "0x0a50ab24eca10b4438a4cfd3f3a5ffa2bc46a0bc7f3e355a7133de9efca42501",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000024",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -503,13 +554,13 @@
     "desc": "n=3 but 4 real vertices in the commitment (4th treated as padding)",
     "expect": "reject",
     "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/main.nr:83:13",
-    "executeMs": 329,
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/main.nr:103:13",
+    "executeMs": 1873,
     "pi": [
-      "0x09832dd813cf91489821739eb5b45b65b23bb30521dc41b28d4f30719dd8a6e1",
+      "0x19ef8c3c8d667920833ce0314e47c248ef5d8df9d4c00e8697be7448c0958de4",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000024",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -519,29 +570,29 @@
     "desc": "n = 2 with C committed to it",
     "expect": "reject",
     "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/main.nr:58:5",
-    "executeMs": 341,
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/main.nr:78:5",
+    "executeMs": 1882,
     "pi": [
-      "0x00b01df434dbbb5f1561fa17ba1d6c94aef0d48ad45882122d9904471d844f10",
+      "0x0935ce2aa45ecde25e60d56d32171af8341493023b93574958fb7db7106d3532",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000024",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
   {
     "id": "S26",
     "group": "n range",
-    "desc": "n = 9 with C committed to it",
+    "desc": "n = 17 (beyond the 16 vertex cap) with C committed to it",
     "expect": "reject",
     "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/main.nr:59:5",
-    "executeMs": 336,
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/main.nr:79:5",
+    "executeMs": 2100,
     "pi": [
-      "0x18d07ee838e357fa060f9a485c69c62474f7d912d1630fe87b0a488be89307d7",
+      "0x2d6db55acc3c64efe6096ca5005b61eecb9450b9e71cd3e5600f46abfe078193",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000024",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -551,29 +602,29 @@
     "desc": "n = 0 with C committed to it",
     "expect": "reject",
     "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/main.nr:58:5",
-    "executeMs": 332,
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/main.nr:78:5",
+    "executeMs": 2078,
     "pi": [
-      "0x1221d759803cd693fe824ad5453c1e0f1c737a3a7a66adbae66bb9ef98634cbc",
+      "0x2bde2d157d1bce5ed084c3a0ae8c19875ded9edd02e69de5b93d6cb3f3519bb0",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000024",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
   {
     "id": "S28",
     "group": "n range",
-    "desc": "n = 16 with C committed to it",
+    "desc": "n = 32 with C committed to it",
     "expect": "reject",
     "circuit": "REJECT",
     "err": "Assertion failed: call to assert_max_bit_size @ std/field/mod.nr:17:9",
-    "executeMs": 331,
+    "executeMs": 2091,
     "pi": [
-      "0x1ec5e801d72ce5bd799216a0de50c721731343e745875f8a3ceab5e9c19b2cb5",
+      "0x15a38849e42cf210ff514ad2866dafa4862a831d85f4b5191d616fd0fe3f5d26",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000024",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -584,12 +635,12 @@
     "expect": "reject",
     "circuit": "REJECT",
     "err": "Assertion failed: call to assert_max_bit_size @ std/field/mod.nr:17:9",
-    "executeMs": 332,
+    "executeMs": 1998,
     "pi": [
-      "0x1eb6a729a67140e37661623a64dc4d432a518a6654f967dacb88eee9a6e39fee",
+      "0x1a8e972d4aac63d5101dfcc6e6e0df835a83b396efab96399b114d3ba141319b",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000024",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -600,12 +651,12 @@
     "expect": "reject",
     "circuit": "REJECT",
     "err": "Assertion failed: call to assert_max_bit_size @ std/field/mod.nr:17:9",
-    "executeMs": 329,
+    "executeMs": 2101,
     "pi": [
-      "0x06bad9cc9343835f687286dbb14754bc8849cf7e26fa795b3f8277ca29dce508",
+      "0x00c7e773bc569bb34e224f2cc664f3e958f32e0d09e8c6664ced7bc752e40a36",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000024",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -616,12 +667,12 @@
     "expect": "info",
     "circuit": "REJECT",
     "err": "Failed to deserialize inputs: The value passed for parameter `vertices_x[0]` is invalid: | Value 0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f59475fcebbd exceeds field modulus. Values must fall within [0, 21888",
-    "executeMs": 330,
+    "executeMs": 2038,
     "pi": [
-      "0x28c545932ca2eaf3485f3197fa4df78c25c39144723b940abf2c1b80a2a8439e",
+      "0x2d9752a7b87ce4133adff25ade39d7dc105ce232dd4befc07c145250c39fb579",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000024",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -632,28 +683,28 @@
     "expect": "reject",
     "circuit": "REJECT",
     "err": "Assertion failed: call to assert_max_bit_size @ std/field/mod.nr:17:9",
-    "executeMs": 325,
+    "executeMs": 1938,
     "pi": [
-      "0x3043c6d74e48e9fba0b96e2410a3d9924e47164ed8e57ac2e2a8fd44c351848a",
+      "0x0e632cb2d718265320fddf141cece43d8ee206d49429fa74d001c38443047221",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000024",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
   {
     "id": "S33",
     "group": "overflow",
-    "desc": "n_cells written as n_cells + p",
+    "desc": "area_class written as p (0 mod p, the true class)",
     "expect": "info",
     "circuit": "REJECT",
-    "err": "Failed to deserialize inputs: The value passed for parameter `n_cells` is invalid: | Value 0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000025 exceeds field modulus. Values must fall within [0, 21888242871",
-    "executeMs": 325,
+    "err": "Failed to deserialize inputs: The value passed for parameter `area_class` is invalid: | Value 0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000001 exceeds field modulus. Values must fall within [0, 21888242",
+    "executeMs": 2001,
     "pi": [
-      "0x28c545932ca2eaf3485f3197fa4df78c25c39144723b940abf2c1b80a2a8439e",
+      "0x2d9752a7b87ce4133adff25ade39d7dc105ce232dd4befc07c145250c39fb579",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000025",
+      "0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000001",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -664,12 +715,12 @@
     "expect": "reject",
     "circuit": "REJECT",
     "err": "Assertion failed: call to assert_max_bit_size @ std/field/mod.nr:17:9",
-    "executeMs": 323,
+    "executeMs": 2340,
     "pi": [
-      "0x28c545932ca2eaf3485f3197fa4df78c25c39144723b940abf2c1b80a2a8439e",
+      "0x2d9752a7b87ce4133adff25ade39d7dc105ce232dd4befc07c145250c39fb579",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x0000000000000000000000000000000000000000000000000000000100000000",
-      "0x0000000000000000000000000000000000000000000000000000000000000024",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -680,12 +731,12 @@
     "expect": "reject",
     "circuit": "REJECT",
     "err": "Assertion failed: Field failed to decompose into specified 64 limbs @ std/field/mod.nr:32:20",
-    "executeMs": 342,
+    "executeMs": 2320,
     "pi": [
-      "0x28c545932ca2eaf3485f3197fa4df78c25c39144723b940abf2c1b80a2a8439e",
+      "0x2d9752a7b87ce4133adff25ade39d7dc105ce232dd4befc07c145250c39fb579",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000024",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -696,28 +747,28 @@
     "expect": "info",
     "circuit": "REJECT",
     "err": "Failed to deserialize inputs: The value passed for parameter `salt` is invalid: | Value 0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000006 exceeds field modulus. Values must fall within [0, 21888242871839",
-    "executeMs": 327,
+    "executeMs": 2152,
     "pi": [
-      "0x28c545932ca2eaf3485f3197fa4df78c25c39144723b940abf2c1b80a2a8439e",
+      "0x2d9752a7b87ce4133adff25ade39d7dc105ce232dd4befc07c145250c39fb579",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000024",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
   {
     "id": "S37",
     "group": "window",
-    "desc": "tx0 = 4095 (key space edge)",
+    "desc": "tx0 = 4093 (tx0 + 3 would leave the 12 bit key space)",
     "expect": "reject",
     "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/main.nr:64:5",
-    "executeMs": 344,
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/main.nr:84:5",
+    "executeMs": 2136,
     "pi": [
-      "0x28c545932ca2eaf3485f3197fa4df78c25c39144723b940abf2c1b80a2a8439e",
+      "0x2d9752a7b87ce4133adff25ade39d7dc105ce232dd4befc07c145250c39fb579",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000024",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -728,12 +779,12 @@
     "expect": "reject",
     "circuit": "REJECT",
     "err": "Assertion failed: call to assert_max_bit_size @ std/field/mod.nr:17:9",
-    "executeMs": 330,
+    "executeMs": 2117,
     "pi": [
-      "0x28c545932ca2eaf3485f3197fa4df78c25c39144723b940abf2c1b80a2a8439e",
+      "0x2d9752a7b87ce4133adff25ade39d7dc105ce232dd4befc07c145250c39fb579",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000024",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -744,12 +795,12 @@
     "expect": "reject",
     "circuit": "REJECT",
     "err": "Assertion failed: call to assert_max_bit_size @ std/field/mod.nr:17:9",
-    "executeMs": 328,
+    "executeMs": 2240,
     "pi": [
-      "0x28c545932ca2eaf3485f3197fa4df78c25c39144723b940abf2c1b80a2a8439e",
+      "0x2d9752a7b87ce4133adff25ade39d7dc105ce232dd4befc07c145250c39fb579",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000024",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -759,13 +810,13 @@
     "desc": "loss cell centre exactly on the left edge (x=625), edge counts as inside",
     "expect": "reject",
     "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/main.nr:115:13",
-    "executeMs": 370,
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/main.nr:135:13",
+    "executeMs": 2465,
     "pi": [
-      "0x04d6559ddfb2f643f76d173698234e74c037b47491196fe01b31d125c25f6323",
+      "0x01fd5253863eb69f6c0cd63684e0e473986ed8d2294dd1336c1bbfc5aa05fde4",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000009",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -775,13 +826,13 @@
     "desc": "loss cell centre exactly on a vertex",
     "expect": "reject",
     "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/main.nr:115:13",
-    "executeMs": 369,
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/main.nr:135:13",
+    "executeMs": 2533,
     "pi": [
-      "0x0becd6e4eb298a84bc2834e9adc515e7147150c69c9316d0154cdf442a74c865",
+      "0x095dccadf6d4616fd2989f05b9a58bb8e05147717717f7ec5cfd11ce46a86b55",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000009",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -792,50 +843,50 @@
     "expect": "accept",
     "circuit": "ACCEPT",
     "err": "",
-    "executeMs": 437,
+    "executeMs": 3105,
     "pi": [
-      "0x28b369305aa5fdb8166cc48589161d3b06d9e9a1da1b533e4a3c1179cf372cb8",
+      "0x017f888a8457cdbcff3f87556329c5f97e4f5cceb2c295a48138d30478ca2050",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000024",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ],
-    "proveMs": 1477,
+    "proveMs": 8562,
     "proofOk": true,
     "bbVerify": true
   },
   {
     "id": "S43",
     "group": "boundary",
-    "desc": "clean plot with a vertex at the last allowed coordinate 3999",
+    "desc": "clean plot with a vertex at the last allowed coordinate 7999",
     "expect": "accept",
     "circuit": "ACCEPT",
     "err": "",
-    "executeMs": 445,
+    "executeMs": 2937,
     "pi": [
-      "0x16e83aaca20834b9461a97fedf37b0f13d21116c1c305cf48840d139f3d7f9f6",
+      "0x2071084d8493219522235dd72fc3f30a085922a31be68ebaaa6a59db0b79e09a",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x000000000000000000000000000000000000000000000000000000000000003c",
+      "0x0000000000000000000000000000000000000000000000000000000000000001",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ],
-    "proveMs": 1461,
+    "proveMs": 8732,
     "proofOk": true,
     "bbVerify": true
   },
   {
     "id": "S44",
     "group": "boundary",
-    "desc": "vertex at x=4000 (one past the window)",
+    "desc": "vertex at x=8000 (one past the window)",
     "expect": "reject",
     "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/main.nr:80:13",
-    "executeMs": 348,
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/main.nr:100:13",
+    "executeMs": 2070,
     "pi": [
-      "0x15b0951f4b2a01c6bae26f5e75039ca28ac4e61a095bc924737793c9fad47728",
+      "0x2aa2fdcb65317fa4111e19c48f6bb0f04751208afe24c17952ccb9ee2f7cb966",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x000000000000000000000000000000000000000000000000000000000000003c",
+      "0x0000000000000000000000000000000000000000000000000000000000000001",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -846,12 +897,12 @@
     "expect": "reject",
     "circuit": "REJECT",
     "err": "Assertion failed: call to assert_max_bit_size @ std/field/mod.nr:17:9",
-    "executeMs": 334,
+    "executeMs": 2001,
     "pi": [
-      "0x29762b94b683a433de7a245973d043f75c8e0f6927bb82a31f7e54a9743abba1",
+      "0x09738f361af1c0c03dc774b1619b1cc25ae172fe8ba1ffb887dd6a4aa899a654",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000024",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -861,13 +912,13 @@
     "desc": "flip one unrelated bit of the lossy tile word (Merkle must catch it)",
     "expect": "reject",
     "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/merkle.nr:34:5",
-    "executeMs": 336,
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/merkle.nr:34:5",
+    "executeMs": 2218,
     "pi": [
-      "0x0ded2e71830e1248225a5b5b34809c8d74b45e5bcc74a08b542048e3bdeb5e9a",
+      "0x215c839bab2b401fb8c647f441ccfa6ccb456d507ca1a0ec59396beeb1a510b0",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000004",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   },
@@ -878,15 +929,15 @@
     "expect": "accept-circuit",
     "circuit": "ACCEPT",
     "err": "",
-    "executeMs": 438,
+    "executeMs": 3328,
     "pi": [
-      "0x28c545932ca2eaf3485f3197fa4df78c25c39144723b940abf2c1b80a2a8439e",
+      "0x2d9752a7b87ce4133adff25ade39d7dc105ce232dd4befc07c145250c39fb579",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007cf",
-      "0x0000000000000000000000000000000000000000000000000000000000000024",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ],
-    "proveMs": 1403,
+    "proveMs": 7942,
     "proofOk": true,
     "bbVerify": true
   },
@@ -896,13 +947,147 @@
     "desc": "tile words 0 and 1 swapped but paths kept",
     "expect": "info",
     "circuit": "REJECT",
-    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper/prototype/zk/spatial_noloss/src/merkle.nr:34:5",
-    "executeMs": 353,
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/merkle.nr:34:5",
+    "executeMs": 2308,
     "pi": [
-      "0x28c545932ca2eaf3485f3197fa4df78c25c39144723b940abf2c1b80a2a8439e",
+      "0x2d9752a7b87ce4133adff25ade39d7dc105ce232dd4befc07c145250c39fb579",
       "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
       "0x00000000000000000000000000000000000000000000000000000000000007e8",
-      "0x0000000000000000000000000000000000000000000000000000000000000024",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "0x0000000000000000000000000000000000000000000000000000000000000000"
+    ]
+  },
+  {
+    "id": "S49",
+    "group": "far tile",
+    "desc": "honest plot over a real loss cell in window tile 15 (top right of the 4x4 window)",
+    "expect": "reject",
+    "circuit": "REJECT",
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/main.nr:135:13",
+    "executeMs": 2424,
+    "pi": [
+      "0x2e7c00e461b76e98dab02578c4441138d7dde87be0cbf96f78bef5eed7826d89",
+      "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
+      "0x00000000000000000000000000000000000000000000000000000000000007e8",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "0x0000000000000000000000000000000000000000000000000000000000000000"
+    ]
+  },
+  {
+    "id": "S50",
+    "group": "far tile",
+    "desc": "far tile 15 claimed absent (word 0) with its true path",
+    "expect": "reject",
+    "circuit": "REJECT",
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/merkle.nr:34:5",
+    "executeMs": 2128,
+    "pi": [
+      "0x2e7c00e461b76e98dab02578c4441138d7dde87be0cbf96f78bef5eed7826d89",
+      "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
+      "0x00000000000000000000000000000000000000000000000000000000000007e8",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "0x0000000000000000000000000000000000000000000000000000000000000000"
+    ]
+  },
+  {
+    "id": "S51",
+    "group": "far tile",
+    "desc": "far tile 15 loss bit cleared, true path kept",
+    "expect": "reject",
+    "circuit": "REJECT",
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/merkle.nr:34:5",
+    "executeMs": 2057,
+    "pi": [
+      "0x2e7c00e461b76e98dab02578c4441138d7dde87be0cbf96f78bef5eed7826d89",
+      "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
+      "0x00000000000000000000000000000000000000000000000000000000000007e8",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "0x0000000000000000000000000000000000000000000000000000000000000000"
+    ]
+  },
+  {
+    "id": "S52",
+    "group": "far tile",
+    "desc": "far tile 15 loss bit cleared, path of tile 14",
+    "expect": "reject",
+    "circuit": "REJECT",
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/merkle.nr:34:5",
+    "executeMs": 2007,
+    "pi": [
+      "0x2e7c00e461b76e98dab02578c4441138d7dde87be0cbf96f78bef5eed7826d89",
+      "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
+      "0x00000000000000000000000000000000000000000000000000000000000007e8",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "0x0000000000000000000000000000000000000000000000000000000000000000"
+    ]
+  },
+  {
+    "id": "S53",
+    "group": "far tile",
+    "desc": "window shifted one tile east so the far lossy tile leaves the window",
+    "expect": "reject",
+    "circuit": "REJECT",
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/merkle.nr:34:5",
+    "executeMs": 2055,
+    "pi": [
+      "0x2e7c00e461b76e98dab02578c4441138d7dde87be0cbf96f78bef5eed7826d89",
+      "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
+      "0x00000000000000000000000000000000000000000000000000000000000007e8",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "0x0000000000000000000000000000000000000000000000000000000000000000"
+    ]
+  },
+  {
+    "id": "S54",
+    "group": "far tile",
+    "desc": "clean plot in the bottom left of the same window (control)",
+    "expect": "accept",
+    "circuit": "ACCEPT",
+    "err": "",
+    "executeMs": 2867,
+    "pi": [
+      "0x2816e1f5b13963d32ecc3831d01d503e12c4fcb3d595fbe1d6a783ba6952cac4",
+      "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
+      "0x00000000000000000000000000000000000000000000000000000000000007e8",
+      "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "0x0000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    "proveMs": 8144,
+    "proofOk": true,
+    "bbVerify": true
+  },
+  {
+    "id": "S55",
+    "group": "vertex cap",
+    "desc": "16 vertex convex polygon (the cap) in the middle of the window",
+    "expect": "accept",
+    "circuit": "ACCEPT",
+    "err": "",
+    "executeMs": 3330,
+    "pi": [
+      "0x07ddd502c53a9e4ab340141e4341ce4c5e48f7f954a69cd77631cca6716b0344",
+      "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
+      "0x00000000000000000000000000000000000000000000000000000000000007e8",
+      "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "0x0000000000000000000000000000000000000000000000000000000000000000"
+    ],
+    "proveMs": 8252,
+    "proofOk": true,
+    "bbVerify": true
+  },
+  {
+    "id": "S56",
+    "group": "vertex cap",
+    "desc": "17th vertex cannot be given a slot, n = 17 with C over the 16 slots",
+    "expect": "reject",
+    "circuit": "REJECT",
+    "err": "Failed constraint @ /home/zidan/Documents/Github/thesis-paper-zkv2/prototype/zk/spatial_noloss/src/main.nr:79:5",
+    "executeMs": 1980,
+    "pi": [
+      "0x20007bea1aa6bfcce22b0d8ad524f7c0c7566819e9b72c5ae72c13a9b4d6325b",
+      "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
+      "0x00000000000000000000000000000000000000000000000000000000000007e8",
+      "0x0000000000000000000000000000000000000000000000000000000000000001",
       "0x0000000000000000000000000000000000000000000000000000000000000000"
     ]
   }
