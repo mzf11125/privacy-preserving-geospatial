@@ -5,7 +5,7 @@ import * as G from '../src/grid.js';
 import { poseidon2, closeHash, hex } from '../src/hash.js';
 import { rasterisePolygon } from '../src/rasterise.js';
 import { SparseTree, rootFromPath, leafHash } from '../src/tree.js';
-import { buildWitness, toProverToml, WitnessError, ringToFixed, commitment, placeWindow } from '../src/witness.js';
+import { buildWitness, toProverToml, WitnessError, ringToFixed, commitment, placeWindow, countCells } from '../src/witness.js';
 import { insideFixed, rasterVerdict } from '../src/reference.js';
 import { loadContext, PROTO_ROOT } from '../src/context.js';
 
@@ -97,6 +97,12 @@ describe('witness on the published tree', () => {
     expect(w.public.C).toBe(await commitment(ringToFixed(f.geometry.coordinates[0]), 42n));
     const toml = toProverToml(w);
     expect(toml).toContain('paths = [');
+    // public order c, r, epoch, n_cells, and n_cells equals the raster covered-cell count
+    expect(toml.split('\n').slice(0, 4).map((l) => l.split(' ')[0])).toEqual(['c', 'r', 'epoch', 'n_cells']);
+    const verts = ringToFixed(f.geometry.coordinates[0]);
+    expect(w.public.nCells).toBe(BigInt(rasterVerdict(verts, w.window, ctx.tiles).coveredCells));
+    expect(w.public.nCells).toBe(BigInt(countCells(verts, w.window)));
+    expect(w.public.nCells >= 1n).toBe(true);
     expect(toml.match(/0x[0-9a-f]{64}/g)).toBeTruthy();
   }, 60000);
 
@@ -104,6 +110,16 @@ describe('witness on the published tree', () => {
     const big = [[101.0, 0.0], [101.01, 0.0], [101.01, 0.01], [101.0, 0.01], [101.0, 0.0]];
     await expect(buildWitness(big, ctx)).rejects.toThrow(/2x2 tile window/);
     await expect(buildWitness(big, ctx)).rejects.toBeInstanceOf(WitnessError);
+  });
+
+  it('refuses a plot that covers no cell centre', async () => {
+    const tiny = [[101.0, 0.5], [101.00001, 0.5], [101.00001, 0.50001], [101.0, 0.5]];
+    await expect(buildWitness(tiny, ctx)).rejects.toMatchObject({ code: 'no-cell-centre' });
+  });
+
+  it('refuses a symmetric bow-tie (zero net signed area)', async () => {
+    const bow = [[101.5, 0.5], [101.5015, 0.5015], [101.5015, 0.5], [101.5, 0.5015], [101.5, 0.5]];
+    await expect(buildWitness(bow, ctx)).rejects.toMatchObject({ code: 'zero-area' });
   });
 
   it('refuses more than 8 vertices and plots west of the grid', async () => {

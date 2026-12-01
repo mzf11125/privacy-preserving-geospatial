@@ -3,6 +3,7 @@ import { randomBytes } from 'node:crypto';
 import { poseidon2, hex, FR_MODULUS } from './hash.js';
 import * as G from './grid.js';
 import { morton } from './grid.js';
+import { insideFixed } from './reference.js';
 
 export class WitnessError extends Error {
   constructor(code, message) { super(message); this.name = 'WitnessError'; this.code = code; }
@@ -45,6 +46,25 @@ export function placeWindow(verts) {
   return { tx0, ty0, cxMin, cxMax, cyMin, cyMax };
 }
 
+/** Twice the signed shoelace area in fixed-point units (the circuit requires it to be non zero). */
+export function signedArea2(verts) {
+  let a = 0n;
+  for (let i = 0; i < verts.length; i++) {
+    const [x1, y1] = verts[i], [x2, y2] = verts[(i + 1) % verts.length];
+    a += BigInt(x1) * BigInt(y2) - BigInt(x2) * BigInt(y1);
+  }
+  return a;
+}
+
+/** Number of window cell centres inside the polygon (boundary inclusive): the circuit's public n_cells. */
+export function countCells(verts, win) {
+  let n = 0;
+  for (let cy = win.ty0 * 8; cy < win.ty0 * 8 + 16; cy++) {
+    for (let cx = win.tx0 * 8; cx < win.tx0 * 8 + 16; cx++) if (insideFixed(G.centreFpX(cx), G.centreFpY(cy), verts)) n++;
+  }
+  return n;
+}
+
 /**
  * Build the witness.
  * @param ring GeoJSON ring (lon/lat)
@@ -55,6 +75,9 @@ export async function buildWitness(ring, ctx) {
   if (verts.length < 3) throw new WitnessError('too-few-vertices', `need at least 3 distinct vertices, got ${verts.length}`);
   if (verts.length > G.MAX_VERTICES) throw new WitnessError('too-many-vertices', `at most ${G.MAX_VERTICES} vertices supported, got ${verts.length}`);
   const win = placeWindow(verts);
+  if (signedArea2(verts) === 0n) throw new WitnessError('zero-area', 'net signed area is zero (collinear or self-cancelling, e.g. a symmetric bow-tie); the circuit rejects it');
+  const nCells = countCells(verts, win);
+  if (nCells < 1) throw new WitnessError('no-cell-centre', 'the plot covers no 30 m cell centre, so the circuit (n_cells >= 1) cannot attest anything for it');
   const salt = ctx.salt ?? randomSalt();
   const C = await commitment(verts, salt);
 
@@ -67,7 +90,7 @@ export async function buildWitness(ring, ctx) {
     paths.push(ctx.tree.path(key));
   }
   return {
-    public: { C, R: ctx.tree.root, epoch: BigInt(ctx.epoch) },
+    public: { C, R: ctx.tree.root, epoch: BigInt(ctx.epoch), nCells: BigInt(nCells) },
     private: { vertices: verts, n: verts.length, salt, tx0: win.tx0, ty0: win.ty0, words, paths, keys },
     window: win,
   };
@@ -80,7 +103,7 @@ const f = (n) => `"${hex(n)}"`;
  * vertices_x / vertices_y: [Field; 8], words: [Field; 4], paths: [[Field; 24]; 4].
  */
 export function toProverToml(w, layout = {}) {
-  const L = { x: 'vertices_x', y: 'vertices_y', n: 'n', salt: 'salt', tx0: 'tx0', ty0: 'ty0', words: 'words', paths: 'paths', C: 'c', R: 'r', epoch: 'epoch', ...layout };
+  const L = { x: 'vertices_x', y: 'vertices_y', n: 'n', salt: 'salt', tx0: 'tx0', ty0: 'ty0', words: 'words', paths: 'paths', C: 'c', R: 'r', epoch: 'epoch', nCells: 'n_cells', ...layout };
   const p = w.private;
   const xs = Array.from({ length: G.MAX_VERTICES }, (_, i) => p.vertices[i]?.[0] ?? 0);
   const ys = Array.from({ length: G.MAX_VERTICES }, (_, i) => p.vertices[i]?.[1] ?? 0);
@@ -89,6 +112,7 @@ export function toProverToml(w, layout = {}) {
     `${L.C} = ${f(w.public.C)}`,
     `${L.R} = ${f(w.public.R)}`,
     `${L.epoch} = ${f(w.public.epoch)}`,
+    `${L.nCells} = ${f(w.public.nCells)}`,
     `${L.x} = ${arr(xs)}`,
     `${L.y} = ${arr(ys)}`,
     `${L.n} = ${f(p.n)}`,
