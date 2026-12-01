@@ -67,7 +67,7 @@
     "ethers": "^6.7.1",
     "glob": "^10.3.5",
     "graphlib": "^2.1.8",
-    "hardhat": "^2.22.2",
+    "hardhat": "^2.30.0",
     "hardhat-exposed": "^0.3.15",
     "hardhat-gas-reporter": "^2.0.0",
     "hardhat-ignore-warnings": "^0.2.11",
