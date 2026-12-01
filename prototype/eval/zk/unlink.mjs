@@ -27,6 +27,19 @@ const w = await honestWitness(ctx, { verts, tx0: 230, ty0: 21, salt: 111n }); co
 sh(BB, ['prove', '--scheme', 'ultra_honk', '-t', 'evm', '-b', bc, '-w', e.witness, '-k', vk, '-o', d2], CK); rmSync(e.witness, { force: true });
 const rep = readFileSync(path.join(d2, 'proof'));
 out.push({ pair: 'same salt, proved twice', identicalProofBytes: Buffer.compare(rep, res[0].proof) === 0 });
+// two plots with different exact cell counts in the same area class (36 cells vs 64 cells, both class 0)
+const verts2 = V([1500, 500], [3500, 500], [3500, 2500], [1500, 2500]);
+const w2 = await honestWitness(ctx, { verts: verts2, tx0: 230, ty0: 21, salt: 444n });
+const e2 = circ.execute(w2, 'unl_diff_count'); const d3 = path.join(HERE, 'out/unlink/diff_count'); mkdirSync(d3, { recursive: true });
+sh(BB, ['prove', '--scheme', 'ultra_honk', '-t', 'evm', '-b', bc, '-w', e2.witness, '-k', vk, '-o', d3], CK); rmSync(e2.witness, { force: true });
+const pi2 = readFileSync(path.join(d3, 'public_inputs'));
+const p0 = words(res[0].pi), p2 = words(pi2);
+out.push({
+  pair: 'different cell counts, same area class',
+  cellsA: Number(w.nCells), cellsB: Number(w2.nCells),
+  areaClassA: Number(w.areaClass), areaClassB: Number(w2.areaClass),
+  publicInputWordsEqual: p0.map((x, i) => x === p2[i]),
+});
 console.log(JSON.stringify(out, null, 1));
 writeFileSync(path.join(HERE, 'out/unlink.json'), JSON.stringify(out, null, 2));
 await closeHash();
