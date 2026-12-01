@@ -80,6 +80,9 @@ const list = M.filter(m => !only || only.has(m[0].split(' ')[0]));
 let idx = 0;
 async function worker() { while (idx < list.length) { const m = list[idx++]; const r = await one(m); out.push(r); console.error(r.id, r.result, r.caughtByTests === undefined ? '' : `tests failed ${r.testsFailed}`, (r.exploitsAccepted || []).join(','), r.survived ? 'SURVIVED' : ''); } }
 await worker();
-out.sort((a, b) => a.id.localeCompare(b.id));
-writeFileSync(path.join(HERE, 'out/mutants.json'), JSON.stringify(out, null, 2));
+import { existsSync } from 'node:fs';
+const file = path.join(HERE, 'out/mutants.json');
+const prev = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')).filter(p => !out.some(o => o.id === p.id) && p.v2) : [];
+const merged = [...prev, ...out.map(o => ({ ...o, v2: true }))].sort((a, b) => a.id.localeCompare(b.id));
+writeFileSync(file, JSON.stringify(merged, null, 2));
 await closeHash();

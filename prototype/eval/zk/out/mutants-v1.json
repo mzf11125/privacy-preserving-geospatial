@@ -1,0 +1,22 @@
+[
+  {
+    "id": "M01",
+    "name": "M01 drop the loss assertion",
+    "result": "APPLIED",
+    "killedByCheats": true,
+    "wrongRejects": [],
+    "testsRun": false,
+    "testsFailed": 0,
+    "failedTests": [],
+    "testsPassedLine": null,
+    "caughtByTests": null,
+    "exploitsAccepted": [
+      "C01",
+      "C04",
+      "S40",
+      "S41",
+      "S49"
+    ],
+    "survived": false
+  }
+]
