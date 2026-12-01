@@ -6,6 +6,7 @@ import kinks from '@turf/kinks';
 import rewind from '@turf/rewind';
 import truncate from '@turf/truncate';
 import turfIntersect from '@turf/intersect';
+import turfUnion from '@turf/union';
 import { feature, featureCollection } from '@turf/helpers';
 
 /** [minLng, minLat, maxLng, maxLat] with a small margin around the archipelago. */
@@ -145,6 +146,29 @@ export function intersectionAreaHa(a, b) {
     return out ? geodesicAreaM2(out) / HA : 0;
   } catch {
     return 0;
+  }
+}
+
+/**
+ * Geodesic area in hectares of the UNION of (plot ∩ feature_i) over the given features. Overlapping
+ * loss features must not be counted twice (finding F6). Falls back to the plain sum (an upper bound)
+ * only if the union operation throws.
+ */
+export function unionIntersectionAreaHa(plot, geometries) {
+  const pieces = [];
+  for (const g of geometries) {
+    try {
+      const out = turfIntersect(featureCollection([feature(asGeometry(plot)), feature(asGeometry(g))]));
+      if (out) pieces.push(out);
+    } catch { /* skip an unusable feature */ }
+  }
+  if (!pieces.length) return 0;
+  if (pieces.length === 1) return geodesicAreaM2(pieces[0]) / HA;
+  try {
+    const u = turfUnion(featureCollection(pieces));
+    return u ? geodesicAreaM2(u) / HA : 0;
+  } catch {
+    return pieces.reduce((s, f) => s + geodesicAreaM2(f) / HA, 0);
   }
 }
 

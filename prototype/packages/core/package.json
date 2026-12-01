@@ -4,12 +4,27 @@
   "private": true,
   "type": "module",
   "main": "./src/index.js",
-  "exports": { ".": "./src/index.js", "./*": "./src/*.js" },
-  "scripts": { "test": "vitest run" },
-  "dependencies": {
-    "@turf/area": "^7.4.0", "@turf/boolean-intersects": "^7.4.0", "@turf/boolean-valid": "^7.4.0",
-    "@turf/clean-coords": "^7.4.0", "@turf/helpers": "^7.4.0", "@turf/intersect": "^7.4.0",
-    "@turf/kinks": "^7.4.0", "@turf/rewind": "^7.4.0", "@turf/truncate": "^7.4.0", "viem": "2.55.13"
+  "exports": {
+    ".": "./src/index.js",
+    "./*": "./src/*.js"
   },
-  "devDependencies": { "vitest": "^5.0.5" }
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@turf/area": "^7.4.0",
+    "@turf/boolean-intersects": "^7.4.0",
+    "@turf/boolean-valid": "^7.4.0",
+    "@turf/clean-coords": "^7.4.0",
+    "@turf/helpers": "^7.4.0",
+    "@turf/intersect": "^7.4.0",
+    "@turf/kinks": "^7.4.0",
+    "@turf/rewind": "^7.4.0",
+    "@turf/truncate": "^7.4.0",
+    "@turf/union": "^7.4.0",
+    "viem": "2.55.13"
+  },
+  "devDependencies": {
+    "vitest": "^5.0.5"
+  }
 }

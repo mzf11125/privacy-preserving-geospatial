@@ -14,6 +14,7 @@ interface IAccount {
 /// exercised on Anvil and Sepolia without a bundler.
 contract MockEntryPoint {
     error ValidationFailed(uint256 validationData);
+    error ValidationExpired(uint48 validUntil, uint256 nowTs);
     error ExecutionFailed(bytes returnData);
 
     event UserOperationHandled(address indexed sender, bytes32 userOpHash);
@@ -25,7 +26,12 @@ contract MockEntryPoint {
     function handleOp(PackedUserOperation calldata op) external {
         bytes32 h = getUserOpHash(op);
         uint256 vd = IAccount(op.sender).validateUserOp(op, h, 0);
-        if (vd != 0) revert ValidationFailed(vd);
+        // ERC-4337 validationData: sigFailed (low 160 bits), validUntil (bits 160..207), validAfter (bits 208..255).
+        if (address(uint160(vd)) != address(0)) revert ValidationFailed(vd);
+        uint48 validUntil = uint48(vd >> 160);
+        uint48 validAfter = uint48(vd >> 208);
+        if (validUntil != 0 && block.timestamp > validUntil) revert ValidationExpired(validUntil, block.timestamp);
+        if (block.timestamp < validAfter) revert ValidationFailed(vd);
         (bool ok, bytes memory ret) = op.sender.call(op.callData);
         if (!ok) {
             assembly { revert(add(ret, 32), mload(ret)) }
