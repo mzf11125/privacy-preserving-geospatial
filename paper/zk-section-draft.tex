@@ -1,0 +1,60 @@
+\subsection{Zero-Knowledge Spatial No-Loss Proof}
+\label{sec:zk_proof}
+
+To protect parcel geometry from public ledger disclosure, we complement the off-chain attestation path with a zero-knowledge (ZK) spatial no-loss proof. Unlike prior ZK location proofs that establish point membership in a region \cite{ernstberger2025zklp} or private point-in-polygon queries \cite{lee2025spatial}, our circuit proves without revealing the parcel polygon that no 30~m raster cell covered by a committed plot exhibits forest loss in dataset epoch $E$ under tile Merkle root $R$. The circuit is written in Noir \cite{noir2026docs} (\texttt{nargo} 1.0.0-beta.21) and proved with UltraHonk via Barretenberg (\texttt{bb} 5.0.0-nightly.20260324) targeting the EVM \cite{aztec2026bb, aztec2026uhonk}.
+
+\smallskip\noindent\textbf{1) Commitment and Windowed Raster Model:}
+A parcel is represented as an implicitly closed polygon of $n$ vertices ($3 \le n \le 8$) in fixed-point coordinates, zero-padded to eight vertices. The prover binds the polygon to a BN254 Poseidon2 commitment \cite{grassi2023poseidon2}, $C = \text{Poseidon2}([x_0, y_0, \dots, x_7, y_7, n, \text{salt}])$, using a private blinding \texttt{salt}. The Hansen 30~m forest-loss grid is partitioned into $8 \times 8$ cell tiles, each encoded as a 64-bit word where bit $(t_y \cdot 8 + t_x) = 1$ denotes forest loss. Tiles are indexed by Morton (z-order) key in a depth-24 sparse Poseidon2 Merkle tree whose public root $R$ represents dataset epoch $E$. Non-zero tiles hash as $\text{Poseidon2}([\text{key}, \text{word}])$, whereas absent zero-word tiles hash as $\text{Poseidon2}([0])$. A private $2 \times 2$ tile window ($16 \times 16 = 256$ cells, spanning $4{,}000 \times 4{,}000$ fixed units at 250 units per cell) with private origin tile $(tx_0, ty_0) < 4095$ encloses all active vertices, and the circuit verifies all four tile Merkle paths against $R$.
+
+\smallskip\noindent\textbf{2) Public Inputs and In-Circuit Predicate:}
+The circuit exposes four public inputs in order: $(C, R, \text{epoch}, n_{\text{cells}})$. Inside the circuit, an exact integer crossing-number test without division evaluates all 256 window cell centres against the committed polygon, treating any centre lying exactly on an edge or vertex conservatively as inside. For every cell centre classified as inside, the corresponding tile loss bit must equal zero. To prevent vacuous proofs over degenerate geometries, the circuit counts inside cell centres, asserts equality with public $n_{\text{cells}} \ge 1$, and requires twice the signed shoelace area to be non-zero. The \texttt{epoch} input is 32-bit range-checked in-circuit, while its correspondence to $R$ is enforced off-circuit by the verifier.
+
+\smallskip\noindent\textbf{3) Circuit Measurements and On-Chain Wallet Checks:}
+All 42 \texttt{nargo test} cases pass, covering 12 Poseidon2 hash vectors matched against \texttt{@aztec/bb.js} and 30 circuit tests \cite{noir2026docs}. The compiled circuit comprises 72,041 ACIR opcodes and 119,178 UltraHonk gates. On a 16-thread host for an 8-vertex sample witness, generating the 1,888-byte verification key takes 0.46~s (188~MB peak RSS), proving takes 1.03 to 1.07~s across three runs (222~MB peak RSS), and the resulting EVM proof is 9,152~bytes with 128~bytes of public inputs. On-chain, the ERC-4337 policy wallet \cite{erc4337} invokes \texttt{HonkVerifier.sol} \cite{aztec2026bbsolidity} to verify the proof against $(C, R, \text{epoch}, n_{\text{cells}})$, checks that \texttt{epoch} is active and $R$ matches the authorized epoch root, confirms $n_{\text{cells}} \ge 1$, and computes replay nullifier $N = \text{Poseidon}(C, \text{escrowId})$ from public $C$. \texttt{[TODO-CHAIN: insert HonkVerifier.sol bytecode size relative to the EIP-170 24,576-byte limit, verifier gas, and full policy wallet settlement gas from prototype/zk/CHAIN-REPORT.md.]} \texttt{[TODO-RESULTS: insert end-to-end ZK vs. plaintext baseline comparison and multi-plot evaluation metrics from prototype/zk/REPORT.md and prototype/eval/zk/.]}
+
+\subsection{Confidentiality Boundary and Leakage Analysis}
+\label{sec:zk_leakage}
+
+By verifying geometry inside the UltraHonk circuit rather than in plaintext off-chain services, the ZK path keeps polygon vertices, vertex count $n$, \texttt{salt}, window origin $(tx_0, ty_0)$, tile words, and Merkle paths private. Note that $n_{\text{cells}}$ is deliberately public so the verifier observes how many raster cells a claim covers rather than accepting a zero-cell proof. Table~\ref{tab:zk_leakage} summarizes the confidentiality boundary across four adversarial roles.
+
+\begin{table}[t]
+\caption{Confidentiality Boundary and Leakage Across Adversaries}
+\label{tab:zk_leakage}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{p{1.6cm}p{2.1cm}p{2.1cm}p{2.2cm}}
+\toprule
+\textbf{Adversary} & \textbf{Learns} & \textbf{Hidden} & \textbf{Not Protected} \\
+\midrule
+Chain observer &
+Public $(C, R, \text{epoch}, n_{\text{cells}})$, nullifier $N$, settlement fields, proof. &
+Vertices, $n$, \texttt{salt}, window $(tx_0, ty_0)$, tile words, Merkle paths. &
+Coarse area via $n_{\text{cells}}$, tx timing, linkability if $C$ is reused. \\
+Curious oracle or verifier &
+Public $(C, R, \text{epoch}, n_{\text{cells}})$ and UltraHonk proof. &
+Vertices, $n$, \texttt{salt}, window $(tx_0, ty_0)$, tile words, Merkle paths. &
+Coarse area via $n_{\text{cells}}$ and epoch $R$ (plaintext fallback leaks plot). \\
+Curious counterparty &
+Public $(C, R, \text{epoch}, n_{\text{cells}})$, pass verdict, escrow terms. &
+Exact coordinates, polygon shape, \texttt{salt}, window origin. &
+Coarse area via $n_{\text{cells}}$ and external registry correlation. \\
+Tile server &
+Requested tile keys or bounding region during fetch. &
+Exact vertices, \texttt{salt}, commitment $C$, inside cell mask. &
+Region of interest inferred from tile fetch pattern. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Threats to Validity for the ZK Layer}
+\label{sec:zk_threats}
+
+Seven limitations bound the ZK layer:
+(1) \textit{Rasterised semantics}: The circuit checks 30~m Hansen cell centres rather than exact vector intersection \cite{lee2025spatial}, so sub-cell slivers depend on rasterisation.
+(2) \textit{Fixed $16 \times 16$ window}: The $2 \times 2$ tile window limits plots to roughly 4~ha at 30~m resolution and at most eight vertices.
+(3) \textit{Registration trust anchor}: The proof binds only to $C$, requiring an external registry or trusted anchor to bind $C$ to the physical parcel and land title.
+(4) \textit{Polygon simplicity not proven}: While non-zero shoelace area and $n_{\text{cells}} \ge 1$ are enforced, non-self-intersection is not checked. Circuit test \texttt{self\_intersecting\_polygon\_passes\_the\_circuit} confirms a self-intersecting polygon passes (a symmetric bowtie fails only by zero net area), leaving simplicity as an off-circuit precondition.
+(5) \textit{Dataset root trust}: Root $R$ is a public trust anchor, and \texttt{epoch} is only 32-bit range-checked without an in-circuit link to $R$, so the contract must enforce authentic $(R, \text{epoch})$ pairs.
+(6) \textit{Tile fetch leakage}: Fetching specific Morton tiles from a remote server leaks the region of interest unless tiles are mirrored locally or retrieved privately.
+(7) \textit{Spatial conjunct only}: The circuit proves $\Phi_{\text{spatial}}$ no-loss only and omits legality $\Phi_{\text{legality}}$ and mass balance $\Phi_{\text{mass\_balance}}$.
