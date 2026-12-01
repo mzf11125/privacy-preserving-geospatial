@@ -34,6 +34,7 @@ pub fn verify(
     c: Field,
     r: Field,
     epoch: Field,
+    n_cells: Field,
     vx: [Field; 8],
     vy: [Field; 8],
     n: Field,
@@ -44,6 +45,10 @@ pub fn verify(
     paths: [[Field; 24]; 4],
 ) {
     epoch.assert_max_bit_size::<32>();
+    // soundness: a polygon covering no cell centre proves nothing. The prover must state how many
+    // window cell centres are inside (>= 1) and the circuit counts them.
+    n_cells.assert_max_bit_size::<9>();
+    assert((n_cells as u32) >= 1);
     // commitment binds the vertices (zero padded), the count and the salt
     assert_eq(commitment(vx, vy, n, salt), c);
     n.assert_max_bit_size::<4>();
@@ -78,6 +83,17 @@ pub fn verify(
         }
     }
 
+    // soundness: a zero area polygon (all vertices collinear, or net signed area cancelling) is not
+    // a plot. Twice the signed area (shoelace) must be non zero; |area2| < 2^26 so no wrap in Field.
+    let mut area2: Field = 0;
+    for k in 0..8 {
+        if (k as u32) < n_u {
+            let nxt = if (k as u32) + 1 == n_u { 0 } else { k + 1 };
+            area2 += (ax[k] as Field) * (ay[nxt] as Field) - (ax[nxt] as Field) * (ay[k] as Field);
+        }
+    }
+    assert(area2 != 0);
+
     // tile words: 64 bits each, membership under R
     let mut bits: [[bool; 64]; 4] = [[false; 64]; 4];
     for t in 0..4 {
@@ -88,19 +104,25 @@ pub fn verify(
 
     // inside test for every window cell, then loss must be 0 wherever inside
     let inside = geometry::inside_map(ax, ay, n_u);
+    let mut count: u32 = 0;
     for j in 0..WINDOW_CELLS {
         for i in 0..WINDOW_CELLS {
             let t = (j / 8) * 2 + (i / 8);
             let b = (j % 8) * 8 + (i % 8);
             assert(!(inside[j][i] & bits[t][b]));
+            if inside[j][i] {
+                count += 1;
+            }
         }
     }
+    assert_eq(count as Field, n_cells);
 }
 
 fn main(
     c: pub Field,
     r: pub Field,
     epoch: pub Field,
+    n_cells: pub Field,
     vertices_x: [Field; 8],
     vertices_y: [Field; 8],
     n: Field,
@@ -110,7 +132,7 @@ fn main(
     words: [Field; 4],
     paths: [[Field; 24]; 4],
 ) {
-    verify(c, r, epoch, vertices_x, vertices_y, n, salt, tx0, ty0, words, paths);
+    verify(c, r, epoch, n_cells, vertices_x, vertices_y, n, salt, tx0, ty0, words, paths);
 }
 
 mod tests;
