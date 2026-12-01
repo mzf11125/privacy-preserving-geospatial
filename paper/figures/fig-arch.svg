@@ -76,7 +76,7 @@
   <text x="192" y="130" font-family="Helvetica, Arial, sans-serif" font-size="7.5" font-weight="bold" fill="#000000">Dual Verification Paths</text>
   <text x="192" y="142" font-family="Helvetica, Arial, sans-serif" font-size="6.7" fill="#212529">• Vector GIS: R-tree, 0.1 ha / 5% rule</text>
   <text x="192" y="154" font-family="Helvetica, Arial, sans-serif" font-size="6.7" fill="#212529">  (Oracle sees coordinates)</text>
-  <text x="192" y="166" font-family="Helvetica, Arial, sans-serif" font-size="6.7" fill="#212529">• ZK Noir UltraHonk: 16x16, &lt;=8v</text>
+  <text x="192" y="166" font-family="Helvetica, Arial, sans-serif" font-size="6.7" fill="#212529">• ZK Noir UltraHonk: 32x32, &lt;=16v</text>
   <text x="192" y="177" font-family="Helvetica, Arial, sans-serif" font-size="6.7" fill="#212529">  (Spatial no-loss only, hides plot)</text>
 
   <!-- Arrow down to EIP-712 Signer -->
@@ -86,8 +86,8 @@
   <rect x="186" y="196" width="134" height="56" rx="3" fill="#e9ecef" stroke="#000000" stroke-width="1"/>
   <text x="253" y="209" font-family="Helvetica, Arial, sans-serif" font-size="7.5" font-weight="bold" text-anchor="middle" fill="#000000">Attestation or ZK Proof</text>
   <text x="253" y="221" font-family="monospace, Courier" font-size="6.6" text-anchor="middle" fill="#000000">EIP-712 Verdict (oracle)</text>
-  <text x="253" y="233" font-family="monospace, Courier" font-size="6.6" text-anchor="middle" fill="#000000">UltraHonk Proof (9,536 B)</text>
-  <text x="253" y="244" font-family="Helvetica, Arial, sans-serif" font-size="6.6" text-anchor="middle" fill="#495057">Public: (C, R, epoch, n_cells, bind)</text>
+  <text x="253" y="233" font-family="monospace, Courier" font-size="6.6" text-anchor="middle" fill="#000000">UltraHonk Proof (10,304 B)</text>
+  <text x="253" y="244" font-family="Helvetica, Arial, sans-serif" font-size="6.6" text-anchor="middle" fill="#495057">Public: (C, R, epoch, areaClass, bind)</text>
 
 
   <!-- Trust Boundary 2 (Vertical dashed line between Layer 2 and Layer 3) -->
@@ -129,5 +129,5 @@
   <line x1="362" y1="212" x2="488" y2="212" stroke="#adb5bd" stroke-width="0.8"/>
   <text x="425" y="225" font-family="Helvetica, Arial, sans-serif" font-size="7" text-anchor="middle" fill="#212529">Move funds to whitelisted mill</text>
   <text x="425" y="238" font-family="Helvetica, Arial, sans-serif" font-size="7" font-weight="bold" text-anchor="middle" fill="#000000">Deterministic Settlement</text>
-  <text x="425" y="248" font-family="Helvetica, Arial, sans-serif" font-size="6.2" text-anchor="middle" fill="#495057">Oracle: 87k-142k | ZK: 2.68M-2.93M</text>
+  <text x="425" y="248" font-family="Helvetica, Arial, sans-serif" font-size="6.2" text-anchor="middle" fill="#495057">Oracle: 87k-142k | ZK: 2.81M (forge)</text>
 </svg>
