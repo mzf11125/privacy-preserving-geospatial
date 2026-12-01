@@ -1,6 +1,6 @@
 use crate::{commitment, verify};
 use crate::poseidon;
-use crate::merkle::morton_key;
+use crate::merkle::{morton_key, leaf_hash};
 use crate::geometry::{CELL, ORIGIN_LON_FP, ORIGIN_LAT_FP};
 
 
@@ -30,7 +30,7 @@ fn build_tree(keys: [Field; 4], words: [Field; 4]) -> (Field, [[Field; 24]; 4]) 
     let mut val: [Field; 4] = [0; 4];
     let mut paths: [[Field; 24]; 4] = [[0; 24]; 4];
     for t in 0..4 {
-        val[t] = poseidon::hash([keys[t], words[t]]);
+        val[t] = leaf_hash(keys[t], words[t]);
     }
     let live: [bool; 4] = [true; 4];
     for lvl in 0..24 {
