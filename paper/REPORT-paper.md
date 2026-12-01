@@ -26,7 +26,7 @@
 | 0.0772 ha, 1/4000 deg (~28 m) | Hansen raster cell size | `prototype/packages/zk/REPORT.md` | Section Done |
 | 133,883 tiles, 3,842,842 cells | Riau loss rasterisation | `prototype/packages/zk/REPORT.md` | Section Done |
 | 87,202 / 112,570 / 141,939 / 147,944 gas | 7-run Anvil receipt medians (direct, MockEP, EP deposit, EP wallet) | `prototype/results/eval/feasibility.json` | `receiptsGasUsed` |
-| 109,105 gas | Oracle direct settlement (`gasleft()` delta) | `prototype/zk/CHAIN-REPORT.md` | `test_gas_settleDirect` |
+| 87,789 gas | Oracle direct settlement in-function `gasleft()` delta (`test_gas_settleDirect`) | `prototype/zk/REPORT.md` | Section 4 table (L113) |
 | 4,500 net (25,500 with intrinsic) | Isolated ECDSA signature verification | `prototype/REPORT.md` | Gas table |
 | 55M gas | Median all-layer native EVM lower-bound estimate | `prototype/results/onchain-gas-estimate.json` | `NaivePolygonGas.t.sol` |
 | 0.55 ms / 95.51 ms / 48.76 ms | GIS 1 plot, 100 plots, HTTP 50 plots median | `prototype/results/latency.json` | `gisByPolygonCount`, `roundTripByPolygonCount` |
@@ -41,7 +41,7 @@
 | 2,588,982 / 2,681,457 gas | Calldata `verifier.verify` and direct `settleWithProof` (`gasleft()`) | `prototype/zk/CHAIN-REPORT.md` | Section Hardening and calldata gas fix |
 | 2,847,325 gas | Direct `settleWithProof` receipt `gasUsed` on fresh Anvil | `prototype/eval/zk/out/anvil-gas.txt` | `good-proof` |
 | 2,750,644 / 2,928,904 gas (10,692 calldata) | Real EntryPoint v0.7.0 inner and estimated tx gas | `prototype/zk/CHAIN-REPORT.md` | Section Hardening and calldata gas fix |
-| 24.6x / 32.7x / 20.6x / 19.8x | ZK vs. oracle gas ratios | `prototype/zk/CHAIN-REPORT.md`, `anvil-gas.txt` | `2,681,457/109,105`, `2,847,325/87,202`, `2,928,904/141,939`, `2,928,904/147,944` |
+| 30.5x / 32.7x / 20.6x / 19.8x | ZK vs. oracle gas ratios | `prototype/zk/REPORT.md`, `anvil-gas.txt` | `2,681,457/87,789`, `2,847,325/87,202`, `2,928,904/141,939`, `2,928,904/147,944` |
 | 107,734 gas, 10 ms | Scenario A Anvil settlement and signing | `prototype/results/scenarios-anvil.json` | `scenarios` |
 | 25 / 25 mutants | Contract mutants killed | `prototype/results/eval/mutation.json` | Array of 25 rows |
 | 30 manifests (14, 3, 5, 3, 5) | Adversarial manifest campaign | `prototype/results/eval/adversarial.json` | `summary` |
