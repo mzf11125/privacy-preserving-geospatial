@@ -1,40 +1,24 @@
-# oracle.attest hostile geometry timings, one case per process, 10 s hard kill, nice 10, 2 Dec 2026
-# main = origin/main 9044624 clean copy, branch = real-age after the fix
-main v100k :: TIMEOUT over 10 s (killed) or crash: 
-main v20k_selfx :: TIMEOUT over 10 s (killed) or crash: 
-main v5k_selfx :: TIMEOUT over 10 s (killed) or crash: 
-main v5k_clean :: {"case":"v5k_clean","ms":1112,"signed":false,"status":"review","reasons":["protected_area_intersection","area_mismatch"],"rssMB":453}
-main v20k_neardup :: TIMEOUT over 10 s (killed) or crash: 
-main rings_5000_holes :: {"case":"rings_5000_holes","ms":7202,"signed":false,"status":"rejected","reasons":["self_intersection","protected_area_intersection","area_mismatch"],"rssMB":486}
-main parts_5000 :: TIMEOUT over 10 s (killed) or crash: 
-main parts_100000_degenerate :: {"case":"parts_100000_degenerate","ms":1722,"signed":false,"status":"rejected","reasons":["too_few_vertices"],"rssMB":527}
-main nested_arrays_5000 :: CRASH RangeError: Maximum call stack size exceeded
-main long_strings :: TIMEOUT over 10 s (killed) or crash: 
-main bbox_enormous :: TIMEOUT over 10 s (killed) or crash: 
-main plot_11km :: {"case":"plot_11km","ms":122,"signed":false,"status":"review","reasons":["area_too_large","loss_minor_overlap","protected_area_intersection","area_mismatch"],"rssMB":444}
-main ok_2ha :: {"case":"ok_2ha","ms":10,"signed":false,"status":"review","reasons":["area_mismatch"],"rssMB":431}
-main batch500_11km :: TIMEOUT over 10 s (killed) or crash: 
-main batch500_v100k :: TIMEOUT over 10 s (killed) or crash: 
-main batch500_v5k_selfx :: TIMEOUT over 10 s (killed) or crash: 
-main batch500_bbox_enormous :: TIMEOUT over 10 s (killed) or crash: 
-main batch500_mixed :: TIMEOUT over 10 s (killed) or crash: 
-branch v100k :: {"case":"v100k","ms":7,"signed":false,"status":"rejected","reasons":["too_large"],"rssMB":400}
-branch v20k_selfx :: {"case":"v20k_selfx","ms":6,"signed":false,"status":"rejected","reasons":["too_large"],"rssMB":431}
-branch v5k_selfx :: {"case":"v5k_selfx","ms":3,"signed":false,"status":"rejected","reasons":["too_large"],"rssMB":400}
-branch v5k_clean :: {"case":"v5k_clean","ms":6,"signed":false,"status":"rejected","reasons":["too_large"],"rssMB":398}
-branch v20k_neardup :: {"case":"v20k_neardup","ms":3,"signed":false,"status":"rejected","reasons":["too_large"],"rssMB":399}
-branch rings_5000_holes :: {"case":"rings_5000_holes","ms":3,"signed":false,"status":"rejected","reasons":["too_large"],"rssMB":400}
-branch parts_5000 :: {"case":"parts_5000","ms":2,"signed":false,"status":"rejected","reasons":["too_large"],"rssMB":430}
-branch parts_100000_degenerate :: {"case":"parts_100000_degenerate","ms":3,"signed":false,"status":"rejected","reasons":["too_large"],"rssMB":424}
-branch nested_arrays_5000 :: {"case":"nested_arrays_5000","ms":2,"signed":false,"status":"rejected","reasons":["too_large"],"rssMB":400}
-branch long_strings :: {"case":"long_strings","ms":2,"signed":false,"status":"rejected","reasons":["too_large"],"rssMB":398}
-branch bbox_enormous :: {"case":"bbox_enormous","ms":6,"signed":false,"status":"review","reasons":["area_too_large"],"rssMB":400}
-branch plot_11km :: {"case":"plot_11km","ms":6,"signed":false,"status":"review","reasons":["area_too_large"],"rssMB":431}
-branch ok_2ha :: {"case":"ok_2ha","ms":20,"signed":false,"status":"review","reasons":["area_mismatch"],"rssMB":431}
-branch batch500_11km :: {"case":"batch500_11km","ms":73,"signed":false,"status":"review","reasons":["area_too_large"],"rssMB":433}
-branch batch500_v100k :: {"case":"batch500_v100k","ms":23,"signed":false,"status":"rejected","reasons":["too_large"],"rssMB":402}
-branch batch500_v5k_selfx :: {"case":"batch500_v5k_selfx","ms":22,"signed":false,"status":"rejected","reasons":["too_large"],"rssMB":432}
-branch batch500_bbox_enormous :: {"case":"batch500_bbox_enormous","ms":50,"signed":false,"status":"review","reasons":["area_too_large"],"rssMB":401}
-branch batch500_overlap_deliveries :: TIMEOUT over 10 s (killed) or crash: 
-branch batch500_disjoint_deliveries :: {"case":"batch500_disjoint_deliveries","ms":1566,"signed":false,"status":"rejected","reasons":["area_mismatch","protected_area_intersection","loss_minor_overlap"
-branch batch500_mixed :: {"case":"batch500_mixed","ms":153,"signed":false,"status":"rejected","reasons":["too_large","area_too_large","area_mismatch"],"rssMB":436}
+# oracle.attest hostile geometry timings, one case per process, 30 s hard kill, nice 10, 2026-12-02
+# commit: 5824e61ed9d5fcca6eb908400f6b607b48da9176 (evals-refresh on origin/main 5824e61, after eval/hostile-geo.mjs refusal fix)
+# command: GEOTRACE_AGE_TILES_DIR=/home/zidan/Documents/Github/_raw-data/downloads/descals-yop/riau_tiles timeout 30 nice -n 10 node eval/hostile-geo.mjs <case>
+v100k :: finished {"case":"v100k","ms":40,"signed":false,"status":"rejected","reasons":["too_large"],"rssMB":350}
+v20k_selfx :: finished {"case":"v20k_selfx","ms":24,"signed":false,"status":"rejected","reasons":["too_large"],"rssMB":342}
+v5k_selfx :: finished {"case":"v5k_selfx","ms":11,"signed":false,"status":"rejected","reasons":["too_large"],"rssMB":333}
+v5k_clean :: finished {"case":"v5k_clean","ms":9,"signed":false,"status":"rejected","reasons":["too_large"],"rssMB":340}
+v20k_neardup :: finished {"case":"v20k_neardup","ms":18,"signed":false,"status":"rejected","reasons":["too_large"],"rssMB":343}
+rings_5000_holes :: finished {"case":"rings_5000_holes","ms":16,"signed":false,"status":"rejected","reasons":["too_large"],"rssMB":341}
+parts_5000 :: finished {"case":"parts_5000","ms":21,"signed":false,"status":"rejected","reasons":["too_large"],"rssMB":341}
+parts_100000_degenerate :: finished {"case":"parts_100000_degenerate","ms":94,"signed":false,"status":"Refused","reasons":["manifest_too_large"],"rssMB":365}
+nested_arrays_5000 :: finished {"case":"nested_arrays_5000","ms":1,"signed":false,"status":"Refused","reasons":["manifest_too_large"],"rssMB":341}
+geomcol_nested_5000 :: finished {"case":"geomcol_nested_5000","ms":1,"signed":false,"status":"Refused","reasons":["manifest_too_large"],"rssMB":341}
+long_strings :: finished {"case":"long_strings","ms":1,"signed":false,"status":"Refused","reasons":["manifest_too_large"],"rssMB":341}
+bbox_enormous :: finished {"case":"bbox_enormous","ms":5,"signed":false,"status":"review","reasons":["area_too_large"],"rssMB":341}
+plot_11km :: finished {"case":"plot_11km","ms":5,"signed":false,"status":"review","reasons":["area_too_large"],"rssMB":341}
+ok_2ha :: finished {"case":"ok_2ha","ms":21,"signed":false,"status":"review","reasons":["area_mismatch"],"rssMB":340}
+batch500_11km :: finished {"case":"batch500_11km","ms":58,"signed":false,"status":"review","reasons":["area_too_large"],"rssMB":344}
+batch500_v100k :: finished {"case":"batch500_v100k","ms":26,"signed":false,"status":"Refused","reasons":["manifest_too_large"],"rssMB":355}
+batch500_v5k_selfx :: finished {"case":"batch500_v5k_selfx","ms":18,"signed":false,"status":"Refused","reasons":["manifest_too_large"],"rssMB":340}
+batch500_bbox_enormous :: finished {"case":"batch500_bbox_enormous","ms":48,"signed":false,"status":"review","reasons":["area_too_large"],"rssMB":341}
+batch500_overlap_deliveries :: finished {"case":"batch500_overlap_deliveries","ms":2854,"signed":false,"status":"review","reasons":["area_mismatch","production_plot_unrated"],"rssMB":374}
+batch500_disjoint_deliveries :: finished {"case":"batch500_disjoint_deliveries","ms":2089,"signed":false,"status":"rejected","reasons":["area_mismatch","loss_minor_overlap","high_risk_intersection","production_plot_unrated"],"rssMB":384}
+batch500_mixed :: finished {"case":"batch500_mixed","ms":42,"signed":false,"status":"Refused","reasons":["manifest_too_large"],"rssMB":351}

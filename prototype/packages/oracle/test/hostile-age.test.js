@@ -243,13 +243,24 @@ describe('claim year', () => {
   });
   it('the signed ruleset follows the claim year (option beats manifest field, manifest beats default)', async () => {
     const dflt = await oracle.attest(manifest());
-    const viaManifest = await oracle.attest(manifest({ claimYear: 2026 }));
-    const viaOption = await oracle.attest(manifest({ claimYear: 2026 }), { claimYear: 2021 });
+    const viaManifest = await oracle.attest(manifest({ claimYear: 2022 }));
+    const viaOption = await oracle.attest(manifest({ claimYear: 2022 }), { claimYear: 2021 });
     expect(dflt.signed).toBe(true);
     expect(viaManifest.verdict.rulesetVersion).not.toBe(dflt.verdict.rulesetVersion);
     expect(viaOption.verdict.rulesetVersion).toBe(dflt.verdict.rulesetVersion);
   });
-  it('a claim year outside 1990 to 2100 is Review, a non integer manifest value is a 422 class error', async () => {
+  it('the window is dataset end year to current year plus one, so a caller cannot pick an arbitrary year', async () => {
+    expect(oracle.claimYearWindow).toEqual({ min: 2021, max: 2024 }); // clock is 2023
+    for (const y of [2020, 2025, 2100, 1990]) {
+      const r = await oracle.attest(manifest(), { claimYear: y });
+      expect(r.signed).toBe(false);
+      expect(r.geo.rules.map((x) => x.rule)).toContain('production_claim_year_invalid');
+      const m = await oracle.attest(manifest({ claimYear: y }));
+      expect(m.signed).toBe(false);
+    }
+    expect((await oracle.attest(manifest(), { claimYear: 2024 })).signed).toBe(true);
+  });
+  it('a claim year outside the window is Review, a non integer manifest value is a 422 class error', async () => {
     const bad = await oracle.attest(manifest(), { claimYear: 1800 });
     expect(bad.signed).toBe(false);
     expect(bad.geo.rules.map((r) => r.rule)).toContain('production_claim_year_invalid');

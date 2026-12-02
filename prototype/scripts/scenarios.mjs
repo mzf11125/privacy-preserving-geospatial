@@ -44,7 +44,8 @@ async function submitUnsigned(manifestObj, id) {
 
 async function A() {
   const id = eid('A');
-  const m = manifest(id, [pick('compliant', 0), pick('compliant', 1)], ctx.mill, ctx.escrowWei);
+  // compliant-000 is Review (protected_area_intersection) under the JRC GFC2020 v4 baseline; use compliant-001 and compliant-002.
+  const m = manifest(id, [pick('compliant', 1), pick('compliant', 2)], ctx.mill, ctx.escrowWei);
   const fund = await fundEscrow(ctx, stack, id, ctx.escrowWei);
   const t0 = performance.now();
   const r = await oracle.attest(m);
