@@ -201,6 +201,16 @@ contract PolicyWalletTest is Test {
         wallet.settle(s, v, "");
     }
 
+    /// Production limb gate (Foundry side). The oracle refuses to sign a claim over the production cap
+    /// (packages/oracle/test/production.test.js), so the settler has no attestation. The wallet must not
+    /// settle without one. The cap itself is oracle side only and the contracts are unchanged.
+    function test_revert_overCapClaimHasNoAttestation() public {
+        (PolicyWallet.Settlement memory s, EUDRVerdictVerifier.EUDRComplianceVerdict memory v,) = _good();
+        vm.prank(owner);
+        vm.expectRevert(PolicyWallet.InvalidEUDRVerification.selector);
+        wallet.settle(s, v, "");
+    }
+
     function test_revert_badSignature_fieldTamperedAfterSigning() public {
         (PolicyWallet.Settlement memory s, EUDRVerdictVerifier.EUDRComplianceVerdict memory v, bytes memory sig) = _good();
         v.expiry += 1 hours; // extending expiry invalidates the signature
