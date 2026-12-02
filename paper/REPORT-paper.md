@@ -50,3 +50,37 @@ Not supported or not run: Noir (81) and `@geotrace/zk` (23) test counts were not
 - F2: caveat after Scenario A that the Anvil scenario and oracle gas baselines predate the table derived ruleset id, were not re-run (live chain needed), and the unchanged verification cost is not measured.
 - F3: `fig-arch.svg` Layer 3 policy check lines 5 and 6 font reduced (6.2 and 5.9) for clear right margin, exported with `cairosvg fig-arch.svg -o fig-arch.pdf -W 504 -H 270`. Content unchanged.
 - Room made by trimming prose (removed duplicate sentences and secondary parentheticals, no caveat or privacy scope text removed). Build: 6 pages, 0 undefined, 0 Overfull.
+
+## Real data integration update (paper-real)
+
+Build: temp copy and in-place `pdflatex, bibtex, pdflatex, pdflatex` (`nice -n 10`). Result: 6 pages (`284,975` bytes), 0 undefined references/citations, 0 Overfull boxes. Figure widths unchanged: `fig-arch.pdf` at `0.85\textwidth` (`figure*`) and `fig-scenarios.pdf` at `\columnwidth` (`figure`). `fig-arch.svg` updated and exported via `cairosvg fig-arch.svg -o fig-arch.pdf -W 504 -H 270`, verified visually with `pdftoppm`.
+
+### Old vs new claims
+- Forest baseline: "Hansen-derived proxy baseline (target: JRC GFC2020)" -> real JRC GFC2020 v4 (`10.2905/JRC.3KATEH8`, 2,646 features, aggregated 9x9 to about 83 m with 15 ha minimum blob, coarser than EU 0.5 ha). States measured limits (0.84 percent in blobs under 15 ha, 2.46 percent aggregation loss, 20 of 1,500 random plots and 0 of 67 corpus plots layer-compliant despite raw 10 m forest) and plumbing verdict shifts (random 1,500 compliant 71 to 282, review 616 to 405, rejected 813 unchanged, corpus 67 compliant 25 to 21, review 14 to 18, rejected 28 unchanged, 57 of 67 matching stale proxy labels).
+- Age class: "self-declared and untrusted" -> derived from Descals 2024 30 m Landsat planting-year raster (`10.5281/zenodo.13379129`, ends 2021, reported RMSE 2.65 yr overall and 4.89 yr smallholders) at explicit claim year (default 2021, post-2021 replanting invisible), failing closed to Review when unrated (22 of 34 palm corpus plots = 65 percent, 283 of 454 palm random plots = 62 percent). Yield values and sampling thresholds (`0.6`, `0.8`) remain unverified assumptions, with Monzon 2023 and Zhao 2023 cited for curve shape only.
+- Legality: "legality is not implemented" -> implemented on the oracle path as an opt-in indicative proxy without legal authority (OSM protected areas ODbL 1.0 Fail at >= 0.999 coverage, Greenpeace Nov 2020 compilation with known status proxy match, Natural Earth 1:10m Indonesia supported region, 74 percent unknown status in Riau, unrated/outside/partial Review). Authoritative registries (BPN, Satu Peta, smallholder zones, KLHK forest estate) are not public and not used. Measured counts: about 19 percent (288 of 1,500) random plots outside supported region, 59 Fail, 122 concession match, combined 839 rejected / 655 review / 6 compliant (corpus 67: 29 rejected / 36 review / 2 compliant).
+- Oracle hardening and ruleset id: composed ruleset id (`+YIELD:`, `+FOREST:`, `+LEGAL:`), `WrongRuleset` on pinned earlier ids until timelocked rotation, 5xx (`503`/`500`) on signer/KMS outage, hostile input caps (2,000 positions, 50 rings/parts, depth 16, 500k nodes, 100k char strings, 5 s budget, all ASSUMPTION), 600 seeded fuzz manifests per suite, 2 to 7 ms refusal on 100k-vertex/5k-nesting inputs, 153 ms on 500-plot mixed hostile batch, and honest note on unproven earlier oracle flake (passed 3 clean-copy runs of 119/119 plus 16-core saturation).
+- Test counts updated to clean-copy `HEAD`: 123 Foundry, 81 Noir, 289 core JS, 119 oracle, 7 Python JRC, 23 `@geotrace/zk`.
+- Future work: removed legality as unimplemented, now lists authoritative registries if public, 0.5 ha forest baseline, Hansen 2025 loss update if not yet merged, trusted age beyond 2021 Landsat, cited yield table, ZK production check, on-chain delivery commitment, mass-balance ledger wiring, TEE, larger ZK plots, PIR, live deployment.
+
+### Citations added to `paper/refs-B.bib`
+- `bourgoin2026jrc` (JRC GFC2020 v4 dataset, `10.2905/JRC.3KATEH8`, `status = {VERIFIED}`)
+- `descals2024data` (Descals 2024 Zenodo v1.2 dataset, `10.5281/zenodo.13379129`, `status = {VERIFIED}`)
+- `naturalearth2022` (Natural Earth 1:10m Admin 0 v5.1.1, `status = {VERIFIED}`)
+- `osm2026` (OpenStreetMap contributors, ODbL 1.0, `status = {VERIFIED}`)
+- `greenpeace2020` (Greenpeace Indonesia Nov 2020 concessions shapefile, `status = {UNVERIFIED}`)
+- `monzon2023` (`10.1016/j.agsy.2023.103689`, Crossref metadata only, numbers unverified, `status = {UNVERIFIED}`)
+- `zhao2023` (`10.1016/j.agsy.2023.103714`, Crossref metadata only, numbers unverified, `status = {UNVERIFIED}`)
+
+## LOSS DEPENDENT NUMBERS TO REFRESH
+All numbers below depend on the Hansen loss layer (`GFC-2024-v1.12`, 2021 to 2024) or the ZK tile tree and were kept unchanged pending `hansen-2025` merge:
+- Loss vintage string: `GFC-2024-v1.12` (2021 to 2024) in Abstract, Section III.C.2, Fig. 1 caption, and Section VII
+- Corpus ZK fit and agreement: 60 of 67 fit (89.6 percent), 7 refused (4 zero-area, 2 outside, 1 overflow), 58 agree, 2 sub-cell false negatives, 60/60 raster match
+- Random ZK fit and agreement: 559 of 1,500 fit (37.3 percent), 941 refused (62.7 percent: 934 overflow, 7 outside), 548 agree, 11 sub-cell false negatives (0.0010 to 0.0607 ha overlap), 559/559 raster match
+- Combined ZK false negatives: 13 of 329 loss plots (4.0 percent)
+- ZK area class fit: class bounds `1, 80, 176, 312, 1025` fitted to the 559 random plots, 60 corpus plots (16 to 64 cells) in class 0
+- ZK circuit cost and prover metrics: 635,002 ACIR opcodes, 976,932 UltraHonk gates, 2.53 to 2.85 s execute, 7.30 to 7.73 s prove, 1.56 to 1.58 GB RSS, 8 to 9 ms verify, 10,304 B proof, 24,245 B `HonkVerifier`, 2,712,830 verify gas, 2,805,604 `settleWithProof` forge delta gas (32.0x oracle), 2,875,667 EntryPoint forge delta gas, 3,066,335 estimated tx gas (21.6x / 20.7x)
+- ZK soundness, mutants, and tail-byte griefing: 52 of 54 genuine cheats rejected (`S02`, `S47` blocked on-chain), 21 of 30 mutants killed, 160 tail-byte flips (last 128 burn 5M gas)
+- Tile fetch metrics: 64 valid corpus windows, 12,512 B direct, 3,908 B chunk median, decoy `k = 8` or `16`
+- Spatial rejected counts on fixed benchmark: 28 of 67 corpus rejected, 813 of 1,500 random rejected (and combined legality counts if `layer_loss` changes)
+- Unchanged Shapely vs Node.js overlap diff: mean 0.000158 ha, max 0.000499 ha
