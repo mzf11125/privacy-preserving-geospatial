@@ -152,3 +152,6 @@ Not done: licence of the concession shapefile is UNVERIFIED so nothing derived f
 3. cd prototype and nice -n 10 node scripts/legality/profile-riau.mjs
 4. nice -n 10 node eval/legality-corpus.mjs and nice -n 10 node eval/legality-overlays.mjs
 5. cd packages/core and npx vitest run, then cd packages/oracle and npx vitest run
+
+## Note on a company style name in an overlay label
+The overlay name `Restorasi Ekosistem Riau (RER Konsesi PT. Sinar Mutiara Nusantara)` appears in `results/legality/legality-overlays.json` and above. It is the `name` of a feature in the already committed OSM protected area layer `layer_protected.geojson`. It does not come from the Greenpeace concession data, so this branch adds no new exposure. It is only noted here. The owner may redact it in the result files if preferred.

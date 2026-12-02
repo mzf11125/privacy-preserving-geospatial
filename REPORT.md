@@ -15,7 +15,7 @@ Branch `real-legality` in `/home/zidan/Documents/Github/thesis-paper-real-legali
 ## Measured vs assumed
 
 Measured:
-- Clean copy tests (workspace links inside `/tmp/clean-legality-check`, unlicensed concession layer absent): `core` 11 files, 183 passed (up from 178); `oracle` 5 files, 48 passed (up from 46).
+- Clean copy tests (workspace links inside `/tmp/clean-legality-check`, unlicensed concession layer absent): `core` 11 files, 183 passed (up from 178). `oracle` 5 files, 48 passed (up from 46).
 - `corpus67` legality Fail counts (`results/legality/legality-corpus.json`, `results/legality/legality-overlays.json`): 3 raw bbox (28/14/25 spatial, 31/34/2 combined), 1 excluding 2 verified foreign Fails (29/34/2 combined over 65 plots), 1 with `supportedRegion` enabled (29/36/2 combined, 19 `outside_supported_region`).
 - `random1500` legality Fail counts: 72 raw bbox (813/616/71 spatial, 847/647/6 combined), 60 excluding 12 verified foreign Fails (835/647/6 combined over 1,488 plots), 59 with `supportedRegion` enabled (839/655/6 combined, 288 `outside_supported_region`, `rand-431` coastal island excluded by coarse 1:10m boundary).
 
