@@ -71,6 +71,7 @@ export function extractEvidenceBundle(manifest) {
     plot_id: str(p?.plot_id) ?? str(p?.id) ?? null,
     area: num(p?.declaredAreaHa),
     geometry: p?.geometry ?? null,
+    ...(str(p?.ageClass) !== undefined ? { ageClass: str(p.ageClass) } : {}), // untrusted label, used only as a cap lookup key
   }));
   const deliveries = (Array.isArray(m.deliveries) ? m.deliveries : []).map((d) => ({
     plot_id: str(d?.plot_id) ?? null,
