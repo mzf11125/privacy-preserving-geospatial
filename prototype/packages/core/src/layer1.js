@@ -139,6 +139,8 @@ function extractEvidenceBundleUnguarded(manifest) {
   const plots = (Array.isArray(m.plots) ? m.plots : []).map((p, i) => ({
     plot_id: str(p?.plot_id) ?? str(p?.id) ?? null,
     area: num(p?.declaredAreaHa),
+    // a declared area that is present but not a finite number is carried as a flag, Layer 2 refuses it to Review (declared_area_invalid)
+    ...(p?.declaredAreaHa !== undefined && p?.declaredAreaHa !== null && num(p.declaredAreaHa) === undefined ? { areaInvalid: true } : {}),
     geometry: refusals[i] ? null : (p?.geometry ?? null),
     ...(refusals[i] ? { geometryRefusal: refusals[i] } : {}),
     ...(str(p?.ageClass) !== undefined ? { ageClass: str(p.ageClass) } : {}), // untrusted label, used only as a cap lookup key

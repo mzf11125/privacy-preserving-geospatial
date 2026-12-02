@@ -132,6 +132,11 @@ export const REASON_CATALOGUE = {
     id: (d) => `Luas terukur ${fmtId(d?.measured)} ha berbeda jauh dari luas yang dilaporkan ${fmtId(d?.registered)} ha.`,
     en: (d) => `Measured area ${fmt(d?.measured)} ha differs strongly from the declared ${fmt(d?.registered)} ha.`,
   },
+  declared_area_invalid: {
+    severity: 'review',
+    id: () => 'Luas yang dilaporkan bukan angka yang sah. Perlu ditinjau.',
+    en: () => 'The declared area is present but is not a finite number. Needs review.',
+  },
   duplicate_polygon: {
     severity: 'fail',
     id: (d) => `Duplikat dengan ${d?.plot_id} (${Math.round((d?.ratio ?? 1) * 100)}% tumpang tindih).`,

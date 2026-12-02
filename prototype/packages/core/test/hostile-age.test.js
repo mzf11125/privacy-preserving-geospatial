@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { computeYieldCap, checkCoordinates, aggregateAgeSamples, yieldRulesetId, DEFAULT_AGE_SAMPLING } from '../src/index.js';
+import { computeYieldCap, checkCoordinates, aggregateAgeSamples, yieldRulesetId, DEFAULT_AGE_SAMPLING, extractEvidenceBundle, computeGeoVerdict } from '../src/index.js';
 
 const poly = (ring) => ({ type: 'Polygon', coordinates: [ring] });
 const sq = (x, y, d) => poly([[x, y], [x + d, y], [x + d, y + d], [x, y + d], [x, y]]);
@@ -115,5 +115,21 @@ describe('palm share, boundary flag and ruleset binding', () => {
     expect(() => yieldRulesetId({ ageSampling: { subpixels: 0 } })).toThrow(RangeError);
     expect(() => yieldRulesetId({ ageSampling: { maxWork: -1 } })).toThrow(RangeError);
     expect(() => yieldRulesetId({ minPalmShare: 0 })).toThrow(RangeError);
+  });
+});
+
+describe('declaredAreaHa that is not a finite number is refused to Review', () => {
+  const sqm = { type: 'Polygon', coordinates: [[[101.5, 0.1], [101.502, 0.1], [101.502, 0.102], [101.5, 0.102], [101.5, 0.1]]] };
+  const run = (declaredAreaHa) => {
+    const { bundle } = extractEvidenceBundle({ plots: [{ plot_id: 'a', declaredAreaHa, geometry: sqm }] });
+    return computeGeoVerdict(bundle.plots[0], { post2020Loss: [], forestBaselines: [], protectedAreas: [] });
+  };
+  it.each([['object', { a: 1 }], ['array', [5]], ['string', '5'], ['boolean', true]])('%s is declared_area_invalid and Review', (_n, v) => {
+    const r = run(v);
+    expect(r.status).toBe('review');
+    expect(r.rules.map((x) => x.rule)).toContain('declared_area_invalid');
+  });
+  it('absent, null and a real number are unchanged (no declared_area_invalid)', () => {
+    for (const v of [undefined, null, 0.05]) expect(run(v).rules.map((x) => x.rule)).not.toContain('declared_area_invalid');
   });
 });

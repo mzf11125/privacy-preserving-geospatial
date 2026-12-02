@@ -27,6 +27,7 @@ const LABELS = {
   loss_minor_overlap: ['Minor Overlap With Post-2020 Forest Loss', 'Manual Review Required'],
   protected_area_intersection: ['Intersects Protected or Forest Baseline Area', 'Manual Review Required'],
   area_mismatch: ['Geometry Mismatch', 'Geometry Mismatch'],
+  declared_area_invalid: ['Declared Area Not A Number', 'Manual Review Required'],
 };
 
 const fire = (rule, inputs) => ({ fired: true, rule, label: LABELS[rule][0], status: LABELS[rule][1], inputs });
@@ -86,6 +87,7 @@ export function evaluateRules(plot, layers = EMPTY_LAYERS, options = {}) {
   const protectedPoly = firstHit(geometry, [...forestBaselines, ...protectedAreas]);
   if (protectedPoly) results.push(fire('protected_area_intersection', { overlay: protectedPoly.properties?.name, overlap: true }));
 
+  if (plot.areaInvalid === true) results.push(fire('declared_area_invalid', {}));
   if (plot.area != null) {
     const measuredArea = Math.round(polygonAreaHa(geometry) * 10) / 10;
     const diffRatio = Math.abs(measuredArea - plot.area) / Math.max(plot.area, 0.01);

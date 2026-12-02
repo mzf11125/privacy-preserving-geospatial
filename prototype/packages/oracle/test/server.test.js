@@ -22,6 +22,14 @@ describe('F7 oracle HTTP errors', () => {
     expect(r.status).toBe(200);
     expect((await r.json()).signed).toBe(true);
   });
+  it.each([['object', { a: 1 }], ['string', '5'], ['array', [5]]])('a %s declaredAreaHa is not signed (declared_area_invalid, Review)', async (_n, v) => {
+    const r = await post({ ...good, plots: [{ ...good.plots[0], declaredAreaHa: v }] });
+    expect(r.status).toBe(200);
+    const j = await r.json();
+    expect(j.signed).toBe(false);
+    expect(j.refusal.verdict).toBe('Review');
+    expect(j.refusal.reasons).toContain('declared_area_invalid');
+  });
   it('400 for invalid JSON', async () => {
     const r = await post('{not json');
     expect(r.status).toBe(400);
