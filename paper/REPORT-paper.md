@@ -43,3 +43,10 @@ Changed claims (old to new):
 - Future work lists only items that are not implemented: legality, cited and field-validated yield table, trusted age class, production check inside ZK or a yield range proof, committing checked deliveries on chain, wiring the `core/massBalance.js` ledger, TEE for the oracle, larger plots in ZK, live deployment (plus PIR and multi-window tiling as before).
 - Wording trims to keep 6 pages with the figures at origin/main size (fig-arch 0.85 textwidth, fig-scenarios columnwidth): shorter intro, RQ2, RQ3 and conclusion phrasing, repeated number lists cut from abstract and conclusion (the numbers stay in RQ2). No caveat removed.
 Not supported or not run: Noir (81) and `@geotrace/zk` (23) test counts were not re-run. Scripts needing a local chain (`scenarios.mjs`, `anvil-gas.sh`) were not re-run, so the scenario gas numbers are unchanged from before and the oracle now signs under a table-derived ruleset id, which those older measurements predate. The ledger `core/massBalance.js` is separate and not wired, and the paper says so only in future work.
+
+## paper-yield-fix2 (reaudit F1 to F3)
+
+- F1: Section III production cap text and threat (11) now say a wallet pinned to the old bare ruleset id reverts with `WrongRuleset` on `settle` and `settleWithProof` until a timelocked rotation (`PolicyWallet.sol` L246, L291, `YIELD-REPORT.md`), and that the chain cannot tell whether deliveries were checked.
+- F2: caveat after Scenario A that the Anvil scenario and oracle gas baselines predate the table derived ruleset id, were not re-run (live chain needed), and the unchanged verification cost is not measured.
+- F3: `fig-arch.svg` Layer 3 policy check lines 5 and 6 font reduced (6.2 and 5.9) for clear right margin, exported with `cairosvg fig-arch.svg -o fig-arch.pdf -W 504 -H 270`. Content unchanged.
+- Room made by trimming prose (removed duplicate sentences and secondary parentheticals, no caveat or privacy scope text removed). Build: 6 pages, 0 undefined, 0 Overfull.

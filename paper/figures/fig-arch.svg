@@ -115,8 +115,8 @@
   <text x="368" y="107" font-family="monospace, Courier" font-size="6.8" fill="#212529">2. now &lt;= expiry</text>
   <text x="368" y="119" font-family="monospace, Courier" font-size="6.8" fill="#212529">3. epochValid[epoch]</text>
   <text x="368" y="131" font-family="monospace, Courier" font-size="6.8" fill="#212529">4. payeeWhitelisted[to]</text>
-  <text x="368" y="143" font-family="monospace, Courier" font-size="6.8" fill="#212529">5. payloadHashOf(...) binding</text>
-  <text x="368" y="155" font-family="monospace, Courier" font-size="6.6" fill="#212529">6. !consumed[hash] &amp; ecrecover</text>
+  <text x="368" y="143" font-family="monospace, Courier" font-size="6.2" fill="#212529">5. payloadHashOf(...) binding</text>
+  <text x="368" y="155" font-family="monospace, Courier" font-size="5.9" fill="#212529">6. !consumed[hash] &amp; ecrecover</text>
   <text x="368" y="168" font-family="monospace, Courier" font-size="6.6" fill="#212529">ZK: settleWithProof()</text>
   <text x="368" y="177" font-family="Helvetica, Arial, sans-serif" font-size="6.2" fill="#495057">13 checks, registerPlot, verifier</text>
 
