@@ -1,0 +1,29 @@
+{
+ "features": 2646,
+ "fileMB": 4.34,
+ "totalHa": 4994451,
+ "pixelValueCounts10m": {
+  "0": 1552590249,
+  "1": 581489751
+ },
+ "rows10m": 45600,
+ "droppedTrailingRows10m": 6,
+ "cols10m": 46800,
+ "cellDeg": [
+  0.00075,
+  0.00075
+ ],
+ "cellHaApprox": 0.692,
+ "minHa": 15.0,
+ "minCells": 22,
+ "block": 9,
+ "fraction": 0.5,
+ "simplifyDeg": 0.0008,
+ "snapDeg": 1e-05,
+ "peakRssMB": 1021,
+ "tileSha256": {
+  "JRC_GFC2020_V4_N10_E100.tif": "eb98fcb99099340b1b23de29d364778238dba2b6c3d414afb9575ba9dfb489b0",
+  "JRC_GFC2020_V4_N0_E100.tif": "e35552e19642a055aea504ebc5d456ad4b47e2c13386d6d571b2dc278d6dd779"
+ },
+ "outSha256": "7d398d3841817a5c671938c016855d4d3edfe99973b779cc2e50693bdaa704ab"
+}
