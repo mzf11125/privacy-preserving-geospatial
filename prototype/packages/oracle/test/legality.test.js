@@ -99,6 +99,41 @@ describe('loadLayers concession layer', () => {
       expect(L.legality.sha256).toMatch(/^[0-9a-f]{64}$/);
       expect(L.legality.featureCount).toBe(L.counts.concessions);
     }
+    expect(L.supportedRegion.sha256).toMatch(/^[0-9a-f]{64}$/);
+    expect(L.supportedRegion.featureCount).toBe(1);
     expect(CONCESSION_FILE).toBe('layer_concessions_riau.geojson');
+  });
+});
+
+describe('oracle supportedRegion and Scenario A behaviour', () => {
+  it('refuses a foreign protected-area plot with Review outside_supported_region, never Fail', async () => {
+    const reg = { type: 'Feature', properties: { NAME: 'IDN' }, geometry: sq(100.8, -0.2, 1.0) };
+    const foreignProt = { type: 'Feature', properties: { name: 'Bukit Timah Nature Reserve' }, geometry: sq(103.7, 1.3, 0.1) };
+    const layers = {
+      layersFor: () => ({ post2020Loss: [], forestBaselines: [], protectedAreas: [foreignProt], concessions: [], supportedRegion: [] }),
+    };
+    const r = await make({ layers }).attest(man(sq(103.75, 1.35)));
+    expect(r.signed).toBe(false);
+    expect(r.refusal.verdict).toBe('Review');
+    expect(r.refusal.reasons).toContain('outside_supported_region');
+    expect(r.refusal.reasons).not.toContain('unauthorized_land_use');
+    expect(reg.geometry.type).toBe('Polygon');
+  });
+
+  it('Scenario A: settles without legality, turns Review with legality unless plot matches a known-status concession', async () => {
+    const plotOutsideConc = sq(101.8, 0.5);
+    const plotInsideConc = sq(101.02, 0.02);
+    const withoutLegality = make({ legality: undefined });
+    expect((await withoutLegality.attest(man(plotOutsideConc))).signed).toBe(true);
+
+    const withLegality = make();
+    const reviewRes = await withLegality.attest(man(plotOutsideConc));
+    expect(reviewRes.signed).toBe(false);
+    expect(reviewRes.refusal.verdict).toBe('Review');
+    expect(reviewRes.refusal.reasons).toContain('no_concession_match');
+
+    const passRes = await withLegality.attest(man(plotInsideConc));
+    expect(passRes.signed).toBe(true);
+    expect(passRes.geo.rules.map((x) => x.rule)).toContain('concession_proxy_match');
   });
 });

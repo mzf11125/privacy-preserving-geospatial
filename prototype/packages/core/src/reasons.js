@@ -112,6 +112,11 @@ export const REASON_CATALOGUE = {
     id: (d) => `Legalitas plot tidak dapat dinilai (${d?.why ?? 'tidak diketahui'}). PROKSI INDIKATIF, tanpa kekuatan hukum.`,
     en: (d) => `The plot cannot be rated for legality (${d?.why ?? 'unknown'}). INDICATIVE PROXY, no legal authority.`,
   },
+  outside_supported_region: {
+    severity: 'review',
+    id: (d) => `Plot berada di luar wilayah dukungan (${d?.region ?? 'batas rujukan'}). PROKSI INDIKATIF, tanpa kekuatan hukum. Perlu ditinjau.`,
+    en: (d) => `The plot lies outside the supported region (${d?.region ?? 'reference boundary'}). INDICATIVE PROXY, no legal authority. Needs review.`,
+  },
   area_mismatch: {
     severity: 'review',
     id: (d) => `Luas terukur ${fmtId(d?.measured)} ha berbeda jauh dari luas yang dilaporkan ${fmtId(d?.registered)} ha.`,

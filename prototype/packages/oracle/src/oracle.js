@@ -45,7 +45,11 @@ export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds =
       const geo = computeGeoVerdict(p, near);
       if (!legality) return { plot_id: p.plot_id, ...geo };
       // an empty concession layer cannot distinguish "no concession here" from "no data", so it is unavailable
-      const leg = evaluateLegality(p, { concessions: legality.featureCount > 0 ? near.concessions : null, protectedAreas: near.protectedAreas });
+      const leg = evaluateLegality(p, {
+        concessions: legality.featureCount > 0 ? near.concessions : null,
+        protectedAreas: near.protectedAreas,
+        ...(near.supportedRegion ? { supportedRegion: near.supportedRegion } : {}),
+      });
       const status = leg.outcome === 'fail' ? 'rejected' : leg.outcome === 'review' && rank[geo.status] < rank.review ? 'review' : geo.status;
       return { plot_id: p.plot_id, ...geo, status: rank[status] > rank[geo.status] ? status : geo.status, rules: [...geo.rules, leg.rule], legality: leg };
     });

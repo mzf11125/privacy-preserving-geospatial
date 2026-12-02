@@ -217,4 +217,42 @@ describe('legalityRulesetId binds the layer', () => {
     expect(hasKnownLegalStatus({ LEGAL_STAT: 'IUP', PROVINCE: 'Riau' })).toBe(true);
     expect(hasKnownLegalStatus({ LEGAL_STAT: 'IUP' })).toBe(false);
   });
+  it('binds optional supportedRegion descriptor when provided', () => {
+    const reg = { id: 'reg-a', version: 'v1', sha256: 'e'.repeat(64), featureCount: 1 };
+    const without = legalityRulesetId(base, d);
+    const withReg = legalityRulesetId(base, { ...d, supportedRegion: reg });
+    expect(withReg).not.toBe(without);
+    expect(legalityRulesetId(base, { ...d, supportedRegion: { ...reg, sha256: 'f'.repeat(64) } })).not.toBe(withReg);
+  });
+});
+
+describe('supportedRegion filter', () => {
+  const region = { type: 'Feature', properties: { NAME: 'Indonesia' }, geometry: square(100.8, -0.2, 1.0) };
+  const foreignProt = prot(square(103.4, 1.7, 0.2), 'Foreign Reserve');
+
+  it('plot inside supportedRegion evaluates protectedAreas and concessions normally', () => {
+    expect(evaluateLegality(plot(square(101.02, 0.02, 0.02)), layers({ supportedRegion: region })).outcome).toBe('pass');
+    expect(evaluateLegality(plot(square(101.52, 0.02, 0.02)), layers({ supportedRegion: region })).outcome).toBe('fail');
+  });
+  it('plot outside supportedRegion is Review outside_supported_region, never Fail even on foreign protected overlap', () => {
+    const r = evaluateLegality(plot(square(103.45, 1.75, 0.02)), layers({ protectedAreas: [foreignProt], supportedRegion: region }));
+    expect(r.outcome).toBe('review');
+    expect(r.rule.rule).toBe('outside_supported_region');
+    expect(r.rule.inputs.notice).toBe(PROXY_NOTICE);
+    expect(reasonSeverity('outside_supported_region')).toBe('review');
+    expect(makeReason('outside_supported_region').severity).toBe('review');
+  });
+  it('plot straddling supportedRegion boundary is Review outside_supported_region', () => {
+    const r = evaluateLegality(plot(square(101.79, 0.02, 0.02)), layers({ supportedRegion: region }));
+    expect(r.outcome).toBe('review');
+    expect(r.rule.rule).toBe('outside_supported_region');
+  });
+  it('accepts FeatureCollection, Polygon, Feature[] and fails closed on invalid supportedRegion', () => {
+    const inside = plot(square(101.02, 0.02, 0.02));
+    expect(evaluateLegality(inside, layers({ supportedRegion: { type: 'FeatureCollection', features: [region] } })).outcome).toBe('pass');
+    expect(evaluateLegality(inside, layers({ supportedRegion: region.geometry })).outcome).toBe('pass');
+    expect(evaluateLegality(inside, layers({ supportedRegion: [region] })).outcome).toBe('pass');
+    expect(evaluateLegality(inside, layers({ supportedRegion: [] })).rule.rule).toBe('outside_supported_region');
+    expect(evaluateLegality(inside, layers({ supportedRegion: 'invalid' })).rule.rule).toBe('legality_layer_unavailable');
+  });
 });

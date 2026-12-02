@@ -41,26 +41,44 @@ export const CONCESSION_FILE = 'layer_concessions_riau.geojson';
 /** Identity of the concession layer, bound into the ruleset id. Version names the source, it is not a claim of currency. */
 export const CONCESSION_LAYER_ID = 'greenpeace-indonesia-oil-palm-concessions-2020-riau';
 export const CONCESSION_LAYER_VERSION = 'Greenpeace_Indonesia_Oil_Palm_Concessions_Map_Nov_2020 (PROVINCE=Riau)';
+export const SUPPORTED_REGION_FILE = 'layer_supported_region_idn.geojson';
+export const SUPPORTED_REGION_ID = 'natural-earth-10m-admin-0-idn';
+export const SUPPORTED_REGION_VERSION = 'Natural Earth 1:10m Admin 0 Countries v5.1.1 (ADM0_A3=IDN)';
+
+function indexFeatures(jsonText) {
+  return JSON.parse(jsonText).features.map((ft) => {
+    const polys = ft.geometry.type === 'Polygon' ? [ft.geometry.coordinates] : ft.geometry.coordinates;
+    const parts = polys.map((c) => ({ c, bb: bboxOf({ type: 'Polygon', coordinates: c }) }));
+    return { ft, bb: bboxOf(ft.geometry), parts };
+  });
+}
 
 /**
  * Load the reference layers once and index each feature by bounding box. The concession layer is OPTIONAL
  * (its licence is UNVERIFIED so the file is never committed): when the file is absent `concessions` is null and
  * `legality` is null, and an oracle built from it makes no legality claim and says so in its ruleset id.
- * When present, `legality` is { id, version, sha256, featureCount } with the sha256 of the exact file bytes.
+ * When present, `legality` is { id, version, sha256, featureCount, supportedRegion? } with the sha256 of the exact file bytes.
  */
 export function loadLayers(dir = LAYER_DIR) {
   const concPath = `${dir}${CONCESSION_FILE}`;
   const concBytes = existsSync(concPath) ? readFileSync(concPath) : null;
-  const readText = (f) => (f === CONCESSION_FILE ? concBytes.toString('utf8') : readFileSync(`${dir}${f}`, 'utf8'));
-  const read = (f) => JSON.parse(readText(f)).features.map((ft) => {
-    const polys = ft.geometry.type === 'Polygon' ? [ft.geometry.coordinates] : ft.geometry.coordinates;
-    const parts = polys.map((c) => ({ c, bb: bboxOf({ type: 'Polygon', coordinates: c }) }));
-    return { ft, bb: bboxOf(ft.geometry), parts };
-  });
+  const regPath = `${dir}${SUPPORTED_REGION_FILE}`;
+  const regBytes = existsSync(regPath) ? readFileSync(regPath) : null;
+  const read = (f) => indexFeatures(readFileSync(`${dir}${f}`, 'utf8'));
   const idx = { post2020Loss: read('layer_loss.geojson'), forestBaselines: read('layer_forest_baseline.geojson'), protectedAreas: read('layer_protected.geojson') };
-  if (concBytes) idx.concessions = read(CONCESSION_FILE);
+  if (concBytes) idx.concessions = indexFeatures(concBytes.toString('utf8'));
+  if (regBytes) idx.supportedRegion = indexFeatures(regBytes.toString('utf8'));
+  const supportedRegion = regBytes
+    ? { id: SUPPORTED_REGION_ID, version: SUPPORTED_REGION_VERSION, sha256: createHash('sha256').update(regBytes).digest('hex'), featureCount: idx.supportedRegion.length }
+    : null;
   const legality = concBytes
-    ? { id: CONCESSION_LAYER_ID, version: CONCESSION_LAYER_VERSION, sha256: createHash('sha256').update(concBytes).digest('hex'), featureCount: idx.concessions.length }
+    ? {
+      id: CONCESSION_LAYER_ID,
+      version: CONCESSION_LAYER_VERSION,
+      sha256: createHash('sha256').update(concBytes).digest('hex'),
+      featureCount: idx.concessions.length,
+      ...(supportedRegion ? { supportedRegion } : {}),
+    }
     : null;
   const counts = Object.fromEntries(Object.entries(idx).map(([k, v]) => [k, v.length]));
   /** Bbox prefilter: returns exactly the features whose bbox touches the plot bbox (a spatial-index stand-in;
@@ -85,13 +103,15 @@ export function loadLayers(dir = LAYER_DIR) {
     return {
       post2020Loss: pick(idx.post2020Loss), forestBaselines: pick(idx.forestBaselines), protectedAreas: pick(idx.protectedAreas),
       ...(idx.concessions ? { concessions: pick(idx.concessions) } : {}),
+      ...(idx.supportedRegion ? { supportedRegion: pick(idx.supportedRegion) } : {}),
     };
   }
   function fullLayers() {
     return {
       post2020Loss: idx.post2020Loss.map((e) => e.ft), forestBaselines: idx.forestBaselines.map((e) => e.ft), protectedAreas: idx.protectedAreas.map((e) => e.ft),
       ...(idx.concessions ? { concessions: idx.concessions.map((e) => e.ft) } : {}),
+      ...(idx.supportedRegion ? { supportedRegion: idx.supportedRegion.map((e) => e.ft) } : {}),
     };
   }
-  return { counts, layersFor, fullLayers, index: idx, legality };
+  return { counts, layersFor, fullLayers, index: idx, legality, supportedRegion };
 }
