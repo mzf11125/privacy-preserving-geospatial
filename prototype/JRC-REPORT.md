@@ -148,3 +148,6 @@ RQ1_ENGINE=results/eval/jrc/engine-verdicts.jrc-original-sets.json RQ1_OUT=resul
 _raw-data/jrc-venv/bin/python -I prototype/eval/jrc_blob_analysis.py <tiles dir> <plots> <nobase.json> <set key> <out>
 node prototype/eval/jrc-nobase.mjs <plots.geojson> nobase.json   # then eval/jrc_raw_check.py
 ```
+
+## Intermediate file no longer in git
+`results/eval/jrc/engine-verdicts.jrc-original-sets.json` (5 MB) is an intermediate. Nothing in the repo reads it except `eval/rq1_independent.py` through the `RQ1_ENGINE` variable. It is now gitignored and removed from the tree. The committed summary is `results/eval/jrc/compare.json` together with `results/eval/jrc/rq1.jrc-original-sets.json`. To regenerate it run the `dump-engine.mjs` and `rq1_independent.py` lines in the reproduction block above. The two analysis scripts `eval/jrc_raw_check.py` and `eval/jrc_blob_analysis.py` take the compare.json path as an optional sixth argument or the `JRC_COMPARE` variable, and default to `results/eval/jrc/compare.json`.

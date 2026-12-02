@@ -17,3 +17,4 @@ paper/*.blg
 paper/*.bbl
 .venv-legality/
 prototype/data/layers/layer_concessions_riau.geojson
+prototype/results/eval/jrc/engine-verdicts.jrc-original-sets.json

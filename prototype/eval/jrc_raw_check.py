@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Effect of the ~90 m aggregation on verdicts. For each plot: does ANY 10 m JRC forest pixel (value 1, pixel centre inside the plot) fall in the plot,
 versus does the vectorised layer polygon hit the plot (engine semantic). Statuses use the engine run without the baseline (nobase) upgraded to review on a baseline hit.
-Usage: python -I jrc_raw_check.py <tiles_dir> <plots.geojson> <nobase.json> <compare.json set key or none> <out.json>"""
-import json, sys, pathlib, collections
+Usage: python -I jrc_raw_check.py <tiles_dir> <plots.geojson> <nobase.json> <compare.json set key or none> <out.json> [compare.json path]
+The compare.json path is the optional 6th argument, else env JRC_COMPARE, else results/eval/jrc/compare.json next to this repo's prototype folder."""
+import json, os, sys, pathlib, collections
 import numpy as np, rasterio
 from rasterio.features import geometry_mask
 from rasterio.windows import Window, from_bounds
 from shapely.geometry import shape
 tdir, plots, nobase, ckey, out = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3], sys.argv[4], sys.argv[5]
 feats = json.load(open(plots))['features']; nb = {r['id']: r for r in json.load(open(nobase))}
-cmp_ = json.load(open('/home/zidan/Documents/Github/_raw-data/derived/jrc-eval/compare.json'))['sets'][ckey] if ckey != 'none' else None
+CMP_PATH = sys.argv[6] if len(sys.argv) > 6 else os.environ.get('JRC_COMPARE', str(pathlib.Path(__file__).resolve().parent.parent / 'results/eval/jrc/compare.json'))
+cmp_ = json.load(open(CMP_PATH))['sets'][ckey] if ckey != 'none' else None
 layer = {r['id']: r for r in cmp_['perPlot']['jrc']} if cmp_ else None
 tiles = [rasterio.open(tdir / 'JRC_GFC2020_V4_N10_E100.tif'), rasterio.open(tdir / 'JRC_GFC2020_V4_N0_E100.tif')]
 def raw_forest(g):

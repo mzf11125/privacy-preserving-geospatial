@@ -4,8 +4,9 @@ Re-aggregates the raw 10 m tiles (windowed strips, same grid and rule as jrc_for
 labels 8-connected forest cells, and separates three losses: (1) cells in forest blobs under MIN_CELLS (the min blob rule),
 (2) raw forest pixels in cells that are under the 0.5 fraction (aggregation), (3) holes filled by the sieve.
 Then, for the ORIGINAL plots, classifies why a plot with raw 10 m forest is missed by the layer.
-Usage: python -I jrc_blob_analysis.py <tiles_dir> <plots.geojson> <nobase.json> <compare.json set key> <out.json>"""
-import json, math, sys, pathlib, resource
+Usage: python -I jrc_blob_analysis.py <tiles_dir> <plots.geojson> <nobase.json> <compare.json set key> <out.json> [compare.json path]
+The compare.json path is the optional 6th argument, else env JRC_COMPARE, else results/eval/jrc/compare.json next to this repo's prototype folder."""
+import json, math, os, sys, pathlib, resource
 import numpy as np, rasterio
 from rasterio.features import geometry_mask, sieve
 from rasterio.windows import Window
@@ -53,7 +54,8 @@ res = {'cellHaApprox': round(cell_ha, 3), 'minCells': MIN_CELLS, 'minHaApprox': 
 print(json.dumps(res, indent=1), flush=True)
 # ---- plots
 feats = json.load(open(plots))['features']; nb = {r['id']: r for r in json.load(open(nobase))}
-cmp_ = json.load(open('/home/zidan/Documents/Github/thesis-paper-real-jrc/prototype/results/eval/jrc/compare.json'))['sets'][ckey]
+CMP_PATH = sys.argv[6] if len(sys.argv) > 6 else os.environ.get('JRC_COMPARE', str(pathlib.Path(__file__).resolve().parent.parent / 'results/eval/jrc/compare.json'))
+cmp_ = json.load(open(CMP_PATH))['sets'][ckey]
 lay = {r['id']: r for r in cmp_['perPlot']['jrc']}
 GEOM_BLOCK = {'missing_geometry', 'invalid_geometry', 'coordinate_out_of_range', 'swapped_lat_lng', 'too_few_vertices'}
 rows = []
