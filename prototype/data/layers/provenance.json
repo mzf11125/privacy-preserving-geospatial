@@ -84,7 +84,7 @@
       "file": "layer_forest_baseline.geojson",
       "real": true,
       "proxy": false,
-      "title": "Global map of forest cover 2020 - version 4 (JRC GFC2020 v4), Riau forest mask, aggregated to about 90 m and vectorised",
+      "title": "Global map of forest cover 2020 - version 4 (JRC GFC2020 v4), Riau forest mask, aggregated to about 83 m (0.00075 deg) and vectorised",
       "authors": "Bourgoin, Clement; Achard, Frederic; Beuchle, Rene; Carboni, Silvia; Carreiras, Joao; Marinelli, Daniele; Rotllan-Puig, Xavier; Simonetti, Dario; Colditz, Rene",
       "publisher": "European Commission, Joint Research Centre",
       "year": 2026,
@@ -113,7 +113,7 @@
       "license": "UNVERIFIED as a named licence. Verbatim from https://forobs.jrc.ec.europa.eu/GFC : 'All data are provided free-of-charge, without restriction of use. For the full license information see the Copernicus Regulation of the European Commission. Publications, models and data products that make use of this dataset must include proper acknowledgement, including citing dataset as in the following citation'. ISO 19139 metadata (https://forobs.jrc.ec.europa.eu/GFC/download?version=v4&type=metadata): 'No limitations on use'. Earth Engine catalog (https://developers.google.com/earth-engine/datasets/catalog/JRC_GFC2020_V4) Terms of Use: 'The data may be used by anyone, anywhere, anytime without permission, license or royalty payment. Attribution using the recommended citation is requested.'",
       "licence": "UNVERIFIED as a named licence. Verbatim from https://forobs.jrc.ec.europa.eu/GFC : 'All data are provided free-of-charge, without restriction of use. For the full license information see the Copernicus Regulation of the European Commission. Publications, models and data products that make use of this dataset must include proper acknowledgement, including citing dataset as in the following citation'. ISO 19139 metadata (https://forobs.jrc.ec.europa.eu/GFC/download?version=v4&type=metadata): 'No limitations on use'. Earth Engine catalog (https://developers.google.com/earth-engine/datasets/catalog/JRC_GFC2020_V4) Terms of Use: 'The data may be used by anyone, anywhere, anytime without permission, license or royalty payment. Attribution using the recommended citation is requested.'",
       "redistributedInRepo": true,
-      "redistributionBasis": "derived 90 m vector subset (4.3 MB), JRC page says free of charge without restriction of use and requires citation. The raw tiles are not committed.",
+      "redistributionBasis": "derived 83 m (0.00075 deg) vector subset (4.34 MB), JRC page says free of charge without restriction of use and requires citation. The raw tiles are not committed.",
       "requiredAttribution": "Bourgoin, Clement; Achard, Frederic; Beuchle, Rene; Carboni, Silvia; Carreiras, Joao; Marinelli, Daniele; Rotllan-Puig, Xavier; Simonetti, Dario; Colditz, Rene (2026): Global map of forest cover 2020 - version 4. European Commission, Joint Research Centre [Dataset] doi: 10.2905/JRC.3KATEH8 PID: http://data.europa.eu/89h/cf7c49ea-8f00-4c5a-bd40-6f25dc341580",
       "forestDefinition": "Forest means land spanning more than 0.5 hectares with trees higher than 5 metres and a canopy cover of more than 10 %, or trees able to reach those thresholds in situ, excluding land that is predominantly under agricultural or urban land use. Plantations of cattle, cocoa, coffee, oil palm, rubber, soya are excluded (quoted from the ISO 19139 metadata file).",
       "pixelValues": {
@@ -125,7 +125,7 @@
       "processingCommand": "nice -n 10 /home/zidan/Documents/Github/_raw-data/jrc-venv/bin/python -I prototype/scripts/jrc_forest2020.py --tiles-dir /home/zidan/Documents/Github/_raw-data/downloads/jrc-gfc2020-v4 --out prototype/data/layers/layer_forest_baseline.geojson --stats <stats.json>",
       "processing": [
         "Windowed row-strip reads (450 rows x 46,800 cols) of both tiles, cropped to bbox 100.0,-1.2,103.9,2.6, 9 x 9 blocks of 10 m pixels, a block is forest when its forest pixel fraction (value 1) is >= 0.5, any value other than 0 or 1 would count as not forest (none occurred)",
-        "rasterio sieve with min area 22 cells (about 15 ha, same minimum as the old proxy), 8-connectivity, which also fills non-forest holes under 15 ha",
+        "rasterio sieve with min area 22 cells (effective minimum blob size ~15.2 ha at 0.692 ha/cell, target minHa 15.0 ha), 8-connectivity, which also fills non-forest holes under 22 cells",
         "Polygonised, simplified Douglas-Peucker 0.0008 deg (same as the old proxy), snapped to the 1e-5 deg grid, made valid, area via WGS84 geodesic, written as MultiPolygon",
         "Six 10 m rows at the southern edge (about 50 m) are dropped because 45,600 rows is not a multiple of 9"
       ],
@@ -142,7 +142,7 @@
         "pointSpotCheck": "20,000 random points, layer membership equals raw pixel value in 97.97 % (see JRC-REPORT.md)"
       },
       "caveats": [
-        "Aggregation to about 83 m, simplification and the 15 ha minimum remove small forest patches and smooth edges, the polygons are not a pixel exact copy of the 10 m map.",
+        "Aggregation to about 83 m (0.00075 deg), simplification and the 22-cell (~15.2 ha) minimum blob size remove small forest patches and smooth edges, the polygons are not a pixel exact copy of the 10 m map.",
         "The JRC map is a modelled global product, its own accuracy statements apply (v4 accuracy report not yet published per the page).",
         "Forest is a 2020 snapshot, it says nothing on clearing before or after 2020 on its own.",
         "Geometry simplified, do not use for legal boundary determination."
