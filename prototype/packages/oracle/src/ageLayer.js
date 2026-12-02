@@ -60,18 +60,29 @@ function bboxOf(polys) {
 
 const boxesOverlap = (a, b) => a[0] <= b[2] && b[0] <= a[2] && a[1] <= b[3] && b[1] <= a[3];
 
-function pointInRing(x, y, ring) {
+/** Flatten polygons into typed arrays once per plot so the sampling loop allocates nothing. */
+function flatten(polys) {
+  return polys.map((poly) => poly.map((ring) => {
+    const xs = new Float64Array(ring.length);
+    const ys = new Float64Array(ring.length);
+    for (let i = 0; i < ring.length; i++) { xs[i] = ring[i][0]; ys[i] = ring[i][1]; }
+    return { xs, ys, n: ring.length };
+  }));
+}
+
+function pointInRing(x, y, { xs, ys, n }) {
   let inside = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [xi, yi] = ring[i];
-    const [xj, yj] = ring[j];
-    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  for (let i = 0, j = n - 1; i < n; j = i++) {
+    const yi = ys[i];
+    const yj = ys[j];
+    if ((yi > y) !== (yj > y) && x < ((xs[j] - xs[i]) * (y - yi)) / (yj - yi) + xs[i]) inside = !inside;
   }
   return inside;
 }
 
 function pointInPolys(x, y, polys) {
-  for (const poly of polys) {
+  for (let k = 0; k < polys.length; k++) {
+    const poly = polys[k];
     if (!poly.length || !pointInRing(x, y, poly[0])) continue;
     let inHole = false;
     for (let h = 1; h < poly.length; h++) {
@@ -190,6 +201,7 @@ export function loadAgeTiles(dir = DEFAULT_AGE_TILES_DIR, datasetMeta = DEFAULT_
 
     // 3. one pass over the plot bounding box on the shared grid. Each pixel belongs to exactly one tile (the
     //    tiles overlap by one row or column, the first match wins), so no per-subpixel dedupe set is needed.
+    const flat = flatten(polys);
     const samples = [];
     let totalAreaHa = 0;
     let coveredAreaHa = 0;
@@ -203,7 +215,7 @@ export function loadAgeTiles(dir = DEFAULT_AGE_TILES_DIR, datasetMeta = DEFAULT_
         for (let sy = 0; sy < SUB; sy++) {
           const py = yTop - ((sy + half) / SUB) * ref.scaleY;
           for (let sx = 0; sx < SUB; sx++) {
-            if (pointInPolys(xLeft + ((sx + half) / SUB) * ref.scaleX, py, polys)) insideCount++;
+            if (pointInPolys(xLeft + ((sx + half) / SUB) * ref.scaleX, py, flat)) insideCount++;
           }
         }
         if (insideCount === 0) continue;

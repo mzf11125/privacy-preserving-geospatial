@@ -1,0 +1,30 @@
+{
+ "perCase": {
+  "1e999 coordinates": {
+   "ms": 1,
+   "result": "invalid_geometry"
+  },
+  "null coordinate": {
+   "ms": 0,
+   "result": "invalid_geometry"
+  },
+  "null pair coordinates": {
+   "ms": 0,
+   "result": "invalid_geometry"
+  },
+  "11 km plot (0.1 deg)": {
+   "ms": 3,
+   "result": "too_large"
+  },
+  "plot under the pixel cap (0.07 deg, about 7 km)": {
+   "ms": 146,
+   "result": "partial_palm_cover"
+  }
+ },
+ "batch": {
+  "plots": 500,
+  "totalMs": 72,
+  "perPlotMs": 0.14,
+  "unrated": 500
+ }
+}
