@@ -1,0 +1,231 @@
+# Data Sources, Licences, and Attribution
+
+This document records every external dataset, literature source, and synthetic fixture used or documented by the Paper B prototype. All licences, DOIs, author lists, versions, and attribution texts below come directly from pages fetched with `curl` or from Crossref API metadata, or are explicitly marked `UNVERIFIED`.
+
+## Summary
+
+| Dataset / Source | Role in prototype | Version / Year | DOI | Licence status | Redistributed in repo |
+| --- | --- | --- | --- | --- | --- |
+| Hansen / UMD / Google / USGS / NASA Global Forest Change | Tree-cover loss 2021 to 2024 (`layer_loss.geojson`) and superseded 2020 baseline proxy | GFC-2024-v1.12 (2024) | `10.1126/science.1244693` (associated paper) | CC BY 4.0 (verified verbatim) | Yes (derived Riau vector layer) |
+| OpenStreetMap protected areas | Protected area overlap screen, WDPA proxy (`layer_protected.geojson`) | Live OSM extract (2026-11-10) | None | ODbL 1.0 (verified verbatim, share-alike question open for owner) | Yes (derived Riau vector layer) |
+| JRC GFC2020 v4 | 2020 forest baseline (`layer_forest_baseline.geojson`) | v4 (2026) | `10.2905/JRC.3KATEH8` | Free of charge, without restriction of use (verified verbatim, Copernicus Regulation URL not linked on page) | Yes (derived 83 m vector subset) |
+| Descals et al. 2024 Global Oil Palm Planting Year | Oil palm planting year raster for age class check (`raster_planting_year`) | v1.2 (2024) | `10.5281/zenodo.13379129` (dataset), `10.5194/essd-16-5111-2024` (paper) | CC BY 4.0 (verified verbatim) | No (manifest and audit histogram only) |
+| Natural Earth 1:10m Admin 0 Countries | Supported region filter for Indonesia (`layer_supported_region_idn.geojson`) | v5.1.1 (2022) | None | Public domain (verified verbatim) | Yes (IDN subset GeoJSON) |
+| Greenpeace Indonesia Oil Palm Concessions Map | Indicative concession proxy for legality limb (`layer_concessions_riau.geojson`, gitignored) | Nov 2020 | `UNVERIFIED` | `UNVERIFIED` (disclaimer only, no licence found) | No (gitignored, provenance metadata only) |
+| Monzon et al. 2023 | Yield gap literature reference for production cap | 2023 | `10.1016/j.agsy.2023.103689` | Crossref lists Elsevier TDM and `http://creativecommons.org/licenses/by-nc-nd/4.0/` | No (citation metadata only, numbers `UNVERIFIED`) |
+| Zhao et al. 2023 | Replanting and yield literature reference for production cap | 2023 | `10.1016/j.agsy.2023.103714` | Crossref lists Elsevier TDM / STM-ASF policy links | No (citation metadata only, numbers `UNVERIFIED`) |
+| Synthetic data (corpus, random plots, manifests) | Deterministic engine, evaluation, and prompt-injection fixtures | 2026 | None | Constructed by project authors (MIT in prototype) | Yes (`data/corpus/`, `data/manifests/`, `results/eval/`) |
+
+---
+
+## 1. Hansen Global Forest Change (GFC-2024-v1.12)
+
+- **What it is:** Global Landsat-derived tree-cover canopy density (year 2000) and annual gross tree-cover loss (2001 to 2024) at 1 arc-second resolution. Note that an update to `GFC-2025-v1.13` is being prepared on a separate branch (`hansen-2025`). The `loss` entry in `prototype/data/layers/provenance.json` is left untouched on this branch so `hansen-2025` can update it cleanly.
+- **Publisher:** Global Land Analysis and Discovery (GLAD) laboratory, Department of Geographical Sciences, University of Maryland, in partnership with Google, USGS, NASA, and Global Forest Watch (GFW).
+- **Authors:** M. C. Hansen, P. V. Potapov, R. Moore, M. Hancher, S. A. Turubanova, A. Tyukavina, D. Thau, S. V. Stehman, S. J. Goetz, T. R. Loveland, A. Kommareddy, A. Egorov, L. Chini, C. O. Justice, and J. R. G. Townshend.
+- **Year:** 2013 (journal article), 2024 (v1.12 data release).
+- **Version:** `GFC-2024-v1.12`.
+- **DOI:** `10.1126/science.1244693` (associated Science journal article). No separate dataset DOI is listed on the download page.
+- **Landing URLs fetched:**
+  - Publisher dataset index: `https://glad.umd.edu/dataset` (links to `https://glad.earthengine.app/view/global-forest-change`)
+  - Data download page: `https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/download.html`
+- **Licence (verbatim from `https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/download.html`):**
+  > "This work is licensed under a Creative Commons Attribution 4.0 International License. You are free to copy and redistribute the material in any medium or format, and to transform and build upon the material for any purpose, even commercially. You must give appropriate credit, provide a link to the license, and indicate if changes were made."
+- **Required attribution text (verbatim from the same page):**
+  - Display credit:
+    > "Source: Hansen/UMD/Google/USGS/NASA"
+  - Citation credit:
+    > "Hansen, M. C., P. V. Potapov, R. Moore, M. Hancher, S. A. Turubanova, A. Tyukavina, D. Thau, S. V. Stehman, S. J. Goetz, T. R. Loveland, A. Kommareddy, A. Egorov, L. Chini, C. O. Justice, and J. R. G. Townshend. 2013. High-Resolution Global Maps of 21st-Century Forest Cover Change. Science 342 (15 November): 850-53. Data available on-line from: https://glad.earthengine.app/view/global-forest-change."
+- **Retrieval date:** 2026-11-10 (tile subset), 2026-12-02 (licence and attribution page verified).
+- **SHA-256:**
+  - Derived file `prototype/data/layers/layer_loss.geojson`: `7b60ca002bd49a3804f51f8645417c8bf5a994980e278905357db6c4409664a9`
+  - Raw source tiles (`10N_100E`, `00N_100E`): read via HTTP range requests, raw tiles not stored in `_raw-data`.
+- **Redistributed in repo:** Yes. `prototype/data/layers/layer_loss.geojson` (16.57 MB, 13,838 features). An earlier Hansen-derived 2020 forest baseline proxy (`forest_baseline_hansen_proxy_superseded` in `provenance.json`) is no longer in the repository and has been replaced by JRC GFC2020 v4.
+- **Prototype usage and limits:** Windowed read over the Riau bounding box (`100.0,-1.2,103.9,2.6`) for `lossyear` in 2021 to 2024 and `treecover2000 >= 30%`, sieved (`< 1.0 ha` raw, `< 5.0 ha` polygonised), simplified (Douglas-Peucker `0.00018 deg`), and snapped to a `1e-5 deg` grid. Limits: ~30 m native resolution, under-reports small-scale clearing under 5 ha, ends in 2024 in v1.12, and detects any stand-replacement tree-cover loss (including oil palm or acacia plantation rotation), not solely natural forest deforestation.
+
+---
+
+## 2. OpenStreetMap Protected Areas
+
+- **What it is:** Volunteer-mapped protected area, national park, and nature reserve polygons queried from OpenStreetMap via the Overpass API as a substitute for the World Database on Protected Areas (WDPA).
+- **Publisher:** OpenStreetMap Foundation (OSMF).
+- **Authors:** OpenStreetMap contributors.
+- **Year:** 2026 (live extract at retrieval date).
+- **Version:** OSM live data at 2026-11-10.
+- **DOI:** None.
+- **Landing URLs fetched:**
+  - `https://www.openstreetmap.org/copyright`
+  - `https://osmfoundation.org/wiki/Licence/Attribution_Guidelines`
+- **Licence (verbatim from `https://www.openstreetmap.org/copyright`):**
+  > "OpenStreetMap is open data, licensed under the Open Data Commons Open Database License (ODbL) by the OpenStreetMap Foundation (OSMF). In summary: You are free to copy, distribute, transmit and adapt our data, as long as you credit OpenStreetMap and its contributors. If you alter or build upon our data, you may distribute the result only under the same license."
+- **Required attribution text (verbatim from `https://www.openstreetmap.org/copyright` and `https://osmfoundation.org/wiki/Licence/Attribution_Guidelines`):**
+  > "Where you use OpenStreetMap data, you are required to do the following two things: Provide credit to OpenStreetMap by displaying our attribution notice. Make clear that the data is available under the Open Database License."
+  > "The historical forms of attribution “© OpenStreetMap contributors” or “© OpenStreetMap” are acceptable."
+  > "You must include attribution to OpenStreetMap and either the text of the ODbL or a link to it as part of the database, derivative database, or database as part of a collective database. You must include the notices in a location (such as a relevant directory) where users would be likely to look for it, such as a readme file, or within the data or metadata."
+- **Retrieval date:** 2026-11-10 (data extract), 2026-12-02 (licence and attribution guidelines verified).
+- **SHA-256:**
+  - Derived file `prototype/data/layers/layer_protected.geojson`: `c7d1441212a6278544cf4fda430dc8ff6f223adb184d6521ea4d97f5f98e0bda`
+- **Redistributed in repo:** Yes. `prototype/data/layers/layer_protected.geojson` (0.35 MB, 89 features).
+- **Open question for the owner (not a legal conclusion):** `layer_protected.geojson` is a committed derived GeoJSON extract of OSM data under ODbL 1.0. Please confirm whether the repository's redistribution of `layer_protected.geojson` requires ODbL 1.0 share-alike terms on that derived layer alongside the attribution notice added in `prototype/data/layers/README.md` and `prototype/NOTICE.md`.
+- **Prototype usage and limits:** Queried via Overpass API (`boundary=protected_area | boundary=national_park | leisure=nature_reserve`) inside the Riau bounding box, assembled from relations, simplified (`0.0003 deg`), snapped to `1e-5 deg`, and filtered to `>= 1 ha`. Limits: indicative proxy only (not official WDPA or Indonesian KLHK gazetted boundaries), incomplete OSM relations are skipped, overlapping features are not deduplicated, and the rectangular bounding box captures foreign areas in Malaysia and Singapore (filtered separately by `supported_region`).
+
+---
+
+## 3. JRC Global Forest Cover 2020 (GFC2020 v4)
+
+- **What it is:** Global 10 m forest cover baseline map for the year 2020 aligned with FAO-FRA and EUDR forest definitions (excluding agricultural and plantation land uses such as oil palm).
+- **Publisher:** European Commission, Joint Research Centre (JRC).
+- **Authors:** Clement Bourgoin, Frederic Achard, Rene Beuchle, Silvia Carboni, Joao Carreiras, Daniele Marinelli, Xavier Rotllan-Puig, Dario Simonetti, and Rene Colditz.
+- **Year:** 2026.
+- **Version:** `v4`.
+- **DOI:** `10.2905/JRC.3KATEH8` (PID: `http://data.europa.eu/89h/cf7c49ea-8f00-4c5a-bd40-6f25dc341580`).
+- **Landing URL fetched:** `https://forobs.jrc.ec.europa.eu/GFC`
+- **Licence (verbatim from `https://forobs.jrc.ec.europa.eu/GFC`):**
+  > "All data here are produced under studies funded by the Directorate-General for Environment of the European Commission through the Dev-ForObs project. All data are provided free-of-charge, without restriction of use. For the full license information see the Copernicus Regulation of the European Commission. Publications, models and data products that make use of this dataset must include proper acknowledgement, including citing dataset as in the following citation:"
+  Note: The phrase "Copernicus Regulation of the European Commission" on `https://forobs.jrc.ec.europa.eu/GFC` is plain text without a hyperlink, so the full regulation text URL is not linked on the fetched page.
+- **Required attribution text (verbatim from `https://forobs.jrc.ec.europa.eu/GFC`):**
+  > "Bourgoin, Clement; Achard, Frederic; Beuchle, Rene; Carboni, Silvia; Carreiras, Joao; Marinelli, Daniele; Rotllan-Puig, Xavier; Simonetti, Dario; Colditz, Rene (2026): Global map of forest cover 2020 - version 4. European Commission, Joint Research Centre [Dataset] doi: 10.2905/JRC.3KATEH8 PID: http://data.europa.eu/89h/cf7c49ea-8f00-4c5a-bd40-6f25dc341580"
+- **Retrieval date:** 2026-12-02.
+- **SHA-256:**
+  - Derived file `prototype/data/layers/layer_forest_baseline.geojson`: `7d398d3841817a5c671938c016855d4d3edfe99973b779cc2e50693bdaa704ab`
+  - Raw source tiles (`_raw-data/downloads/jrc-gfc2020-v4/SHA256SUMS`):
+    - `JRC_GFC2020_V4_N10_E100.tif`: `eb98fcb99099340b1b23de29d364778238dba2b6c3d414afb9575ba9dfb489b0`
+    - `JRC_GFC2020_V4_N0_E100.tif`: `e35552e19642a055aea504ebc5d456ad4b47e2c13386d6d571b2dc278d6dd779`
+- **Redistributed in repo:** Yes (derived 83 m vector subset `prototype/data/layers/layer_forest_baseline.geojson`, 4.34 MB, 2,646 features). Raw GeoTIFF tiles are not committed.
+- **Prototype usage and limits:** Two 10 m tiles cropped to the Riau bounding box, aggregated in 9 x 9 blocks (~83 m) with `>= 0.5` forest fraction, sieved to ~15 ha minimum area, simplified (`0.0008 deg`), and snapped to `1e-5 deg`. Limits: aggregation and 15 ha sieving remove small forest patches (97.97% point agreement with raw 10 m pixels in `prototype/JRC-REPORT.md`), static 2020 snapshot, and the JRC v4 technical report was listed on the page as expected by December 2026.
+
+---
+
+## 4. Descals et al. 2024 Global Oil Palm Extent and Planting Year
+
+- **What it is:** Global 30 m Landsat-derived oil palm extent and planting year raster covering 1990 to 2021.
+- **Publisher:** Zenodo (dataset) and Copernicus Publications / Earth System Science Data (companion data description paper).
+- **Authors:**
+  - Zenodo dataset record (`10.5281/zenodo.13379129`): Adrià Descals (only creator listed on the Zenodo record).
+  - ESSD paper (`10.5194/essd-16-5111-2024`): Adrià Descals, David L. A. Gaveau, Serge Wich, Zoltan Szantoi, and Erik Meijaard.
+- **Year:** 2024 (dataset published 2024-08-27, paper published 2024-11-06).
+- **Version:** `v1.2`.
+- **DOI:** `10.5281/zenodo.13379129` (versioned dataset), `10.5281/zenodo.11034130` (concept), `10.5194/essd-16-5111-2024` (ESSD paper).
+- **Landing URLs fetched:**
+  - `https://zenodo.org/records/13379129` (and `https://zenodo.org/api/records/13379129`)
+  - `https://essd.copernicus.org/articles/16/5111/2024/`
+- **Licence (verbatim from `https://zenodo.org/records/13379129` and `https://essd.copernicus.org/articles/16/5111/2024/`):**
+  - Zenodo record rights block:
+    > "Creative Commons Attribution 4.0 International"
+  - Zenodo API license ID: `cc-by-4.0`.
+  - ESSD paper page:
+    > "© Author(s) 2024. This work is distributed under the Creative Commons Attribution 4.0 License."
+- **Required attribution text:** Neither fetched page specifies a mandatory verbatim attribution string beyond CC BY 4.0 credit. The dataset citation from the ESSD paper reference list is:
+  `Descals, A.: Global oil palm extent and planting year from 1990 to 2021 (Version 1.2), Zenodo [data set], https://doi.org/10.5281/zenodo.13379129, 2024.`
+- **Retrieval date:** 2026-12-02.
+- **SHA-256:**
+  - Downloaded archive `GlobalOilPalm_OP-YoP.zip`: `82a0d87d5469478e6705d6eb1ba66fb5008eeb38a459ffabf89c3689dcb56f28` (MD5 `7c7404d8ffd8d290c36c191c118b5ad1` matches Zenodo API record).
+  - Manifest `prototype/data/layers/descals-yop-riau-tiles.manifest.json`: `3b1c1c336dea95dfa71dd306f3e24ec30b66f30d350281e91879e36723d19873` (lists individual SHA-256 hashes for all 25 Riau tiles).
+- **Redistributed in repo:** No. Only the tile manifest (`prototype/data/layers/descals-yop-riau-tiles.manifest.json`) and pixel histogram (`prototype/results/age-histogram.json`) are committed.
+- **Prototype usage and limits:** Evaluates planting year and derived age class for Riau plots via `prototype/eval/age-eval.mjs` when `GEOTRACE_AGE_TILES_DIR` is provided. Limits: 30 m Landsat product ending in 2021 (post-2021 planting or replanting is invisible), planting year reflects lowest NDWI land-preparation date rather than field planting date, smallholder RMSE is 4.89 years versus 2.02 years for industrial plantations (Descals et al. 2024), and pixel values `0`, `1989`, and `2022` are not documented by the publisher and are inferred from the empirical value set.
+
+---
+
+## 5. Natural Earth 1:10m Admin 0 Countries
+
+- **What it is:** Public domain 1:10m global country boundary vector dataset, filtered to Indonesia (`ADM0_A3=IDN`) as a supported-region mask.
+- **Publisher:** Natural Earth.
+- **Authors:** Tom Patterson and Nathaniel Vaughn Kelso, and contributors.
+- **Year:** 2022 (`v5.1.1`).
+- **Version:** `5.1.1`.
+- **DOI:** None.
+- **Landing URLs fetched:**
+  - `https://www.naturalearthdata.com/downloads/10m-cultural-vectors/`
+  - `https://www.naturalearthdata.com/about/terms-of-use/`
+- **Licence (verbatim from `https://www.naturalearthdata.com/about/terms-of-use/`):**
+  > "All versions of Natural Earth raster + vector map data found on this website are in the public domain. You may use the maps in any manner, including modifying the content and design, electronic dissemination, and offset printing."
+- **Required attribution text (verbatim from `https://www.naturalearthdata.com/about/terms-of-use/`):**
+  > "Crediting the authors is unnecessary. However, if you wish to cite the map data, simply use one of the following. Short text: Made with Natural Earth. Long text: Made with Natural Earth. Free vector and raster map data @ naturalearthdata.com."
+- **Retrieval date:** 2026-12-02.
+- **SHA-256:**
+  - Source zip `ne_10m_admin_0_countries.zip`: `ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6`
+  - Derived file `prototype/data/layers/layer_supported_region_idn.geojson`: `1249c0834fa75889218d22de3cf06a5c9fe315be94ba0eae60da7902b6e420d5`
+- **Redistributed in repo:** Yes. `prototype/data/layers/layer_supported_region_idn.geojson` (0.75 MB, 1 feature).
+- **Prototype usage and limits:** Used solely as a fail-closed supported-region filter (`supportedRegion`) in the legality limb so foreign protected-area overlays in Malaysia or Singapore route to `Review` (`outside_supported_region`) rather than Indonesian `unauthorized_land_use` Fails. Limits: 1:10m scale coastline is coarse, so coastal Indonesian plots (for example on small islands) can fall outside the polygon and route to `Review`.
+
+---
+
+## 6. Greenpeace Indonesia Oil Palm Concessions Map (Nov 2020)
+
+- **What it is:** Compiled shapefile of Indonesian oil palm concessions (`PO_Indonesia_November_2020_Version_Typo_check`, 12,259 features nationally, 795 features in Riau) used as an indicative legality proxy.
+- **Publisher:** Greenpeace Indonesia (per `.shp.xml` metadata).
+- **Authors:** `UNVERIFIED` (compiled from public sources including BPN, Geo RSPO, Jikalahari, and MoEF per `SOURCES` attribute and `.shp.xml`).
+- **Year:** 2020 (source dates 2007 to 2020, latest review November 2020).
+- **Version:** November 2020.
+- **DOI:** `UNVERIFIED` (none stated in metadata).
+- **Landing URL fetched:** `UNVERIFIED`. The zip archive was supplied directly by the owner. A web search found a Greenpeace Southeast Asia report PDF (`https://www.greenpeace.org/static/planet4-southeastasia-stateless/2021/10/85efa777-illegal_palm_oil_in_forest_estate.pdf`) referencing the November 2020 concessions map, but no standalone dataset landing page or download page with dataset terms was found.
+- **Licence:** `UNVERIFIED`. The `.shp.xml` metadata contains no licence element or use constraints, only a website disclaimer quoted in `prototype/LEGALITY-REPORT.md`.
+- **Required attribution text:** `UNVERIFIED`.
+- **Retrieval date:** `UNVERIFIED` (archive supplied by the owner, extracted 2026-12-02).
+- **SHA-256:**
+  - Source zip `Greenpeace_Indonesia_Oil_Palm_Concessions_Map_Nov_2020.zip`: `1bdd42104ce6463034a3e645d443529b6942c38800d41cf9b74ebb36de61a92d`
+  - Gitignored derived file `layer_concessions_riau.geojson`: `23c96480ed6307437b4baaa62b53ffbc32a67fe9dadb1c69a4d78a595764d792`
+- **Redistributed in repo:** No. Because the licence is `UNVERIFIED`, `layer_concessions_riau.geojson` is gitignored and only `prototype/data/layers/concessions.provenance.json` is committed.
+- **Prototype usage and limits:** Optional opt-in legality limb (`prototype/packages/core/src/legality.js`) checking whether plots fall inside concessions with a known `LEGAL_STAT`. Limits: indicative proxy with no legal authority, explicitly incomplete per `.shp.xml`, 74% of Riau features (592 of 795) have `no data` for `LEGAL_STAT`, and `Location Permit` (Ijin Lokasi) is an early permit rather than a cultivation right.
+
+---
+
+## 7. Yield Curve Literature References (Monzon et al. 2023 and Zhao et al. 2023)
+
+### 7a. Monzon et al. 2023
+
+- **What it is:** Journal article on smallholder oil palm yield gaps, referenced as background for the prototype's mass-balance production cap limb.
+- **Publisher:** Elsevier BV (`Agricultural Systems`, volume 210, article `103689`).
+- **Authors (from Crossref):** Juan Pablo Monzon, Ya Li Lim, Fatima A. Tenorio, Rana Farrasati, Iput Pradiko, Hendra Sugianto, Christopher R. Donough, Juan I. Rattalino Edreira, Suroso Rahutomo, Fahmuddin Agus, Maja A. Slingerland, Mink Zijlstra, Shofia Saleh, Fakhrizal Nashr, Denni Nurdwiansyah, Nadib Ulfaria, Nurul L. Winarni, Nurbaya Zulhakim, and Patricio Grassini.
+- **Title:** Agronomy explains large yield gaps in smallholder oil palm fields.
+- **Year:** 2023 (August 2023).
+- **Version:** Version of record.
+- **DOI:** `10.1016/j.agsy.2023.103689`.
+- **Landing URL fetched:** `https://api.crossref.org/works/10.1016/j.agsy.2023.103689` (Crossref metadata API; Elsevier publisher HTML pages were unreadable).
+- **Licence:** Crossref metadata lists `http://creativecommons.org/licenses/by-nc-nd/4.0/` (version of record, start 2023-05-24) and Elsevier TDM licences (`https://www.elsevier.com/tdm/userlicense/1.0/`, `https://www.elsevier.com/legal/tdmrep-license`).
+- **Required attribution text:** Standard academic citation.
+- **Retrieval date:** 2026-12-02.
+- **SHA-256:** Not applicable (no data file).
+- **Redistributed in repo:** No.
+
+### 7b. Zhao et al. 2023
+
+- **What it is:** Journal article on replanting and yield increase strategies for Indonesian oil palm, referenced as background for the prototype's mass-balance production cap limb.
+- **Publisher:** Elsevier BV (`Agricultural Systems`, volume 210, article `103714`).
+- **Authors (from Crossref):** Jing Zhao, Andrew J. Elmore, Janice Ser Huay Lee, Izaya Numata, Xin Zhang, and Mark A. Cochrane.
+- **Title:** Replanting and yield increase strategies for alleviating the potential decline in palm oil production in Indonesia.
+- **Year:** 2023 (August 2023).
+- **Version:** Version of record.
+- **DOI:** `10.1016/j.agsy.2023.103714`.
+- **Landing URL fetched:** `https://api.crossref.org/works/10.1016/j.agsy.2023.103714` (Crossref metadata API; Elsevier publisher HTML pages were unreadable).
+- **Licence:** Crossref metadata lists Elsevier TDM licences (`https://www.elsevier.com/tdm/userlicense/1.0/`, `https://www.elsevier.com/legal/tdmrep-license`) and STM-ASF policy links (`https://doi.org/10.15223/policy-017` and related policies). Full open-access licence status is `UNVERIFIED` from Crossref alone.
+- **Required attribution text:** Standard academic citation.
+- **Retrieval date:** 2026-12-02.
+- **SHA-256:** Not applicable (no data file).
+- **Redistributed in repo:** No.
+
+### Prototype usage and limits for both papers
+
+The numerical yield parameters currently encoded in `DEFAULT_YIELD_PARAMS` in `prototype/packages/core/src/yieldCap.js` (`immature: 0`, `young: 10`, `prime: 25`, `old: 15` t FFB/ha/year, `k: 1`, `periodYears: 1`) are **invented implementation placeholders, not extracted from these papers**. Any yield numbers attributed to Monzon et al. 2023 or Zhao et al. 2023 remain `UNVERIFIED` because the full-text publisher pages could not be read.
+
+---
+
+## 8. Synthetic Data (Corpus, Random Plots, and Manifests)
+
+- **What it is:** Deterministic synthetic plot geometries, engine consistency checks, random Riau bounding-box plots, and adversarial prompt-injection manifest fixtures constructed by the project authors.
+- **Publisher / Authors:** Paper B prototype authors (derived from GeoTrace prototype).
+- **Year:** 2026.
+- **Version:** Seed `20261130` (corpus), plus `eval/` random plot runs.
+- **DOI:** None.
+- **Landing URL fetched:** Not applicable (locally generated).
+- **Licence:** MIT (repository prototype licence in `prototype/LICENSE`).
+- **Required attribution text:** None beyond repository `LICENSE` and `NOTICE.md`.
+- **Retrieval date:** Generated locally in repository.
+- **SHA-256:**
+  - `prototype/data/corpus/corpus.geojson`: `1ec480d3944d0cd019290d7640d68cce5da354603f11120bd58f0e8f844e731b`
+  - `prototype/data/corpus/corpus-jrc-rebuilt.geojson`: `b3b185e2292580e0c5835602eceb2dc47085b834e7099cfc52d54c392179d984`
+  - `prototype/data/corpus/engine-check.json`: `e71c858ead7039d8408cf258802e5845da3c3ec32f71176aac1639ae7e982f9a`
+  - `prototype/data/corpus/engine-check-jrc-rebuilt.json`: `f0be65a31c565c42a184919cd2fb6d2cccee4855bd81b537e4312438e6066ac3`
+  - `prototype/data/manifests/injection-manifest.json`: `9ec7dbd1cad173c547802dc95c253f27fe9e281e86e3b827b6448a6e6d1c0675`
+- **Redistributed in repo:** Yes. Committed under `prototype/data/corpus/`, `prototype/data/manifests/`, and `prototype/results/eval/`.
+- **Prototype usage and limits:** Used for deterministic implementation consistency checks (`build-corpus.mjs`, `rq1_independent.py`, `legality-corpus.mjs`, `yield-corpus.mjs`) and adversarial prompt-injection tests (`injection-manifest.json`). Labels are assigned by construction against the prototype's own reference layers and thresholds, so they measure implementation consistency and never constitute field ground truth.
