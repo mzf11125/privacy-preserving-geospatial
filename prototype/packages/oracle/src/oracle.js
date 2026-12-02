@@ -58,8 +58,8 @@ export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds =
   // Accepted claim year window (audit F15): from the dataset end year (the default claim year) to the current year plus one,
   // taken from the oracle clock. An operator can widen it with `claimYearWindow: { min, max }`. A year outside it is Review.
   const MIN_CLAIM_YEAR = claimYearWindow?.min ?? defaultClaimYear;
-  const MAX_CLAIM_YEAR = claimYearWindow?.max ?? new Date(now ? now() : Date.now()).getUTCFullYear() + 1;
-  const validClaimYear = (y) => Number.isInteger(y) && y >= MIN_CLAIM_YEAR && y <= MAX_CLAIM_YEAR;
+  const maxClaimYear = () => claimYearWindow?.max ?? new Date(now ? now() : Date.now()).getUTCFullYear() + 1; // read lazily, per request
+  const validClaimYear = (y) => Number.isInteger(y) && y >= MIN_CLAIM_YEAR && y <= maxClaimYear();
   const idCache = new Map([[defaultClaimYear, rulesetId]]);
   const paramsFor = (claimYear) => ({ ...effectiveYieldParams, referenceYear: claimYear });
   /** Ruleset id for a claim year. The claim year is part of the signed ruleset, so a wallet pins one year. */
@@ -186,5 +186,5 @@ export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds =
       throw new OracleInfrastructureError('signer_unavailable', e);
     }
   }
-  return { attest, evaluate, rulesetId, rulesetIdFor, defaultClaimYear, claimYearWindow: { min: MIN_CLAIM_YEAR, max: MAX_CLAIM_YEAR } };
+  return { attest, evaluate, rulesetId, rulesetIdFor, defaultClaimYear, get claimYearWindow() { return { min: MIN_CLAIM_YEAR, max: maxClaimYear() }; } };
 }
