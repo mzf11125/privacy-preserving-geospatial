@@ -52,26 +52,16 @@
       "outside-grid": 7
     },
     "refusedVectorVerdict": {
-      "loss": 674,
-      "no-loss": 267
+      "loss": 686,
+      "no-loss": 255
     },
     "errors": 0,
-    "bothNoLoss": 258,
-    "bothLoss": 290,
+    "bothNoLoss": 252,
+    "bothLoss": 296,
     "vectorLossZkNoLoss": 11,
     "zkLossVectorNoLoss": 0,
     "circuitEqualsRaster": 559,
     "disagreements": [
-      {
-        "id": "rand-0006",
-        "vector": "loss",
-        "overlapHa": 0.0025,
-        "features": 1,
-        "zk": "no-loss",
-        "covered": 73,
-        "lossCells": 0,
-        "cause": "overlap below one cell (0.0772 ha) and no loss cell centre inside the plot"
-      },
       {
         "id": "rand-0085",
         "vector": "loss",
@@ -139,6 +129,16 @@
         "features": 1,
         "zk": "no-loss",
         "covered": 469,
+        "lossCells": 0,
+        "cause": "overlap below one cell (0.0772 ha) and no loss cell centre inside the plot"
+      },
+      {
+        "id": "rand-0859",
+        "vector": "loss",
+        "overlapHa": 0.0012,
+        "features": 1,
+        "zk": "no-loss",
+        "covered": 515,
         "lossCells": 0,
         "cause": "overlap below one cell (0.0772 ha) and no loss cell centre inside the plot"
       },
