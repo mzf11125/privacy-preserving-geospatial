@@ -1,0 +1,292 @@
+{
+ "tilesCount": 25,
+ "totalPixels": 277955584,
+ "tileDimensions": [
+  [
+   3334,
+   3334
+  ],
+  [
+   3334,
+   3335
+  ],
+  [
+   3335,
+   3334
+  ],
+  [
+   3335,
+   3335
+  ]
+ ],
+ "value0": 214858328,
+ "value1989": 3802930,
+ "years1990to2021": 59285392,
+ "value2022": 8934,
+ "otherValues": {},
+ "distinctValues": 35,
+ "perYear": {
+  "1989": 3802930,
+  "1990": 1407693,
+  "1991": 546541,
+  "1992": 1083543,
+  "1993": 827925,
+  "1994": 950906,
+  "1995": 986042,
+  "1996": 2169394,
+  "1997": 1921369,
+  "1998": 2116268,
+  "1999": 1611936,
+  "2000": 2277917,
+  "2001": 1978386,
+  "2002": 1714407,
+  "2003": 641523,
+  "2004": 3355368,
+  "2005": 3821142,
+  "2006": 3096810,
+  "2007": 2443645,
+  "2008": 1987092,
+  "2009": 3152760,
+  "2010": 1938871,
+  "2011": 2223608,
+  "2012": 2090650,
+  "2013": 2498494,
+  "2014": 2103650,
+  "2015": 2054717,
+  "2016": 1668568,
+  "2017": 1258860,
+  "2018": 1261276,
+  "2019": 1480600,
+  "2020": 1196374,
+  "2021": 1419057,
+  "2022": 8934
+ },
+ "perTile": {
+  "GlobalOilPalm_OP-YoP_48581.tif": {
+   "width": 3335,
+   "height": 3334,
+   "pixels": 11118890,
+   "zero": 11117189,
+   "distinct": 34,
+   "min_nonzero": 1989,
+   "max": 2021
+  },
+  "GlobalOilPalm_OP-YoP_48582.tif": {
+   "width": 3335,
+   "height": 3335,
+   "pixels": 11122225,
+   "zero": 10179801,
+   "distinct": 35,
+   "min_nonzero": 1989,
+   "max": 2022
+  },
+  "GlobalOilPalm_OP-YoP_48583.tif": {
+   "width": 3335,
+   "height": 3334,
+   "pixels": 11118890,
+   "zero": 9578322,
+   "distinct": 35,
+   "min_nonzero": 1989,
+   "max": 2022
+  },
+  "GlobalOilPalm_OP-YoP_48584.tif": {
+   "width": 3335,
+   "height": 3334,
+   "pixels": 11118890,
+   "zero": 3215640,
+   "distinct": 35,
+   "min_nonzero": 1989,
+   "max": 2022
+  },
+  "GlobalOilPalm_OP-YoP_48585.tif": {
+   "width": 3335,
+   "height": 3335,
+   "pixels": 11122225,
+   "zero": 5436792,
+   "distinct": 35,
+   "min_nonzero": 1989,
+   "max": 2022
+  },
+  "GlobalOilPalm_OP-YoP_48802.tif": {
+   "width": 3334,
+   "height": 3334,
+   "pixels": 11115556,
+   "zero": 10652334,
+   "distinct": 34,
+   "min_nonzero": 1989,
+   "max": 2021
+  },
+  "GlobalOilPalm_OP-YoP_48803.tif": {
+   "width": 3334,
+   "height": 3334,
+   "pixels": 11115556,
+   "zero": 8762283,
+   "distinct": 34,
+   "min_nonzero": 1989,
+   "max": 2021
+  },
+  "GlobalOilPalm_OP-YoP_48804.tif": {
+   "width": 3334,
+   "height": 3334,
+   "pixels": 11115556,
+   "zero": 5333733,
+   "distinct": 35,
+   "min_nonzero": 1989,
+   "max": 2022
+  },
+  "GlobalOilPalm_OP-YoP_48805.tif": {
+   "width": 3334,
+   "height": 3335,
+   "pixels": 11118890,
+   "zero": 6370109,
+   "distinct": 35,
+   "min_nonzero": 1989,
+   "max": 2022
+  },
+  "GlobalOilPalm_OP-YoP_48806.tif": {
+   "width": 3334,
+   "height": 3335,
+   "pixels": 11118890,
+   "zero": 9803540,
+   "distinct": 35,
+   "min_nonzero": 1989,
+   "max": 2022
+  },
+  "GlobalOilPalm_OP-YoP_48807.tif": {
+   "width": 3334,
+   "height": 3334,
+   "pixels": 11115556,
+   "zero": 6954509,
+   "distinct": 35,
+   "min_nonzero": 1989,
+   "max": 2022
+  },
+  "GlobalOilPalm_OP-YoP_48808.tif": {
+   "width": 3334,
+   "height": 3334,
+   "pixels": 11115556,
+   "zero": 10120638,
+   "distinct": 35,
+   "min_nonzero": 1989,
+   "max": 2022
+  },
+  "GlobalOilPalm_OP-YoP_48809.tif": {
+   "width": 3334,
+   "height": 3334,
+   "pixels": 11115556,
+   "zero": 5728996,
+   "distinct": 35,
+   "min_nonzero": 1989,
+   "max": 2022
+  },
+  "GlobalOilPalm_OP-YoP_48810.tif": {
+   "width": 3334,
+   "height": 3335,
+   "pixels": 11118890,
+   "zero": 9787103,
+   "distinct": 34,
+   "min_nonzero": 1989,
+   "max": 2021
+  },
+  "GlobalOilPalm_OP-YoP_48811.tif": {
+   "width": 3334,
+   "height": 3335,
+   "pixels": 11118890,
+   "zero": 10269316,
+   "distinct": 35,
+   "min_nonzero": 1989,
+   "max": 2022
+  },
+  "GlobalOilPalm_OP-YoP_49049.tif": {
+   "width": 3335,
+   "height": 3334,
+   "pixels": 11118890,
+   "zero": 8133618,
+   "distinct": 35,
+   "min_nonzero": 1989,
+   "max": 2022
+  },
+  "GlobalOilPalm_OP-YoP_49050.tif": {
+   "width": 3335,
+   "height": 3334,
+   "pixels": 11118890,
+   "zero": 10040668,
+   "distinct": 35,
+   "min_nonzero": 1989,
+   "max": 2022
+  },
+  "GlobalOilPalm_OP-YoP_49051.tif": {
+   "width": 3335,
+   "height": 3335,
+   "pixels": 11122225,
+   "zero": 9394767,
+   "distinct": 34,
+   "min_nonzero": 1989,
+   "max": 2021
+  },
+  "GlobalOilPalm_OP-YoP_49052.tif": {
+   "width": 3335,
+   "height": 3334,
+   "pixels": 11118890,
+   "zero": 10567260,
+   "distinct": 34,
+   "min_nonzero": 1989,
+   "max": 2021
+  },
+  "GlobalOilPalm_OP-YoP_49053.tif": {
+   "width": 3335,
+   "height": 3335,
+   "pixels": 11122225,
+   "zero": 5792018,
+   "distinct": 34,
+   "min_nonzero": 1989,
+   "max": 2021
+  },
+  "GlobalOilPalm_OP-YoP_49205.tif": {
+   "width": 3334,
+   "height": 3334,
+   "pixels": 11115556,
+   "zero": 8905943,
+   "distinct": 34,
+   "min_nonzero": 1989,
+   "max": 2021
+  },
+  "GlobalOilPalm_OP-YoP_49206.tif": {
+   "width": 3334,
+   "height": 3335,
+   "pixels": 11118890,
+   "zero": 11116686,
+   "distinct": 28,
+   "min_nonzero": 1989,
+   "max": 2019
+  },
+  "GlobalOilPalm_OP-YoP_49207.tif": {
+   "width": 3334,
+   "height": 3334,
+   "pixels": 11115556,
+   "zero": 10869169,
+   "distinct": 34,
+   "min_nonzero": 1989,
+   "max": 2021
+  },
+  "GlobalOilPalm_OP-YoP_49208.tif": {
+   "width": 3334,
+   "height": 3334,
+   "pixels": 11115556,
+   "zero": 8742211,
+   "distinct": 35,
+   "min_nonzero": 1989,
+   "max": 2022
+  },
+  "GlobalOilPalm_OP-YoP_49209.tif": {
+   "width": 3334,
+   "height": 3335,
+   "pixels": 11118890,
+   "zero": 7985683,
+   "distinct": 35,
+   "min_nonzero": 1989,
+   "max": 2022
+  }
+ },
+ "encodingNote": "INFERRED: 1989 and 2022 are not documented by Zenodo or the ESSD paper."
+}

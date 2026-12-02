@@ -1,4 +1,4 @@
-import { computeGeoVerdict, computeYieldCap, checkProduction, extractEvidenceBundle, OracleRefusal, yieldRulesetId } from '@geotrace/core';
+import { computeGeoVerdict, checkGeometryCaps, EMPTY_LAYERS, computeYieldCap, effectiveParams, checkProduction, extractEvidenceBundle, InvalidManifestError, logInternalError, OracleRefusal, yieldRulesetId } from '@geotrace/core';
 import { createVerdictAttestor } from './attestor.js';
 
 /**
@@ -8,20 +8,50 @@ import { createVerdictAttestor } from './attestor.js';
  * Production limb (mass balance): claimed FFB kg must not exceed core/yieldCap.js cap. It is FOLDED into the
  * same verdict (Pass only if spatial AND production hold), so the EIP-712 typehash is unchanged.
  * Default cap parameters are UNVERIFIED assumptions, see prototype/YIELD-REPORT.md.
+ * Claim year: plantation age is measured at a claim year, default 2021 which is the DATASET END YEAR (not today).
+ * A request can set it (`attest(manifest, { claimYear })` or the manifest field `claimYear`, the option wins). The
+ * ruleset id the verdict is signed under depends on it, so a policy wallet pinned to one id accepts one claim year only.
+ * A wallet pinned to the ruleset id of an earlier build reverts WrongRuleset until the timelocked rotation.
  * NOT implemented here: legality (concession). core/massBalance.js (the ledger) is still not wired.
  */
-export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds = 3600, now, yieldParams }) {
-  const rulesetId = yieldRulesetId(yieldParams); // throws at construction on a bad table
+/** Wall clock budget for the per-plot geometry screening of one manifest. ASSUMPTION, UNVERIFIED: 5 s. Plots not reached
+ *  inside it fail closed to Review (`evaluation_budget_exceeded`), so one manifest cannot hold the event loop for long. */
+export const DEFAULT_EVALUATION_BUDGET_MS = 5000;
+
+export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds = 3600, now, yieldParams, evaluationBudgetMs = DEFAULT_EVALUATION_BUDGET_MS, clock = () => performance.now() }) {
+  const effectiveYieldParams = layers?.ageDataset && !yieldParams?.ageDataset
+    ? { ...yieldParams, ageDataset: layers.ageDataset }
+    : yieldParams;
+  const rulesetId = yieldRulesetId(effectiveYieldParams); // throws at construction on a bad table
+  const defaultClaimYear = effectiveParams(effectiveYieldParams).referenceYear;
+  const MIN_CLAIM_YEAR = 1990;
+  const MAX_CLAIM_YEAR = 2100;
+  const validClaimYear = (y) => Number.isInteger(y) && y >= MIN_CLAIM_YEAR && y <= MAX_CLAIM_YEAR;
+  const idCache = new Map([[defaultClaimYear, rulesetId]]);
+  const paramsFor = (claimYear) => ({ ...effectiveYieldParams, referenceYear: claimYear });
+  /** Ruleset id for a claim year. The claim year is part of the signed ruleset, so a wallet pins one year. */
+  const rulesetIdFor = (claimYear = defaultClaimYear) => {
+    if (!idCache.has(claimYear)) idCache.set(claimYear, yieldRulesetId(paramsFor(claimYear)));
+    return idCache.get(claimYear);
+  };
   const attestor = createVerdictAttestor({ chain, ttlSeconds, now });
 
   /** Production limb. No deliveries means no claim, so the limb is vacuous. Anything that cannot be rated
-   *  (bad claim, untraceable delivery, unknown age class, no geometry) is Review, which is not signable. */
-  function evaluateProduction(bundle) {
+   *  (bad claim, untraceable delivery, unrated/mixed/missing derived age, declared mismatch, no geometry) is Review. */
+  function evaluateProduction(bundle, claimYear) {
     if (bundle.deliveries.length === 0) return { detail: null };
+    if (!validClaimYear(claimYear)) return { rule: { rule: 'production_claim_year_invalid' }, detail: null };
     const ids = new Set(bundle.plots.map((p) => p.plot_id));
     if (bundle.deliveries.some((d) => d.ffbKg === undefined || d.ffbKg < 0)) return { rule: { rule: 'production_claim_invalid' }, detail: null };
     if (bundle.deliveries.some((d) => d.plot_id === null || !ids.has(d.plot_id))) return { rule: { rule: 'production_untraceable_delivery' }, detail: null };
-    const cap = computeYieldCap(bundle.plots, yieldParams);
+    const ageLookup = layers?.ageFor ? (plot, p) => layers.ageFor(plot.geometry, p) : undefined;
+    let cap;
+    try {
+      cap = computeYieldCap(bundle.plots, { ...paramsFor(claimYear), ageLookup });
+    } catch {
+      // computeYieldCap is written not to throw. If anything still does, the whole production limb fails closed.
+      return { rule: { rule: 'production_plot_unrated', inputs: [{ plot_id: null, why: 'production_error' }] }, detail: null };
+    }
     const claimedKg = bundle.deliveries.reduce((s, d) => s + d.ffbKg, 0);
     const checked = checkProduction(claimedKg, cap);
     const detail = { ...checked, unrated: cap.unrated };
@@ -31,14 +61,29 @@ export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds =
     return { detail };
   }
 
-  function evaluate(bundle) {
-    const results = bundle.plots.map((p) => ({ plot_id: p.plot_id, ...computeGeoVerdict(p, layers.layersFor(p.geometry)) }));
+  function evaluate(bundle, { claimYear = bundle.claimYear ?? defaultClaimYear } = {}) {
+    const started = clock();
+    const results = bundle.plots.map((p) => {
+      // Hard bound on the whole manifest: one plot is bounded by the geometry caps, the sum by this budget.
+      if (clock() - started > evaluationBudgetMs) return { plot_id: p.plot_id, status: 'review', rules: [{ rule: 'evaluation_budget_exceeded' }] };
+      try {
+        // The size caps run before the layer lookup too (layersFor reads every position of the plot).
+        const oversize = p.geometryRefusal ?? checkGeometryCaps(p.geometry);
+        // Lazy: a plot that the geometry rules block (too large, area above the plausible maximum, invalid) never pays for the lookup.
+        let looked;
+        const lookup = () => (looked ??= oversize ? EMPTY_LAYERS : layers.layersFor(p.geometry));
+        const lazy = { get post2020Loss() { return lookup().post2020Loss; }, get forestBaselines() { return lookup().forestBaselines; }, get protectedAreas() { return lookup().protectedAreas; } };
+        return { plot_id: p.plot_id, ...computeGeoVerdict(p, lazy) };
+      } catch {
+        return { plot_id: p.plot_id, status: 'review', rules: [{ rule: 'geometry_evaluation_error' }] }; // fail closed
+      }
+    });
     const rank = { compliant: 0, review: 1, rejected: 2 };
     const worst = results.reduce((w, r) => (rank[r.status] > rank[w.status] ? r : w), { status: 'compliant' });
     const empty = bundle.plots.length === 0;
     let status = empty ? 'rejected' : worst.status;
     const rules = empty ? [{ rule: 'no_plots' }] : results.flatMap((r) => r.rules);
-    const production = evaluateProduction(bundle);
+    const production = evaluateProduction(bundle, claimYear);
     if (production.rule) {
       rules.push(production.rule);
       if (rank[status] < rank.review) status = 'review';
@@ -47,13 +92,29 @@ export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds =
   }
 
   /** manifest -> { signed:false, refusal } | { signed:true, verdict, signature, ... } */
-  async function attest(manifest, { intentOverride, allowNonPass = false } = {}) {
+  async function attest(manifest, options = {}) {
+    // Top level fail closed guard: hostile input never throws to the caller and is never signed. A plain validation
+    // problem (malformed receiver, plots not an array) is still thrown as InvalidManifestError, the documented 422
+    // contract. A structure refusal or any unexpected exception becomes { signed: false } with a reason code.
+    try {
+      return await attestUnguarded(manifest, options);
+    } catch (e) {
+      if (e instanceof InvalidManifestError && !e.reason) throw e;
+      const reason = e instanceof InvalidManifestError ? e.reason : 'internal_error_refused';
+      if (reason === 'internal_error_refused' && !(e instanceof InvalidManifestError)) logInternalError(e);
+      return { signed: false, geo: null, evidenceHash: null, intent: null, refusal: { verdict: 'Refused', reasons: [reason] } };
+    }
+  }
+
+  async function attestUnguarded(manifest, { intentOverride, allowNonPass = false, claimYear } = {}) {
     const { bundle, evidenceHash } = extractEvidenceBundle(manifest);
     const intent = { ...bundle.intent, ...intentOverride };
-    const geo = evaluate(bundle);
+    const year = claimYear ?? bundle.claimYear ?? defaultClaimYear; // the request option beats the untrusted manifest field
+    const geo = evaluate(bundle, { claimYear: year });
+    const signedRuleset = validClaimYear(year) ? rulesetIdFor(year) : rulesetId;
     try {
       const out = await attestor.signComplianceVerdict(geo, {
-        verifyingContract: wallet, evidenceHash, intent, rulesetVersion: rulesetId, datasetEpoch, allowNonPass,
+        verifyingContract: wallet, evidenceHash, intent, rulesetVersion: signedRuleset, datasetEpoch, allowNonPass,
       });
       return { signed: true, geo, evidenceHash, intent, ...out };
     } catch (e) {
@@ -61,5 +122,5 @@ export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds =
       throw e;
     }
   }
-  return { attest, evaluate, rulesetId };
+  return { attest, evaluate, rulesetId, rulesetIdFor, defaultClaimYear };
 }

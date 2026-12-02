@@ -62,6 +62,16 @@ export const REASON_CATALOGUE = {
     id: (d) => `Luas terukur ${fmtId(d?.measured)} ha melebihi batas wajar ${fmtId(d?.max)} ha. Perlu ditinjau.`,
     en: (d) => `Measured area ${fmt(d?.measured)} ha exceeds the plausible maximum of ${fmt(d?.max)} ha. Needs review.`,
   },
+  too_large: {
+    severity: 'fail',
+    id: (d) => `Geometri terlalu besar untuk diproses (${d?.what ?? 'elemen'}: ${d?.count ?? 0}, batas ${d?.max ?? 0}). Plot ditolak tanpa diproses.`,
+    en: (d) => `The geometry is too large to process (${d?.what ?? 'items'}: ${d?.count ?? 0}, limit ${d?.max ?? 0}). The plot is refused without processing.`,
+  },
+  unsupported_geometry_type: {
+    severity: 'fail',
+    id: (d) => `Jenis geometri tidak didukung (${d?.type ?? 'tidak diketahui'}). Hanya Polygon dan MultiPolygon. Plot ditolak tanpa diproses.`,
+    en: (d) => `The geometry type is not supported (${d?.type ?? 'unknown'}). Only Polygon and MultiPolygon are accepted. The plot is refused without processing.`,
+  },
   high_risk_intersection: {
     severity: 'fail',
     id: (d) => `Beririsan dengan area kehilangan hutan pasca-2020${via(d)}.`,

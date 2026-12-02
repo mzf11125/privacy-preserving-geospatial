@@ -67,6 +67,137 @@ export function hasGeometry(geometry) {
   return Boolean(polys && polys.length > 0 && polys[0]?.[0]);
 }
 
+/** Hard cap on the total number of positions the raster lookup will accept for one plot. */
+export const MAX_COORD_VERTICES = 5000;
+
+/**
+ * Validate every coordinate of a (Multi)Polygon BEFORE any raster or area work, so a hostile geometry cannot
+ * reach the expensive loops. Returns null when fine, else a short reason code. Accepts only real JSON numbers
+ * (no null, strings, NaN, Infinity or 1e999 which JSON.parse turns into Infinity), lon in [-180, 180], lat in
+ * [-90, 90], and at most `maxVertices` positions in total. It never throws, whatever the input is.
+ */
+export function checkCoordinates(geometry, { maxVertices = MAX_COORD_VERTICES } = {}) {
+  try {
+    const polys = polygonsOf(geometry);
+    if (!polys) return 'unsupported_geometry';
+    if (polys.length > maxVertices) return 'too_many_vertices';
+    let n = 0;
+    for (const poly of polys) {
+      if (!Array.isArray(poly)) return 'invalid_coordinates';
+      for (const ring of poly) {
+        if (!Array.isArray(ring)) return 'invalid_coordinates';
+        n += ring.length;
+        if (n > maxVertices) return 'too_many_vertices';
+        for (const pt of ring) {
+          if (!Array.isArray(pt) || pt.length < 2 || pt.length > 3) return 'invalid_coordinates';
+          const [x, y, z] = pt;
+          if (typeof x !== 'number' || typeof y !== 'number' || !Number.isFinite(x) || !Number.isFinite(y)) return 'invalid_coordinates';
+          if (z !== undefined && (typeof z !== 'number' || !Number.isFinite(z))) return 'invalid_coordinates';
+          if (x < -180 || x > 180 || y < -90 || y > 90) return 'coordinates_out_of_range';
+        }
+      }
+    }
+    return null;
+  } catch {
+    return 'invalid_coordinates';
+  }
+}
+
+/**
+ * Hard caps on one plot, checked BEFORE any normalisation, kinks, buffering, union or intersection.
+ * ASSUMPTION, UNVERIFIED: the numbers are chosen from the measured Riau corpus (67 plots, at most 6 positions,
+ * 1 ring, 1 part) and the 1,500 seeded random plots (5 positions) with generous headroom, not from a standard.
+ * `maxVertices` bounds the O(n^2) self-intersection check, `maxRings` and `maxParts` bound the overlay work.
+ */
+export const GEOMETRY_CAPS = Object.freeze({ maxVertices: 2000, maxRings: 50, maxParts: 50 });
+
+/** Cap on the total positions of every plot in one manifest. ASSUMPTION, UNVERIFIED: 10,000 is about 3x the 3,000 positions of a 500 plot manifest of corpus-size plots, and 5 worst-case plots at the per-plot cap (about 0.4 s each) stay near 2 s. */
+export const MAX_MANIFEST_VERTICES = 10000;
+
+/** Deepest legitimate nesting: Feature > geometry > coordinates > polygon > ring > position > number is 7 levels. */
+const MAX_NEST_DEPTH = 10;
+/** Most values (arrays, objects, numbers) the structure scan will look at in one geometry. ASSUMPTION, UNVERIFIED. */
+const MAX_SCAN_NODES = 50000;
+const MAX_STRING_LENGTH = 64;
+
+/**
+ * Iterative (explicit stack, never recursive) structure scan of ANY JSON-like value. Bounds nesting depth, total
+ * node count, per-container size and string length, and refuses values JSON cannot carry (bigint, function, symbol).
+ * Returns null when within the limits, else { rule: 'too_large', inputs: { what, count, max } }. Never throws:
+ * a getter that throws or a hostile Proxy becomes an `unreadable` refusal. Cycles end at the depth cap.
+ */
+export function scanStructure(root, { maxDepth = MAX_NEST_DEPTH, maxNodes = MAX_SCAN_NODES, maxString = MAX_STRING_LENGTH } = {}) {
+  const refuse = (what, count, max) => ({ rule: 'too_large', inputs: { what, count, max } });
+  try {
+    const stack = [root, 0];
+    let nodes = 0;
+    while (stack.length) {
+      const depth = stack.pop();
+      const v = stack.pop();
+      if (++nodes > maxNodes) return refuse('nodes', nodes, maxNodes);
+      const t = typeof v;
+      if (t === 'string') {
+        if (v.length > maxString) return refuse('string_length', v.length, maxString);
+      } else if (t === 'bigint' || t === 'function' || t === 'symbol') {
+        return refuse('unsupported_value', 1, 0);
+      } else if (v !== null && t === 'object') {
+        if (depth > maxDepth) return refuse('depth', depth, maxDepth);
+        const kids = Array.isArray(v) ? v : Object.values(v);
+        if (kids.length > maxNodes) return refuse('nodes', kids.length, maxNodes);
+        for (let i = 0; i < kids.length; i++) stack.push(kids[i], depth + 1);
+      }
+    }
+    return null;
+  } catch {
+    return refuse('unreadable', 0, 0);
+  }
+}
+
+const SUPPORTED_TYPES = new Set(['Polygon', 'MultiPolygon']);
+
+/**
+ * Refuses a geometry that is too big, too deep or not a supported type, WITHOUT recursion, normalisation or
+ * allocation proportional to the input. The structure scan runs FIRST on the RAW input, whatever its shape
+ * (GeometryCollection, Feature, FeatureCollection, Point, unknown type, arrays, extra keys), so nothing
+ * recursive (canonicalJson, a deep copy, turf) ever sees a 5,000 level nested value or a 2 MB string. Then parts,
+ * rings and positions are counted. Returns null when within the caps, else { rule, inputs } with the stable
+ * reason code `too_large` or `unsupported_geometry_type`. A missing geometry (null or undefined) returns null
+ * (`missing_geometry` is reported by the other rules). Never throws, whatever the input is.
+ */
+export function checkGeometryCaps(geometry, caps = GEOMETRY_CAPS) {
+  const refuse = (what, count, max) => ({ rule: 'too_large', inputs: { what, count, max } });
+  try {
+    const scanned = scanStructure(geometry);
+    if (scanned) return scanned;
+    if (geometry === null || geometry === undefined) return null;
+    const g = asGeometry(geometry);
+    if (g === null || g === undefined) return null; // a Feature with no geometry: missing_geometry
+    const polys = polygonsOf(g);
+    if (!polys) {
+      const type = g !== null && typeof g === 'object' && !Array.isArray(g) ? g.type : undefined;
+      // Polygon or MultiPolygon with a malformed coordinates member stays `invalid_geometry`. Every other shape is unsupported.
+      if (typeof type === 'string' && SUPPORTED_TYPES.has(type)) return null;
+      return { rule: 'unsupported_geometry_type', inputs: { type: typeof type === 'string' ? type.slice(0, 32) : typeof g } };
+    }
+    if (polys.length > caps.maxParts) return refuse('parts', polys.length, caps.maxParts);
+    let rings = 0;
+    let vertices = 0;
+    for (const poly of polys) {
+      if (!Array.isArray(poly)) continue;
+      rings += poly.length;
+      if (rings > caps.maxRings) return refuse('rings', rings, caps.maxRings);
+      for (const ring of poly) {
+        if (!Array.isArray(ring)) continue;
+        vertices += ring.length;
+        if (vertices > caps.maxVertices) return refuse('vertices', vertices, caps.maxVertices);
+      }
+    }
+    return null;
+  } catch {
+    return refuse('unreadable', 0, 0);
+  }
+}
+
 export function isValidRing(ring) {
   if (!Array.isArray(ring) || ring.length < 4 || !ring.every(isPosition)) return false;
   const [fx, fy] = ring[0];
@@ -197,6 +328,8 @@ const inBox = ([x, y], [minX, minY, maxX, maxY]) => x >= minX && x <= maxX && y 
 /** Every geometry check that does not need reference layers. Returns fired
  * findings [{ rule, inputs }] using the stable codes of reasons.js. */
 export function inspectGeometry(geometry, limits = {}) {
+  const oversize = checkGeometryCaps(geometry); // first: before any other read of the input
+  if (oversize) return [oversize];
   const lim = { ...DEFAULT_LIMITS, ...limits };
   const found = [];
   const polys = polygonsOf(geometry);

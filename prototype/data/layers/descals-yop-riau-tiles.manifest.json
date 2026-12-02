@@ -1,0 +1,280 @@
+{
+ "dataset": "Descals et al. 2024 GlobalOilPalm_OP-YoP v1.2 (Zenodo 10.5281/zenodo.13379129)",
+ "tiles": [
+  {
+   "file": "GlobalOilPalm_OP-YoP_48581.tif",
+   "sha256": "7405b96d885c9ed0e606126527288a41dcd55851402e885aafac46ed57c82790",
+   "bytes": 126459,
+   "width": 3335,
+   "height": 3334,
+   "originX": 99.71272704268166,
+   "originY": -0.8982254525911096,
+   "scaleX": 0.00026949458523585647,
+   "scaleY": 0.00026949458523585647
+  },
+  {
+   "file": "GlobalOilPalm_OP-YoP_48582.tif",
+   "sha256": "90e0fc30aa86cc2fd4070d6d02f5a18818075e2a9db2616504826a969b0751b4",
+   "bytes": 681779,
+   "width": 3335,
+   "height": 3335,
+   "originX": 99.71272704268166,
+   "originY": 0.00026949458523585647,
+   "scaleX": 0.00026949458523585647,
+   "scaleY": 0.00026949458523585647
+  },
+  {
+   "file": "GlobalOilPalm_OP-YoP_48583.tif",
+   "sha256": "3ecdf247f0fb63ada3fc10cb8b57ed8a0b453ef90dfb48fb54dbd4d2dc1b6b1c",
+   "bytes": 1019228,
+   "width": 3335,
+   "height": 3334,
+   "originX": 99.71272704268166,
+   "originY": 0.8984949471763455,
+   "scaleX": 0.00026949458523585647,
+   "scaleY": 0.00026949458523585647
+  },
+  {
+   "file": "GlobalOilPalm_OP-YoP_48584.tif",
+   "sha256": "da99e98629e40febec8a6a4e83f85cf35a5cd97f74eade6ca2785838f15bc899",
+   "bytes": 3636892,
+   "width": 3335,
+   "height": 3334,
+   "originX": 99.71272704268166,
+   "originY": 1.796720399767455,
+   "scaleX": 0.00026949458523585647,
+   "scaleY": 0.00026949458523585647
+  },
+  {
+   "file": "GlobalOilPalm_OP-YoP_48585.tif",
+   "sha256": "d4e94b0213e572984946dad0f3f22360a832556b1d9fd49243dac2bc0962e815",
+   "bytes": 2815922,
+   "width": 3335,
+   "height": 3335,
+   "originX": 99.71272704268166,
+   "originY": 2.6952153469438005,
+   "scaleX": 0.00026949458523585647,
+   "scaleY": 0.00026949458523585647
+  },
+  {
+   "file": "GlobalOilPalm_OP-YoP_48802.tif",
+   "sha256": "2bca8e6dcc4e6317e149880db4ba297bf44f6d538eb6125bb4af54a7eaf5afc7",
+   "bytes": 365384,
+   "width": 3334,
+   "height": 3334,
+   "originX": 100.61122198985801,
+   "originY": -0.8982254525911096,
+   "scaleX": 0.00026949458523585647,
+   "scaleY": 0.00026949458523585647
+  },
+  {
+   "file": "GlobalOilPalm_OP-YoP_48803.tif",
+   "sha256": "313130866f8fac51bc4ddc75e9c2f03bc36370dca3c52ad2c53a45765d24956f",
+   "bytes": 1467533,
+   "width": 3334,
+   "height": 3334,
+   "originX": 101.50944744244912,
+   "originY": -0.8982254525911096,
+   "scaleX": 0.00026949458523585647,
+   "scaleY": 0.00026949458523585647
+  },
+  {
+   "file": "GlobalOilPalm_OP-YoP_48804.tif",
+   "sha256": "4dd1d4900c52ce59041981dd9ffac0c6791e573616bb7400891ac294083cc1e2",
+   "bytes": 2664117,
+   "width": 3334,
+   "height": 3334,
+   "originX": 100.61122198985801,
+   "originY": 0.8984949471763455,
+   "scaleX": 0.00026949458523585647,
+   "scaleY": 0.00026949458523585647
+  },
+  {
+   "file": "GlobalOilPalm_OP-YoP_48805.tif",
+   "sha256": "42df78c8f073dc5abb260df0d4e5af24f1c43addc324e5140a1ab40edd9a1e59",
+   "bytes": 2373906,
+   "width": 3334,
+   "height": 3335,
+   "originX": 101.50944744244912,
+   "originY": 0.00026949458523585647,
+   "scaleX": 0.00026949458523585647,
+   "scaleY": 0.00026949458523585647
+  },
+  {
+   "file": "GlobalOilPalm_OP-YoP_48806.tif",
+   "sha256": "9e4f97cdc1f359a101d084c8e750311e8e409f8a594b666a05010d8ba72e3ae0",
+   "bytes": 822117,
+   "width": 3334,
+   "height": 3335,
+   "originX": 100.61122198985801,
+   "originY": 0.00026949458523585647,
+   "scaleX": 0.00026949458523585647,
+   "scaleY": 0.00026949458523585647
+  },
+  {
+   "file": "GlobalOilPalm_OP-YoP_48807.tif",
+   "sha256": "699d3d3746f4cb797bcacfbe5a6dc02e454d6511dd5528f5fab31940f16a7927",
+   "bytes": 1975724,
+   "width": 3334,
+   "height": 3334,
+   "originX": 101.50944744244912,
+   "originY": 0.8984949471763455,
+   "scaleX": 0.00026949458523585647,
+   "scaleY": 0.00026949458523585647
+  },
+  {
+   "file": "GlobalOilPalm_OP-YoP_48808.tif",
+   "sha256": "6bfb9aacc13d82735b9becff42b97bff77b3764f1349f5bc2965a80202b45ad7",
+   "bytes": 714819,
+   "width": 3334,
+   "height": 3334,
+   "originX": 101.50944744244912,
+   "originY": 1.796720399767455,
+   "scaleX": 0.00026949458523585647,
+   "scaleY": 0.00026949458523585647
+  },
+  {
+   "file": "GlobalOilPalm_OP-YoP_48809.tif",
+   "sha256": "097b429265c49dee79406c6e951cff7ec64d5af598503698e608cb462842e6ed",
+   "bytes": 2794679,
+   "width": 3334,
+   "height": 3334,
+   "originX": 100.61122198985801,
+   "originY": 1.796720399767455,
+   "scaleX": 0.00026949458523585647,
+   "scaleY": 0.00026949458523585647
+  },
+  {
+   "file": "GlobalOilPalm_OP-YoP_48810.tif",
+   "sha256": "80296429f1dfecc127c05c57a76e9816df4e7afb4ab35d193a97007fd22272ea",
+   "bytes": 847481,
+   "width": 3334,
+   "height": 3335,
+   "originX": 101.50944744244912,
+   "originY": 2.6952153469438005,
+   "scaleX": 0.00026949458523585647,
+   "scaleY": 0.00026949458523585647
+  },
+  {
+   "file": "GlobalOilPalm_OP-YoP_48811.tif",
+   "sha256": "6a4cb3a6ea9f92cad6c8b634b8e640df4bd34a4c92f33905c0f8ec79b480f5b4",
+   "bytes": 603702,
+   "width": 3334,
+   "height": 3335,
+   "originX": 100.61122198985801,
+   "originY": 2.6952153469438005,
+   "scaleX": 0.00026949458523585647,
+   "scaleY": 0.00026949458523585647
+  },
+  {
+   "file": "GlobalOilPalm_OP-YoP_49049.tif",
+   "sha256": "b4eb67bb7237e2a4378c840d8e59454f149f4a82ecf58b7ab1d3a3f0a2ea37eb",
+   "bytes": 1694487,
+   "width": 3335,
+   "height": 3334,
+   "originX": 102.40767289504022,
+   "originY": -0.8982254525911096,
+   "scaleX": 0.00026949458523585647,
+   "scaleY": 0.00026949458523585647
+  },
+  {
+   "file": "GlobalOilPalm_OP-YoP_49050.tif",
+   "sha256": "2e9ab064c4e2b4d51c01fb84b2dedcf6476800ef2eecbb55c955863d7f2bb15c",
+   "bytes": 466548,
+   "width": 3335,
+   "height": 3334,
+   "originX": 102.40767289504022,
+   "originY": 0.8984949471763455,
+   "scaleX": 0.00026949458523585647,
+   "scaleY": 0.00026949458523585647
+  },
+  {
+   "file": "GlobalOilPalm_OP-YoP_49051.tif",
+   "sha256": "4a658750e45915f3c5e556dce4482bcf2dadf8cee45bddd23872ca120a5b047d",
+   "bytes": 976241,
+   "width": 3335,
+   "height": 3335,
+   "originX": 102.40767289504022,
+   "originY": 0.00026949458523585647,
+   "scaleX": 0.00026949458523585647,
+   "scaleY": 0.00026949458523585647
+  },
+  {
+   "file": "GlobalOilPalm_OP-YoP_49052.tif",
+   "sha256": "b853667c422aadfff7b243fd7eb004b2c94bbb9171bcb74ed4e2c0ddbbc9188d",
+   "bytes": 482816,
+   "width": 3335,
+   "height": 3334,
+   "originX": 102.40767289504022,
+   "originY": 1.796720399767455,
+   "scaleX": 0.00026949458523585647,
+   "scaleY": 0.00026949458523585647
+  },
+  {
+   "file": "GlobalOilPalm_OP-YoP_49053.tif",
+   "sha256": "76b420a124e806d5ef8eb2a13fd5023a22bd7c89513a269a014f2e23896825cd",
+   "bytes": 3160092,
+   "width": 3335,
+   "height": 3335,
+   "originX": 102.40767289504022,
+   "originY": 2.6952153469438005,
+   "scaleX": 0.00026949458523585647,
+   "scaleY": 0.00026949458523585647
+  },
+  {
+   "file": "GlobalOilPalm_OP-YoP_49205.tif",
+   "sha256": "85d69f4a6ad6ca1013ddaee489a80cd39e6f6d04b105603ff5bfba83a05ea540",
+   "bytes": 1325438,
+   "width": 3334,
+   "height": 3334,
+   "originX": 103.30616784221657,
+   "originY": -0.8982254525911096,
+   "scaleX": 0.00026949458523585647,
+   "scaleY": 0.00026949458523585647
+  },
+  {
+   "file": "GlobalOilPalm_OP-YoP_49206.tif",
+   "sha256": "b3603d6560b64e049701bdf5bba39dfa10d49fbf234a01e884291f9fa4977a5c",
+   "bytes": 124692,
+   "width": 3334,
+   "height": 3335,
+   "originX": 103.30616784221657,
+   "originY": 0.00026949458523585647,
+   "scaleX": 0.00026949458523585647,
+   "scaleY": 0.00026949458523585647
+  },
+  {
+   "file": "GlobalOilPalm_OP-YoP_49207.tif",
+   "sha256": "798cc628def26c3511bed851b16e4f28565cab26b560d44f4dc82ea03192e812",
+   "bytes": 184596,
+   "width": 3334,
+   "height": 3334,
+   "originX": 103.30616784221657,
+   "originY": 0.8984949471763455,
+   "scaleX": 0.00026949458523585647,
+   "scaleY": 0.00026949458523585647
+  },
+  {
+   "file": "GlobalOilPalm_OP-YoP_49208.tif",
+   "sha256": "ef447d2c79ea9dc9dfc610c09e68d4ba586c4857fb9a47b7b8d8328ee12df16d",
+   "bytes": 1255447,
+   "width": 3334,
+   "height": 3334,
+   "originX": 103.30616784221657,
+   "originY": 1.796720399767455,
+   "scaleX": 0.00026949458523585647,
+   "scaleY": 0.00026949458523585647
+  },
+  {
+   "file": "GlobalOilPalm_OP-YoP_49209.tif",
+   "sha256": "a6362546748955a9f0c7e775e6592ed876b85a67847b61aef8824243e68a0e2c",
+   "bytes": 1380400,
+   "width": 3334,
+   "height": 3335,
+   "originX": 103.30616784221657,
+   "originY": 2.6952153469438005,
+   "scaleX": 0.00026949458523585647,
+   "scaleY": 0.00026949458523585647
+  }
+ ]
+}

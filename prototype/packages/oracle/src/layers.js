@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { EMPTY_LAYERS } from '@geotrace/core';
+import { DEFAULT_AGE_TILES_DIR, loadAgeTiles } from './ageLayer.js';
 
 export const LAYER_DIR = fileURLToPath(new URL('../../../data/layers/', import.meta.url));
 
@@ -37,7 +38,7 @@ const CLIP_OVER = 300; // only parts with more vertices than this are clipped
 const CLIP_MARGIN = 0.01; // degrees (~1.1 km) around the plot bbox
 
 /** Load the three reference layers once and index each feature by bounding box. */
-export function loadLayers(dir = LAYER_DIR) {
+export function loadLayers(dir = LAYER_DIR, { ageTilesDir = DEFAULT_AGE_TILES_DIR } = {}) {
   const read = (f) => JSON.parse(readFileSync(`${dir}${f}`, 'utf8')).features.map((ft) => {
     const polys = ft.geometry.type === 'Polygon' ? [ft.geometry.coordinates] : ft.geometry.coordinates;
     const parts = polys.map((c) => ({ c, bb: bboxOf({ type: 'Polygon', coordinates: c }) }));
@@ -69,5 +70,6 @@ export function loadLayers(dir = LAYER_DIR) {
   function fullLayers() {
     return { post2020Loss: idx.post2020Loss.map((e) => e.ft), forestBaselines: idx.forestBaselines.map((e) => e.ft), protectedAreas: idx.protectedAreas.map((e) => e.ft) };
   }
-  return { counts, layersFor, fullLayers, index: idx };
+  const ageLayer = loadAgeTiles(ageTilesDir);
+  return { counts, layersFor, fullLayers, index: idx, ageFor: ageLayer.ageFor, ageDataset: ageLayer.datasetMeta, ageTileCount: ageLayer.tileCount };
 }
