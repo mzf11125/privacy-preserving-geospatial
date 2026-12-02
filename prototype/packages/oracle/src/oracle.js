@@ -1,4 +1,4 @@
-import { computeGeoVerdict, checkGeometryCaps, EMPTY_LAYERS, computeYieldCap, effectiveParams, checkProduction, extractEvidenceBundle, InvalidManifestError, logInternalError, OracleRefusal, yieldRulesetId } from '@geotrace/core';
+import { computeGeoVerdict, checkGeometryCaps, EMPTY_LAYERS, computeYieldCap, effectiveParams, checkProduction, extractEvidenceBundle, InvalidManifestError, logInternalError, OracleRefusal, composeRulesetId, evaluateLegality } from '@geotrace/core';
 import { createVerdictAttestor } from './attestor.js';
 
 /**
@@ -12,17 +12,33 @@ import { createVerdictAttestor } from './attestor.js';
  * A request can set it (`attest(manifest, { claimYear })` or the manifest field `claimYear`, the option wins). The
  * ruleset id the verdict is signed under depends on it, so a policy wallet pinned to one id accepts one claim year only.
  * A wallet pinned to the ruleset id of an earlier build reverts WrongRuleset until the timelocked rotation.
- * NOT implemented here: legality (concession). core/massBalance.js (the ledger) is still not wired.
+ * Legality limb (core/legality.js), OPT IN via `legality` = { id, version, sha256, featureCount, supportedRegion? } (loadLayers(...).legality):
+ * a plot fully inside a protected area is Fail (unauthorized_land_use), a plot fully inside a recorded concession
+ * with a legal status passes this limb (concession_proxy_match), everything else is Review. It is folded into the
+ * same verdict (Pass only if spatial AND legality AND production hold). The concession layer is an INDICATIVE PROXY
+ * with no legal authority, see LEGALITY-REPORT.md. Without `legality` the oracle makes NO legality claim and its
+ * ruleset id carries no +LEGAL suffix, so a wallet that pins the +LEGAL id rejects it.
+ * Ruleset id: composed by core/rulesetCompose.js in the fixed order YIELD (yield table, caps, claim year, Descals
+ * age dataset), then FOREST (JRC baseline layer), then LEGAL (concession layer and supportedRegion), see INTEGRATION-REAL-DATA.md.
+ * The supportedRegion is enforced if and only if it is bound: it is taken from `legality.supportedRegion`, or from
+ * `layers.supportedRegion` when the descriptor omits it, and never enforced from the layer lookup alone.
+ * core/massBalance.js (the ledger) is still not wired.
  */
 /** Wall clock budget for the per-plot geometry screening of one manifest. ASSUMPTION, UNVERIFIED: 5 s. Plots not reached
  *  inside it fail closed to Review (`evaluation_budget_exceeded`), so one manifest cannot hold the event loop for long. */
 export const DEFAULT_EVALUATION_BUDGET_MS = 5000;
 
-export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds = 3600, now, yieldParams, evaluationBudgetMs = DEFAULT_EVALUATION_BUDGET_MS, clock = () => performance.now() }) {
+export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds = 3600, now, yieldParams, legality: legalityOption, forestBaseline: forestBaselineOption, evaluationBudgetMs = DEFAULT_EVALUATION_BUDGET_MS, clock = () => performance.now() }) {
   const effectiveYieldParams = layers?.ageDataset && !yieldParams?.ageDataset
     ? { ...yieldParams, ageDataset: layers.ageDataset }
     : yieldParams;
-  const rulesetId = yieldRulesetId(effectiveYieldParams); // throws at construction on a bad table
+  const forestBaseline = forestBaselineOption === undefined ? (layers?.forestBaseline ?? null) : forestBaselineOption;
+  // the enforced region is exactly the bound region: descriptor first, else the one the loaded layers carry
+  const legality = legalityOption
+    ? { ...legalityOption, ...(legalityOption.supportedRegion || !layers?.supportedRegion ? {} : { supportedRegion: layers.supportedRegion }) }
+    : null;
+  const composeFor = (params) => composeRulesetId({ yieldParams: params, forestBaseline, legality }); // throws at construction on a bad table or descriptor
+  const rulesetId = composeFor(effectiveYieldParams);
   const defaultClaimYear = effectiveParams(effectiveYieldParams).referenceYear;
   const MIN_CLAIM_YEAR = 1990;
   const MAX_CLAIM_YEAR = 2100;
@@ -31,7 +47,7 @@ export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds =
   const paramsFor = (claimYear) => ({ ...effectiveYieldParams, referenceYear: claimYear });
   /** Ruleset id for a claim year. The claim year is part of the signed ruleset, so a wallet pins one year. */
   const rulesetIdFor = (claimYear = defaultClaimYear) => {
-    if (!idCache.has(claimYear)) idCache.set(claimYear, yieldRulesetId(paramsFor(claimYear)));
+    if (!idCache.has(claimYear)) idCache.set(claimYear, composeFor(paramsFor(claimYear)));
     return idCache.get(claimYear);
   };
   const attestor = createVerdictAttestor({ chain, ttlSeconds, now });
@@ -63,6 +79,7 @@ export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds =
 
   function evaluate(bundle, { claimYear = bundle.claimYear ?? defaultClaimYear } = {}) {
     const started = clock();
+    const rank = { compliant: 0, review: 1, rejected: 2 };
     const results = bundle.plots.map((p) => {
       // Hard bound on the whole manifest: one plot is bounded by the geometry caps, the sum by this budget.
       if (clock() - started > evaluationBudgetMs) return { plot_id: p.plot_id, status: 'review', rules: [{ rule: 'evaluation_budget_exceeded' }] };
@@ -72,13 +89,32 @@ export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds =
         // Lazy: a plot that the geometry rules block (too large, area above the plausible maximum, invalid) never pays for the lookup.
         let looked;
         const lookup = () => (looked ??= oversize ? EMPTY_LAYERS : layers.layersFor(p.geometry));
-        const lazy = { get post2020Loss() { return lookup().post2020Loss; }, get forestBaselines() { return lookup().forestBaselines; }, get protectedAreas() { return lookup().protectedAreas; } };
-        return { plot_id: p.plot_id, ...computeGeoVerdict(p, lazy) };
+        const lazy = {
+          get post2020Loss() { return lookup().post2020Loss; },
+          get forestBaselines() { return lookup().forestBaselines; },
+          get protectedAreas() { return lookup().protectedAreas; },
+          get concessions() { return lookup().concessions; },
+          get supportedRegion() { return lookup().supportedRegion; },
+        };
+        const geo = computeGeoVerdict(p, lazy);
+        if (!legality || oversize) return { plot_id: p.plot_id, ...geo };
+        const near = lazy;
+        // an empty concession layer cannot distinguish "no concession here" from "no data", so it is unavailable
+        const leg = evaluateLegality(p, {
+          concessions: legality.featureCount > 0 ? near.concessions : null,
+          protectedAreas: near.protectedAreas,
+          ...(legality.supportedRegion && near.supportedRegion ? { supportedRegion: near.supportedRegion } : {}),
+        });
+        // a bound region whose features did not reach the lookup must not silently disable the check
+        const regionMissing = legality.supportedRegion && !near.supportedRegion;
+        const legStatus = regionMissing ? 'review' : leg.outcome === 'fail' ? 'rejected' : leg.outcome === 'review' ? 'review' : 'compliant';
+        const status = rank[legStatus] > rank[geo.status] ? legStatus : geo.status;
+        const legRules = regionMissing ? [{ rule: 'outside_supported_region', inputs: { reason: 'region_layer_missing' } }] : [leg.rule];
+        return { plot_id: p.plot_id, ...geo, status, rules: [...geo.rules, ...legRules], legality: leg };
       } catch {
         return { plot_id: p.plot_id, status: 'review', rules: [{ rule: 'geometry_evaluation_error' }] }; // fail closed
       }
     });
-    const rank = { compliant: 0, review: 1, rejected: 2 };
     const worst = results.reduce((w, r) => (rank[r.status] > rank[w.status] ? r : w), { status: 'compliant' });
     const empty = bundle.plots.length === 0;
     let status = empty ? 'rejected' : worst.status;

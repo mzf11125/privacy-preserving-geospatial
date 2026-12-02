@@ -303,6 +303,27 @@ export function unionIntersectionAreaHa(plot, geometries) {
   }
 }
 
+/**
+ * Strict variant of unionIntersectionAreaHa for limbs that must fail closed (legality): returns NaN when
+ * any intersection or the union throws, instead of skipping a feature or falling back to an upper bound,
+ * so a coverage figure is never overstated by a failed operation.
+ */
+export function unionIntersectionAreaHaStrict(plot, geometries) {
+  const pieces = [];
+  try {
+    for (const g of geometries) {
+      const out = turfIntersect(featureCollection([feature(asGeometry(plot)), feature(asGeometry(g))]));
+      if (out) pieces.push(out);
+    }
+    if (!pieces.length) return 0;
+    if (pieces.length === 1) return geodesicAreaM2(pieces[0]) / HA;
+    const u = turfUnion(featureCollection(pieces));
+    return u ? geodesicAreaM2(u) / HA : NaN;
+  } catch {
+    return NaN;
+  }
+}
+
 /** True when two geometries share real area (touching edges do not count). */
 export function polygonsIntersect(a, b) {
   const ga = asGeometry(a);

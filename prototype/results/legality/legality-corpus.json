@@ -1,0 +1,285 @@
+{
+ "layer": {
+  "id": "greenpeace-indonesia-oil-palm-concessions-2020-riau",
+  "version": "Greenpeace_Indonesia_Oil_Palm_Concessions_Map_Nov_2020 (PROVINCE=Riau)",
+  "sha256": "23c96480ed6307437b4baaa62b53ffbc32a67fe9dadb1c69a4d78a595764d792",
+  "featureCount": 795,
+  "supportedRegion": {
+   "id": "natural-earth-10m-admin-0-idn",
+   "version": "Natural Earth 1:10m Admin 0 Countries v5.1.1 (ADM0_A3=IDN)",
+   "sha256": "1249c0834fa75889218d22de3cf06a5c9fe315be94ba0eae60da7902b6e420d5",
+   "featureCount": 1
+  }
+ },
+ "rulesetId": "EUDR-ID-HONESTY-1.0.0+YIELD:0xf0f54a4a3355b9094d8549bac0741f09257ba61c4ab721158fa026f3d64f2ee5+LEGAL:0x40bc2b7ebe3e6c5a4be069dfe20d318a7fc3fa76461807e77387233f923eb8d2",
+ "sets": {
+  "corpus67": {
+   "plots": 67,
+   "legalityByRule": {
+    "no_concession_match": 27,
+    "concession_proxy_match": 8,
+    "outside_supported_region": 19,
+    "concession_partial_overlap": 2,
+    "concession_status_unknown": 3,
+    "legality_unrated": 7,
+    "unauthorized_land_use": 1
+   },
+   "legalityByOutcome": {
+    "review": 58,
+    "pass": 8,
+    "fail": 1
+   },
+   "spatialStatus": {
+    "compliant": 25,
+    "rejected": 28,
+    "review": 14
+   },
+   "combinedStatus": {
+    "review": 36,
+    "compliant": 2,
+    "rejected": 29
+   },
+   "statusChangesCausedByLegality": {
+    "compliant->review": 23,
+    "review->rejected": 1
+   },
+   "signablePass": 2,
+   "byCategoryRule": {
+    "compliant:no_concession_match": 7,
+    "compliant:concession_proxy_match": 1,
+    "compliant:outside_supported_region": 4,
+    "non_compliant:no_concession_match": 7,
+    "non_compliant:concession_proxy_match": 3,
+    "non_compliant:outside_supported_region": 2,
+    "boundary_overlap:concession_proxy_match": 3,
+    "boundary_overlap:outside_supported_region": 4,
+    "boundary_overlap:concession_partial_overlap": 2,
+    "boundary_overlap:no_concession_match": 6,
+    "boundary_overlap:concession_status_unknown": 1,
+    "adjacent_to_loss:outside_supported_region": 5,
+    "adjacent_to_loss:concession_status_unknown": 2,
+    "adjacent_to_loss:no_concession_match": 4,
+    "adjacent_to_loss:concession_proxy_match": 1,
+    "invalid_geometry:legality_unrated": 7,
+    "invalid_geometry:outside_supported_region": 1,
+    "invalid_geometry:no_concession_match": 1,
+    "protected_or_baseline:outside_supported_region": 3,
+    "protected_or_baseline:unauthorized_land_use": 1,
+    "protected_or_baseline:no_concession_match": 2
+   }
+  },
+  "random1500": {
+   "plots": 1500,
+   "legalityByRule": {
+    "concession_proxy_match": 122,
+    "outside_supported_region": 288,
+    "concession_partial_overlap": 137,
+    "no_concession_match": 789,
+    "concession_status_unknown": 105,
+    "unauthorized_land_use": 59
+   },
+   "legalityByOutcome": {
+    "pass": 122,
+    "review": 1319,
+    "fail": 59
+   },
+   "spatialStatus": {
+    "rejected": 813,
+    "review": 616,
+    "compliant": 71
+   },
+   "combinedStatus": {
+    "rejected": 839,
+    "review": 655,
+    "compliant": 6
+   },
+   "statusChangesCausedByLegality": {
+    "compliant->review": 65,
+    "review->rejected": 26
+   },
+   "signablePass": 6,
+   "byCategoryRule": {
+    "random:concession_proxy_match": 122,
+    "random:outside_supported_region": 288,
+    "random:concession_partial_overlap": 137,
+    "random:no_concession_match": 789,
+    "random:concession_status_unknown": 105,
+    "random:unauthorized_land_use": 59
+   }
+  }
+ },
+ "setsWithoutSupportedRegion": {
+  "corpus67": {
+   "plots": 67,
+   "legalityByRule": {
+    "no_concession_match": 44,
+    "concession_proxy_match": 8,
+    "concession_partial_overlap": 2,
+    "concession_status_unknown": 3,
+    "legality_unrated": 7,
+    "unauthorized_land_use": 3
+   },
+   "legalityByOutcome": {
+    "review": 56,
+    "pass": 8,
+    "fail": 3
+   },
+   "spatialStatus": {
+    "compliant": 25,
+    "rejected": 28,
+    "review": 14
+   },
+   "combinedStatus": {
+    "review": 34,
+    "compliant": 2,
+    "rejected": 31
+   },
+   "statusChangesCausedByLegality": {
+    "compliant->review": 23,
+    "review->rejected": 3
+   },
+   "signablePass": 2,
+   "byCategoryRule": {
+    "compliant:no_concession_match": 11,
+    "compliant:concession_proxy_match": 1,
+    "non_compliant:no_concession_match": 9,
+    "non_compliant:concession_proxy_match": 3,
+    "boundary_overlap:concession_proxy_match": 3,
+    "boundary_overlap:no_concession_match": 10,
+    "boundary_overlap:concession_partial_overlap": 2,
+    "boundary_overlap:concession_status_unknown": 1,
+    "adjacent_to_loss:no_concession_match": 9,
+    "adjacent_to_loss:concession_status_unknown": 2,
+    "adjacent_to_loss:concession_proxy_match": 1,
+    "invalid_geometry:legality_unrated": 7,
+    "invalid_geometry:no_concession_match": 2,
+    "protected_or_baseline:unauthorized_land_use": 3,
+    "protected_or_baseline:no_concession_match": 3
+   }
+  },
+  "random1500": {
+   "plots": 1500,
+   "legalityByRule": {
+    "concession_proxy_match": 122,
+    "no_concession_match": 1064,
+    "concession_partial_overlap": 137,
+    "concession_status_unknown": 105,
+    "unauthorized_land_use": 72
+   },
+   "legalityByOutcome": {
+    "pass": 122,
+    "review": 1306,
+    "fail": 72
+   },
+   "spatialStatus": {
+    "rejected": 813,
+    "review": 616,
+    "compliant": 71
+   },
+   "combinedStatus": {
+    "rejected": 847,
+    "review": 647,
+    "compliant": 6
+   },
+   "statusChangesCausedByLegality": {
+    "compliant->review": 65,
+    "review->rejected": 34
+   },
+   "signablePass": 6,
+   "byCategoryRule": {
+    "random:concession_proxy_match": 122,
+    "random:no_concession_match": 1064,
+    "random:concession_partial_overlap": 137,
+    "random:concession_status_unknown": 105,
+    "random:unauthorized_land_use": 72
+   }
+  }
+ },
+ "setsExcludingVerifiedForeignFails": {
+  "corpus67": {
+   "plots": 65,
+   "legalityByRule": {
+    "no_concession_match": 44,
+    "concession_proxy_match": 8,
+    "concession_partial_overlap": 2,
+    "concession_status_unknown": 3,
+    "legality_unrated": 7,
+    "unauthorized_land_use": 1
+   },
+   "legalityByOutcome": {
+    "review": 56,
+    "pass": 8,
+    "fail": 1
+   },
+   "spatialStatus": {
+    "compliant": 25,
+    "rejected": 28,
+    "review": 12
+   },
+   "combinedStatus": {
+    "review": 34,
+    "compliant": 2,
+    "rejected": 29
+   },
+   "statusChangesCausedByLegality": {
+    "compliant->review": 23,
+    "review->rejected": 1
+   },
+   "signablePass": 2,
+   "byCategoryRule": {
+    "compliant:no_concession_match": 11,
+    "compliant:concession_proxy_match": 1,
+    "non_compliant:no_concession_match": 9,
+    "non_compliant:concession_proxy_match": 3,
+    "boundary_overlap:concession_proxy_match": 3,
+    "boundary_overlap:no_concession_match": 10,
+    "boundary_overlap:concession_partial_overlap": 2,
+    "boundary_overlap:concession_status_unknown": 1,
+    "adjacent_to_loss:no_concession_match": 9,
+    "adjacent_to_loss:concession_status_unknown": 2,
+    "adjacent_to_loss:concession_proxy_match": 1,
+    "invalid_geometry:legality_unrated": 7,
+    "invalid_geometry:no_concession_match": 2,
+    "protected_or_baseline:unauthorized_land_use": 1,
+    "protected_or_baseline:no_concession_match": 3
+   }
+  },
+  "random1500": {
+   "plots": 1488,
+   "legalityByRule": {
+    "concession_proxy_match": 122,
+    "no_concession_match": 1064,
+    "concession_partial_overlap": 137,
+    "concession_status_unknown": 105,
+    "unauthorized_land_use": 60
+   },
+   "legalityByOutcome": {
+    "pass": 122,
+    "review": 1306,
+    "fail": 60
+   },
+   "spatialStatus": {
+    "rejected": 809,
+    "review": 608,
+    "compliant": 71
+   },
+   "combinedStatus": {
+    "rejected": 835,
+    "review": 647,
+    "compliant": 6
+   },
+   "statusChangesCausedByLegality": {
+    "compliant->review": 65,
+    "review->rejected": 26
+   },
+   "signablePass": 6,
+   "byCategoryRule": {
+    "random:concession_proxy_match": 122,
+    "random:no_concession_match": 1064,
+    "random:concession_partial_overlap": 137,
+    "random:concession_status_unknown": 105,
+    "random:unauthorized_land_use": 60
+   }
+  }
+ }
+}

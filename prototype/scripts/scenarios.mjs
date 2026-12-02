@@ -22,6 +22,9 @@ const ctx = await connect();
 const layers = loadLayers();
 const stack = await deployStack(ctx, { epochs: [DATASET_EPOCH] });
 const oracleClient = { chainId: ctx.chainId, attestorAddress: ctx.oracle.address, signTypedData: (t) => ctx.oracle.signTypedData(t) };
+// Legality limb note: createOracle omits `legality: layers.legality` here. Enabling it turns Scenario A
+// (which picks `compliant` corpus plots 0 and 1) into Review (`no_concession_match`) unless the plot matches a
+// concession with a known legal status (only 1 of 12 `compliant` corpus plots does). See LEGALITY-REPORT.md.
 const oracle = createOracle({ chain: oracleClient, layers, datasetEpoch: DATASET_EPOCH, wallet: stack.wallet, ttlSeconds: 3600 });
 const out = { network: ctx.local ? 'anvil' : `chain-${ctx.chainId}`, chainId: ctx.chainId, deployed: { entryPoint: stack.entryPoint, policyWallet: stack.wallet, escrow: stack.escrow }, deployGas: Object.fromEntries(Object.entries(stack.deployGas).map(([k, v]) => [k, String(v)])), scenarios: {} };
 const eid = (s) => keccak256(toBytes(`${s}-${Date.now()}`));
