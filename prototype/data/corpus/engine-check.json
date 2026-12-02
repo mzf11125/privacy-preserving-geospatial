@@ -36,7 +36,7 @@
   "disagreements": [],
   "layerSha256": {
     "layer_loss.geojson": "7b60ca002bd49a3804f51f8645417c8bf5a994980e278905357db6c4409664a9",
-    "layer_forest_baseline.geojson": "a2aa2707a7880a123d8a6e513f1f98f77b11bd2798af1d8f4e9636b2027ba459",
+    "layer_forest_baseline.geojson": "7d398d3841817a5c671938c016855d4d3edfe99973b779cc2e50693bdaa704ab",
     "layer_protected.geojson": "c7d1441212a6278544cf4fda430dc8ff6f223adb184d6521ea4d97f5f98e0bda"
   }
 }
