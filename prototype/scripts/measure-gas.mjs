@@ -8,7 +8,9 @@ import { connect, deployStack, buildSettleOp, sendOp, fundEscrow } from './lib/c
 
 const root = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 const corpus = JSON.parse(readFileSync(root('data/corpus/corpus.geojson'), 'utf8')).features;
-const good = corpus.filter((f) => f.properties.category === 'compliant');
+// compliant-000, -004, -008 are Review (protected_area_intersection) under JRC GFC2020 v4; exclude them so all runs settle.
+const JRC_REVIEW = new Set(['compliant-000', 'compliant-004', 'compliant-008']);
+const good = corpus.filter((f) => f.properties.category === 'compliant' && !JRC_REVIEW.has(f.properties.id));
 const N = Number(process.argv[2] ?? 5);
 
 const ctx = await connect();

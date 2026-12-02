@@ -3,9 +3,9 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { encodeFunctionData, keccak256, toBytes, encodePacked, pad, toHex } from 'viem';
-import { extractEvidenceBundle } from '@geotrace/core';
+import { extractEvidenceBundle, rulesetVersionHash } from '@geotrace/core';
 import { connect, artifact, WALLET_PARAMS, deploy, buildSettleOp, sendOp, fundEscrow } from '../scripts/lib/chain.mjs';
-import { createOracle, loadLayers } from '@paperb/oracle';
+import { createOracle, loadLayers, oracleRulesetId } from '@paperb/oracle';
 
 const root = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 const ctx = await connect();
@@ -23,15 +23,16 @@ const pwA = art('PolicyWallet.sol', 'PolicyWallet'), mockA = art('MockEntryPoint
 const abi = [...pwA.abi, ...escA.abi.filter((x) => x.type === 'error')];
 const layers = loadLayers();
 const corpus = JSON.parse(readFileSync(root('data/corpus/corpus.geojson'), 'utf8')).features;
-const clean = corpus.find((f) => f.properties.category === 'compliant');
+const clean = corpus.find((f) => f.properties.id === 'compliant-001');
 const oracleClient = { chainId: ctx.chainId, attestorAddress: ctx.oracle.address, signTypedData: (t) => ctx.oracle.signTypedData(t) };
 
 const dep = {};
 const balBefore = await ctx.pub.getBalance({ address: ctx.mill });
 const realEP = await deploy(ctx, { abi: realEPart.abi, bytecode: realEPart.bytecode }); dep.realEntryPoint = realEP.gasUsed;
 const mockEP = await deploy(ctx, mockA); dep.mockEntryPoint = mockEP.gasUsed;
+const params = { ...WALLET_PARAMS, rulesetVersion: rulesetVersionHash(oracleRulesetId({ layers })) };
 const mkWallet = async (epAddr) => {
-  const w = await deploy(ctx, pwA, [epAddr, ctx.deployer.address, ctx.oracle.address, [ctx.mill], [1n], WALLET_PARAMS]);
+  const w = await deploy(ctx, pwA, [epAddr, ctx.deployer.address, ctx.oracle.address, [ctx.mill], [1n], params]);
   const escrow = await ctx.pub.readContract({ address: w.address, abi: pwA.abi, functionName: 'escrow' });
   return { ...w, escrow };
 };

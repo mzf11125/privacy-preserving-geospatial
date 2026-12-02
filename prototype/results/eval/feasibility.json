@@ -3,73 +3,73 @@
  "runsEach": 7,
  "receiptsGasUsed": {
   "direct": {
-   "median": 87202,
-   "min": 87178,
-   "max": 87202,
+   "median": 87306,
+   "min": 87294,
+   "max": 87306,
    "runs": [
-    87202,
-    87202,
-    87202,
-    87190,
-    87178,
-    87178,
-    87202
+    87294,
+    87294,
+    87306,
+    87306,
+    87306,
+    87306,
+    87306
    ]
   },
   "mockEntryPoint": {
-   "median": 112570,
-   "min": 112546,
-   "max": 112570,
+   "median": 112801,
+   "min": 112789,
+   "max": 112825,
    "runs": [
-    112558,
-    112570,
-    112570,
-    112570,
-    112570,
-    112546,
-    112558
+    112825,
+    112801,
+    112801,
+    112825,
+    112813,
+    112789,
+    112801
    ]
   },
   "realEntryPoint_depositPrefund": {
-   "median": 141939,
-   "min": 141915,
-   "max": 159027,
+   "median": 142182,
+   "min": 142170,
+   "max": 159282,
    "runs": [
-    159027,
-    141915,
-    141939,
-    141927,
-    141939,
-    141939,
-    141927
+    159282,
+    142182,
+    142182,
+    142194,
+    142194,
+    142182,
+    142170
    ]
   },
   "realEntryPoint_walletPrefund": {
-   "median": 147944,
-   "min": 147908,
-   "max": 184920,
+   "median": 148199,
+   "min": 148187,
+   "max": 185187,
    "runs": [
-    184920,
-    150744,
-    147944,
-    147944,
-    147908,
-    147932,
-    147932
+    185187,
+    150999,
+    148199,
+    148199,
+    148187,
+    148199,
+    148199
    ]
   }
  },
  "deploymentGas": {
   "realEntryPoint": 3705642,
-  "mockEntryPoint": 368343,
-  "policyWalletPlusEscrow": 2376245
+  "mockEntryPoint": 368355,
+  "policyWalletPlusEscrow": 3353780
  },
  "bytecodeSizes": {
   "PolicyWallet": {
-   "runtimeBytes": 8099,
-   "initcodeBytes": 12497,
+   "runtimeBytes": 12627,
+   "initcodeBytes": 17074,
    "eip170Limit": 24576,
-   "headroomBytes": 16477
+   "headroomBytes": 11949
   },
   "Escrow": {
    "runtimeBytes": 1798,
@@ -106,9 +106,9 @@
  "millReceivedWei": "2800000000000000000",
  "allPaymentsVerified": true,
  "deltas": {
-  "realMinusMock_deposit": 29369,
-  "realMinusDirect_deposit": 54737,
-  "realMinusDirect_walletPrefund": 60742
+  "realMinusMock_deposit": 29381,
+  "realMinusDirect_deposit": 54876,
+  "realMinusDirect_walletPrefund": 60893
  },
  "caveat": "Anvil, single machine. handleOps sent by the deployer (also beneficiary). No bundler/RPC overhead, no paymaster, no initCode, single op per bundle. Batching N ops amortises ~21k intrinsic + EntryPoint fixed costs."
 }

@@ -2,33 +2,33 @@
   "network": "anvil",
   "chainId": 31337,
   "deployed": {
-    "entryPoint": "0xc5a5c42992decbae36851359345fe25997f5c42d",
-    "policyWallet": "0x67d269191c92caf3cd7723f116c85e6e9bf55933",
-    "escrow": "0xfBD745797A0fb50429f0a2b04581092798Fdf30B"
+    "entryPoint": "0x5fbdb2315678afecb367f032d93f642f64180aa3",
+    "policyWallet": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+    "escrow": "0xCafac3dD18aC6c6e92c921884f9E4176737C052c"
   },
   "deployGas": {
-    "entryPoint": "368343",
-    "policyWallet": "2376245"
+    "entryPoint": "368355",
+    "policyWallet": "3353780"
   },
   "scenarios": {
     "A": {
       "expected": "oracle signs, wallet accepts, payment settles",
       "oracle": {
         "signed": true,
-        "ms": 10,
+        "ms": 30,
         "plots": 2
       },
-      "fundTx": "0x5a60f25e9d564006f08b127059910c9897397441e8afeeb574afd24c3866fda6",
-      "settleTx": "0x1182c59c7da58bd5377b1305701c9e79b755a03434158a0eb9d63d5de2a7b54c",
+      "fundTx": "0x098ab9b0100f6346f97084b101c36755d6b776d36faa2ce4202ecc3f064224dc",
+      "settleTx": "0x07143b4378a08deab5ea8581b811b0261973d3e31b48b98797387e3a288c2ef2",
       "settleStatus": "success",
-      "gasUsed": "107734",
+      "gasUsed": "108013",
       "payeeReceivedWei": "1000000000000000000",
       "escrowRemaining": "0",
       "replayAttempt": {
         "ok": false,
         "error": "AttestationReplay",
         "args": [
-          "0x8173fd36beedd67f08bbc3550b2a4e4e0d84bd8b15e4b635c402d44e8e8dee58"
+          "0x5db9dabbcd96078229715c917e9f3f4670f87ba26195d69529dd5e55b802d7b4"
         ]
       }
     },
@@ -39,8 +39,7 @@
         "refusal": {
           "verdict": "Fail",
           "reasons": [
-            "high_risk_intersection",
-            "protected_area_intersection"
+            "high_risk_intersection"
           ]
         }
       },
@@ -63,7 +62,8 @@
           "verdict": "Fail",
           "reasons": [
             "high_risk_intersection",
-            "protected_area_intersection"
+            "protected_area_intersection",
+            "production_untraceable_delivery"
           ]
         }
       },
@@ -80,13 +80,9 @@
         "args": []
       },
       "walletOracleFooledAttackerPayee": {
-        "oracleSigned": true,
+        "oracleSigned": false,
         "wallet": {
-          "ok": false,
-          "error": "UnauthorizedPayee",
-          "args": [
-            "0x000000000000000000000000000000000000BAd0"
-          ]
+          "note": "oracle did not sign"
         }
       },
       "escrowRemaining": "1000000000000000000",
