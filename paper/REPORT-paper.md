@@ -21,12 +21,12 @@ Build: copy of `paper/` in a temp dir, `pdflatex, bibtex, pdflatex, pdflatex`. R
 | 52 of 54 genuine cheats rejected (66 rows: 10 accept controls, 2 honest rows C01 and C04 that must reject, 47 reject, 5 info rejected, 2 accept-circuit S02 and S47) | `soundness.json` |
 | 30 mutants: 19 killed by cheats, 2 by nargo test, 9 survive (M04 genuine, M10 and M14 equivalence arguments only, M11 M15 M16 M27 M29 M30 unexplained) | `mutants.json`, `V2-REPORT.md` |
 | Unlinkability: 8 of 322 words equal, public inputs equal except C, 36 vs 64 cells same class | `unlink.json` |
-| Tile fetch (4x4 window, 64 corpus windows): direct 12,512 B, chunk 3,908 B, 745 active chunks. Decoy byte figures removed from the paper (re-run gave 20,372 B and 37,208 B, they vary 5 to 10 percent with the random decoy draw, no committed raw file yet) | `node scripts/measure-tile-privacy.mjs`. Waiting for `prototype/zk/tile-privacy-v2.json` from agent zkv2-tiles-numbers |
+| Tile fetch (4x4 window, 64 corpus windows): direct 12,512 B, chunk 3,908 B median, 745 active chunks, k=8 gives 32,768 tiles, k=16 gives 65,536 tiles. Decoy byte figures are not in the paper because they vary with the random decoy draw (the raw file shows k=8 from 7,112 to 40,016 B) | `prototype/zk/tile-privacy-v2.json` (5 seeded runs), `TILE-PRIVACY.md` |
 | DP2: 55M/2,805,604 = 19.6x, 55M/87,789 = 626x | computed, 55M is an estimate |
 
 ## Claims I could not fully support or that differ from the brief
 - The brief says 960 m x 960 m. 32 cells of 1/4000 degree is about 0.89 km, so the paper says about 0.89 km. The 960 m figure assumes 30 m cells.
-- `TILE-PRIVACY.md` reports numbers for the old 2x2 window. I re-ran the script on the 4x4 code and used those. Latency is local hashing only, not network time. The 64 windows are the valid corpus plots, not the 60 comparable ones.
-- No v2 ZK receipt gas exists, so no receipt to receipt ratio is reported. `V2-ENTRYPOINT.md` labels 141,939 and 147,944 as inner and tx gas. They are receipt medians, and the paper labels them so.
-- Soundness count of "genuine cheats" (56) follows the brief: 49 reject rows plus 5 info rows plus 2 accept-circuit rows.
+- `TILE-PRIVACY.md` was regenerated for the 4x4 window from `tile-privacy-v2.json` and the paper uses those numbers. Latency is local hashing only, not network time. The 64 windows are the valid corpus plots, not the 60 comparable ones.
+- No v2 ZK receipt gas exists, so no receipt to receipt ratio is reported. 141,939 and 147,944 are receipt medians and the paper labels them so (the repo report label was corrected).
+- Soundness count of "genuine cheats" (54) excludes the 10 accept controls and the 2 honest rows C01 and C04 that must reject: 47 reject rows plus 5 info rows plus 2 accept-circuit rows. 52 of the 54 are rejected in-circuit.
 - Fig. 1 (`fig-arch.svg`, `.pdf`) updated to 32x32, 16 vertices, areaClass, 10,304 B and 2.81M forge gas. The `.excalidraw` source holds no such text and was not changed.
