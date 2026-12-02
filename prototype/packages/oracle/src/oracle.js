@@ -19,7 +19,7 @@ import { createVerdictAttestor } from './attestor.js';
  * with no legal authority, see LEGALITY-REPORT.md. Without `legality` the oracle makes NO legality claim and its
  * ruleset id carries no +LEGAL suffix, so a wallet that pins the +LEGAL id rejects it.
  * Ruleset id: composed by core/rulesetCompose.js in the fixed order YIELD (yield table, caps, claim year, Descals
- * age dataset), then FOREST (JRC baseline layer), then LEGAL (concession layer and supportedRegion), see INTEGRATION-REAL-DATA.md.
+ * age dataset), then FOREST (JRC baseline layer), then LOSS (Hansen loss layer, sha256 computed at load), then LEGAL (concession layer and supportedRegion), see INTEGRATION-REAL-DATA.md.
  * The supportedRegion is enforced if and only if it is bound: it is taken from `legality.supportedRegion`, or from
  * `layers.supportedRegion` when the descriptor omits it, and never enforced from the layer lookup alone.
  * core/massBalance.js (the ledger) is still not wired.
@@ -29,30 +29,31 @@ import { createVerdictAttestor } from './attestor.js';
  * (with the Descals dataset of the loaded tiles), the forest baseline descriptor, and the legality descriptor with
  * the supportedRegion taken from the descriptor or else from the layers, so the enforced region is always the bound one.
  */
-export function resolveBindings({ layers, yieldParams, legality: legalityOption, forestBaseline: forestBaselineOption }) {
+export function resolveBindings({ layers, yieldParams, legality: legalityOption, forestBaseline: forestBaselineOption, lossLayer: lossLayerOption }) {
   const effectiveYieldParams = layers?.ageDataset && !yieldParams?.ageDataset
     ? { ...yieldParams, ageDataset: layers.ageDataset }
     : yieldParams;
   const forestBaseline = forestBaselineOption === undefined ? (layers?.forestBaseline ?? null) : forestBaselineOption;
+  const lossLayer = lossLayerOption === undefined ? (layers?.lossLayer ?? null) : lossLayerOption;
   const legality = legalityOption
     ? { ...legalityOption, ...(legalityOption.supportedRegion || !layers?.supportedRegion ? {} : { supportedRegion: layers.supportedRegion }) }
     : null;
-  return { effectiveYieldParams, forestBaseline, legality };
+  return { effectiveYieldParams, forestBaseline, lossLayer, legality };
 }
 
 /** The ruleset id an oracle built from these layers and options signs under (for pinning a policy wallet before the oracle exists). */
-export function oracleRulesetId({ layers, yieldParams, legality, forestBaseline } = {}) {
-  const b = resolveBindings({ layers, yieldParams, legality, forestBaseline });
-  return composeRulesetId({ yieldParams: b.effectiveYieldParams, forestBaseline: b.forestBaseline, legality: b.legality });
+export function oracleRulesetId({ layers, yieldParams, legality, forestBaseline, lossLayer } = {}) {
+  const b = resolveBindings({ layers, yieldParams, legality, forestBaseline, lossLayer });
+  return composeRulesetId({ yieldParams: b.effectiveYieldParams, forestBaseline: b.forestBaseline, lossLayer: b.lossLayer, legality: b.legality });
 }
 
 /** Wall clock budget for the per-plot geometry screening of one manifest. ASSUMPTION, UNVERIFIED: 5 s. Plots not reached
  *  inside it fail closed to Review (`evaluation_budget_exceeded`), so one manifest cannot hold the event loop for long. */
 export const DEFAULT_EVALUATION_BUDGET_MS = 5000;
 
-export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds = 3600, now, yieldParams, legality: legalityOption, forestBaseline: forestBaselineOption, evaluationBudgetMs = DEFAULT_EVALUATION_BUDGET_MS, clock = () => performance.now(), claimYearWindow }) {
-  const { effectiveYieldParams, forestBaseline, legality } = resolveBindings({ layers, yieldParams, legality: legalityOption, forestBaseline: forestBaselineOption });
-  const composeFor = (params) => composeRulesetId({ yieldParams: params, forestBaseline, legality }); // throws at construction on a bad table or descriptor
+export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds = 3600, now, yieldParams, legality: legalityOption, forestBaseline: forestBaselineOption, lossLayer: lossLayerOption, evaluationBudgetMs = DEFAULT_EVALUATION_BUDGET_MS, clock = () => performance.now(), claimYearWindow }) {
+  const { effectiveYieldParams, forestBaseline, lossLayer, legality } = resolveBindings({ layers, yieldParams, legality: legalityOption, forestBaseline: forestBaselineOption, lossLayer: lossLayerOption });
+  const composeFor = (params) => composeRulesetId({ yieldParams: params, forestBaseline, lossLayer, legality }); // throws at construction on a bad table or descriptor
   const rulesetId = composeFor(effectiveYieldParams);
   const defaultClaimYear = effectiveParams(effectiveYieldParams).referenceYear;
   // Accepted claim year window (audit F15): from the dataset end year (the default claim year) to the current year plus one,

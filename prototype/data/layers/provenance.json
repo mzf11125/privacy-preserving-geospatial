@@ -403,7 +403,7 @@
         "Geometry simplified/quantised (~1 m grid); do not use for legal boundary determination."
       ],
       "superseded": {
-        "by": "loss_gfc2025_v113",
+        "by": "loss",
         "on": "2026-12-02",
         "reason": "Hansen GFC-2025-v1.13 adds loss year 2025 and reprocesses 2011 onward",
         "layerSha256": "7b60ca002bd49a3804f51f8645417c8bf5a994980e278905357db6c4409664a9",
@@ -421,7 +421,7 @@
   },
   "generatedAt": "2026-12-02",
   "layerSet": {
-    "note": "Binding of the reference layers used by the engine. datasetEpoch 1 in the scripts now means this exact set. A change of any sha256 below is a new dataset epoch. Loss layer replaced by GFC-2025-v1.13 on 2026-12-02 (new layer set, ZK epoch 2025).",
+    "note": "Binding of the reference layers used by the engine. For the vector path the datasets are bound into the signed ruleset id: the loss layer by the +LOSS segment (LOSS-LAYER-1, sha256 computed from the file bytes at load), the forest baseline by +FOREST and the concession layer by +LEGAL. The protected area layer (layer_protected.geojson) is NOT yet bound by any segment. datasetEpoch is a separate integer that the wallet checks (enableEpoch, supersedeEpoch). It is operator managed and does not bind data on the vector path, so scripts keep datasetEpoch 1 and the ruleset id is what pins the data. On the ZK path the epoch (2025) is tied to the Merkle root of the loss tile tree (setEpochRoot). Loss layer replaced by GFC-2025-v1.13 on 2026-12-02 (new loss sha256, new ruleset id, ZK epoch 2025).",
     "files": {
       "layer_loss.geojson": "900c5f2f5d15df7de76b00a40e7b1486e31b5204a43782799545455386be098d",
       "layer_forest_baseline.geojson": "7d398d3841817a5c671938c016855d4d3edfe99973b779cc2e50693bdaa704ab",
