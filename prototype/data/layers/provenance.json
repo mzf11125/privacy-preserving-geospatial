@@ -51,7 +51,11 @@
       "proxy": true,
       "title": "OpenStreetMap protected areas (WDPA substitute)",
       "source": "Overpass API (https://overpass-api.de/api/interpreter); query: boundary=protected_area | boundary=national_park | leisure=nature_reserve",
-      "licence": "ODbL 1.0 - (c) OpenStreetMap contributors",
+      "landingUrl": "https://www.openstreetmap.org/copyright",
+      "licence": "OpenStreetMap is open data, licensed under the Open Data Commons Open Database License (ODbL) by the OpenStreetMap Foundation (OSMF). In summary: You are free to copy, distribute, transmit and adapt our data, as long as you credit OpenStreetMap and its contributors. If you alter or build upon our data, you may distribute the result only under the same license. (https://www.openstreetmap.org/copyright)",
+      "requiredAttribution": "Provide credit to OpenStreetMap by displaying our attribution notice ('© OpenStreetMap contributors' or '© OpenStreetMap' per https://osmfoundation.org/wiki/Licence/Attribution_Guidelines) and make clear that the data is available under the Open Database License (https://www.openstreetmap.org/copyright).",
+      "redistributedInRepo": true,
+      "retrievedAt": "2026-11-10",
       "version": "OSM live data at download date",
       "downloadDate": "2026-11-10",
       "processing": [
@@ -109,6 +113,35 @@
         "Hansen 'tree cover' counts ANY tree canopy >= 30% in 2000, including oil palm, rubber and acacia plantations, and ignores canopy gain after 2000. In Riau this overstates 2020 'forest' substantially (plantations are not forest under EUDR) and omits forest regrown after 2000.",
         "Loss in 2001-2020 is removed, but regrowth/replanting after loss is not added back.",
         "Aggregated to ~90 m with a 50% threshold and a minimum-area filter: fragmented forest is under-represented."
+      ]
+    },
+    "supported_region": {
+      "layerTable": "layer_supported_region_idn",
+      "file": "layer_supported_region_idn.geojson",
+      "real": true,
+      "title": "Natural Earth 1:10m Admin 0 Countries (Indonesia ADM0_A3=IDN subset)",
+      "authors": "Tom Patterson and Nathaniel Vaughn Kelso, Natural Earth",
+      "year": "2022",
+      "version": "5.1.1",
+      "doi": "none",
+      "landingUrl": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+      "source": "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip",
+      "sourceSha256": "ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6",
+      "licence": "All versions of Natural Earth raster + vector map data found on this website are in the public domain. You may use the maps in any manner, including modifying the content and design, electronic dissemination, and offset printing. (https://www.naturalearthdata.com/about/terms-of-use/)",
+      "requiredAttribution": "Crediting the authors is unnecessary. Optional short text: Made with Natural Earth. (https://www.naturalearthdata.com/about/terms-of-use/)",
+      "retrievedAt": "2026-12-02",
+      "sha256": "1249c0834fa75889218d22de3cf06a5c9fe315be94ba0eae60da7902b6e420d5",
+      "redistributedInRepo": true,
+      "processing": [
+        ".venv-legality/bin/python -I prototype/scripts/legality/extract_supported_region.py /tmp/ne_10m_admin_0_countries.zip prototype/data/layers/layer_supported_region_idn.geojson"
+      ],
+      "stats": {
+        "features": 1,
+        "fileMB": 0.75
+      },
+      "caveats": [
+        "1:10m scale boundary is coarse near coasts and small islands, so coastal Indonesian plots may fall outside or straddle the polygon and route to Review (outside_supported_region).",
+        "Used solely as a fail-closed supported-region filter so foreign protected-area overlays (Malaysia, Singapore) do not trigger Indonesian unauthorized_land_use Fails."
       ]
     }
   },
