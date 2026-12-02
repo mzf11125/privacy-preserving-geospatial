@@ -101,15 +101,16 @@ describe('fuzz: oracle.attest never throws on hostile input and never signs it',
     }
   });
 
-  it('an unexpected exception inside attest becomes internal_error_refused, unsigned, with the class logged', async () => {
+  it('an unexpected exception after the manifest was accepted is an infrastructure fault, not a refusal, and is logged with message and stack', async () => {
     const logged = [];
-    setInternalErrorLogger((c) => logged.push(c));
-    const boom = createOracle({ chain, layers: { layersFor: () => { throw new RangeError('x'); } }, datasetEpoch: 1, wallet: WALLET, now: () => { throw new TypeError('clock'); } });
+    setInternalErrorLogger((c, d) => logged.push({ c, d }));
+    const boom = createOracle({ chain, layers, datasetEpoch: 1, wallet: WALLET, now: () => { throw new TypeError('clock broke'); } });
     const m = { plots: [{ plot_id: 'a', declaredAreaHa: 1, geometry: { type: 'Polygon', coordinates: [[[101.5, 0.3], [101.501, 0.3], [101.501, 0.301], [101.5, 0.3]]] } }] };
-    const r = await boom.attest(m);
-    expect(r.signed).toBe(false);
-    expect(r.refusal.reasons).toEqual(['internal_error_refused']);
-    expect(logged).toEqual(['TypeError']);
+    await expect(boom.attest(m)).rejects.toMatchObject({ name: 'OracleInfrastructureError' });
+    expect(logged).toHaveLength(1);
+    expect(logged[0].c).toBe('TypeError');
+    expect(logged[0].d.message).toBe('clock broke');
+    expect(logged[0].d.stack).toContain('clock broke');
     setInternalErrorLogger();
   });
 

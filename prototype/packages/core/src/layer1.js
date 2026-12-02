@@ -28,14 +28,38 @@ export class InvalidManifestError extends Error {
 /** Limits of the raw manifest scan. ASSUMPTION, UNVERIFIED: chosen from the corpus manifests (depth 9) with headroom. */
 export const MANIFEST_SCAN_LIMITS = Object.freeze({ maxDepth: 16, maxNodes: 500000, maxString: 100000 });
 
-let internalErrorLog = (cls) => console.error(`[geotrace] internal_error_refused: ${cls}`);
-/** Replace the logger the fail closed guard calls with the error class name (tests use it to count and silence). */
+const detailOf = (e) => ({ message: String(e?.message ?? e).slice(0, 500), stack: typeof e?.stack === 'string' ? e.stack : undefined });
+let internalErrorLog = (cls, detail) => console.error(`[geotrace] internal_error_refused: ${cls}: ${detail?.message ?? ''}\n${detail?.stack ?? ''}`);
+/** Replace the logger the fail closed guard calls with (class name, { message, stack }). Tests use it to count and silence. */
 export function setInternalErrorLogger(fn) {
   internalErrorLog = typeof fn === 'function' ? fn : () => {};
 }
-/** Log the class of an unexpected error, never its message (the message may echo hostile input). */
-export function logInternalError(e) {
-  try { internalErrorLog(e?.name ?? typeof e); } catch { /* logging must never throw */ }
+const internalErrorCounts = { internal_error_refused: 0, oracle_internal_error: 0, signer_unavailable: 0 };
+/** Counters of unexpected faults since start, so a spike is visible to monitoring. */
+export function getInternalErrorCounts() {
+  return { ...internalErrorCounts };
+}
+/**
+ * Log an unexpected error to the PRIVATE log sink (class, message and stack, never part of any response, the
+ * message is cut at 500 characters) and count it. The first argument the logger gets is still the class name.
+ */
+export function logInternalError(e, kind = 'internal_error_refused') {
+  internalErrorCounts[kind] = (internalErrorCounts[kind] ?? 0) + 1;
+  try { internalErrorLog(e?.name ?? typeof e, detailOf(e)); } catch { /* logging must never throw */ }
+}
+
+/**
+ * An infrastructure or internal fault, NOT a compliance outcome. `reason` is `signer_unavailable` (the signer or KMS
+ * failed after a verdict was computed) or `oracle_internal_error` (an unexpected exception after the manifest was
+ * accepted). Nothing is signed. The HTTP layer answers 5xx so it is never confused with a 200 Refused.
+ */
+export class OracleInfrastructureError extends Error {
+  constructor(reason, cause) {
+    super(`oracle infrastructure failure: ${reason}`);
+    this.name = 'OracleInfrastructureError';
+    this.reason = reason;
+    this.cause = cause;
+  }
 }
 
 export const MAX_UINT256 = (1n << 256n) - 1n;

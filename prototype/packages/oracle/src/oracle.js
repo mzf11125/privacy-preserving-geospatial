@@ -1,4 +1,4 @@
-import { computeGeoVerdict, checkGeometryCaps, EMPTY_LAYERS, computeYieldCap, effectiveParams, checkProduction, extractEvidenceBundle, InvalidManifestError, logInternalError, OracleRefusal, composeRulesetId, evaluateLegality } from '@geotrace/core';
+import { computeGeoVerdict, checkGeometryCaps, EMPTY_LAYERS, computeYieldCap, effectiveParams, checkProduction, extractEvidenceBundle, InvalidManifestError, OracleInfrastructureError, logInternalError, OracleRefusal, composeRulesetId, evaluateLegality } from '@geotrace/core';
 import { createVerdictAttestor } from './attestor.js';
 
 /**
@@ -142,14 +142,18 @@ export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds =
     return { status, rules, results, production: production.detail };
   }
 
-  /** manifest -> { signed:false, refusal } | { signed:true, verdict, signature, ... } */
+  /** manifest -> { signed:false, refusal } | { signed:true, verdict, signature, ... }
+   *  Throws InvalidManifestError (plain validation, HTTP 422) or OracleInfrastructureError (signer or internal fault, HTTP 5xx). */
   async function attest(manifest, options = {}) {
-    // Top level fail closed guard: hostile input never throws to the caller and is never signed. A plain validation
-    // problem (malformed receiver, plots not an array) is still thrown as InvalidManifestError, the documented 422
-    // contract. A structure refusal or any unexpected exception becomes { signed: false } with a reason code.
+    // Fail closed guard for HOSTILE INPUT only: a manifest that cannot be extracted is refused with a reason code and
+    // never signed. A plain validation problem (malformed receiver, plots not an array) is still thrown as
+    // InvalidManifestError, the documented 422 contract. A signer or KMS outage, or an unexpected exception after the
+    // manifest was accepted, is NOT a compliance refusal: it is thrown as OracleInfrastructureError so the HTTP layer
+    // answers 5xx, and it is logged with message and stack (private sink) and counted.
     try {
       return await attestUnguarded(manifest, options);
     } catch (e) {
+      if (e instanceof OracleInfrastructureError) throw e;
       if (e instanceof InvalidManifestError && !e.reason) throw e;
       const reason = e instanceof InvalidManifestError ? e.reason : 'internal_error_refused';
       if (reason === 'internal_error_refused' && !(e instanceof InvalidManifestError)) logInternalError(e);
@@ -158,11 +162,17 @@ export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds =
   }
 
   async function attestUnguarded(manifest, { intentOverride, allowNonPass = false, claimYear } = {}) {
-    const { bundle, evidenceHash } = extractEvidenceBundle(manifest);
-    const intent = { ...bundle.intent, ...intentOverride };
-    const year = claimYear ?? bundle.claimYear ?? defaultClaimYear; // the request option beats the untrusted manifest field
-    const geo = evaluate(bundle, { claimYear: year });
-    const signedRuleset = validClaimYear(year) ? rulesetIdFor(year) : rulesetId;
+    const { bundle, evidenceHash } = extractEvidenceBundle(manifest); // hostile input is refused here
+    let intent; let year; let geo; let signedRuleset;
+    try {
+      intent = { ...bundle.intent, ...intentOverride };
+      year = claimYear ?? bundle.claimYear ?? defaultClaimYear; // the request option beats the untrusted manifest field
+      geo = evaluate(bundle, { claimYear: year });
+      signedRuleset = validClaimYear(year) ? rulesetIdFor(year) : rulesetId;
+    } catch (e) {
+      logInternalError(e, 'oracle_internal_error');
+      throw new OracleInfrastructureError('oracle_internal_error', e);
+    }
     try {
       const out = await attestor.signComplianceVerdict(geo, {
         verifyingContract: wallet, evidenceHash, intent, rulesetVersion: signedRuleset, datasetEpoch, allowNonPass,
@@ -170,7 +180,8 @@ export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds =
       return { signed: true, geo, evidenceHash, intent, ...out };
     } catch (e) {
       if (e instanceof OracleRefusal) return { signed: false, geo, evidenceHash, intent, refusal: { verdict: e.verdict, reasons: [...new Set(e.reasons)] } };
-      throw e;
+      logInternalError(e, 'signer_unavailable');
+      throw new OracleInfrastructureError('signer_unavailable', e);
     }
   }
   return { attest, evaluate, rulesetId, rulesetIdFor, defaultClaimYear };
