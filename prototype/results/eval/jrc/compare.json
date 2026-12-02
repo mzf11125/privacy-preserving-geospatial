@@ -1,4 +1,5 @@
 {
+  "staleNote": "STALE: the layer counts (post2020Loss 13838) and verdict counts are from the GFC-2024-v1.12 loss layer and the proxy baseline comparison run before the hansen-2025 update. Not re-run on GFC-2025-v1.13.",
  "engineThresholds": {
   "minHa": 0.1,
   "fraction": 0.05

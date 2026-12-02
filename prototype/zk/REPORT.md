@@ -1,5 +1,7 @@
 # ZK-EVAL report: independent evaluation of the ZK spatial no-loss layer
 
+> STALE NUMBERS (hansen-2025 update, 2 Dec 2026): the numbers below were measured on the epoch 2024 tile tree built from GFC-2024-v1.12 (133,883 tiles, 3,842,842 loss cells, root 0x1762...1f5c, tiles.bin 1,606,596 B). The current build is epoch 2025 from GFC-2025-v1.13 (163,984 tiles, 4,781,486 loss cells, root 0x0ecf...44ac, tiles.bin 1,967,808 B), see HANSEN-2025-REPORT.md. The circuit, proof size and gas are unchanged.
+
 Agent ZK-EVAL (Sonnet), hostile reviewer who did not build the layer. Branch `zk-confidentiality`, nothing pushed. Machine: i7-11800H (16 threads), nargo 1.0.0-beta.21, bb 5.0.0-nightly.20260324, forge and anvil 1.5.1-stable. Circuit, contracts and packages were not edited. All work is under `prototype/eval/zk/` (scripts, `out/` results) plus this file.
 
 Usage limits: I hit no Sonnet limit. I did not use agy. A parallel agy run (`ZK-EVAL-AGY`) wrote and committed its own `REPORT.md` (commit 0013aa0) into the same folder while I was working. I kept it unedited as `REPORT-AGY.md` and replaced `REPORT.md` with this one. Its numbers on soundness, agreement and mutants match mine (it read my `out/` files). It differs from mine on gas, window area, cheat counts and the draft check, see section 11.

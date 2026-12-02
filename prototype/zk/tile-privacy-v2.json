@@ -1,4 +1,5 @@
 {
+  "staleNote": "STALE: measured on the epoch 2024 tile set (133,883 tiles, tiles.bin 1,606,596 bytes, GFC-2024-v1.12). The current epoch 2025 set has 163,984 tiles and tiles.bin 1,967,808 bytes. The anonymity set and mirror size were not re-measured.",
   "generatedAt": "2026-12-02T00:50:46.826Z",
   "command": "nice -n 10 node scripts/measure-tile-privacy.mjs --runs 5 --seed 20261202 --json ../../zk/tile-privacy-v2.json",
   "seed": 20261202,
