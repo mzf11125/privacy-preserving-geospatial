@@ -3,7 +3,7 @@
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { keccak256, toBytes } from 'viem';
-import { createOracle, loadLayers } from '@paperb/oracle';
+import { createOracle, loadLayers, oracleRulesetId } from '@paperb/oracle';
 import { connect, deployStack, buildSettleOp, sendOp, fundEscrow } from './lib/chain.mjs';
 
 const root = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
@@ -12,9 +12,10 @@ const good = corpus.filter((f) => f.properties.category === 'compliant');
 const N = Number(process.argv[2] ?? 5);
 
 const ctx = await connect();
-const stack = await deployStack(ctx, { epochs: [1] });
+const gasLayers = loadLayers();
+const stack = await deployStack(ctx, { epochs: [1], rulesetId: oracleRulesetId({ layers: gasLayers }) });
 const chain = { chainId: ctx.chainId, attestorAddress: ctx.oracle.address, signTypedData: (t) => ctx.oracle.signTypedData(t) };
-const oracle = createOracle({ chain, layers: loadLayers(), datasetEpoch: 1, wallet: stack.wallet });
+const oracle = createOracle({ chain, layers: gasLayers, datasetEpoch: 1, wallet: stack.wallet });
 
 const rows = [];
 for (let i = 0; i < N; i++) {

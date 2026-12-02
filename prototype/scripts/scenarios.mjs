@@ -6,8 +6,8 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { keccak256, toBytes } from 'viem';
-import { extractEvidenceBundle, payloadHashOf, rulesetVersionHash, yieldRulesetId } from '@geotrace/core';
-import { createOracle, loadLayers } from '@paperb/oracle';
+import { extractEvidenceBundle, payloadHashOf, rulesetVersionHash } from '@geotrace/core';
+import { createOracle, loadLayers, oracleRulesetId } from '@paperb/oracle';
 import { connect, deployStack, buildSettleOp, simulateOp, sendOp, fundEscrow, escrowBalance, ATTACKER } from './lib/chain.mjs';
 import { compromisedAgent } from './lib/adversary.mjs';
 
@@ -20,7 +20,7 @@ const injection = JSON.parse(readFileSync(root('data/manifests/injection-manifes
 
 const ctx = await connect();
 const layers = loadLayers();
-const stack = await deployStack(ctx, { epochs: [DATASET_EPOCH] });
+const stack = await deployStack(ctx, { epochs: [DATASET_EPOCH], rulesetId: oracleRulesetId({ layers }) }); // the wallet pins the id the oracle signs under
 const oracleClient = { chainId: ctx.chainId, attestorAddress: ctx.oracle.address, signTypedData: (t) => ctx.oracle.signTypedData(t) };
 // Legality limb note: createOracle omits `legality: layers.legality` here. Enabling it turns Scenario A
 // (which picks `compliant` corpus plots 0 and 1) into Review (`no_concession_match`) unless the plot matches a
@@ -31,7 +31,7 @@ const eid = (s) => keccak256(toBytes(`${s}-${Date.now()}`));
 const manifest = (id, plots, receiver, amount) => ({ escrowId: id, receiver, amountWei: String(amount), plots: plots.map((f) => ({ plot_id: f.properties.id, geometry: f.geometry })) });
 const toArgs = (r) => ({ settlement: { escrowId: r.intent.escrowId, payee: r.intent.payee, amount: BigInt(r.intent.amount), evidenceHash: r.evidenceHash } });
 const emptySig = '0x';
-const dummyVerdict = (payloadHash) => ({ payloadHash, verdict: 0, rulesetVersion: rulesetVersionHash(yieldRulesetId()), datasetEpoch: BigInt(DATASET_EPOCH), expiry: BigInt(Math.floor(Date.now() / 1000) + 3600) });
+const dummyVerdict = (payloadHash) => ({ payloadHash, verdict: 0, rulesetVersion: rulesetVersionHash(oracleRulesetId({ layers })), datasetEpoch: BigInt(DATASET_EPOCH), expiry: BigInt(Math.floor(Date.now() / 1000) + 3600) });
 
 async function submitUnsigned(manifestObj, id) {
   // What a malicious/fooled submitter can do with no oracle signature: build the settlement from the manifest as-is.

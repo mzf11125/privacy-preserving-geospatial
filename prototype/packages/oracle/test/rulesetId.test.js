@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { privateKeyToAccount } from 'viem/accounts';
-import { createOracle } from '../src/oracle.js';
+import { createOracle, oracleRulesetId } from '../src/oracle.js';
 import { loadLayers } from '../src/layers.js';
 
 const acct = privateKeyToAccount('0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80');
@@ -33,5 +33,9 @@ describe('oracle ruleset id binds the loaded reference layers', () => {
     const id = make(L, { legality: legal }).rulesetId;
     expect(id.indexOf('+YIELD:')).toBeLessThan(id.indexOf('+FOREST:'));
     expect(id.indexOf('+FOREST:')).toBeLessThan(id.indexOf('+LEGAL:'));
+  });
+  it('oracleRulesetId (used to pin a policy wallet) equals the id the oracle signs under', () => {
+    expect(oracleRulesetId({ layers: L })).toBe(make(L).rulesetId);
+    expect(oracleRulesetId({ layers: L, legality: legal })).toBe(make(L, { legality: legal }).rulesetId);
   });
 });
