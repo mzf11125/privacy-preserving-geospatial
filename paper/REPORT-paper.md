@@ -18,10 +18,10 @@ Build: copy of `paper/` in a temp dir, `pdflatex, bibtex, pdflatex, pdflatex`. R
 | EntryPoint inner 2,875,667 (forge delta), calldata 11,460 B, est. tx 3,066,335 (ESTIMATE) | `V2-ENTRYPOINT.md`, re-run in `prototype/zk/aa` |
 | 32.0x = 2,805,604 / 87,789 (forge delta over forge delta) | computed |
 | 21.6x, 20.7x = 3,066,335 / 141,939 and / 147,944 (estimate over receipts, deposit and wallet prefund) | computed, receipts from `results/eval/feasibility.json` |
-| 54 of 56 genuine cheats rejected (66 rows: 10 accepts, 49 reject, 5 info rejected, 2 accept-circuit S02 and S47) | `soundness.json` |
+| 52 of 54 genuine cheats rejected (66 rows: 10 accept controls, 2 honest rows C01 and C04 that must reject, 47 reject, 5 info rejected, 2 accept-circuit S02 and S47) | `soundness.json` |
 | 30 mutants: 19 killed by cheats, 2 by nargo test, 9 survive (M04 genuine, M10 and M14 equivalence arguments only, M11 M15 M16 M27 M29 M30 unexplained) | `mutants.json`, `V2-REPORT.md` |
 | Unlinkability: 8 of 322 words equal, public inputs equal except C, 36 vs 64 cells same class | `unlink.json` |
-| Tile fetch (4x4 window, 64 corpus windows): direct 12,512 B, chunk 3,908 B, decoy k=8 21,452 B / 43.4 ms, k=16 41,324 B, 745 active chunks | re-run `node scripts/measure-tile-privacy.mjs` (needed a temporary node_modules symlink, removed) |
+| Tile fetch (4x4 window, 64 corpus windows): direct 12,512 B, chunk 3,908 B, 745 active chunks. Decoy byte figures removed from the paper (re-run gave 20,372 B and 37,208 B, they vary 5 to 10 percent with the random decoy draw, no committed raw file yet) | `node scripts/measure-tile-privacy.mjs`. Waiting for `prototype/zk/tile-privacy-v2.json` from agent zkv2-tiles-numbers |
 | DP2: 55M/2,805,604 = 19.6x, 55M/87,789 = 626x | computed, 55M is an estimate |
 
 ## Claims I could not fully support or that differ from the brief

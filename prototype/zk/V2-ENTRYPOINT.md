@@ -33,13 +33,13 @@ Notes on measurement kind:
 ## Ratios Against Oracle Baselines
 
 The oracle signature path (`settle`) did not change in ZK v2, so the existing oracle baselines are retained:
-1. Existing 7-run EntryPoint medians: `141,939` (EntryPoint inner gas) and `147,944` (EntryPoint tx gas receipt).
+1. Existing 7-run EntryPoint medians: `141,939` (deposit-prefund receipt gasUsed) and `147,944` (wallet-prefund receipt gasUsed), both receipt gasUsed, not inner gas.
 2. Existing direct oracle receipt: `87,202`.
 3. Existing `forge` direct delta (`test_gas_settleDirect` in-function gas): `87,789`.
 
 | Baseline | Baseline Value | v2 Inner Gas (`2,875,667`) Ratio | v2 Estimated Tx Gas (`3,066,335`) Ratio |
 | --- | --- | --- | --- |
-| Oracle EntryPoint 7-run median (inner) | 141,939 | 20.26x | 21.60x |
-| Oracle EntryPoint 7-run median (tx) | 147,944 | 19.44x | 20.73x |
+| Oracle EntryPoint 7-run median (deposit-prefund receipt gasUsed) | 141,939 | 20.26x | 21.60x |
+| Oracle EntryPoint 7-run median (wallet-prefund receipt gasUsed) | 147,944 | 19.44x | 20.73x |
 | Oracle direct receipt | 87,202 | 32.98x | 35.16x |
 | Oracle `forge` delta (`test_gas_settleDirect`) | 87,789 | 32.76x | 34.93x |
