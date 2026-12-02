@@ -181,7 +181,7 @@ This document records every external dataset, literature source, and synthetic f
 - **Year:** 2023 (August 2023).
 - **Version:** Version of record.
 - **DOI:** `10.1016/j.agsy.2023.103689`.
-- **Landing URL fetched:** `https://api.crossref.org/works/10.1016/j.agsy.2023.103689` (Crossref metadata API; Elsevier publisher HTML pages were unreadable).
+- **Landing URL fetched:** `https://api.crossref.org/works/10.1016/j.agsy.2023.103689` (Crossref metadata API, Elsevier publisher HTML pages were unreadable).
 - **Licence:** Crossref metadata lists `http://creativecommons.org/licenses/by-nc-nd/4.0/` (version of record, start 2023-05-24) and Elsevier TDM licences (`https://www.elsevier.com/tdm/userlicense/1.0/`, `https://www.elsevier.com/legal/tdmrep-license`).
 - **Required attribution text:** Standard academic citation.
 - **Retrieval date:** 2026-12-02.
@@ -197,7 +197,7 @@ This document records every external dataset, literature source, and synthetic f
 - **Year:** 2023 (August 2023).
 - **Version:** Version of record.
 - **DOI:** `10.1016/j.agsy.2023.103714`.
-- **Landing URL fetched:** `https://api.crossref.org/works/10.1016/j.agsy.2023.103714` (Crossref metadata API; Elsevier publisher HTML pages were unreadable).
+- **Landing URL fetched:** `https://api.crossref.org/works/10.1016/j.agsy.2023.103714` (Crossref metadata API, Elsevier publisher HTML pages were unreadable).
 - **Licence:** Crossref metadata lists Elsevier TDM licences (`https://www.elsevier.com/tdm/userlicense/1.0/`, `https://www.elsevier.com/legal/tdmrep-license`) and STM-ASF policy links (`https://doi.org/10.15223/policy-017` and related policies). Full open-access licence status is `UNVERIFIED` from Crossref alone.
 - **Required attribution text:** Standard academic citation.
 - **Retrieval date:** 2026-12-02.
