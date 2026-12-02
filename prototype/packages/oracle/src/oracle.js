@@ -11,17 +11,21 @@ import { createVerdictAttestor } from './attestor.js';
  * NOT implemented here: legality (concession). core/massBalance.js (the ledger) is still not wired.
  */
 export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds = 3600, now, yieldParams }) {
-  const rulesetId = yieldRulesetId(yieldParams); // throws at construction on a bad table
+  const effectiveYieldParams = layers?.ageDataset && !yieldParams?.ageDataset
+    ? { ...yieldParams, ageDataset: layers.ageDataset }
+    : yieldParams;
+  const rulesetId = yieldRulesetId(effectiveYieldParams); // throws at construction on a bad table
   const attestor = createVerdictAttestor({ chain, ttlSeconds, now });
 
   /** Production limb. No deliveries means no claim, so the limb is vacuous. Anything that cannot be rated
-   *  (bad claim, untraceable delivery, unknown age class, no geometry) is Review, which is not signable. */
+   *  (bad claim, untraceable delivery, unrated/mixed/missing derived age, declared mismatch, no geometry) is Review. */
   function evaluateProduction(bundle) {
     if (bundle.deliveries.length === 0) return { detail: null };
     const ids = new Set(bundle.plots.map((p) => p.plot_id));
     if (bundle.deliveries.some((d) => d.ffbKg === undefined || d.ffbKg < 0)) return { rule: { rule: 'production_claim_invalid' }, detail: null };
     if (bundle.deliveries.some((d) => d.plot_id === null || !ids.has(d.plot_id))) return { rule: { rule: 'production_untraceable_delivery' }, detail: null };
-    const cap = computeYieldCap(bundle.plots, yieldParams);
+    const ageLookup = layers?.ageFor ? (plot, p) => layers.ageFor(plot.geometry, p) : undefined;
+    const cap = computeYieldCap(bundle.plots, { ...effectiveYieldParams, ageLookup });
     const claimedKg = bundle.deliveries.reduce((s, d) => s + d.ffbKg, 0);
     const checked = checkProduction(claimedKg, cap);
     const detail = { ...checked, unrated: cap.unrated };
