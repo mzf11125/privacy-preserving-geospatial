@@ -42,6 +42,13 @@ describe('F7 oracle HTTP errors', () => {
     expect((await post('[1,2]')).status).toBe(422);
     expect((await post('null')).status).toBe(422);
   });
+  it('200 and signed:false for a 5,000 level GeometryCollection body, never a 500', async () => {
+    const r = await post(`{"plots":[{"plot_id":"a","geometry":{"type":"GeometryCollection","geometries":[${'['.repeat(5000)}1${']'.repeat(5000)}]}}]}`);
+    expect(r.status).toBe(200);
+    const j = await r.json();
+    expect(j.signed).toBe(false);
+    expect(j.refusal.reasons).toEqual(['manifest_too_large']);
+  });
   it('413 for a body over the limit', async () => {
     const r = await post({ ...good, notes: 'x'.repeat(30_000) });
     expect(r.status).toBe(413);

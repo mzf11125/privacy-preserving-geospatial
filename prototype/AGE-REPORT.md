@@ -117,3 +117,27 @@ Caps (all ASSUMPTION, UNVERIFIED, none comes from a standard). Measured corpus: 
 Above the caps the plot is refused before any normalisation, kinks, union or intersection with reason `too_large`, which is a fail severity and a BLOCKING rule, so the verdict is never a Pass and nothing is signed. `area_too_large` is now also blocking: a plot above the plausible area goes to review without the layer overlay, so it can no longer be rejected by a loss overlap, it stays review. Layer 1 carries a refused plot as `geometry: null` plus `geometryRefusal`, so the evidence hash covers the refusal and not the hostile content. The layer lookup is lazy so a blocked plot never pays for it.
 
 Not fixed: the age raster lookup keeps its own 5,000 position cap (it is bound into the yield ruleset id, changing it would change the id), it is now only reached after the 2,000 position gate. The timing is wall clock on one laptop and not a worst case proof for turf.
+
+### Third pass: the whole class of hostile shapes (GeometryCollection nesting crash)
+
+Found by the third review: `checkGeometryCaps` returned null for any geometry that is not a Polygon or MultiPolygon, so a `GeometryCollection` with 5,000 level nesting skipped the structure scan and crashed the recursive `canonicalJson` in `extractEvidenceBundle` with a stack overflow. The fix closes the class, not that input.
+
+Before and after, exact reviewer case (GeometryCollection with `geometries: [<5,000 level nested array>]`), run on clean copies of `70399df` and of the fix, one case per process (throwaway script, not committed):
+
+| Call | Input | Before (70399df) | After |
+|---|---|---|---|
+| `extractEvidenceBundle` | nesting inside a plot geometry | throws RangeError (stack overflow) | throws InvalidManifestError, reason `manifest_too_large` |
+| `oracle.attest` | nesting inside a plot geometry | throws RangeError (stack overflow) | returns `signed: false`, reasons `manifest_too_large` |
+| `extractEvidenceBundle` | same value in a manifest field outside the plots | returns a bundle (the value is dropped by luck) | throws InvalidManifestError, reason `manifest_too_large` |
+| `oracle.attest` | same value outside the plots | `signed: false`, `no_plots` | `signed: false`, `manifest_too_large` |
+
+What changed:
+- The depth, size and string scan (`scanStructure`, explicit stack, never recursive) now runs first on the RAW parsed manifest, for any shape and any field (limits: depth 16, 500,000 nodes, 100,000 character strings, BigInt, function and symbol values refused). It runs again on every plot geometry with the tight limits (depth 10, 50,000 nodes, 64 characters), before `polygonsOf`, normalisation or hashing.
+- A geometry type the engine does not support (Point, LineString, Multi*, GeometryCollection, FeatureCollection, unknown type, non objects) is refused with the new blocking reason `unsupported_geometry_type`, carried as `geometry: null` plus `geometryRefusal`. It used to be reported as `missing_geometry`.
+- `canonicalJson` is bounded (depth 64) and any failure becomes a `CanonicalizationError`, never a RangeError or TypeError.
+- Fail closed guard at the manifest boundary. `extractEvidenceBundle` turns any unexpected exception into InvalidManifestError with reason `internal_error_refused`, and `oracle.attest` turns it into `{ signed: false, refusal: { verdict: 'Refused', reasons: ['internal_error_refused'] } }`. The guard logs the error class only (`setInternalErrorLogger` replaces the logger), so a real bug is still visible and the fuzz tests assert the log stays empty for the generated shapes.
+- A plain validation problem (malformed receiver, plots not an array) is still thrown as InvalidManifestError without a `reason`, the existing 422 contract of the HTTP server. Everything hostile is a refusal.
+
+Fuzz (`packages/core/test/fuzz-hostile.test.js`, `packages/oracle/test/fuzz-hostile.test.js`): 600 seeded manifests each (mulberry32 seeds 1 to 600), nesting depths 1 to 6,000 in arrays and objects, 15 geometry type names including `__proto__`, `constructor`, empty, numeric and null, Feature wrappers with nested properties, nested evidence and extra manifest fields, huge strings up to 300,000 characters, numeric strings, 1e999 and unsafe integers (the JSON form of BigInt), NaN, null and undefined at every level, plus a JSON.parse with `__proto__` keys. Each case must end in a bundle or verdict, or a typed refusal, within 20 s for all 600 cases, never an uncaught error, and none may be signed. The core fuzz file fails 7 of 7 tests on a clean copy of `70399df`.
+
+Not fixed: nothing from this class is known to remain. A large mixed manifest is refused whole by the raw node budget (500,000 values) rather than plot by plot, which is stricter than before. The manifest limits are ASSUMPTION, UNVERIFIED, chosen from the corpus manifests (depth 9) with headroom. Passing a BigInt through the JS API is refused (`manifest_too_large`, what `unsupported_value`) instead of throwing a TypeError.
