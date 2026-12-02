@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { privateKeyToAccount } from 'viem/accounts';
-import { computeYieldCap } from '@geotrace/core';
+import { computeYieldCap, rulesetVersionHash, yieldRulesetId } from '@geotrace/core';
 import { createOracle } from '../src/oracle.js';
 
 const acct = privateKeyToAccount('0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80');
@@ -64,5 +64,30 @@ describe('production limb gate (oracle level, no contracts)', () => {
     const a = await oracle.attest(manifest(capKg));
     const b = await oracle.attest(manifest(capKg - 1));
     expect(a.evidenceHash).not.toBe(b.evidenceHash);
+  });
+
+  it('two finite 1e308 deliveries overflow and are Review, not an exception', async () => {
+    const r = await oracle.attest(manifest(0, { deliveries: [{ plot_id: 'A', ffbKg: 1e308 }, { plot_id: 'A', ffbKg: 1e308 }] }));
+    expect(r.signed).toBe(false);
+    expect(r.refusal.verdict).toBe('Review');
+    expect(r.refusal.reasons).toContain('production_claim_invalid');
+  });
+  it('500 copies of one plot cannot multiply the cap', async () => {
+    const copies = Array.from({ length: 500 }, (_, i) => ({ ...plot, plot_id: `c${i}` }));
+    const r = await oracle.attest(manifest(0, { plots: copies, deliveries: [{ plot_id: 'c0', ffbKg: capKg * 100 }] }));
+    expect(r.signed).toBe(false);
+    expect(r.refusal.reasons).toContain('production_plot_unrated');
+  });
+  it('a non-array deliveries field is an invalid manifest, not a vacuous limb', async () => {
+    await expect(oracle.attest(manifest(0, { deliveries: { plot_id: 'A', ffbKg: 999999 } }))).rejects.toThrow();
+  });
+  it('different yield tables sign under different ruleset ids, and the signed one is the derived id', async () => {
+    const other = createOracle({ chain, layers: clean, datasetEpoch: 1, wallet: WALLET, now: () => 1_700_000_000_000, yieldParams: { yieldTPerHaYear: { prime: 21 } } });
+    expect(other.rulesetId).not.toBe(oracle.rulesetId);
+    expect(oracle.rulesetId).toBe(yieldRulesetId(params));
+    const a = await oracle.attest(manifest(capKg));
+    const b = await other.attest(manifest(capKg));
+    expect(a.verdict.rulesetVersion).toBe(rulesetVersionHash(yieldRulesetId(params)));
+    expect(b.verdict.rulesetVersion).not.toBe(a.verdict.rulesetVersion);
   });
 });
