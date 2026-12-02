@@ -84,3 +84,25 @@ All numbers below depend on the Hansen loss layer (`GFC-2024-v1.12`, 2021 to 202
 - Tile fetch metrics: 64 valid corpus windows, 12,512 B direct, 3,908 B chunk median, decoy `k = 8` or `16`
 - Spatial rejected counts on fixed benchmark: 28 of 67 corpus rejected, 813 of 1,500 random rejected (and combined legality counts if `layer_loss` changes)
 - Unchanged Shapely vs Node.js overlap diff: mean 0.000158 ha, max 0.000499 ha
+
+### Additions to the refresh list (paper-real-fix1, F3). Line numbers refer to `paper/main.tex` after this fix
+JRC baseline plus loss layer, source `prototype/results/eval/jrc/compare.json` and `rq1.jrc-original-sets.json`:
+- L180: random compliant 71 to 282 and review 616 to 405, 813 rejected; corpus compliant 25 to 21, review 14 to 18, 28 rejected, 57 of 67 (proxy 67 of 67); 20 of 1,500 and 0 of 67 layer-compliant despite a 10 m pixel; 0.84 and 2.46 percent drop shares.
+- L180: mean 0.000158 ha and max 0.000499 ha overlap diff (random set only, `B_random_default.loss_overlap_abs_diff_ha`). L249 repeats 20 of 1,500. L106 holds the 2,646 JRC features (baseline, not loss).
+- L182, L30, L242, L243, L256: 329 loss plots, 13 misses (4.0 percent), 89.6 and 37.3 percent fit, 62.7 percent refused.
+Age and cap, source `age-eval.json`, `yield-corpus.json` (depend on the loss limb through combined verdicts):
+- L184: 22 of 34 and 283 of 454 rated (these depend on the Descals layer, not loss); cap counts 45 flagged and 8 signable at 0.5 and 1.0 times, 63 flagged, 18 over cap and 2 signable at 1.01 and 2.0 times (spatial compliance gates which plots are signable).
+Legality and combined verdicts, source `legality-corpus.json`, `riau-profile.json`:
+- L184: 288 of 1,500 outside region, 59 Fail, 122 match, 839 rejected, 655 review, 6 compliant, corpus 29, 36, 2. L172: 11 of 12 compliant corpus plots lack a concession match. L103 and L249: 74 percent unknown status (Greenpeace, not loss).
+Scenario A (measurement refresh pending on branch evals-refresh, part 2):
+- L143, L159, L161, L172: Scenario A plots, 107,734 gas, 87,202 direct, 10 ms. Measured on the old Hansen proxy baseline, first plot is Review under JRC.
+
+## paper-real-fix1 (reaudit F2 to F4, F6 to F12, F14, F15)
+- F2: yield table stated as invented unverified placeholder, Monzon and Zhao cited as literature to calibrate against only (still in bib as UNVERIFIED).
+- F4: abstract privacy sentence restored verbatim from 9044624 (only changed words: none, number free); conclusion and intro sentences were already identical to 9044624 (the old and new conclusion read "not against the registrar or the oracle path", the audit's "plot" was in the old abstract only).
+- F6: Noir (81) and `@geotrace/zk` (23) marked as counts from the earlier ZK evaluation, not re-run (no clean copy re-run done in this memory budget); byte flips, EntryPoint, tile fetch dated to the earlier v2 update.
+- F7: Scenario A renamed "Compliant plot, legality off" in table, caption and `fig-scenarios.svg` (title "Scenario A: Compliant Plot", subtitle "Spatial check, legality off"); pdf re-exported with `cairosvg fig-scenarios.svg -o fig-scenarios.pdf -W 378 -H 195`, viewed with pdftoppm, `\columnwidth`.
+- F8 proviso restored. F9: restored "can only err toward no-loss on sub-cell overlaps" and the 45,000 threshold evaluation sentence. Not restored: rationale that ZK does not cover production, and "ran on synthetic claims" in the conclusion (page budget, threat 11 and the cap text keep it).
+- F10: 45 flagged plots stated as unrated, none over cap, 18 over cap at 1.01 and 2.0. F11: proxy matched 67 of 67. F12: Greenpeace bib note rewritten ("No standalone ... (status UNVERIFIED)"). F14: overlap diffs marked random set only. F15: claim year stated as a caller-chosen request option bound into the signed ruleset id, fix pending.
+- Page budget: trimmed secondary detail to stay at 6 pages (EIP-170 bib note, 7 refused and 934 overflow breakdown, 98 earlier fit, area class corpus remark, window origin bound, M-id list, 36 and 64 cell remark, 10.4 percent corpus cap share, 60/60 and 559/559, a test timing note, Hostile stack overflow note). Higher in the list, no caveat removed.
+- Left for part 2: F1, F5. F13 is a repo provenance fix.
