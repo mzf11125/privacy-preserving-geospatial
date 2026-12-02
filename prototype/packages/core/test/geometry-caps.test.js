@@ -41,8 +41,13 @@ describe('checkGeometryCaps', () => {
     expect(checkGeometryCaps(sq(X, Y, 0.0013))).toBeNull();
     expect(checkGeometryCaps({ type: 'Polygon', coordinates: [ring(GEOMETRY_CAPS.maxVertices - 1)] })).toBeNull();
   });
-  it('is not a verdict by itself for non-geometry input', () => {
-    for (const g of [null, undefined, 'x', 5, { type: 'Point', coordinates: [1, 2] }]) expect(checkGeometryCaps(g)).toBeNull();
+  it('is not a verdict by itself for a missing geometry', () => {
+    for (const g of [null, undefined]) expect(checkGeometryCaps(g)).toBeNull();
+  });
+  it('refuses every unsupported geometry type with unsupported_geometry_type', () => {
+    for (const g of ['x', 5, true, { type: 'Point', coordinates: [1, 2] }, { type: 'GeometryCollection', geometries: [] }, { type: 'FeatureCollection', features: [] }, { type: 'Mystery' }, {}, [1, 2]]) {
+      expect(checkGeometryCaps(g)?.rule).toBe('unsupported_geometry_type');
+    }
   });
   for (const [name, g] of Object.entries(HOSTILE)) {
     it(`refuses ${name} fast and never throws`, () => {
@@ -108,8 +113,15 @@ describe('500 hostile plots in one batch', () => {
 
 describe('extractEvidenceBundle (Layer 1) carries an oversized plot as a refusal, never as geometry', () => {
   const base = { escrowId: `0x${'ab'.repeat(32)}`, receiver: '0x000000000000000000000000000000000000beef', amountWei: '1' };
-  it('does not recurse into 5,000 level nesting and does not hash the oversized geometry', () => {
-    const { ms, out } = timed(() => extractEvidenceBundle({ ...base, plots: [{ plot_id: 'n', geometry: HOSTILE['5,000 level nested coordinate arrays'] }] }));
+  it('refuses the whole manifest, without recursing, when a plot nests 5,000 levels', () => {
+    const { ms, out } = timed(() => { try { return extractEvidenceBundle({ ...base, plots: [{ plot_id: 'n', geometry: HOSTILE['5,000 level nested coordinate arrays'] }] }); } catch (e) { return e; } });
+    expect(ms).toBeLessThan(500);
+    expect(out).toBeInstanceOf(InvalidManifestError);
+    expect(out.reason).toBe('manifest_too_large');
+  });
+  it('does not recurse into a nesting that passes the manifest scan but not the geometry caps, and does not hash it', () => {
+    const deep = (d) => { let a = [1, 2]; for (let i = 0; i < d; i++) a = [a]; return a; };
+    const { ms, out } = timed(() => extractEvidenceBundle({ ...base, plots: [{ plot_id: 'n', geometry: { type: 'Polygon', coordinates: [[deep(9)]] } }] }));
     expect(ms).toBeLessThan(500);
     expect(out.bundle.plots[0].geometry).toBeNull();
     expect(out.bundle.plots[0].geometryRefusal.rule).toBe('too_large');

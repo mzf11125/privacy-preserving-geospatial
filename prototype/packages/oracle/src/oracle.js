@@ -1,4 +1,4 @@
-import { computeGeoVerdict, checkGeometryCaps, EMPTY_LAYERS, computeYieldCap, effectiveParams, checkProduction, extractEvidenceBundle, OracleRefusal, yieldRulesetId } from '@geotrace/core';
+import { computeGeoVerdict, checkGeometryCaps, EMPTY_LAYERS, computeYieldCap, effectiveParams, checkProduction, extractEvidenceBundle, InvalidManifestError, logInternalError, OracleRefusal, yieldRulesetId } from '@geotrace/core';
 import { createVerdictAttestor } from './attestor.js';
 
 /**
@@ -92,7 +92,21 @@ export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds =
   }
 
   /** manifest -> { signed:false, refusal } | { signed:true, verdict, signature, ... } */
-  async function attest(manifest, { intentOverride, allowNonPass = false, claimYear } = {}) {
+  async function attest(manifest, options = {}) {
+    // Top level fail closed guard: hostile input never throws to the caller and is never signed. A plain validation
+    // problem (malformed receiver, plots not an array) is still thrown as InvalidManifestError, the documented 422
+    // contract. A structure refusal or any unexpected exception becomes { signed: false } with a reason code.
+    try {
+      return await attestUnguarded(manifest, options);
+    } catch (e) {
+      if (e instanceof InvalidManifestError && !e.reason) throw e;
+      const reason = e instanceof InvalidManifestError ? e.reason : 'internal_error_refused';
+      if (reason === 'internal_error_refused' && !(e instanceof InvalidManifestError)) logInternalError(e);
+      return { signed: false, geo: null, evidenceHash: null, intent: null, refusal: { verdict: 'Refused', reasons: [reason] } };
+    }
+  }
+
+  async function attestUnguarded(manifest, { intentOverride, allowNonPass = false, claimYear } = {}) {
     const { bundle, evidenceHash } = extractEvidenceBundle(manifest);
     const intent = { ...bundle.intent, ...intentOverride };
     const year = claimYear ?? bundle.claimYear ?? defaultClaimYear; // the request option beats the untrusted manifest field

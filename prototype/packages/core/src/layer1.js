@@ -1,5 +1,5 @@
 import { canonicalJson, keccakText } from './hash.js';
-import { checkGeometryCaps, MAX_MANIFEST_VERTICES, polygonsOf } from './geometry.js';
+import { checkGeometryCaps, scanStructure, MAX_MANIFEST_VERTICES, polygonsOf } from './geometry.js';
 
 /**
  * Layer 1 STUB (Paper B, section 3.1): deterministic, UNTRUSTED evidence extraction.
@@ -16,11 +16,26 @@ export const EVIDENCE_SCHEMA = 'geotrace.evidence-bundle.v0';
 
 /** Thrown for a manifest that cannot be turned into a well-formed evidence bundle (finding F7). */
 export class InvalidManifestError extends Error {
-  constructor(issues) {
+  /** `reason` is set for a refusal that is not a plain validation issue: `manifest_too_large` or `internal_error_refused`. */
+  constructor(issues, reason) {
     super(`invalid manifest: ${issues.map((i) => `${i.field}: ${i.problem}`).join('; ')}`);
     this.name = 'InvalidManifestError';
     this.issues = issues;
+    if (reason) this.reason = reason;
   }
+}
+
+/** Limits of the raw manifest scan. ASSUMPTION, UNVERIFIED: chosen from the corpus manifests (depth 9) with headroom. */
+export const MANIFEST_SCAN_LIMITS = Object.freeze({ maxDepth: 16, maxNodes: 500000, maxString: 100000 });
+
+let internalErrorLog = (cls) => console.error(`[geotrace] internal_error_refused: ${cls}`);
+/** Replace the logger the fail closed guard calls with the error class name (tests use it to count and silence). */
+export function setInternalErrorLogger(fn) {
+  internalErrorLog = typeof fn === 'function' ? fn : () => {};
+}
+/** Log the class of an unexpected error, never its message (the message may echo hostile input). */
+export function logInternalError(e) {
+  try { internalErrorLog(e?.name ?? typeof e); } catch { /* logging must never throw */ }
 }
 
 export const MAX_UINT256 = (1n << 256n) - 1n;
@@ -59,7 +74,25 @@ export function validateIntent(m) {
 const str = (v) => (typeof v === 'string' ? v : undefined);
 const num = (v) => (Number.isFinite(v) ? v : undefined);
 
+/**
+ * Evidence bundle extraction with a fail closed guard: the raw manifest is scanned iteratively FIRST (any shape,
+ * any depth), and any unexpected exception (a RangeError, a throwing getter) is logged by class and converted into
+ * an InvalidManifestError with reason `internal_error_refused`. It never lets a stray error escape, and it never
+ * returns a bundle for hostile input.
+ */
 export function extractEvidenceBundle(manifest) {
+  try {
+    const scan = scanStructure(manifest, MANIFEST_SCAN_LIMITS);
+    if (scan) throw new InvalidManifestError([{ field: 'manifest', problem: `refused before processing (${scan.inputs.what}: ${scan.inputs.count}, limit ${scan.inputs.max})` }], 'manifest_too_large');
+    return extractEvidenceBundleUnguarded(manifest);
+  } catch (e) {
+    if (e instanceof InvalidManifestError) throw e;
+    logInternalError(e);
+    throw new InvalidManifestError([{ field: 'manifest', problem: 'internal error, refused' }], 'internal_error_refused');
+  }
+}
+
+function extractEvidenceBundleUnguarded(manifest) {
   if (manifest === null || typeof manifest !== 'object' || Array.isArray(manifest)) {
     throw new InvalidManifestError([{ field: 'manifest', problem: 'must be a JSON object' }]);
   }

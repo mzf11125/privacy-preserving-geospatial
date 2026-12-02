@@ -34,7 +34,20 @@ const SHAPES = {
 };
 
 describe('oracle.attest refuses hostile geometry fast', () => {
-  for (const [name, g] of Object.entries(SHAPES)) {
+  // Deep nesting and huge strings are caught by the raw manifest scan: the whole manifest is refused, no evaluation.
+  const MANIFEST_LEVEL = new Set(['5,000 level nesting', '2 MB strings']);
+  for (const name of MANIFEST_LEVEL) {
+    it(`${name}: whole manifest refused by the raw scan in under 2 s, not signed, never touches the layers`, async () => {
+      layerCalls = 0;
+      const t = performance.now();
+      const r = await mk().attest(manifest([plot(SHAPES[name])]));
+      expect(performance.now() - t).toBeLessThan(2000);
+      expect(r.signed).toBe(false);
+      expect(r.refusal.reasons).toEqual(['manifest_too_large']);
+      expect(layerCalls).toBe(0);
+    });
+  }
+  for (const [name, g] of Object.entries(SHAPES).filter(([n]) => !MANIFEST_LEVEL.has(n))) {
     it(`${name}: refused in under 2 s, not signed, never touches the layers`, async () => {
       layerCalls = 0;
       const t = performance.now();
@@ -48,12 +61,13 @@ describe('oracle.attest refuses hostile geometry fast', () => {
   }
 
   it('the 500 plot hostile batch is refused in under 5 s', async () => {
-    const shapes = Object.values(SHAPES);
+    const shapes = Object.entries(SHAPES).filter(([n]) => !MANIFEST_LEVEL.has(n)).map(([, g]) => g);
     const t = performance.now();
     const r = await mk().attest(manifest(Array.from({ length: 500 }, (_, i) => plot(shapes[i % shapes.length], i))));
     expect(performance.now() - t).toBeLessThan(5000);
     expect(r.signed).toBe(false);
-    expect(r.geo.results.every((x) => x.status === 'rejected')).toBe(true);
+    // 500 plots of 100,000 positions exceed the raw manifest node budget, so the whole manifest is refused before any evaluation.
+    expect(r.refusal.reasons).toEqual(['manifest_too_large']);
   });
 
   it('500 plots of 11 km (above the plausible area) finish in under 5 s and are never a Pass', async () => {

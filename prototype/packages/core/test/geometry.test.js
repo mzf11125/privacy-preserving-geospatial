@@ -81,7 +81,7 @@ describe('inspectGeometry', () => {
 
   it('reports missing and unsupported geometry', () => {
     expect(codes(undefined)).toEqual(['missing_geometry']);
-    expect(codes({ type: 'Point', coordinates: [101, 0.1] })).toEqual(['missing_geometry']);
+    expect(codes({ type: 'Point', coordinates: [101, 0.1] })).toEqual(['unsupported_geometry_type']);
   });
 
   it('flags unclosed rings', () => {

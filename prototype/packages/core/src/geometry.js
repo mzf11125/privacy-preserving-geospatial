@@ -121,18 +121,64 @@ const MAX_SCAN_NODES = 50000;
 const MAX_STRING_LENGTH = 64;
 
 /**
- * Refuses a geometry that is too big or too deep to touch, WITHOUT recursion, normalisation or allocation
- * proportional to the input: parts, rings and positions are counted and the scan stops at the first cap that is
- * exceeded, then an iterative scan bounds nesting depth, node count and string length (so a 5,000 level nested
- * array or a 2 MB string cannot reach canonicalJson or a turf call). Never throws, whatever the input is
- * (a getter that throws, a million parts). Returns null when within the caps, else { rule: 'too_large', inputs }
- * with the stable reason code `too_large`. A non-geometry input returns null (the other rules report it).
+ * Iterative (explicit stack, never recursive) structure scan of ANY JSON-like value. Bounds nesting depth, total
+ * node count, per-container size and string length, and refuses values JSON cannot carry (bigint, function, symbol).
+ * Returns null when within the limits, else { rule: 'too_large', inputs: { what, count, max } }. Never throws:
+ * a getter that throws or a hostile Proxy becomes an `unreadable` refusal. Cycles end at the depth cap.
+ */
+export function scanStructure(root, { maxDepth = MAX_NEST_DEPTH, maxNodes = MAX_SCAN_NODES, maxString = MAX_STRING_LENGTH } = {}) {
+  const refuse = (what, count, max) => ({ rule: 'too_large', inputs: { what, count, max } });
+  try {
+    const stack = [root, 0];
+    let nodes = 0;
+    while (stack.length) {
+      const depth = stack.pop();
+      const v = stack.pop();
+      if (++nodes > maxNodes) return refuse('nodes', nodes, maxNodes);
+      const t = typeof v;
+      if (t === 'string') {
+        if (v.length > maxString) return refuse('string_length', v.length, maxString);
+      } else if (t === 'bigint' || t === 'function' || t === 'symbol') {
+        return refuse('unsupported_value', 1, 0);
+      } else if (v !== null && t === 'object') {
+        if (depth > maxDepth) return refuse('depth', depth, maxDepth);
+        const kids = Array.isArray(v) ? v : Object.values(v);
+        if (kids.length > maxNodes) return refuse('nodes', kids.length, maxNodes);
+        for (let i = 0; i < kids.length; i++) stack.push(kids[i], depth + 1);
+      }
+    }
+    return null;
+  } catch {
+    return refuse('unreadable', 0, 0);
+  }
+}
+
+const SUPPORTED_TYPES = new Set(['Polygon', 'MultiPolygon']);
+
+/**
+ * Refuses a geometry that is too big, too deep or not a supported type, WITHOUT recursion, normalisation or
+ * allocation proportional to the input. The structure scan runs FIRST on the RAW input, whatever its shape
+ * (GeometryCollection, Feature, FeatureCollection, Point, unknown type, arrays, extra keys), so nothing
+ * recursive (canonicalJson, a deep copy, turf) ever sees a 5,000 level nested value or a 2 MB string. Then parts,
+ * rings and positions are counted. Returns null when within the caps, else { rule, inputs } with the stable
+ * reason code `too_large` or `unsupported_geometry_type`. A missing geometry (null or undefined) returns null
+ * (`missing_geometry` is reported by the other rules). Never throws, whatever the input is.
  */
 export function checkGeometryCaps(geometry, caps = GEOMETRY_CAPS) {
   const refuse = (what, count, max) => ({ rule: 'too_large', inputs: { what, count, max } });
   try {
-    const polys = polygonsOf(geometry);
-    if (!polys) return null;
+    const scanned = scanStructure(geometry);
+    if (scanned) return scanned;
+    if (geometry === null || geometry === undefined) return null;
+    const g = asGeometry(geometry);
+    if (g === null || g === undefined) return null; // a Feature with no geometry: missing_geometry
+    const polys = polygonsOf(g);
+    if (!polys) {
+      const type = g !== null && typeof g === 'object' && !Array.isArray(g) ? g.type : undefined;
+      // Polygon or MultiPolygon with a malformed coordinates member stays `invalid_geometry`. Every other shape is unsupported.
+      if (typeof type === 'string' && SUPPORTED_TYPES.has(type)) return null;
+      return { rule: 'unsupported_geometry_type', inputs: { type: typeof type === 'string' ? type.slice(0, 32) : typeof g } };
+    }
     if (polys.length > caps.maxParts) return refuse('parts', polys.length, caps.maxParts);
     let rings = 0;
     let vertices = 0;
@@ -144,21 +190,6 @@ export function checkGeometryCaps(geometry, caps = GEOMETRY_CAPS) {
         if (!Array.isArray(ring)) continue;
         vertices += ring.length;
         if (vertices > caps.maxVertices) return refuse('vertices', vertices, caps.maxVertices);
-      }
-    }
-    // Structure scan (explicit stack, no recursion). Everything reachable from the input counts, extra keys included.
-    const stack = [[geometry, 0]];
-    let nodes = 0;
-    while (stack.length) {
-      const [v, depth] = stack.pop();
-      if (++nodes > MAX_SCAN_NODES) return refuse('nodes', nodes, MAX_SCAN_NODES);
-      if (typeof v === 'string') {
-        if (v.length > MAX_STRING_LENGTH) return refuse('string_length', v.length, MAX_STRING_LENGTH);
-      } else if (v !== null && typeof v === 'object') {
-        if (depth > MAX_NEST_DEPTH) return refuse('depth', depth, MAX_NEST_DEPTH);
-        const kids = Array.isArray(v) ? v : Object.values(v);
-        if (kids.length > MAX_SCAN_NODES) return refuse('nodes', kids.length, MAX_SCAN_NODES);
-        for (const k of kids) stack.push([k, depth + 1]);
       }
     }
     return null;
