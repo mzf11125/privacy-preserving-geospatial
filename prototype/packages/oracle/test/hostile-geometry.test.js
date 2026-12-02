@@ -64,6 +64,17 @@ describe('oracle.attest refuses hostile geometry fast', () => {
     expect(r.geo.status).not.toBe('compliant');
   });
 
+  it('500 plots with an enormous bounding box never pay for the layer lookup and finish in under 5 s', async () => {
+    layerCalls = 0;
+    const huge = { type: 'Polygon', coordinates: [[[95, -10], [140, -10], [140, 6], [95, 6], [95, -10]]] };
+    const t = performance.now();
+    const r = await mk().attest(manifest(Array.from({ length: 500 }, (_, i) => plot(huge, i))));
+    expect(performance.now() - t).toBeLessThan(5000);
+    expect(layerCalls).toBe(0);
+    expect(r.signed).toBe(false);
+    expect(r.geo.status).toBe('review');
+  });
+
   it('the worst plot that passes the caps (self intersecting, at the vertex cap) is bounded and not a Pass', async () => {
     const t = performance.now();
     const r = await mk().attest(manifest([plot({ type: 'Polygon', coordinates: [ring(GEOMETRY_CAPS.maxVertices - 1, 0.01, true)] })]));

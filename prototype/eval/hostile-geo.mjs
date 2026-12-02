@@ -43,7 +43,10 @@ export const BATCHES = {
   batch500_v100k: () => batch(CASES.v100k()),
   batch500_v5k_selfx: () => batch(CASES.v5k_selfx()),
   batch500_bbox_enormous: () => batch(CASES.bbox_enormous()),
-  batch500_mixed: () => batch((i) => [CASES.v100k, CASES.v20k_selfx, CASES.plot_11km, CASES.bbox_enormous, CASES.ok_2ha][i % 5]()),
+  // production limb: 500 valid 2 ha plots that all overlap each other (pairwise overlap test), and 500 disjoint plots, both with deliveries
+  batch500_overlap_deliveries: () => batch((i) => sq(X + i * 2e-5, Y, 0.0013)),
+  batch500_disjoint_deliveries: () => batch((i) => sq(X + (i % 25) * 0.002, Y + Math.floor(i / 25) * 0.002, 0.0013)),
+  batch500_mixed: () => { const shapes = [CASES.v100k, CASES.v20k_selfx, CASES.plot_11km, CASES.bbox_enormous, CASES.ok_2ha].map((f) => f()); return batch((i) => shapes[i % 5]); },
 };
 
 if (process.argv[1].endsWith('hostile-geo.mjs')) {
@@ -54,7 +57,8 @@ if (process.argv[1].endsWith('hostile-geo.mjs')) {
   const layers = loadLayers();
   const oracle = createOracle({ chain, layers, datasetEpoch: 1, wallet: '0x1111111111111111111111111111111111111111', now: () => 1_700_000_000_000 });
   const plots = BATCHES[name] ? BATCHES[name]() : batch(CASES[name](), 1);
-  const manifest = { escrowId: `0x${'ab'.repeat(32)}`, receiver: '0x000000000000000000000000000000000000beef', amountWei: '1', plots };
+  const deliveries = name?.endsWith('_deliveries') ? plots.map((p) => ({ plot_id: p.plot_id, ffbKg: 1 })) : undefined;
+  const manifest = { escrowId: `0x${'ab'.repeat(32)}`, receiver: '0x000000000000000000000000000000000000beef', amountWei: '1', plots, ...(deliveries ? { deliveries } : {}) };
   const t = performance.now();
   const r = await oracle.attest(manifest);
   const ms = Math.round(performance.now() - t);

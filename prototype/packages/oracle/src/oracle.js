@@ -69,7 +69,11 @@ export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds =
       try {
         // The size caps run before the layer lookup too (layersFor reads every position of the plot).
         const oversize = p.geometryRefusal ?? checkGeometryCaps(p.geometry);
-        return { plot_id: p.plot_id, ...computeGeoVerdict(p, oversize ? EMPTY_LAYERS : layers.layersFor(p.geometry)) };
+        // Lazy: a plot that the geometry rules block (too large, area above the plausible maximum, invalid) never pays for the lookup.
+        let looked;
+        const lookup = () => (looked ??= oversize ? EMPTY_LAYERS : layers.layersFor(p.geometry));
+        const lazy = { get post2020Loss() { return lookup().post2020Loss; }, get forestBaselines() { return lookup().forestBaselines; }, get protectedAreas() { return lookup().protectedAreas; } };
+        return { plot_id: p.plot_id, ...computeGeoVerdict(p, lazy) };
       } catch {
         return { plot_id: p.plot_id, status: 'review', rules: [{ rule: 'geometry_evaluation_error' }] }; // fail closed
       }
