@@ -1,0 +1,2450 @@
+{
+ "summary": {
+  "corpusSize": 67,
+  "params": {
+   "yieldTPerHaYear": {
+    "immature": 0,
+    "young": 10,
+    "prime": 25,
+    "old": 15
+   },
+   "extractionFactor": 1,
+   "periodYears": 1
+  },
+  "ageClassAssumed": "prime",
+  "byFactor": {
+   "1": {
+    "productionFlagged": 0,
+    "overCapFlagged": 0,
+    "unratedOrInvalidFlagged": 0,
+    "statusCounts": {
+     "compliant": 25,
+     "rejected": 28,
+     "review": 14
+    },
+    "signableCompliant": 25
+   },
+   "2": {
+    "productionFlagged": 63,
+    "overCapFlagged": 63,
+    "unratedOrInvalidFlagged": 0,
+    "statusCounts": {
+     "review": 39,
+     "rejected": 28
+    },
+    "signableCompliant": 0
+   },
+   "0.5": {
+    "productionFlagged": 0,
+    "overCapFlagged": 0,
+    "unratedOrInvalidFlagged": 0,
+    "statusCounts": {
+     "compliant": 25,
+     "rejected": 28,
+     "review": 14
+    },
+    "signableCompliant": 25
+   },
+   "1.01": {
+    "productionFlagged": 63,
+    "overCapFlagged": 63,
+    "unratedOrInvalidFlagged": 0,
+    "statusCounts": {
+     "review": 39,
+     "rejected": 28
+    },
+    "signableCompliant": 0
+   }
+  },
+  "spatialOnlyCompliant": 12
+ },
+ "rows": [
+  {
+   "id": "compliant-000",
+   "category": "compliant",
+   "capKg": 68958.99291172269,
+   "claims": {
+    "1": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "compliant-001",
+   "category": "compliant",
+   "capKg": 40096.2313258826,
+   "claims": {
+    "1": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "compliant-002",
+   "category": "compliant",
+   "capKg": 85140.33562174793,
+   "claims": {
+    "1": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "compliant-003",
+   "category": "compliant",
+   "capKg": 46272.914296720235,
+   "claims": {
+    "1": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "compliant-004",
+   "category": "compliant",
+   "capKg": 76529.14344742976,
+   "claims": {
+    "1": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "compliant-005",
+   "category": "compliant",
+   "capKg": 93506.3925005967,
+   "claims": {
+    "1": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "compliant-006",
+   "category": "compliant",
+   "capKg": 61923.33508282274,
+   "claims": {
+    "1": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "compliant-007",
+   "category": "compliant",
+   "capKg": 47417.411313103556,
+   "claims": {
+    "1": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "compliant-008",
+   "category": "compliant",
+   "capKg": 87046.82718430767,
+   "claims": {
+    "1": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "compliant-009",
+   "category": "compliant",
+   "capKg": 98069.25988409299,
+   "claims": {
+    "1": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "compliant-010",
+   "category": "compliant",
+   "capKg": 74944.00410999924,
+   "claims": {
+    "1": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "compliant-011",
+   "category": "compliant",
+   "capKg": 58219.873244864255,
+   "claims": {
+    "1": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "non_compliant-012",
+   "category": "non_compliant",
+   "capKg": 55494.46279156375,
+   "claims": {
+    "1": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "non_compliant-013",
+   "category": "non_compliant",
+   "capKg": 40060.77266149304,
+   "claims": {
+    "1": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "non_compliant-014",
+   "category": "non_compliant",
+   "capKg": 63537.83158503642,
+   "claims": {
+    "1": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "non_compliant-015",
+   "category": "non_compliant",
+   "capKg": 85820.26209938769,
+   "claims": {
+    "1": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "non_compliant-016",
+   "category": "non_compliant",
+   "capKg": 74791.581141778,
+   "claims": {
+    "1": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "non_compliant-017",
+   "category": "non_compliant",
+   "capKg": 31698.967066566376,
+   "claims": {
+    "1": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "non_compliant-018",
+   "category": "non_compliant",
+   "capKg": 61514.95703908315,
+   "claims": {
+    "1": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "non_compliant-019",
+   "category": "non_compliant",
+   "capKg": 62986.629520714145,
+   "claims": {
+    "1": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "non_compliant-020",
+   "category": "non_compliant",
+   "capKg": 71847.36251127922,
+   "claims": {
+    "1": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "non_compliant-021",
+   "category": "non_compliant",
+   "capKg": 69382.20835868489,
+   "claims": {
+    "1": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "non_compliant-022",
+   "category": "non_compliant",
+   "capKg": 33964.86177268169,
+   "claims": {
+    "1": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "non_compliant-023",
+   "category": "non_compliant",
+   "capKg": 61309.334008252394,
+   "claims": {
+    "1": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "boundary_overlap-024",
+   "category": "boundary_overlap",
+   "capKg": 112496.32396405868,
+   "claims": {
+    "1": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "boundary_overlap-025",
+   "category": "boundary_overlap",
+   "capKg": 121308.25567150017,
+   "claims": {
+    "1": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "boundary_overlap-026",
+   "category": "boundary_overlap",
+   "capKg": 63807.995490541085,
+   "claims": {
+    "1": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "boundary_overlap-027",
+   "category": "boundary_overlap",
+   "capKg": 117247.58717216676,
+   "claims": {
+    "1": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "boundary_overlap-028",
+   "category": "boundary_overlap",
+   "capKg": 101931.19591796646,
+   "claims": {
+    "1": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "boundary_overlap-029",
+   "category": "boundary_overlap",
+   "capKg": 86581.17577773053,
+   "claims": {
+    "1": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "boundary_overlap-030",
+   "category": "boundary_overlap",
+   "capKg": 46719.15203287471,
+   "claims": {
+    "1": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "boundary_overlap-031",
+   "category": "boundary_overlap",
+   "capKg": 65530.01994923329,
+   "claims": {
+    "1": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "boundary_overlap-032",
+   "category": "boundary_overlap",
+   "capKg": 36827.7916614477,
+   "claims": {
+    "1": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "rejected",
+     "rules": [
+      "high_risk_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "boundary_overlap-033",
+   "category": "boundary_overlap",
+   "capKg": 41443.4134684569,
+   "claims": {
+    "1": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "boundary_overlap-034",
+   "category": "boundary_overlap",
+   "capKg": 104177.80650701915,
+   "claims": {
+    "1": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "boundary_overlap-035",
+   "category": "boundary_overlap",
+   "capKg": 71328.47935562879,
+   "claims": {
+    "1": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "boundary_overlap-036",
+   "category": "boundary_overlap",
+   "capKg": 111934.71967033226,
+   "claims": {
+    "1": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "boundary_overlap-037",
+   "category": "boundary_overlap",
+   "capKg": 44347.08512876326,
+   "claims": {
+    "1": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "boundary_overlap-038",
+   "category": "boundary_overlap",
+   "capKg": 56205.569786011765,
+   "claims": {
+    "1": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "boundary_overlap-039",
+   "category": "boundary_overlap",
+   "capKg": 101257.21977701277,
+   "claims": {
+    "1": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "loss_minor_overlap",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "adjacent_to_loss-040",
+   "category": "adjacent_to_loss",
+   "capKg": 46844.56652225102,
+   "claims": {
+    "1": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "adjacent_to_loss-041",
+   "category": "adjacent_to_loss",
+   "capKg": 64143.75602853903,
+   "claims": {
+    "1": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "adjacent_to_loss-042",
+   "category": "adjacent_to_loss",
+   "capKg": 114102.38188289563,
+   "claims": {
+    "1": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "adjacent_to_loss-043",
+   "category": "adjacent_to_loss",
+   "capKg": 71462.88511022455,
+   "claims": {
+    "1": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "adjacent_to_loss-044",
+   "category": "adjacent_to_loss",
+   "capKg": 61999.426825465045,
+   "claims": {
+    "1": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "adjacent_to_loss-045",
+   "category": "adjacent_to_loss",
+   "capKg": 55751.32831289513,
+   "claims": {
+    "1": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "adjacent_to_loss-046",
+   "category": "adjacent_to_loss",
+   "capKg": 81107.72865067741,
+   "claims": {
+    "1": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "adjacent_to_loss-047",
+   "category": "adjacent_to_loss",
+   "capKg": 66614.87699712341,
+   "claims": {
+    "1": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "adjacent_to_loss-048",
+   "category": "adjacent_to_loss",
+   "capKg": 114531.1700603533,
+   "claims": {
+    "1": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "adjacent_to_loss-049",
+   "category": "adjacent_to_loss",
+   "capKg": 51528.197777089306,
+   "claims": {
+    "1": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "adjacent_to_loss-050",
+   "category": "adjacent_to_loss",
+   "capKg": 35594.19932023534,
+   "claims": {
+    "1": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "adjacent_to_loss-051",
+   "category": "adjacent_to_loss",
+   "capKg": 82362.66683815319,
+   "claims": {
+    "1": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "compliant",
+     "rules": [],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "invalid_geometry-052",
+   "category": "invalid_geometry",
+   "capKg": 0,
+   "claims": {
+    "1": {
+     "status": "rejected",
+     "rules": [
+      "self_intersection",
+      "area_too_small"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "rejected",
+     "rules": [
+      "self_intersection",
+      "area_too_small"
+     ],
+     "productionFlag": false
+    },
+    "0.5": {
+     "status": "rejected",
+     "rules": [
+      "self_intersection",
+      "area_too_small"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "rejected",
+     "rules": [
+      "self_intersection",
+      "area_too_small"
+     ],
+     "productionFlag": false
+    }
+   }
+  },
+  {
+   "id": "invalid_geometry-053",
+   "category": "invalid_geometry",
+   "capKg": 0,
+   "claims": {
+    "1": {
+     "status": "rejected",
+     "rules": [
+      "self_intersection",
+      "area_too_small"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "rejected",
+     "rules": [
+      "self_intersection",
+      "area_too_small"
+     ],
+     "productionFlag": false
+    },
+    "0.5": {
+     "status": "rejected",
+     "rules": [
+      "self_intersection",
+      "area_too_small"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "rejected",
+     "rules": [
+      "self_intersection",
+      "area_too_small"
+     ],
+     "productionFlag": false
+    }
+   }
+  },
+  {
+   "id": "invalid_geometry-054",
+   "category": "invalid_geometry",
+   "capKg": 0,
+   "claims": {
+    "1": {
+     "status": "rejected",
+     "rules": [
+      "self_intersection",
+      "area_too_small"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "rejected",
+     "rules": [
+      "self_intersection",
+      "area_too_small"
+     ],
+     "productionFlag": false
+    },
+    "0.5": {
+     "status": "rejected",
+     "rules": [
+      "self_intersection",
+      "area_too_small"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "rejected",
+     "rules": [
+      "self_intersection",
+      "area_too_small"
+     ],
+     "productionFlag": false
+    }
+   }
+  },
+  {
+   "id": "invalid_geometry-055",
+   "category": "invalid_geometry",
+   "capKg": 46272.914296720235,
+   "claims": {
+    "1": {
+     "status": "rejected",
+     "rules": [
+      "invalid_geometry"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "rejected",
+     "rules": [
+      "invalid_geometry",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "rejected",
+     "rules": [
+      "invalid_geometry"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "rejected",
+     "rules": [
+      "invalid_geometry",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "invalid_geometry-056",
+   "category": "invalid_geometry",
+   "capKg": 0,
+   "claims": {
+    "1": {
+     "status": "rejected",
+     "rules": [
+      "too_few_vertices"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "rejected",
+     "rules": [
+      "too_few_vertices"
+     ],
+     "productionFlag": false
+    },
+    "0.5": {
+     "status": "rejected",
+     "rules": [
+      "too_few_vertices"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "rejected",
+     "rules": [
+      "too_few_vertices"
+     ],
+     "productionFlag": false
+    }
+   }
+  },
+  {
+   "id": "invalid_geometry-057",
+   "category": "invalid_geometry",
+   "capKg": 21544.889184742584,
+   "claims": {
+    "1": {
+     "status": "rejected",
+     "rules": [
+      "swapped_lat_lng"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "rejected",
+     "rules": [
+      "swapped_lat_lng",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "rejected",
+     "rules": [
+      "swapped_lat_lng"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "rejected",
+     "rules": [
+      "swapped_lat_lng",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "invalid_geometry-058",
+   "category": "invalid_geometry",
+   "capKg": 1203066747.8704484,
+   "claims": {
+    "1": {
+     "status": "rejected",
+     "rules": [
+      "coordinate_out_of_range"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "rejected",
+     "rules": [
+      "coordinate_out_of_range",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "rejected",
+     "rules": [
+      "coordinate_out_of_range"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "rejected",
+     "rules": [
+      "coordinate_out_of_range",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "invalid_geometry-059",
+   "category": "invalid_geometry",
+   "capKg": 47417.41131322121,
+   "claims": {
+    "1": {
+     "status": "rejected",
+     "rules": [
+      "outside_indonesia"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "rejected",
+     "rules": [
+      "outside_indonesia",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "rejected",
+     "rules": [
+      "outside_indonesia"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "rejected",
+     "rules": [
+      "outside_indonesia",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "invalid_geometry-060",
+   "category": "invalid_geometry",
+   "capKg": 87046.82718430767,
+   "claims": {
+    "1": {
+     "status": "compliant",
+     "rules": [
+      "duplicate_vertices"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "duplicate_vertices",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "compliant",
+     "rules": [
+      "duplicate_vertices"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "duplicate_vertices",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "protected_or_baseline-061",
+   "category": "protected_or_baseline",
+   "capKg": 34105.85592399627,
+   "claims": {
+    "1": {
+     "status": "review",
+     "rules": [
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "review",
+     "rules": [
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "protected_or_baseline-062",
+   "category": "protected_or_baseline",
+   "capKg": 52955.88437203299,
+   "claims": {
+    "1": {
+     "status": "review",
+     "rules": [
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "review",
+     "rules": [
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "protected_or_baseline-063",
+   "category": "protected_or_baseline",
+   "capKg": 48814.57181945652,
+   "claims": {
+    "1": {
+     "status": "review",
+     "rules": [
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "review",
+     "rules": [
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "protected_or_baseline-064",
+   "category": "protected_or_baseline",
+   "capKg": 41177.94314769356,
+   "claims": {
+    "1": {
+     "status": "review",
+     "rules": [
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "review",
+     "rules": [
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "protected_or_baseline-065",
+   "category": "protected_or_baseline",
+   "capKg": 45457.567086079536,
+   "claims": {
+    "1": {
+     "status": "review",
+     "rules": [
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "review",
+     "rules": [
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  },
+  {
+   "id": "protected_or_baseline-066",
+   "category": "protected_or_baseline",
+   "capKg": 83208.34141287835,
+   "claims": {
+    "1": {
+     "status": "review",
+     "rules": [
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "2": {
+     "status": "review",
+     "rules": [
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    },
+    "0.5": {
+     "status": "review",
+     "rules": [
+      "protected_area_intersection"
+     ],
+     "productionFlag": false
+    },
+    "1.01": {
+     "status": "review",
+     "rules": [
+      "protected_area_intersection",
+      "production_exceeds_cap"
+     ],
+     "productionFlag": true
+    }
+   }
+  }
+ ]
+}

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createPublicClient, createWalletClient, http, defineChain, getAddress, encodeFunctionData, decodeErrorResult } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
-import { rulesetVersionHash, RULESET_VERSION } from '@geotrace/core';
+import { rulesetVersionHash, yieldRulesetId } from '@geotrace/core';
 
 const OUT = fileURLToPath(new URL('../../contracts/out/', import.meta.url));
 export const artifact = (file, name) => { const j = JSON.parse(readFileSync(`${OUT}${file}/${name}.json`, 'utf8')); return { abi: j.abi, bytecode: j.bytecode.object }; };
@@ -46,7 +46,7 @@ export async function deploy(ctx, art, args = []) {
 }
 
 // Policy parameters (F3): pinned ruleset, 1 day max validity, 2 day key-rotation timelock, 30 day refund delay.
-export const WALLET_PARAMS = { rulesetVersion: rulesetVersionHash(RULESET_VERSION), maxValidity: 86_400n, rotationDelay: 172_800n, refundDelay: 2_592_000n };
+export const WALLET_PARAMS = { rulesetVersion: rulesetVersionHash(yieldRulesetId()), maxValidity: 86_400n, rotationDelay: 172_800n, refundDelay: 2_592_000n };
 
 export async function deployStack(ctx, { epochs = [1] } = {}) {
   const epA = artifact('MockEntryPoint.sol', 'MockEntryPoint');

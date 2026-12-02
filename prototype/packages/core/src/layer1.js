@@ -65,12 +65,14 @@ export function extractEvidenceBundle(manifest) {
   const m = manifest;
   const { intent, issues } = validateIntent(m);
   if (m.plots !== undefined && !Array.isArray(m.plots)) issues.push({ field: 'plots', problem: 'must be an array' });
+  if (m.deliveries !== undefined && !Array.isArray(m.deliveries)) issues.push({ field: 'deliveries', problem: 'must be an array' });
   if (Array.isArray(m.plots) && m.plots.length > MAX_PLOTS) issues.push({ field: 'plots', problem: `at most ${MAX_PLOTS} plots per manifest` });
   if (issues.length) throw new InvalidManifestError(issues);
   const plots = (Array.isArray(m.plots) ? m.plots : []).map((p) => ({
     plot_id: str(p?.plot_id) ?? str(p?.id) ?? null,
     area: num(p?.declaredAreaHa),
     geometry: p?.geometry ?? null,
+    ...(str(p?.ageClass) !== undefined ? { ageClass: str(p.ageClass) } : {}), // untrusted label, used only as a cap lookup key
   }));
   const deliveries = (Array.isArray(m.deliveries) ? m.deliveries : []).map((d) => ({
     plot_id: str(d?.plot_id) ?? null,
