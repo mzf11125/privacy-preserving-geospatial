@@ -5,6 +5,8 @@ export { evaluateRules, computeGeoVerdict, EMPTY_LAYERS, LOSS_THRESHOLDS } from 
 export * from './verify.js';
 export * from './massBalance.js';
 export * from './yieldCap.js';
+export * from './legality.js';
+export * from './rulesetCompose.js';
 export * from './dossier.js';
 export * from './gates.js';
 export * from './agentWork.js';

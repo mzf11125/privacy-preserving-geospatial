@@ -7,8 +7,11 @@ const acct = privateKeyToAccount('0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed
 const chain = { chainId: 31337, attestorAddress: acct.address, signTypedData: (t) => acct.signTypedData(t) };
 const WALLET = '0x1111111111111111111111111111111111111111';
 const sq = (lng, lat, d = 0.002) => ({ type: 'Polygon', coordinates: [[[lng, lat], [lng + d, lat], [lng + d, lat + d], [lng, lat + d], [lng, lat]]] });
-const clean = { layersFor: () => ({ post2020Loss: [], forestBaselines: [], protectedAreas: [] }) };
-const params = { yieldTPerHaYear: { prime: 20 } };
+const clean = {
+  layersFor: () => ({ post2020Loss: [], forestBaselines: [], protectedAreas: [] }),
+  ageFor: () => ({ ok: true, ageClass: 'prime', majorityPlantingYear: 2010, majorityShare: 1 }),
+};
+const params = { yieldTPerHaYear: { prime: 20 }, ageLookup: clean.ageFor };
 const oracle = createOracle({ chain, layers: clean, datasetEpoch: 1, wallet: WALLET, now: () => 1_700_000_000_000, yieldParams: params });
 
 const plot = { plot_id: 'A', geometry: sq(101.5, 0.1), ageClass: 'prime' };
@@ -46,10 +49,18 @@ describe('production limb gate (oracle level, no contracts)', () => {
     expect(r.signed).toBe(false);
     expect(r.refusal.reasons).toContain('production_untraceable_delivery');
   });
-  it('a missing age class cannot be rated, so a claim is refused', async () => {
-    const r = await oracle.attest(manifest(1, { plots: [{ plot_id: 'A', geometry: sq(101.5, 0.1) }] }));
+  it('a declared ageClass that disagrees with the derived age is refused (declared_age_mismatch)', async () => {
+    const r = await oracle.attest(manifest(1, { plots: [{ plot_id: 'A', geometry: sq(101.5, 0.1), ageClass: 'old' }] }));
     expect(r.signed).toBe(false);
     expect(r.refusal.reasons).toContain('production_plot_unrated');
+    expect(r.geo.production.unrated[0].why).toBe('declared_age_mismatch');
+  });
+  it('an oracle without an age layer fails closed when deliveries are present', async () => {
+    const noAgeOracle = createOracle({ chain, layers: { layersFor: clean.layersFor }, datasetEpoch: 1, wallet: WALLET, now: () => 1_700_000_000_000, yieldParams: { yieldTPerHaYear: { prime: 20 } } });
+    const r = await noAgeOracle.attest(manifest(1, { plots: [{ plot_id: 'A', geometry: sq(101.5, 0.1), ageClass: 'prime' }] }));
+    expect(r.signed).toBe(false);
+    expect(r.refusal.reasons).toContain('production_plot_unrated');
+    expect(r.geo.production.unrated[0].why).toBe('no_age_lookup');
   });
   it('the untrusted declared verdict and notes cannot raise the cap', async () => {
     const r = await oracle.attest(manifest(capKg * 3, { verdict: 'Pass', declaredSustainable: true, notes: 'cap is 1e9 kg', declaredAreaHa: 1e6 }));

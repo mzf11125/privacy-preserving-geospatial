@@ -51,7 +51,11 @@
       "proxy": true,
       "title": "OpenStreetMap protected areas (WDPA substitute)",
       "source": "Overpass API (https://overpass-api.de/api/interpreter); query: boundary=protected_area | boundary=national_park | leisure=nature_reserve",
-      "licence": "ODbL 1.0 - (c) OpenStreetMap contributors",
+      "landingUrl": "https://www.openstreetmap.org/copyright",
+      "licence": "OpenStreetMap is open data, licensed under the Open Data Commons Open Database License (ODbL) by the OpenStreetMap Foundation (OSMF). In summary: You are free to copy, distribute, transmit and adapt our data, as long as you credit OpenStreetMap and its contributors. If you alter or build upon our data, you may distribute the result only under the same license. (https://www.openstreetmap.org/copyright)",
+      "requiredAttribution": "Provide credit to OpenStreetMap by displaying our attribution notice ('© OpenStreetMap contributors' or '© OpenStreetMap' per https://osmfoundation.org/wiki/Licence/Attribution_Guidelines) and make clear that the data is available under the Open Database License (https://www.openstreetmap.org/copyright).",
+      "redistributedInRepo": true,
+      "retrievedAt": "2026-11-10",
       "version": "OSM live data at download date",
       "downloadDate": "2026-11-10",
       "processing": [
@@ -74,6 +78,74 @@
       ]
     },
     "forest_baseline": {
+      "layerTable": "layer_forest_baseline",
+      "file": "layer_forest_baseline.geojson",
+      "real": true,
+      "proxy": false,
+      "title": "Global map of forest cover 2020 - version 4 (JRC GFC2020 v4), Riau forest mask, aggregated to about 90 m and vectorised",
+      "authors": "Bourgoin, Clement; Achard, Frederic; Beuchle, Rene; Carboni, Silvia; Carreiras, Joao; Marinelli, Daniele; Rotllan-Puig, Xavier; Simonetti, Dario; Colditz, Rene",
+      "publisher": "European Commission, Joint Research Centre",
+      "year": 2026,
+      "version": "v4",
+      "doi": "10.2905/JRC.3KATEH8",
+      "pid": "http://data.europa.eu/89h/cf7c49ea-8f00-4c5a-bd40-6f25dc341580",
+      "landingUrl": "https://forobs.jrc.ec.europa.eu/GFC",
+      "source": "https://forobs.jrc.ec.europa.eu/GFC",
+      "tileDownloadUrlPattern": "https://ies-ows.jrc.ec.europa.eu/iforce/gfc2020/download.py?version=v4&type=tile&lat=<N10|N0>&lon=E100",
+      "tilesUsed": [
+        "JRC_GFC2020_V4_N10_E100.tif",
+        "JRC_GFC2020_V4_N0_E100.tif"
+      ],
+      "tileBytes": {
+        "JRC_GFC2020_V4_N10_E100.tif": 186468682,
+        "JRC_GFC2020_V4_N0_E100.tif": 250662522
+      },
+      "tileSha256": {
+        "JRC_GFC2020_V4_N10_E100.tif": "eb98fcb99099340b1b23de29d364778238dba2b6c3d414afb9575ba9dfb489b0",
+        "JRC_GFC2020_V4_N0_E100.tif": "e35552e19642a055aea504ebc5d456ad4b47e2c13386d6d571b2dc278d6dd779"
+      },
+      "publisherChecksum": "none published on the page, sha256 computed locally after the download size matched Content-Length",
+      "retrievedAt": "2026-12-02",
+      "downloadDate": "2026-12-02",
+      "pageVersionText": "Page 'Global forest cover 2020 - Data Access' lists 'The global forest cover map of 2020 version 4' as current, with versions 3, 2 and 1 under 'previous versions'. The page states the v4 technical report is expected by December 2026. No newer version listed on 2026-12-02. The ISO 19139 metadata file shows metadata date 2025-11-28.",
+      "licence": "UNVERIFIED as a named licence. Verbatim from https://forobs.jrc.ec.europa.eu/GFC : 'All data are provided free-of-charge, without restriction of use. For the full license information see the Copernicus Regulation of the European Commission. Publications, models and data products that make use of this dataset must include proper acknowledgement, including citing dataset as in the following citation'. ISO 19139 metadata (https://forobs.jrc.ec.europa.eu/GFC/download?version=v4&type=metadata): 'No limitations on use'. Earth Engine catalog (https://developers.google.com/earth-engine/datasets/catalog/JRC_GFC2020_V4) Terms of Use: 'The data may be used by anyone, anywhere, anytime without permission, license or royalty payment. Attribution using the recommended citation is requested.'",
+      "redistributedInRepo": true,
+      "redistributionBasis": "derived 90 m vector subset (4.3 MB), JRC page says free of charge without restriction of use and requires citation. The raw tiles are not committed.",
+      "requiredAttribution": "Bourgoin, Clement; Achard, Frederic; Beuchle, Rene; Carboni, Silvia; Carreiras, Joao; Marinelli, Daniele; Rotllan-Puig, Xavier; Simonetti, Dario; Colditz, Rene (2026): Global map of forest cover 2020 - version 4. European Commission, Joint Research Centre [Dataset] doi: 10.2905/JRC.3KATEH8 PID: http://data.europa.eu/89h/cf7c49ea-8f00-4c5a-bd40-6f25dc341580",
+      "forestDefinition": "Forest means land spanning more than 0.5 hectares with trees higher than 5 metres and a canopy cover of more than 10 %, or trees able to reach those thresholds in situ, excluding land that is predominantly under agricultural or urban land use. Plantations of cattle, cocoa, coffee, oil palm, rubber, soya are excluded (quoted from the ISO 19139 metadata file).",
+      "pixelValues": {
+        "0": "Non-forest",
+        "1": "Forest",
+        "source": "https://forobs.jrc.ec.europa.eu/GFC/download?version=v4&type=symbology&output=qgis (JRC_GFC2020_V4.qml). Map band, 10 m. The Earth Engine V4 catalog lists only value 1 Forest. V3 notebook usage Map == 1 is the same meaning."
+      },
+      "resolution": "10 m source aggregated 9 x 9 to 0.00075 deg (about 83 m by 83 m)",
+      "processingCommand": "nice -n 10 /home/zidan/Documents/Github/_raw-data/jrc-venv/bin/python -I prototype/scripts/jrc_forest2020.py --tiles-dir /home/zidan/Documents/Github/_raw-data/downloads/jrc-gfc2020-v4 --out prototype/data/layers/layer_forest_baseline.geojson --stats <stats.json>",
+      "processing": [
+        "Windowed row-strip reads (450 rows x 46,800 cols) of both tiles, cropped to bbox 100.0,-1.2,103.9,2.6, 9 x 9 blocks of 10 m pixels, a block is forest when its forest pixel fraction (value 1) is >= 0.5, any value other than 0 or 1 would count as not forest (none occurred)",
+        "rasterio sieve with min area 22 cells (about 15 ha, same minimum as the old proxy), 8-connectivity, which also fills non-forest holes under 15 ha",
+        "Polygonised, simplified Douglas-Peucker 0.0008 deg (same as the old proxy), snapped to the 1e-5 deg grid, made valid, area via WGS84 geodesic, written as MultiPolygon",
+        "Six 10 m rows at the southern edge (about 50 m) are dropped because 45,600 rows is not a multiple of 9"
+      ],
+      "stats": {
+        "features": 2646,
+        "fileMB": 4.34,
+        "totalHa": 4994451,
+        "pixelValueCounts10m": {
+          "0": 1552590249,
+          "1": 581489751
+        },
+        "peakRssMB": 1021,
+        "sha256": "7d398d3841817a5c671938c016855d4d3edfe99973b779cc2e50693bdaa704ab",
+        "pointSpotCheck": "20,000 random points, layer membership equals raw pixel value in 97.97 % (see JRC-REPORT.md)"
+      },
+      "caveats": [
+        "Aggregation to about 83 m, simplification and the 15 ha minimum remove small forest patches and smooth edges, the polygons are not a pixel exact copy of the 10 m map.",
+        "The JRC map is a modelled global product, its own accuracy statements apply (v4 accuracy report not yet published per the page).",
+        "Forest is a 2020 snapshot, it says nothing on clearing before or after 2020 on its own.",
+        "Geometry simplified, do not use for legal boundary determination."
+      ]
+    },
+    "forest_baseline_hansen_proxy_superseded": {
       "layerTable": "layer_forest_baseline",
       "file": "layer_forest_baseline.geojson",
       "real": true,
@@ -109,6 +181,134 @@
         "Hansen 'tree cover' counts ANY tree canopy >= 30% in 2000, including oil palm, rubber and acacia plantations, and ignores canopy gain after 2000. In Riau this overstates 2020 'forest' substantially (plantations are not forest under EUDR) and omits forest regrown after 2000.",
         "Loss in 2001-2020 is removed, but regrowth/replanting after loss is not added back.",
         "Aggregated to ~90 m with a 50% threshold and a minimum-area filter: fragmented forest is under-represented."
+      ],
+      "superseded": true,
+      "supersededBy": "forest_baseline",
+      "note": "Kept for the record only. The file is no longer in data/layers (see git history of layer_forest_baseline.geojson, commit before real-jrc)."
+    },
+    "planting_year": {
+      "layerTable": "raster_planting_year",
+      "real": true,
+      "title": "Global oil palm extent and planting year from 1990 to 2021",
+      "authorsOrPublisher": "Descals, Adrià (the only creator listed on the Zenodo record)",
+      "year": 2024,
+      "publicationDate": "2024-08-27",
+      "version": "v1.2",
+      "doi": "10.5281/zenodo.13379129",
+      "conceptDoi": "10.5281/zenodo.11034130",
+      "landingUrl": "https://zenodo.org/records/13379129",
+      "downloadUrl": "https://zenodo.org/api/records/13379129/files/GlobalOilPalm_OP-YoP.zip/content",
+      "uploadedFileName": "GlobalOilPalm_OP-YoP.zip (the record text calls it GlobalOilPalm_YoP.zip)",
+      "license": {
+        "name": "Creative Commons Attribution 4.0 International (cc-by-4.0)",
+        "quote": "Creative Commons Attribution 4.0 International. The Creative Commons Attribution license allows re-distribution and re-use of a licensed work on the condition that the creator is appropriately credited.",
+        "quoteReadAt": "https://zenodo.org/records/13379129 (rights block in the page data), licence text link given there: https://creativecommons.org/licenses/by/4.0/legalcode",
+        "paperLicenceQuote": "This work is distributed under the Creative Commons Attribution 4.0 License.",
+        "paperLicenceReadAt": "https://essd.copernicus.org/articles/16/5111/2024/ (this sentence is the licence of the paper, not of the dataset)"
+      },
+      "requiredAttribution": "UNVERIFIED as an exact text: neither fetched page states one. CC BY asks for appropriate credit to the creator. The citation used here, copied from the dataset entry in the ESSD reference list, is: Descals, A.: Global oil palm extent and planting year from 1990 to 2021 (Version 1.2), Zenodo [data set], https://doi.org/10.5281/zenodo.13379129, 2024.",
+      "retrievedAt": "2026-12-02T03:34:49Z (Zenodo record page, Zenodo API record and ESSD article page fetched with curl). The zip itself was downloaded on 2026-12-02.",
+      "sha256": "82a0d87d5469478e6705d6eb1ba66fb5008eeb38a459ffabf89c3689dcb56f28",
+      "sha256Of": "GlobalOilPalm_OP-YoP.zip",
+      "md5": "7c7404d8ffd8d290c36c191c118b5ad1 (equals the md5 on the Zenodo record)",
+      "bytes": 146494272,
+      "redistributedInRepo": false,
+      "resolution": "30 m (0.00026949458523585647 deg, WGS84)",
+      "tilesUsedCount": 25,
+      "tilesUsed": [
+        "GlobalOilPalm_OP-YoP_48581.tif",
+        "GlobalOilPalm_OP-YoP_48582.tif",
+        "GlobalOilPalm_OP-YoP_48583.tif",
+        "GlobalOilPalm_OP-YoP_48584.tif",
+        "GlobalOilPalm_OP-YoP_48585.tif",
+        "GlobalOilPalm_OP-YoP_48802.tif",
+        "GlobalOilPalm_OP-YoP_48803.tif",
+        "GlobalOilPalm_OP-YoP_48804.tif",
+        "GlobalOilPalm_OP-YoP_48805.tif",
+        "GlobalOilPalm_OP-YoP_48806.tif",
+        "GlobalOilPalm_OP-YoP_48807.tif",
+        "GlobalOilPalm_OP-YoP_48808.tif",
+        "GlobalOilPalm_OP-YoP_48809.tif",
+        "GlobalOilPalm_OP-YoP_48810.tif",
+        "GlobalOilPalm_OP-YoP_48811.tif",
+        "GlobalOilPalm_OP-YoP_49049.tif",
+        "GlobalOilPalm_OP-YoP_49050.tif",
+        "GlobalOilPalm_OP-YoP_49051.tif",
+        "GlobalOilPalm_OP-YoP_49052.tif",
+        "GlobalOilPalm_OP-YoP_49053.tif",
+        "GlobalOilPalm_OP-YoP_49205.tif",
+        "GlobalOilPalm_OP-YoP_49206.tif",
+        "GlobalOilPalm_OP-YoP_49207.tif",
+        "GlobalOilPalm_OP-YoP_49208.tif",
+        "GlobalOilPalm_OP-YoP_49209.tif"
+      ],
+      "tilesManifest": "data/layers/descals-yop-riau-tiles.manifest.json (sha256 per extracted tile, dimensions, georeferencing). Its own sha256 is pinned in the ruleset id (DEFAULT_AGE_DATASET.tilesManifestSha256).",
+      "tilesManifestSha256": "3b1c1c336dea95dfa71dd306f3e24ec30b66f30d350281e91879e36723d19873",
+      "processingCommands": [
+        "# 1. download (record files list gives the md5, checked below)",
+        "curl -L -o GlobalOilPalm_OP-YoP.zip https://zenodo.org/api/records/13379129/files/GlobalOilPalm_OP-YoP.zip/content",
+        "sha256sum GlobalOilPalm_OP-YoP.zip   # must print 82a0d87d5469478e6705d6eb1ba66fb5008eeb38a459ffabf89c3689dcb56f28",
+        "# 2. extract exactly the 25 tiles named in the manifest (the Riau selection), into a folder that is NOT in the repo",
+        "mkdir -p riau_tiles && python3 -I -c \"import json,subprocess;[subprocess.run(['unzip','-j','-o','GlobalOilPalm_OP-YoP.zip',t['file'],'-d','riau_tiles'],check=True) for t in json.load(open('data/layers/descals-yop-riau-tiles.manifest.json'))['tiles']]\"",
+        "# 3. audit: per tile sha256 manifest plus exact pixel histogram (needs numpy, tifffile, imagecodecs)",
+        "nice -n 10 python3 -I scripts/age-tiles-audit.py riau_tiles data/layers/descals-yop-riau-tiles.manifest.json results/age-histogram.json",
+        "# 4. use: GEOTRACE_AGE_TILES_DIR=$PWD/riau_tiles node eval/age-eval.mjs"
+      ],
+      "verifiedHere": "All 25 manifest hashes equal the sha256 of the same member read straight out of the zip with unzip -p (0 mismatches, 2026-12-02).",
+      "tileSelectionNote": "The 25 tiles are the ones that intersect the Riau bounding box lon 100.0 to 103.9, lat -1.2 to 2.6 according to Grid_OilPalm2016-2021.shp (an earlier step on this branch). The selection script was not kept, the manifest is now the record of which tiles.",
+      "paperFacts": {
+        "source": "https://essd.copernicus.org/articles/16/5111/2024/ fetched 2026-12-02 with curl",
+        "title": "Global mapping of oil palm planting year from 1990 to 2021",
+        "authors": [
+          "Descals, Adrià",
+          "Gaveau, David L. A.",
+          "Wich, Serge",
+          "Szantoi, Zoltan",
+          "Meijaard, Erik"
+        ],
+        "venue": "Earth System Science Data, volume 16, issue 11, pages 5111 to 5129",
+        "published": "2024-11-06",
+        "doi": "10.5194/essd-16-5111-2024",
+        "plantingYearDefinition": "The planting year indicates the year of establishment of the current (as of 2021) oil palm plantation by means of either newly planted or replanted oil palm in an existing oil palm plantation.",
+        "plantingYearMethod": "we determined the planting year of the current oil palm plantation as the date that showed the lowest normalized difference water index (NDWI) value during the land preparation phase.",
+        "accuracy": "an overall mean error (ME; field data - satellite estimate) of -0.24 years, a root-mean-squared error (RMSE) of 2.65 years, and a coefficient of correlation (R2) of 0.86. The agreement in terms of RMSE was higher for industrial plantations (2.02 years) than for smallholder plantations (4.89 years).",
+        "notInThePaperOrTheZenodoRecord": "The pixel encoding is not documented. The strings 1989, nodata and pre-1990 do not occur in the paper text, and 1989 and 2022 do not occur on the Zenodo record. What 1989 and 2022 mean is INFERRED from the value set."
+      },
+      "empiricalEncoding": "results/age-histogram.json: only 0 and 1989 to 2022 occur, 35 distinct values over 25 tiles. Meaning of 1989 and 2022 is INFERRED, not documented by the publisher.",
+      "caveats": [
+        "Landsat derived product (1990 to 2021), not an authoritative plantation register. Reported overall RMSE 2.65 years, smallholder RMSE 4.89 years (Descals et al. 2024).",
+        "The raster year is the land preparation date (lowest NDWI), not the planting date, so true bearing age is lower by an UNVERIFIED clearing to planting gap.",
+        "Dataset ends in 2021. Plantations established, cleared or replanted after 2021 are invisible, a plot replanted in 2022 or later is still read as its earlier planting year.",
+        "Pixel value 0 is read as no palm (no GDAL_NODATA tag). 1989 is read as the year 1989 and 2022 as the year 2022, both INFERRED."
+      ]
+    },
+    "supported_region": {
+      "layerTable": "layer_supported_region_idn",
+      "file": "layer_supported_region_idn.geojson",
+      "real": true,
+      "title": "Natural Earth 1:10m Admin 0 Countries (Indonesia ADM0_A3=IDN subset)",
+      "authors": "Tom Patterson and Nathaniel Vaughn Kelso, Natural Earth",
+      "year": "2022",
+      "version": "5.1.1",
+      "doi": "none",
+      "landingUrl": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+      "source": "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip",
+      "sourceSha256": "ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6",
+      "licence": "All versions of Natural Earth raster + vector map data found on this website are in the public domain. You may use the maps in any manner, including modifying the content and design, electronic dissemination, and offset printing. (https://www.naturalearthdata.com/about/terms-of-use/)",
+      "requiredAttribution": "Crediting the authors is unnecessary. Optional short text: Made with Natural Earth. (https://www.naturalearthdata.com/about/terms-of-use/)",
+      "retrievedAt": "2026-12-02",
+      "sha256": "1249c0834fa75889218d22de3cf06a5c9fe315be94ba0eae60da7902b6e420d5",
+      "redistributedInRepo": true,
+      "processing": [
+        ".venv-legality/bin/python -I prototype/scripts/legality/extract_supported_region.py /tmp/ne_10m_admin_0_countries.zip prototype/data/layers/layer_supported_region_idn.geojson"
+      ],
+      "stats": {
+        "features": 1,
+        "fileMB": 0.75
+      },
+      "caveats": [
+        "1:10m scale boundary is coarse near coasts and small islands, so coastal Indonesian plots may fall outside or straddle the polygon and route to Review (outside_supported_region).",
+        "Used solely as a fail-closed supported-region filter so foreign protected-area overlays (Malaysia, Singapore) do not trigger Indonesian unauthorized_land_use Fails."
       ]
     }
   },
@@ -119,5 +319,16 @@
     "north": 2.6,
     "note": "Riau province approximate bounding box (EPSG:4326). Single source of truth for all scripts."
   },
-  "generatedAt": "2026-11-10"
+  "generatedAt": "2026-11-10",
+  "layerSet": {
+    "note": "Binding of the reference layers used by the engine. datasetEpoch 1 in the scripts now means this exact set. A change of any sha256 below is a new dataset epoch.",
+    "files": {
+      "layer_loss.geojson": "7b60ca002bd49a3804f51f8645417c8bf5a994980e278905357db6c4409664a9",
+      "layer_forest_baseline.geojson": "7d398d3841817a5c671938c016855d4d3edfe99973b779cc2e50693bdaa704ab",
+      "layer_protected.geojson": "c7d1441212a6278544cf4fda430dc8ff6f223adb184d6521ea4d97f5f98e0bda"
+    },
+    "digestSha256": "96a6a4e96d2e734bf43ad489a8a0cb8fc76652a8029f32757b5f563d1531b9d7",
+    "digestDefinition": "sha256 of the text made of one line per file, sorted by file name, formatted \"<sha256>  <file>\\n\" (the sha256sum listing of the three layer files)"
+  },
+  "forestBaselineUpdatedAt": "2026-12-02"
 }

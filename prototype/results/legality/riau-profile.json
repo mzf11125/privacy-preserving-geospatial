@@ -1,0 +1,96 @@
+{
+ "features": 795,
+ "geometryTypes": {
+  "Polygon": 776,
+  "MultiPolygon": 19
+ },
+ "multipartFeatures": 19,
+ "featuresWithHoles": 43,
+ "geodesicHaTotalSumOfFeatures": 2112666,
+ "hectaresFieldSum": 2110545,
+ "legalStatCount": {
+  "no data": 592,
+  "Location Permit": 20,
+  "HGU": 183
+ },
+ "legalStatGeodesicHa": {
+  "no data": 1252462,
+  "Location Permit": 65215,
+  "HGU": 794988
+ },
+ "districts": {
+  "Indragiri Hulu": 125,
+  "Rokan Hulu": 33,
+  "Bengkalis": 40,
+  "Indragiri Hilir": 43,
+  "Indragiri Hilir and Indragiri Hulu": 9,
+  "Kampar": 152,
+  "Siak and Kota Pekanbaru": 3,
+  "Kampar and Rokan Hulu": 12,
+  "Kampar and Siak": 8,
+  "Kuantan Singingi": 57,
+  "Rokan Hilir": 102,
+  "Siak and Bengkalis": 3,
+  "Pelalawan": 100,
+  "Pelalawan and Siak": 3,
+  "Kota Dumai": 2,
+  "Siak": 51,
+  "Kota Dumai and Bengkalis": 1,
+  "Kepulauan Meranti": 2,
+  "Indragiri Hulu and Kuantan Singingi": 17,
+  "Rokan Hilir and Kota Dumai": 1,
+  "Bengkalis and Rokan Hilir": 1,
+  "Kota Pekanbaru": 7,
+  "Indragiri Hilir and Pelalawan": 1,
+  "Kuantan Singingi and Kampar": 10,
+  "Indragiri Hulu and Pelalawan": 4,
+  "Kampar and Pelalawan": 4,
+  "Kampar and Kota Pekanbaru": 3,
+  "Kampar, Pelalawan and Siak": 1
+ },
+ "commodity": {
+  "Palm oil": 738,
+  "no data": 52,
+  "Palm oil, rubber and cacao": 5
+ },
+ "noDataOrEmptyByField": {
+  "HGU": 656,
+  "IUP": 794,
+  "LIC_PROCES": 795,
+  "PO_GROUP": 338
+ },
+ "sampleSources": [
+  [
+   "Riau Province 2013",
+   114
+  ],
+  [
+   "Jikalahari AND updated by Greenpeace 2007",
+   113
+  ],
+  [
+   "Geo RSPO online map 2018",
+   106
+  ],
+  [
+   "BPN online map 2019",
+   85
+  ],
+  [
+   "Geo RSPO online map 2019",
+   79
+  ],
+  [
+   "MoEF online map 2013",
+   51
+  ],
+  [
+   "BPN online map 2020",
+   37
+  ],
+  [
+   "MoEF online map 2019",
+   34
+  ]
+ ]
+}

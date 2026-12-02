@@ -12,23 +12,31 @@ const layers = loadLayers();
 const chain = { chainId: 31337, attestorAddress: '0x0', signTypedData: async () => '0x' };
 const oracle = createOracle({ chain, layers, datasetEpoch: 1, wallet: '0x1111111111111111111111111111111111111111' });
 const FACTORS = [0.5, 1.0, 1.01, 2.0];
-const AGE = 'prime'; // ASSUMPTION: every corpus plot is treated as the same age class, there is no age data
+const REFERENCE_YEAR = 2021; // dataset end year, NOT current year
 
 const rows = [];
 for (const f of corpus) {
-  const plot = { plot_id: f.properties.id ?? f.id, geometry: f.geometry, ageClass: AGE };
-  let capKg;
-  try { capKg = computeYieldCap([plot]).capKg; } catch (e) { capKg = null; }
-  const row = { id: plot.plot_id, category: f.properties.category, capKg, claims: {} };
+  const plot = { plot_id: f.properties.id ?? f.id, geometry: f.geometry };
+  let cap = null;
+  try { cap = computeYieldCap([plot], { referenceYear: REFERENCE_YEAR, ageLookup: (p, params) => layers.ageFor(p.geometry, params) }); } catch {}
+  const capKg = cap && Number.isFinite(cap.capKg) ? cap.capKg : null;
+  const row = {
+    id: plot.plot_id,
+    category: f.properties.category,
+    derivedAgeClass: cap?.perPlot?.[0]?.ageClass ?? null,
+    unratedWhy: cap?.unrated?.[0]?.why ?? null,
+    capKg,
+    claims: {},
+  };
   for (const k of FACTORS) {
-    const m = { plots: [{ plot_id: plot.plot_id, geometry: f.geometry, ageClass: AGE }], deliveries: [{ plot_id: plot.plot_id, ffbKg: (capKg ?? 0) * k }] };
+    const m = { plots: [{ plot_id: plot.plot_id, geometry: f.geometry }], deliveries: [{ plot_id: plot.plot_id, ffbKg: (capKg ?? 0) * k }] };
     const { bundle } = extractEvidenceBundle(m);
     const geo = oracle.evaluate(bundle);
     row.claims[k] = { status: geo.status, rules: [...new Set(geo.rules.map((r) => r.rule))], productionFlag: geo.rules.some((r) => r.rule.startsWith('production_')) };
   }
   rows.push(row);
 }
-const summary = { corpusSize: rows.length, params: DEFAULT_YIELD_PARAMS, ageClassAssumed: AGE, byFactor: {} };
+const summary = { corpusSize: rows.length, referenceYear: REFERENCE_YEAR, params: DEFAULT_YIELD_PARAMS, ageSource: layers.ageDataset, byFactor: {} };
 for (const k of FACTORS) {
   const cells = rows.map((r) => r.claims[k]);
   summary.byFactor[k] = {

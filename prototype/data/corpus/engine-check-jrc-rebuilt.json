@@ -1,0 +1,42 @@
+{
+  "note": "Labels are derived by construction from the layers and the stated thresholds. The engine uses the same geometry primitives, so agreement shows implementation consistency, NOT independent accuracy.",
+  "rulesetVersion": "EUDR-ID-HONESTY-1.0.0",
+  "seed": 20261130,
+  "lossThresholds": {
+    "minHa": 0.1,
+    "fraction": 0.05
+  },
+  "total": 67,
+  "byCategory": {
+    "compliant": {
+      "n": 12,
+      "agree": 12
+    },
+    "non_compliant": {
+      "n": 12,
+      "agree": 12
+    },
+    "boundary_overlap": {
+      "n": 16,
+      "agree": 16
+    },
+    "adjacent_to_loss": {
+      "n": 12,
+      "agree": 12
+    },
+    "invalid_geometry": {
+      "n": 9,
+      "agree": 9
+    },
+    "protected_or_baseline": {
+      "n": 6,
+      "agree": 6
+    }
+  },
+  "disagreements": [],
+  "layerSha256": {
+    "layer_loss.geojson": "7b60ca002bd49a3804f51f8645417c8bf5a994980e278905357db6c4409664a9",
+    "layer_forest_baseline.geojson": "7d398d3841817a5c671938c016855d4d3edfe99973b779cc2e50693bdaa704ab",
+    "layer_protected.geojson": "c7d1441212a6278544cf4fda430dc8ff6f223adb184d6521ea4d97f5f98e0bda"
+  }
+}

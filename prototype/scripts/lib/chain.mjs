@@ -48,11 +48,12 @@ export async function deploy(ctx, art, args = []) {
 // Policy parameters (F3): pinned ruleset, 1 day max validity, 2 day key-rotation timelock, 30 day refund delay.
 export const WALLET_PARAMS = { rulesetVersion: rulesetVersionHash(yieldRulesetId()), maxValidity: 86_400n, rotationDelay: 172_800n, refundDelay: 2_592_000n };
 
-export async function deployStack(ctx, { epochs = [1] } = {}) {
+/** `rulesetId`: the id string the oracle signs under (oracleRulesetId from @paperb/oracle). Default is the bare yield id. */
+export async function deployStack(ctx, { epochs = [1], rulesetId } = {}) {
   const epA = artifact('MockEntryPoint.sol', 'MockEntryPoint');
   const pwA = artifact('PolicyWallet.sol', 'PolicyWallet');
   const ep = await deploy(ctx, epA);
-  const wallet = await deploy(ctx, pwA, [ep.address, ctx.deployer.address, ctx.oracle.address, [ctx.mill], epochs.map(BigInt), WALLET_PARAMS]);
+  const wallet = await deploy(ctx, pwA, [ep.address, ctx.deployer.address, ctx.oracle.address, [ctx.mill], epochs.map(BigInt), rulesetId ? { ...WALLET_PARAMS, rulesetVersion: rulesetVersionHash(rulesetId) } : WALLET_PARAMS]);
   const escrow = await ctx.pub.readContract({ address: wallet.address, abi: pwA.abi, functionName: 'escrow' });
   const abi = [...pwA.abi, ...epA.abi, ...artifact('Escrow.sol', 'Escrow').abi.filter((x) => x.type === 'error')];
   return { epAbi: epA.abi, pwAbi: pwA.abi, abi, entryPoint: ep.address, wallet: wallet.address, escrow, escrowAbi: artifact('Escrow.sol', 'Escrow').abi, deployGas: { entryPoint: ep.gasUsed, policyWallet: wallet.gasUsed } };

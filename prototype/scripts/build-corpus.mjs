@@ -1,4 +1,6 @@
 // Builds data/corpus/corpus.geojson deterministically from data/layers (seeded PRNG, no network).
+// Fixed benchmark: do NOT rerun without --name-suffix, the placement depends on the layers.
+// Rebuilt set: node scripts/build-corpus.mjs --name-suffix -jrc-rebuilt (seed 20261130)
 // Run: node scripts/build-corpus.mjs    Output is byte-identical across runs on the same layers.
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -7,7 +9,9 @@ import { computeGeoVerdict, intersectionAreaHa, polygonAreaHa, polygonsIntersect
 import { loadLayers, LAYER_DIR } from '@paperb/oracle';
 
 const SEED = 20261130;
-const OUT = fileURLToPath(new URL('../data/corpus/', import.meta.url));
+const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
+const OUT = arg('--out-dir', fileURLToPath(new URL('../data/corpus/', import.meta.url))).replace(/\/?$/, '/');
+const SUFFIX = arg('--name-suffix', ''); // e.g. -jrc-rebuilt writes corpus-jrc-rebuilt.geojson, the default overwrites the fixed benchmark
 const rng = (() => { let s = SEED; return () => { s |= 0; s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })();
 const between = (a, b) => a + (b - a) * rng();
 const r6 = (n) => Math.round(n * 1e6) / 1e6;
@@ -169,10 +173,10 @@ const features = items.map((it, i) => {
   };
 });
 mkdirSync(OUT, { recursive: true });
-writeFileSync(OUT + 'corpus.geojson', JSON.stringify({ type: 'FeatureCollection', name: 'paper-b-corpus', features: features.map((f) => f.feature) }, null, 1) + '\n');
+writeFileSync(OUT + `corpus${SUFFIX}.geojson`, JSON.stringify({ type: 'FeatureCollection', name: 'paper-b-corpus', features: features.map((f) => f.feature) }, null, 1) + '\n');
 const byCat = {};
 for (const { feature, engine } of features) { const c = (byCat[feature.properties.category] ??= { n: 0, agree: 0 }); c.n++; c.agree += engine.agrees ? 1 : 0; }
-writeFileSync(OUT + 'engine-check.json', JSON.stringify({
+writeFileSync(OUT + `engine-check${SUFFIX}.json`, JSON.stringify({
   note: 'Labels are derived by construction from the layers and the stated thresholds. The engine uses the same geometry primitives, so agreement shows implementation consistency, NOT independent accuracy.',
   rulesetVersion: RULESET_VERSION, seed: SEED, lossThresholds: LOSS_THRESHOLDS, total: features.length, byCategory: byCat,
   disagreements: features.filter((f) => !f.engine.agrees).map((f) => ({ ...f.engine, expected: f.feature.properties.expected_rules, expectedStatus: f.feature.properties.expected_status })),

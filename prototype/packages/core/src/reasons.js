@@ -62,6 +62,16 @@ export const REASON_CATALOGUE = {
     id: (d) => `Luas terukur ${fmtId(d?.measured)} ha melebihi batas wajar ${fmtId(d?.max)} ha. Perlu ditinjau.`,
     en: (d) => `Measured area ${fmt(d?.measured)} ha exceeds the plausible maximum of ${fmt(d?.max)} ha. Needs review.`,
   },
+  too_large: {
+    severity: 'fail',
+    id: (d) => `Geometri terlalu besar untuk diproses (${d?.what ?? 'elemen'}: ${d?.count ?? 0}, batas ${d?.max ?? 0}). Plot ditolak tanpa diproses.`,
+    en: (d) => `The geometry is too large to process (${d?.what ?? 'items'}: ${d?.count ?? 0}, limit ${d?.max ?? 0}). The plot is refused without processing.`,
+  },
+  unsupported_geometry_type: {
+    severity: 'fail',
+    id: (d) => `Jenis geometri tidak didukung (${d?.type ?? 'tidak diketahui'}). Hanya Polygon dan MultiPolygon. Plot ditolak tanpa diproses.`,
+    en: (d) => `The geometry type is not supported (${d?.type ?? 'unknown'}). Only Polygon and MultiPolygon are accepted. The plot is refused without processing.`,
+  },
   high_risk_intersection: {
     severity: 'fail',
     id: (d) => `Beririsan dengan area kehilangan hutan pasca-2020${via(d)}.`,
@@ -77,10 +87,55 @@ export const REASON_CATALOGUE = {
     id: (d) => `Beririsan dengan kawasan lindung atau baseline hutan${via(d)}.`,
     en: (d) => `Overlaps a protected area or forest baseline${via(d)}.`,
   },
+  unauthorized_land_use: {
+    severity: 'fail',
+    id: (d) => `Plot berada sepenuhnya di dalam kawasan lindung${via(d)} (cakupan ${fmtId((d?.coverage ?? 0) * 100, 1)}%). Indikasi penggunaan lahan tanpa izin. PROKSI INDIKATIF, tanpa kekuatan hukum (OSM, tidak resmi).`,
+    en: (d) => `The plot lies entirely inside a protected area${via(d)} (coverage ${fmt((d?.coverage ?? 0) * 100, 1)}%). Indicates unauthorized land use. INDICATIVE PROXY, no legal authority (OpenStreetMap, not the official boundary).`,
+  },
+  concession_proxy_match: {
+    severity: 'info',
+    id: (d) => `Plot berada di dalam konsesi yang tercatat dengan status hukum ${d?.legalStat ?? '-'}. PROKSI INDIKATIF, tanpa kekuatan hukum, bukan pemeriksaan izin.`,
+    en: (d) => `The plot lies inside a recorded concession with legal status ${d?.legalStat ?? '-'}. INDICATIVE PROXY, no legal authority, not a permit check.`,
+  },
+  no_concession_match: {
+    severity: 'review',
+    id: () => 'Plot tidak berada di dalam konsesi yang dikenal. Data konsesi publik tidak lengkap, jadi ketiadaan bukan bukti pelanggaran. PROKSI INDIKATIF, tanpa kekuatan hukum. Perlu ditinjau.',
+    en: () => 'The plot is not inside any known concession. The public compilation is incomplete, so absence is not proof of illegality. INDICATIVE PROXY, no legal authority. Needs review.',
+  },
+  concession_partial_overlap: {
+    severity: 'review',
+    id: (d) => `Plot hanya sebagian (${fmtId((d?.coverage ?? 0) * 100, 1)}%) berada di dalam konsesi yang dikenal. PROKSI INDIKATIF, tanpa kekuatan hukum. Perlu ditinjau.`,
+    en: (d) => `Only part of the plot (${fmt((d?.coverage ?? 0) * 100, 1)}%) lies inside known concessions. INDICATIVE PROXY, no legal authority. Needs review.`,
+  },
+  concession_status_unknown: {
+    severity: 'review',
+    id: () => 'Plot berada di dalam konsesi, tetapi status hukumnya tidak tercatat ("no data"). PROKSI INDIKATIF, tanpa kekuatan hukum. Perlu ditinjau.',
+    en: () => 'The plot lies inside a concession but its legal status is not recorded ("no data"). INDICATIVE PROXY, no legal authority. Needs review.',
+  },
+  legality_layer_unavailable: {
+    severity: 'review',
+    id: () => 'Layer konsesi tidak tersedia, legalitas tidak dapat diperiksa. PROKSI INDIKATIF, tanpa kekuatan hukum.',
+    en: () => 'The concession layer is unavailable, legality cannot be checked. INDICATIVE PROXY, no legal authority.',
+  },
+  legality_unrated: {
+    severity: 'review',
+    id: (d) => `Legalitas plot tidak dapat dinilai (${d?.why ?? 'tidak diketahui'}). PROKSI INDIKATIF, tanpa kekuatan hukum.`,
+    en: (d) => `The plot cannot be rated for legality (${d?.why ?? 'unknown'}). INDICATIVE PROXY, no legal authority.`,
+  },
+  outside_supported_region: {
+    severity: 'review',
+    id: (d) => `Plot berada di luar wilayah dukungan (${d?.region ?? 'batas rujukan'}). PROKSI INDIKATIF, tanpa kekuatan hukum. Perlu ditinjau.`,
+    en: (d) => `The plot lies outside the supported region (${d?.region ?? 'reference boundary'}). INDICATIVE PROXY, no legal authority. Needs review.`,
+  },
   area_mismatch: {
     severity: 'review',
     id: (d) => `Luas terukur ${fmtId(d?.measured)} ha berbeda jauh dari luas yang dilaporkan ${fmtId(d?.registered)} ha.`,
     en: (d) => `Measured area ${fmt(d?.measured)} ha differs strongly from the declared ${fmt(d?.registered)} ha.`,
+  },
+  declared_area_invalid: {
+    severity: 'review',
+    id: () => 'Luas yang dilaporkan bukan angka yang sah. Perlu ditinjau.',
+    en: () => 'The declared area is present but is not a finite number. Needs review.',
   },
   duplicate_polygon: {
     severity: 'fail',
