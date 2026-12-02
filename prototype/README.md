@@ -9,7 +9,7 @@ measured, what is assumed, and open problems. See `NOTICE.md` for what was copie
 - `contracts/src/mocks/MockEntryPoint.sol` demo stand-in for the EntryPoint
 - `packages/core` GeoTrace core + `verdict.js` (builder) + `layer1.js` (untrusted extractor stub)
 - `packages/oracle` attestor (signer), oracle (GIS + sign), layer loader, HTTP wrapper
-- `data/layers` reference layers, `data/corpus` labelled plots, `data/manifests` injection fixture
+- `data/layers` reference layers, `data/corpus` labelled plots, `data/manifests` injection fixture. See [`DATA-SOURCES.md`](DATA-SOURCES.md), [`NOTICE.md`](NOTICE.md), and [`data/layers/README.md`](data/layers/README.md) for dataset licences, attribution, and limits.
 - `scripts/` corpus builder, scenarios A/B/C, measurements. `results/` last measured outputs.
 
 ## Reproduce

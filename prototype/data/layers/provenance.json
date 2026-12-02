@@ -1,4 +1,5 @@
 {
+  "note": "See prototype/DATA-SOURCES.md for full dataset documentation, verbatim licence quotes, attribution requirements, and limits.",
   "datasets": {
     "loss": {
       "layerTable": "layer_loss",
@@ -52,6 +53,7 @@
       "title": "OpenStreetMap protected areas (WDPA substitute)",
       "source": "Overpass API (https://overpass-api.de/api/interpreter); query: boundary=protected_area | boundary=national_park | leisure=nature_reserve",
       "landingUrl": "https://www.openstreetmap.org/copyright",
+      "license": "OpenStreetMap is open data, licensed under the Open Data Commons Open Database License (ODbL) by the OpenStreetMap Foundation (OSMF). In summary: You are free to copy, distribute, transmit and adapt our data, as long as you credit OpenStreetMap and its contributors. If you alter or build upon our data, you may distribute the result only under the same license. (https://www.openstreetmap.org/copyright)",
       "licence": "OpenStreetMap is open data, licensed under the Open Data Commons Open Database License (ODbL) by the OpenStreetMap Foundation (OSMF). In summary: You are free to copy, distribute, transmit and adapt our data, as long as you credit OpenStreetMap and its contributors. If you alter or build upon our data, you may distribute the result only under the same license. (https://www.openstreetmap.org/copyright)",
       "requiredAttribution": "Provide credit to OpenStreetMap by displaying our attribution notice ('© OpenStreetMap contributors' or '© OpenStreetMap' per https://osmfoundation.org/wiki/Licence/Attribution_Guidelines) and make clear that the data is available under the Open Database License (https://www.openstreetmap.org/copyright).",
       "redistributedInRepo": true,
@@ -108,6 +110,7 @@
       "retrievedAt": "2026-12-02",
       "downloadDate": "2026-12-02",
       "pageVersionText": "Page 'Global forest cover 2020 - Data Access' lists 'The global forest cover map of 2020 version 4' as current, with versions 3, 2 and 1 under 'previous versions'. The page states the v4 technical report is expected by December 2026. No newer version listed on 2026-12-02. The ISO 19139 metadata file shows metadata date 2025-11-28.",
+      "license": "UNVERIFIED as a named licence. Verbatim from https://forobs.jrc.ec.europa.eu/GFC : 'All data are provided free-of-charge, without restriction of use. For the full license information see the Copernicus Regulation of the European Commission. Publications, models and data products that make use of this dataset must include proper acknowledgement, including citing dataset as in the following citation'. ISO 19139 metadata (https://forobs.jrc.ec.europa.eu/GFC/download?version=v4&type=metadata): 'No limitations on use'. Earth Engine catalog (https://developers.google.com/earth-engine/datasets/catalog/JRC_GFC2020_V4) Terms of Use: 'The data may be used by anyone, anywhere, anytime without permission, license or royalty payment. Attribution using the recommended citation is requested.'",
       "licence": "UNVERIFIED as a named licence. Verbatim from https://forobs.jrc.ec.europa.eu/GFC : 'All data are provided free-of-charge, without restriction of use. For the full license information see the Copernicus Regulation of the European Commission. Publications, models and data products that make use of this dataset must include proper acknowledgement, including citing dataset as in the following citation'. ISO 19139 metadata (https://forobs.jrc.ec.europa.eu/GFC/download?version=v4&type=metadata): 'No limitations on use'. Earth Engine catalog (https://developers.google.com/earth-engine/datasets/catalog/JRC_GFC2020_V4) Terms of Use: 'The data may be used by anyone, anywhere, anytime without permission, license or royalty payment. Attribution using the recommended citation is requested.'",
       "redistributedInRepo": true,
       "redistributionBasis": "derived 90 m vector subset (4.3 MB), JRC page says free of charge without restriction of use and requires citation. The raw tiles are not committed.",
@@ -294,6 +297,7 @@
       "landingUrl": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
       "source": "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip",
       "sourceSha256": "ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6",
+      "license": "All versions of Natural Earth raster + vector map data found on this website are in the public domain. You may use the maps in any manner, including modifying the content and design, electronic dissemination, and offset printing. (https://www.naturalearthdata.com/about/terms-of-use/)",
       "licence": "All versions of Natural Earth raster + vector map data found on this website are in the public domain. You may use the maps in any manner, including modifying the content and design, electronic dissemination, and offset printing. (https://www.naturalearthdata.com/about/terms-of-use/)",
       "requiredAttribution": "Crediting the authors is unnecessary. Optional short text: Made with Natural Earth. (https://www.naturalearthdata.com/about/terms-of-use/)",
       "retrievedAt": "2026-12-02",

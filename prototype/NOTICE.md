@@ -19,3 +19,21 @@ That repository was not modified.
 New in this repo (not from GeoTrace): `contracts/src/{EUDRVerdictVerifier,PolicyWallet,Escrow}.sol`,
 `contracts/src/mocks/MockEntryPoint.sol`, `contracts/test/{PolicyWallet.t.sol,bench/NaivePolygonGas.t.sol}`,
 `packages/core/src/{verdict,layer1}.js`, `packages/oracle/*`, `scripts/*`, `data/corpus/*`, `data/manifests/*`, `results/*`.
+
+## Data files and licensing
+
+See [`DATA-SOURCES.md`](DATA-SOURCES.md) and [`data/layers/README.md`](data/layers/README.md) for full provenance, verbatim licence quotes, and attribution requirements.
+
+### Committed data files
+
+- `data/layers/layer_loss.geojson` (derived Riau tree-cover loss 2021 to 2024 from Hansen / UMD / Google / USGS / NASA GFC-2024-v1.12): Creative Commons Attribution 4.0 International (CC BY 4.0). Credit: "Source: Hansen/UMD/Google/USGS/NASA" and Hansen et al. (2013), `doi:10.1126/science.1244693`.
+- `data/layers/layer_protected.geojson` (derived Riau protected areas extract from OpenStreetMap): Open Data Commons Open Database License (ODbL) 1.0 by the OpenStreetMap Foundation. Credit: "© OpenStreetMap contributors", available under the Open Database License (`https://www.openstreetmap.org/copyright`). Share-alike scope for the derived layer remains an open question for the repository owner.
+- `data/layers/layer_forest_baseline.geojson` (derived 83 m Riau forest mask from JRC GFC2020 v4, `doi:10.2905/JRC.3KATEH8`): provided by European Commission Joint Research Centre free of charge, without restriction of use, with required citation to Bourgoin et al. (2026).
+- `data/layers/layer_supported_region_idn.geojson` (Indonesia subset from Natural Earth 1:10m Admin 0 Countries v5.1.1): public domain (`https://www.naturalearthdata.com/about/terms-of-use/`).
+- `data/corpus/*`, `data/manifests/*`, `results/eval/*`: synthetic fixtures and evaluation outputs constructed by the project authors under the repository MIT licence (`LICENSE`).
+
+### Not committed in the repository
+
+- `data/layers/layer_concessions_riau.geojson` (derived from `Greenpeace_Indonesia_Oil_Palm_Concessions_Map_Nov_2020.zip`): gitignored and not redistributed because the source metadata states no licence (`UNVERIFIED`). Only `data/layers/concessions.provenance.json` is committed.
+- Descals et al. (2024) planting year GeoTIFF tiles (`doi:10.5281/zenodo.13379129`, CC BY 4.0): not committed due to archive size (146.5 MB zip). Only `data/layers/descals-yop-riau-tiles.manifest.json` and `results/age-histogram.json` are committed.
+- Raw JRC GFC2020 v4 GeoTIFF tiles: not committed due to size (~437 MB across two tiles). Only the derived 4.34 MB vector layer is committed.
