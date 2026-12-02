@@ -12,7 +12,10 @@ Build: copy of `paper/` in a temp dir, `pdflatex, bibtex, pdflatex, pdflatex`. R
 | Class split 130/145/142/142, corpus all class 0 (16 to 64 cells) | `v2-cell-distribution.json`, recomputed with the bounds |
 | 635,002 opcodes, 976,932 gates (6.76x of 144,499) | `cost.json` |
 | Execute 2.53 to 2.85 s, prove 7.30 to 7.73 s, RSS 1,559,684 to 1,575,600 KB (about 5.2 to 5.4x of 290 to 301 MB), verify 8 to 9 ms, proof 10,304 B, PI 160 B, vk 1,888 B | `cost.json` |
-| 81 Noir tests, 122 Foundry (49 + 27), 23 zk tests, 132 core, 19 oracle | `V2-INTEGRATION.md` (JS counts not re-run) |
+| 81 Noir tests, 23 zk tests (not re-run, unchanged from `V2-INTEGRATION.md`) | `V2-INTEGRATION.md` |
+| 123 Foundry (50 PolicyWallet + 27 PolicyWalletZk), 150 core, 32 oracle | clean copy of `git archive HEAD` of this branch, `forge test`, `npx vitest run --root packages/core` and `packages/oracle` (2 Dec 2026) |
+| Production cap: 67 plots, flagged 0, 0, 63, 63 at claim/cap 0.5, 1.0, 1.01, 2.0, signable 25, 25, 0, 0, 4 zero-area plots (`invalid_geometry-052, -053, -054, -056`) with cap 0 | `prototype/results/yield-corpus.json` (`summary.byFactor`, rows with `capKg` 0), recounted with a script |
+| Cap design: engine geodesic area, 500-plot limit, fail closed list, ruleset id from the yield table, age class untrusted, ZK path excluded | `prototype/YIELD-REPORT.md`, `packages/core/src/yieldCap.js` |
 | Verifier 24,245 B (331 under EIP-170), deploy 4,894,863, verify 2,712,830, settleWithProof 2,805,604 (forge gasleft deltas) | re-run `forge test --match-contract PolicyWalletZkTest -vv` |
 | 160 tail flips, 0 accepted, 128 burn the 5M cap (10,176 to 10,303) | same forge run (`test_tailByteFlips_onRealWallet`) |
 | EntryPoint inner 2,875,667 (forge delta), calldata 11,460 B, est. tx 3,066,335 (ESTIMATE) | `V2-ENTRYPOINT.md`, re-run in `prototype/zk/aa` |
@@ -30,3 +33,13 @@ Build: copy of `paper/` in a temp dir, `pdflatex, bibtex, pdflatex, pdflatex`. R
 - No v2 ZK receipt gas exists, so no receipt to receipt ratio is reported. 141,939 and 147,944 are receipt medians and the paper labels them so (the repo report label was corrected).
 - Soundness count of "genuine cheats" (54) excludes the 10 accept controls and the 2 honest rows C01 and C04 that must reject: 47 reject rows plus 5 info rows plus 2 accept-circuit rows. 52 of the 54 are rejected in-circuit.
 - Fig. 1 (`fig-arch.svg`, `.pdf`) updated to 32x32, 16 vertices, areaClass, 10,304 B and 2.81M forge gas. The `.excalidraw` source holds no such text and was not changed.
+
+## Production cap update (Paper B now describes the oracle-side cap)
+Changed claims (old to new):
+- Abstract, Section III, threats, conclusion: "legality and mass balance are left to the oracle path (spatial only implemented)" and "treating legality and mass balance as architectural targets" became "oracle-only production cap implemented, folded into the verdict, ZK path does not cover production, legality not implemented".
+- Mass-balance predicate now says the yield term is meant to be verified, while the prototype's yields are unverified assumptions, the age class is self-declared and untrusted, and there is no agronomic accuracy claim.
+- Threat 1 reworded, new threat 11 (cap assumptions), threats count ten to eleven. DP1 mentions the production cap on the oracle path.
+- Test counts: Foundry 122 to 123, core 132 to 150, oracle 19 to 32.
+- Future work lists only items that are not implemented: legality, cited and field-validated yield table, trusted age class, production check inside ZK or a yield range proof, committing checked deliveries on chain, wiring the `core/massBalance.js` ledger, TEE for the oracle, larger plots in ZK, live deployment (plus PIR and multi-window tiling as before).
+- Wording trims to keep 6 pages: shorter intro and RQ2 phrasing, the Fig. 1 and Fig. 2 widths reduced, the decoy and earlier-profile ratio asides cut from the abstract, the "6.8 times gates and 5 times memory" sentence cut from the conclusion (both still in RQ2). No caveat removed.
+Not supported or not run: Noir (81) and `@geotrace/zk` (23) test counts were not re-run. Scripts needing a local chain (`scenarios.mjs`, `anvil-gas.sh`) were not re-run, so the scenario gas numbers are unchanged from before and the oracle now signs under a table-derived ruleset id, which those older measurements predate. The ledger `core/massBalance.js` is separate and not wired, and the paper says so only in future work.
