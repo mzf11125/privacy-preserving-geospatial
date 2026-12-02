@@ -94,8 +94,7 @@ Age and cap, source `age-eval.json`, `yield-corpus.json` (depend on the loss lim
 - L184: 22 of 34 and 283 of 454 rated (these depend on the Descals layer, not loss); cap counts 45 flagged and 8 signable at 0.5 and 1.0 times, 63 flagged, 18 over cap and 2 signable at 1.01 and 2.0 times (spatial compliance gates which plots are signable).
 Legality and combined verdicts, source `legality-corpus.json`, `riau-profile.json`:
 - L184: 288 of 1,500 outside region, 59 Fail, 122 match, 839 rejected, 655 review, 6 compliant, corpus 29, 36, 2. L172: 11 of 12 compliant corpus plots lack a concession match. L103 and L249: 74 percent unknown status (Greenpeace, not loss).
-Scenario A (measurement refresh pending on branch evals-refresh, part 2):
-- L143, L159, L161, L172: Scenario A plots, 107,734 gas, 87,202 direct, 10 ms. Measured on the old Hansen proxy baseline, first plot is Review under JRC.
+Scenario A (refreshed in part 2 from `prototype/results/scenarios-anvil.json`): plots `compliant-001` and `-002`, 108,013 gas, 30 ms. These depend on the loss layer through the spatial verdict, recheck the plot ids and gas after the hansen-2025 merge.
 
 ## paper-real-fix1 (reaudit F2 to F4, F6 to F12, F14, F15)
 - F2: yield table stated as invented unverified placeholder, Monzon and Zhao cited as literature to calibrate against only (still in bib as UNVERIFIED).
@@ -106,3 +105,13 @@ Scenario A (measurement refresh pending on branch evals-refresh, part 2):
 - F10: 45 flagged plots stated as unrated, none over cap, 18 over cap at 1.01 and 2.0. F11: proxy matched 67 of 67. F12: Greenpeace bib note rewritten ("No standalone ... (status UNVERIFIED)"). F14: overlap diffs marked random set only. F15: claim year stated as a caller-chosen request option bound into the signed ruleset id, fix pending.
 - Page budget: trimmed secondary detail to stay at 6 pages (EIP-170 bib note, 7 refused and 934 overflow breakdown, 98 earlier fit, area class corpus remark, window origin bound, M-id list, 36 and 64 cell remark, 10.4 percent corpus cap share, 60/60 and 559/559, a test timing note, Hostile stack overflow note). Higher in the list, no caveat removed.
 - Left for part 2: F1, F5. F13 is a repo provenance fix.
+
+## paper-real-part2 (reaudit F1, F5, F15 and oracle gas knock-on)
+Sources: `prototype/EVALS-REFRESH.md`, `results/hostile-geo-timing.txt`, `results/scenarios-anvil.json`, `results/gas-anvil.json`, `results/eval/feasibility.json`, `AGE-REPORT.md` item 4.
+- F1: Scenario A now `compliant-001` and `-002`, Compliant under JRC, legality off, 108,013 gas (was 107,734), oracle 30 ms (was 10), 87,306 direct (was 87,202), replay `AttestationReplay`. Earlier first plot is Review under JRC. Figure text unchanged (no plot id or number in it, viewed, still valid). Legality-on effect for these two plots is untested (stated).
+- F5: all 21 hostile cases reported (40 ms 100,000 vertices, 1 ms nested array, 2.85 s overlap, 2.09 s disjoint, others at most 94 ms). Overlap earlier recording timed out over 10 s, before the overlap bound. The 500-plot mixed batch figure (was 153 ms, now 42 ms in the file) was dropped from the text for page budget.
+- Oracle gas: direct 87,202 to 87,306, mock EntryPoint 112,570 to 112,801, real EntryPoint 141,939 to 142,182 and 147,944 to 148,199 (feasibility.json, 7 runs).
+- Ratios: 3,066,335 / 142,182 = 21.566 (21.6x, unchanged), 3,066,335 / 148,199 = 20.691 (20.7x, unchanged), 2,805,604 / 87,789 = 31.96 (32.0x forge delta, unchanged, 87,789 from `test_gas_settleDirect` in `prototype/zk/V2-ENTRYPOINT.md`, NOT re-run, labelled), DP2 55M / 87,306 = 629.97 (630x receipt, unchanged), 55M / 2,805,604 = 19.6 (was written 20x, forge delta). Direct receipt ratio 2,805,604 / 87,306 = 32.1 not shown in paper.
+- ZK gas (2,805,604, 3,066,335, 2,712,830, 2,875,667, 11,460 B) not re-measured, labelled earlier.
+- F15: claim year sentence now states the window (dataset end year 2021 to current year plus one, outside it Review and unsigned, bound in the ruleset id).
+- Page budget: trimmed redundant wording (threat 11 caps list and WrongRuleset repeat, conclusion wording, flake runs detail, "vs 4 of 71 earlier", "Nothing ran on Sepolia" sentence at RQ2, which stays in abstract). No caveat dropped.
