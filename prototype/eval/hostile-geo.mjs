@@ -1,7 +1,8 @@
 // Hostile geometry timing against oracle.attest (the whole path: layersFor, inspectGeometry, overlays, production cap).
 // One case per process so a stall can be killed from outside:
-//   nice -n 10 timeout 10 node eval/hostile-geo.mjs <case>            (prints one JSON line)
+//   GEOTRACE_AGE_TILES_DIR=/home/zidan/Documents/Github/_raw-data/downloads/descals-yop/riau_tiles nice -n 10 timeout 30 node eval/hostile-geo.mjs <case>
 //   node eval/hostile-geo.mjs --list
+// Set GEOTRACE_AGE_TILES_DIR to the 25 Riau Descals tiles so the age layer verifies and runs (otherwise it fails closed with tiles_dir_not_configured).
 // The 500 plot batches are cases named batch500_*. Shapes sit in Riau, near the reference layers.
 import { privateKeyToAccount } from 'viem/accounts';
 import { createOracle, loadLayers } from '@paperb/oracle';
@@ -21,6 +22,7 @@ const ring = (n, r = 0.01, { cross = false, jitter = 0 } = {}) => {
   return pts;
 };
 const nest = (depth) => { let a = [1, 2]; for (let i = 0; i < depth; i++) a = [a]; return a; };
+const nestGeomCol = (depth) => { let g = sq(X, Y, 0.0013); for (let i = 0; i < depth; i++) g = { type: 'GeometryCollection', geometries: [g] }; return g; };
 const tiny = (i) => [[X + i * 1e-5, Y], [X + i * 1e-5 + 1e-6, Y], [X + i * 1e-5 + 1e-6, Y + 1e-6], [X + i * 1e-5, Y]];
 export const CASES = {
   v100k: () => ({ type: 'Polygon', coordinates: [ring(100000)] }),
@@ -32,6 +34,7 @@ export const CASES = {
   parts_5000: () => ({ type: 'MultiPolygon', coordinates: Array.from({ length: 5000 }, (_, i) => [sq(X + i * 1e-4, Y, 5e-5).coordinates[0]]) }),
   parts_100000_degenerate: () => ({ type: 'MultiPolygon', coordinates: Array.from({ length: 100000 }, () => [[[X, Y], [X, Y], [X, Y], [X, Y]]]) }),
   nested_arrays_5000: () => ({ type: 'Polygon', coordinates: [[nest(5000), nest(5000), nest(5000), nest(5000)]] }),
+  geomcol_nested_5000: () => nestGeomCol(5000),
   long_strings: () => ({ type: 'Polygon', coordinates: [[['1'.repeat(2e6), '2'], ['3', '4'], ['5', '6'], ['1'.repeat(2e6), '2']]] }),
   bbox_enormous: () => ({ type: 'Polygon', coordinates: [[[95, -10], [140, -10], [140, 6], [95, 6], [95, -10]]] }),
   plot_11km: () => sq(X, Y, 0.1),
@@ -62,6 +65,9 @@ if (process.argv[1].endsWith('hostile-geo.mjs')) {
   const t = performance.now();
   const r = await oracle.attest(manifest);
   const ms = Math.round(performance.now() - t);
-  const reasons = [...new Set(r.geo.rules.map((x) => x.rule))].slice(0, 8);
-  console.log(JSON.stringify({ case: name, ms, signed: r.signed, status: r.geo.status, reasons, rssMB: Math.round(process.memoryUsage().rss / 1e6) }));
+  const status = r.geo ? r.geo.status : (r.refusal?.verdict ?? 'Refused');
+  const reasons = r.geo
+    ? [...new Set(r.geo.rules.map((x) => x.rule))].slice(0, 8)
+    : (r.refusal?.reasons ?? ['refused']);
+  console.log(JSON.stringify({ case: name, ms, signed: r.signed, status, reasons, rssMB: Math.round(process.memoryUsage().rss / 1e6) }));
 }
