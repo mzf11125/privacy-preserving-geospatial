@@ -5,7 +5,7 @@ Branch `real-jrc` in the worktree `thesis-paper-real-jrc`, 2 December 2026. This
 ## 1. What is real and what is a proxy
 
 Real: the input map. The two JRC v4 tiles are the publisher files, hashed locally.
-Derived, and therefore an approximation of that map: the committed layer. It is the JRC mask aggregated from 10 m to about 83 m, with small blobs removed and edges simplified (section 4 and section 7).
+Derived, and therefore an approximation of that map: the committed layer. It is the JRC mask aggregated from 10 m to about 83 m, with small blobs removed and edges simplified (section 4 and section 8).
 Still a proxy elsewhere: the protected layer is OpenStreetMap, not WDPA (unchanged, `provenance.json`). The Hansen loss layer is real Hansen GFC and is untouched. The corpus labels are synthetic constructions, so agreement with them is plumbing and not accuracy. There is no field ground truth of deforestation in this work.
 
 ## 2. Version check (2 December 2026)
@@ -51,43 +51,58 @@ Read from `packages/core/src/rules.js`. Loss: overlap counted as a union, reject
 
 Binding: `provenance.json` now has `layerSet` with the sha256 of the three layer files and a digest of that listing (definition stored next to it), and the forest entry has the DOI, version, tile hashes and the exact command. The scripts use `datasetEpoch` 1 for this layer set, the comment in `scripts/scenarios.mjs` now says so. A test (`packages/oracle/test/jrc-layer.test.js`) fails if any layer file differs from the bound hash. The ZK tile tree uses the loss layer only and was not touched.
 
-## 6. Results: JRC versus Hansen proxy (plumbing only)
+## 6. Fixed benchmark and what moved (correction after review)
 
-Commands: `node eval/jrc-compare.mjs <proxy layer dir> data/layers <out>`. Same engine, same plots, default thresholds. Output `results/eval/jrc/compare.json`. The 1,500 random plots are the ORIGINAL set (seed 20261201, anchored on the old layers), not regenerated, and the 67 corpus plots are the ORIGINAL corpus. Both runs used only the baseline layer as the difference.
+The ORIGINAL 67 plot corpus (`data/corpus/corpus.geojson`, `engine-check.json`) and the ORIGINAL 1,500 random plots (`results/eval/random-plots.geojson`) are the fixed benchmark. The ZK evaluation and the paper numbers were computed on them. They are restored to the exact `origin/main` versions in this branch (`git diff origin/main` on those paths and on `results/eval/engine-verdicts.json` and `results/eval/rq1.json` is empty, and so is the diff on `eval/zk`, `packages/zk`, `data/zk`, and the other ZK and gas result files). An earlier commit of mine regenerated them, which was wrong, and it is reverted.
+
+Why they moved: both generators place plots relative to the layers, including the forest baseline. `scripts/build-corpus.mjs` builds the corpus from features of the loss, baseline and protected layers (for example plots near or inside baseline polygons for the `compliant` and `protected_or_baseline` categories). `eval/dump-engine.mjs` drew 20 % of the random plots at random vertices of the forest baseline layer (the other 70 % loss, 10 % protected). So changing the baseline layer moves the plots, and a regenerated corpus agrees with its own labels by construction, which is circular. 284 of the 1,500 random plots and all 67 corpus geometries moved (counts from the reviewer, not recomputed here).
+
+Fixes: `dump-engine.mjs` now reads the frozen random plot file by default and only generates plots with `--regenerate-random`. `build-corpus.mjs` takes `--out-dir` and `--name-suffix`, and writing the benchmark again needs no suffix, so it carries a warning. `dump-engine.mjs` and `rq1_independent.py` take the corpus, random plot, engine verdict, layer and output paths (flags or `RQ1_*` environment variables), so any set can run without overwriting the committed ones. The rebuilt corpus is kept only as `data/corpus/corpus-jrc-rebuilt.geojson` with `engine-check-jrc-rebuilt.json` (seed 20261130, command `node scripts/build-corpus.mjs --name-suffix -jrc-rebuilt`), labels by construction against the JRC layers, not used for any headline number. `packages/oracle/test/corpus.test.js` uses the original corpus for the structure checks and the rebuilt one for the engine-versus-label check, with a comment saying it is circular.
+
+## 7. Results on the ORIGINAL sets: JRC versus Hansen proxy (plumbing only)
+
+Same engine, same original plots, default thresholds, only the baseline layer differs. Proxy run: the committed `results/eval/rq1.json` and `engine-verdicts.json` from `origin/main` (also copied to `results/eval/jrc/rq1.hansen-proxy-baseline.json`). JRC run: `results/eval/jrc/engine-verdicts.jrc-original-sets.json` and `rq1.jrc-original-sets.json` (commands in section 12). Verdict by verdict flips come from `results/eval/jrc/compare.json`, made by `eval/jrc-compare.mjs` on the original files (I confirmed the corpus used there is byte identical to `origin/main`, its sha256 is 1ec480d3...731b in both).
 
 | Set | Verdict | Hansen proxy | JRC v4 |
 |---|---|---|---|
-| Corpus, 67 | compliant | 25 | 21 |
+| Corpus, 67 original | compliant | 25 | 21 |
 | | review | 14 | 18 |
 | | rejected | 28 | 28 |
-| Random, 1,500 | compliant | 71 | 282 |
+| Random, 1,500 original | compliant | 71 | 282 |
 | | review | 616 | 405 |
 | | rejected | 813 | 813 |
 
-Flips, corpus: 7 compliant to review and 3 review to compliant, 10 of 67. Random: 221 review to compliant and 10 compliant to review, 231 of 1,500. Rejected counts are identical because rejection comes from loss or geometry and the baseline rule can only add a review. Rule counts (`compare.json`): `protected_area_intersection` fired on 1,388 random plots under the proxy and 694 under JRC, and on 18 corpus plots under both. `high_risk_intersection` 813 and `loss_minor_overlap` 162 in both.
+Flips, corpus: 7 compliant to review and 3 review to compliant, 10 of 67. Random: 221 review to compliant and 10 compliant to review, 231 of 1,500. Rejected counts are the same because rejection comes from loss or geometry and the baseline rule can only add a review. `protected_area_intersection` fired on 1,388 random plots under the proxy and 694 under JRC, and on 18 corpus plots under both. Every flip changes only that rule.
 
-Why they flip: every one of the 231 random flips and 10 corpus flips changes only the `protected_area_intersection` rule. The proxy counted any tree canopy of 30 % in 2000 as forest, which includes oil palm and acacia plantations, so it hit twice as many plots. JRC excludes oil palm and other listed plantations by definition, so 221 plots that touched proxy forest no longer touch JRC forest. The 10 plots that went the other way touch JRC forest that the proxy did not have, for example regrowth or forest the proxy lost by removing 2001 to 2020 loss. I did not inspect those plots on imagery, so the cause for the 10 is not verified.
+Why compliant random plots rise from 71 to 282 (221 review to compliant): the baseline rule fires on any intersection with the forest layer. The Hansen proxy counted any canopy of 30 % or more in 2000, which includes oil palm, rubber and acacia plantations, so in Riau it touched about twice as many plots (6.70 million ha against 4.99 million ha, and 12,260 polygons against 2,646). JRC excludes oil palm and the other listed plantation commodities by definition and uses height and land use data, so 221 plots that touched plantation canopy no longer touch the baseline and fall back to compliant. The rise therefore comes from the baseline rule seeing less of the landscape. It is not evidence that those plots are free of deforestation, and it is not a statement that JRC is more accurate. The 10 plots that flip toward review touch JRC forest that the proxy lacked. I did not inspect those 10 on imagery, so I do not know the cause.
 
-Corpus labels: the old corpus labels were built from the proxy layers. Against those labels the JRC run agrees on 57 of 67 and the proxy on 67 of 67 by construction. The 10 disagreements are exactly the 10 flips (`compliant-000, 004, 008, adjacent_to_loss-041, 045, 046, invalid_geometry-060` now review, and `protected_or_baseline-064, 065, 066` now compliant). This is stale labels, not an engine fault. The corpus was rebuilt from the JRC layers with `node scripts/build-corpus.mjs` (commit 173206e) and agrees 67 of 67 again, again by construction and so again only consistency. The old corpus is kept outside the repository for the comparison.
+Corpus labels: the original labels were constructed against the proxy layers. The JRC run agrees with them on 57 of 67 (`rq1.jrc-original-sets.json`), the proxy on 67 of 67 by construction. The 10 disagreements are the 10 flips (compliant-000, 004, 008, adjacent_to_loss-041, 045, 046 and invalid_geometry-060 now review, protected_or_baseline-064, 065, 066 now compliant). That is a stale-label effect, not an engine fault. Agreement with the rebuilt corpus (67 of 67) is circular and only shows consistency.
 
-None of this says the JRC baseline is more accurate at finding deforestation. It says the plumbing works and shows how much the verdicts depend on the baseline choice.
+## 8. Limits of the committed layer: aggregation and the 15 ha minimum blob size
 
-## 7. Limit: aggregation to about 83 m, and its measured effect
+The layer is not the 10 m map. The EUDR forest definition (quoted in section 3) starts at more than 0.5 ha, while the layer drops forest blobs under about 15 ha (22 cells of about 0.69 ha) and cannot see anything smaller than one cell. This is a real limitation, and it was chosen to match the old proxy, not for a reason in the definition.
 
-The layer is not the 10 m map. Aggregation, the 15 ha minimum blob size and simplification remove thin or small forest and smooth edges. Measured on the ORIGINAL 1,500 random plots and the 67 corpus plots with `eval/jrc_raw_check.py` (output `results/eval/jrc/rawcheck.*.json`): for each plot it counts 10 m JRC forest pixels (value 1, pixel centre inside the plot) read windowed from the raw tiles. A plot with at least one such pixel, and no other flag, counts as a baseline hit. This is the engine rule applied to the 10 m map and is compared to the aggregated layer. The three effects (aggregation, sieve, simplification) are measured together, not separately.
+Measured from the raw 10 m tiles with `eval/jrc_blob_analysis.py` (`results/eval/jrc/blob.random.json`, grid part):
 
-| Set | Layer verdict versus 10 m verdict |
+- Raw forest in the Riau crop: 581,362,261 pixels of 10 m, about 5.81 million ha.
+- Forest cell blobs under 22 cells: 22,882 blobs of the 25,528 blobs in total. They hold 81,206 cells (about 56,222 ha at cell size), which hold 4,885,776 raw forest pixels, about 48,858 ha, that is 0.84 % of the raw forest. By size: 1 cell 9,740 blobs (about 6,743 ha), 2 to 4 cells 7,864 blobs (about 14,516 ha), 5 to 9 cells 3,188 blobs (about 14,483 ha), 10 to 21 cells 2,090 blobs (about 20,479 ha).
+- Separate effect of the 0.5 fraction aggregation: 14,299,790 raw forest pixels, about 142,998 ha, 2.46 % of the raw forest, sit in 9 x 9 cells with fewer than half forest pixels and are not in the layer. This is larger than the minimum blob loss.
+- The sieve also fills 94,026 non-forest cells (holes under 15 ha inside forest) and removes 81,190 forest cells, so it adds forest as well as removing it.
+
+Effect on verdicts, ORIGINAL plots (`eval/jrc_raw_check.py` for the layer versus 10 m comparison, `eval/jrc_blob_analysis.py` for the cause). A plot is a miss when it has at least one 10 m forest pixel (pixel centre inside the plot), no other flag from the engine without the baseline, and the layer says compliant. The engine has no area threshold for the baseline rule, so any 10 m forest pixel would send a plot to review.
+
+| Set | Layer versus 10 m verdict |
 |---|---|
-| Random 1,500 | 1,479 same. 20 plots compliant on the layer would be review at 10 m. 1 plot review on the layer would be compliant at 10 m. |
-| Corpus 67 | 67 same (4 invalid geometry plots are not read from the raster and keep their geometry result) |
+| Random, 1,500 | 1,479 same. 20 layer-compliant plots would be review at 10 m (20 misses). 1 layer-review plot would be compliant at 10 m. |
+| Corpus, 67 | 0 misses. 67 same (4 invalid geometry plots are not read from the raster) |
 
-Layer counts compliant 282, review 405, rejected 813. At 10 m: compliant 263, review 424, rejected 813. So the aggregation makes the layer miss 20 of 1,500 plots (1.3 %) that touch forest at 10 m, which are all in the direction of fewer reviews, and the other direction is 1 plot. Rejected plots are unaffected. These plots are an extension of synthetic plots placed near layer features, so the 1.3 % is not a rate for real plots. A user of this layer should treat small forest patches under about 15 ha as missing. Not done: a 10 m vector layer. At 10 m the Riau mask has 581 million forest pixels, which is not usable as polygons in this engine, so a raster lookup would be the way if exact 10 m semantics are needed.
+Cause of the 20 misses: 13 have a forest pixel in a cell that belongs to a blob under the minimum size, 19 have a pixel in a cell below the 0.5 fraction, 12 have both, 1 is due only to the minimum blob rule, 7 only to the 0.5 fraction aggregation, 0 are due to simplification. Removing the minimum blob rule alone, with the aggregation unchanged, would send up to 13 of the 1,500 random plots (0.87 %) from compliant to review (12 of those 13 plots also touch cells under the 0.5 fraction, so only 1 plot is missed by the blob rule alone). None of the 67 corpus plots changes. The random plots sit near layer features, so these shares are not rates for real plots. Treat forest patches under about 15 ha as absent from this layer. Not done: a 10 m vector layer or a raster lookup, which would remove this limit.
 
-## 8. Independent Shapely comparison
+## 9. Independent Shapely comparison
 
-`eval/rq1_independent.py` ran (python venv with shapely 2.2.0 and pyproj) against the JRC baseline, after `eval/dump-engine.mjs` regenerated the engine verdicts. Note that `dump-engine.mjs` regenerates the random plots, 20 % anchored on baseline vertices, so the committed `results/eval/random-plots.geojson` and `rq1.json` use a new random set that follows the JRC layer. The section 6 comparison uses the original set instead. Results in `results/eval/rq1.json`: corpus 67 of 67 agree between engine and Shapely (and with the rebuilt labels), random 1,500 of 1,500 agree (821 Fail, 130 Pass, 549 Review), loss overlap difference mean 0.000159 ha and max 0.000499 ha, 0 plots above 0.01 ha. The Hansen baseline result is kept as `results/eval/jrc/rq1.hansen-proxy-baseline.json` (1,500 of 1,500, 813 Fail, 71 Pass, 616 Review). Shapely and the engine agree, and both use the same layer files, so this shows implementation consistency only. The old pre-change run of the Shapely script on the old corpus against the JRC layer also agreed 67 of 67 engine to Shapely, with labels 57 of 67.
+`eval/rq1_independent.py` ran against the JRC baseline on the ORIGINAL sets, with the verdicts from the frozen plots (`results/eval/jrc/rq1.jrc-original-sets.json`). Corpus: engine equals Shapely on 67 of 67, and both agree with the original labels on 57 of 67. Random: engine equals Shapely on 1,500 of 1,500 (813 Fail, 282 Pass, 405 Review). Loss overlap difference: mean 0.000158 ha, max 0.000499 ha, 0 plots above 0.01 ha. The Hansen baseline run on the same plots is the committed `results/eval/rq1.json` (1,500 of 1,500, 813 Fail, 71 Pass, 616 Review, corpus 67 of 67 with labels). Shapely and the engine read the same layer files, so this shows implementation consistency only.
 
-## 9. Tests (clean clone of the branch)
+## 10. Tests (clean copy of HEAD)
 
 Run in a fresh `git clone` with its own `npm install` and links inside that clone, nice 10.
 
@@ -99,7 +114,7 @@ Run in a fresh `git clone` with its own `npm install` and links inside that clon
 
 The Python tests write tiny synthetic rasters inside the test: a forest patch across the tile seam stays one polygon, a small blob is removed by the minimum area, the 5 of 9 versus 4 of 9 pixel fraction threshold, an all non-forest input gives an empty layer, an unexpected pixel value (255) stops the build, a missing tile stops the build with no output file, and forest touching the bbox edge is clipped to the bbox. Contracts and Solidity were not touched so forge was not run.
 
-## 10. Not done, UNVERIFIED
+## 11. Not done, UNVERIFIED
 
 - No 10 m vector layer or raster lookup in the engine.
 - The 10 plots that flip toward review under JRC are not inspected on imagery.
@@ -108,7 +123,7 @@ The Python tests write tiny synthetic rasters inside the test: a forest patch ac
 - The licence is not a named licence, only the quoted terms. The Copernicus Regulation text that the page points to was not fetched.
 - The paper text was not edited.
 
-## 11. DATA CITATION list
+## 12. DATA CITATION list
 
 JRC GFC2020 v4 (used, committed derived subset). Title: Global map of forest cover 2020 - version 4. Authors: Bourgoin, Clement; Achard, Frederic; Beuchle, Rene; Carboni, Silvia; Carreiras, Joao; Marinelli, Daniele; Rotllan-Puig, Xavier; Simonetti, Dario; Colditz, Rene. Publisher: European Commission, Joint Research Centre. Year 2026. Version v4. DOI 10.2905/JRC.3KATEH8. PID http://data.europa.eu/89h/cf7c49ea-8f00-4c5a-bd40-6f25dc341580. Landing page https://forobs.jrc.ec.europa.eu/GFC, fetched 2026-12-02. Required attribution, verbatim: "Bourgoin, Clement; Achard, Frederic; Beuchle, Rene; Carboni, Silvia; Carreiras, Joao; Marinelli, Daniele; Rotllan-Puig, Xavier; Simonetti, Dario; Colditz, Rene (2026): Global map of forest cover 2020 - version 4. European Commission, Joint Research Centre [Dataset] doi: 10.2905/JRC.3KATEH8 PID: http://data.europa.eu/89h/cf7c49ea-8f00-4c5a-bd40-6f25dc341580". Also named on the page for the method: Bourgoin et al 2024 (v1, and later versions 2025 and 2026), Colditz et al. (2025) for the v2 accuracy assessment. The v4 technical report is not yet published. The v3 methodology reference given on the Earth Engine page is Publications Office of the European Union, Luxembourg, 2026, https://data.europa.eu/doi/10.2760/9982436 (JRC146622), the title and author list of that report are only partly shown on the page I read, so write BibTeX for it only after fetching its own page.
 
@@ -118,13 +133,16 @@ OpenStreetMap protected areas (kept, unchanged): ODbL 1.0, (c) OpenStreetMap con
 
 Not used and not committed: the Hansen treecover2000 derived proxy (superseded, in git history only).
 
-## 12. Reproduce
+## 13. Reproduce
 
 ```
 nice -n 10 python3 -m venv _raw-data/jrc-venv && _raw-data/jrc-venv/bin/pip install rasterio shapely numpy pyproj scipy
 # download both tiles from the URL pattern above into _raw-data/downloads/jrc-gfc2020-v4/, check the sha256 in section 3
 nice -n 10 _raw-data/jrc-venv/bin/python -I prototype/scripts/jrc_forest2020.py --tiles-dir _raw-data/downloads/jrc-gfc2020-v4 --out prototype/data/layers/layer_forest_baseline.geojson
 _raw-data/jrc-venv/bin/python -I prototype/scripts/jrc_verify_layer.py prototype/data/layers/layer_forest_baseline.geojson _raw-data/downloads/jrc-gfc2020-v4 20000
-node prototype/eval/jrc-compare.mjs <dir with old proxy layers> prototype/data/layers out.json
+node prototype/eval/jrc-compare.mjs <dir with the old proxy layers, from git show 9044624:prototype/data/layers/layer_forest_baseline.geojson plus the other two> prototype/data/layers out.json
+node prototype/eval/dump-engine.mjs --corpus data/corpus/corpus.geojson --random results/eval/random-plots.geojson --out results/eval/jrc/engine-verdicts.jrc-original-sets.json
+RQ1_ENGINE=results/eval/jrc/engine-verdicts.jrc-original-sets.json RQ1_OUT=results/eval/jrc/rq1.jrc-original-sets.json _raw-data/jrc-venv/bin/python -I prototype/eval/rq1_independent.py
+_raw-data/jrc-venv/bin/python -I prototype/eval/jrc_blob_analysis.py <tiles dir> <plots> <nobase.json> <set key> <out>
 node prototype/eval/jrc-nobase.mjs <plots.geojson> nobase.json   # then eval/jrc_raw_check.py
 ```

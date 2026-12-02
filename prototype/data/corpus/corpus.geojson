@@ -19,24 +19,24 @@
     "coordinates": [
      [
       [
-       101.172402,
-       0.319035
+       101.985252,
+       0.528227
       ],
       [
-       101.173943,
-       0.319035
+       101.986749,
+       0.528227
       ],
       [
-       101.173943,
-       0.320576
+       101.986749,
+       0.529724
       ],
       [
-       101.172402,
-       0.320576
+       101.985252,
+       0.529724
       ],
       [
-       101.172402,
-       0.319035
+       101.985252,
+       0.528227
       ]
      ]
     ]
@@ -59,24 +59,24 @@
     "coordinates": [
      [
       [
-       100.624805,
-       0.546497
+       101.3684,
+       0.457648
       ],
       [
-       100.626203,
-       0.546497
+       101.369541,
+       0.457648
       ],
       [
-       100.626203,
-       0.547895
+       101.369541,
+       0.45879
       ],
       [
-       100.624805,
-       0.547895
+       101.3684,
+       0.45879
       ],
       [
-       100.624805,
-       0.546497
+       101.3684,
+       0.457648
       ]
      ]
     ]
@@ -99,24 +99,24 @@
     "coordinates": [
      [
       [
-       103.202581,
-       -0.210813
+       103.662095,
+       -1.084027
       ],
       [
-       103.203994,
-       -0.210813
+       103.663758,
+       -1.084027
       ],
       [
-       103.203994,
-       -0.209401
+       103.663758,
+       -1.082363
       ],
       [
-       103.202581,
-       -0.209401
+       103.662095,
+       -1.082363
       ],
       [
-       103.202581,
-       -0.210813
+       103.662095,
+       -1.084027
       ]
      ]
     ]
@@ -139,24 +139,24 @@
     "coordinates": [
      [
       [
-       100.737778,
-       1.876239
+       101.647162,
+       1.640963
       ],
       [
-       100.738849,
-       1.876239
+       101.648389,
+       1.640963
       ],
       [
-       100.738849,
-       1.877311
+       101.648389,
+       1.642189
       ],
       [
-       100.737778,
-       1.877311
+       101.647162,
+       1.642189
       ],
       [
-       100.737778,
-       1.876239
+       101.647162,
+       1.640963
       ]
      ]
     ]
@@ -179,24 +179,24 @@
     "coordinates": [
      [
       [
-       101.216144,
-       1.568562
+       102.769695,
+       0.169078
       ],
       [
-       101.217302,
-       1.568562
+       102.771272,
+       0.169078
       ],
       [
-       101.217302,
-       1.569721
+       102.771272,
+       0.170655
       ],
       [
-       101.216144,
-       1.569721
+       102.769695,
+       0.170655
       ],
       [
-       101.216144,
-       1.568562
+       102.769695,
+       0.169078
       ]
      ]
     ]
@@ -219,24 +219,24 @@
     "coordinates": [
      [
       [
-       103.662095,
-       -1.084027
+       103.143578,
+       1.613926
       ],
       [
-       103.663758,
-       -1.084027
+       103.145321,
+       1.613926
       ],
       [
-       103.663758,
-       -1.082363
+       103.145321,
+       1.61567
       ],
       [
-       103.662095,
-       -1.082363
+       103.143578,
+       1.61567
       ],
       [
-       103.662095,
-       -1.084027
+       103.143578,
+       1.613926
       ]
      ]
     ]
@@ -259,24 +259,24 @@
     "coordinates": [
      [
       [
-       100.29553,
-       -0.719589
+       102.685445,
+       2.068791
       ],
       [
-       100.296763,
-       -0.719589
+       102.686864,
+       2.068791
       ],
       [
-       100.296763,
-       -0.718355
+       102.686864,
+       2.07021
       ],
       [
-       100.29553,
-       -0.718355
+       102.685445,
+       2.07021
       ],
       [
-       100.29553,
-       -0.719589
+       102.685445,
+       2.068791
       ]
      ]
     ]
@@ -299,24 +299,24 @@
     "coordinates": [
      [
       [
-       101.647162,
-       1.640963
+       101.581254,
+       1.369496
       ],
       [
-       101.648389,
-       1.640963
+       101.582495,
+       1.369496
       ],
       [
-       101.648389,
-       1.642189
+       101.582495,
+       1.370738
       ],
       [
-       101.647162,
-       1.642189
+       101.581254,
+       1.370738
       ],
       [
-       101.647162,
-       1.640963
+       101.581254,
+       1.369496
       ]
      ]
     ]
@@ -339,24 +339,24 @@
     "coordinates": [
      [
       [
-       101.649818,
-       -1.140206
+       102.806603,
+       -1.000701
       ],
       [
-       101.651695,
-       -1.140206
+       102.808285,
+       -1.000701
       ],
       [
-       101.651695,
-       -1.138329
+       102.808285,
+       -0.999019
       ],
       [
-       101.649818,
-       -1.138329
+       102.806603,
+       -0.999019
       ],
       [
-       101.649818,
-       -1.140206
+       102.806603,
+       -1.000701
       ]
      ]
     ]
@@ -379,24 +379,24 @@
     "coordinates": [
      [
       [
-       103.620253,
-       0.285601
+       103.695423,
+       2.476802
       ],
       [
-       103.622029,
-       0.285601
+       103.697209,
+       2.476802
       ],
       [
-       103.622029,
-       0.287377
+       103.697209,
+       2.478588
       ],
       [
-       103.620253,
-       0.287377
+       103.695423,
+       2.478588
       ],
       [
-       103.620253,
-       0.285601
+       103.695423,
+       2.476802
       ]
      ]
     ]
@@ -419,24 +419,24 @@
     "coordinates": [
      [
       [
-       103.143578,
-       1.613926
+       101.776422,
+       1.906535
       ],
       [
-       103.145321,
-       1.613926
+       101.777983,
+       1.906535
       ],
       [
-       103.145321,
-       1.61567
+       101.777983,
+       1.908096
       ],
       [
-       103.143578,
-       1.61567
+       101.776422,
+       1.908096
       ],
       [
-       103.143578,
-       1.613926
+       101.776422,
+       1.906535
       ]
      ]
     ]
@@ -459,24 +459,24 @@
     "coordinates": [
      [
       [
-       102.685445,
-       2.068791
+       100.42642,
+       0.485221
       ],
       [
-       102.686864,
-       2.068791
+       100.427795,
+       0.485221
       ],
       [
-       102.686864,
-       2.07021
+       100.427795,
+       0.486597
       ],
       [
-       102.685445,
-       2.07021
+       100.42642,
+       0.486597
       ],
       [
-       102.685445,
-       2.068791
+       100.42642,
+       0.485221
       ]
      ]
     ]
@@ -487,51 +487,6 @@
    "id": "non_compliant-012",
    "properties": {
     "id": "non_compliant-012",
-    "category": "non_compliant",
-    "expected_verdict": "Fail",
-    "expected_status": "rejected",
-    "expected_rules": [
-     "high_risk_intersection"
-    ],
-    "label_rule": "construction: plot lies >= 99% inside one post-2020 loss polygon, so overlap is far above the material threshold",
-    "vertices": 4,
-    "overlap_ha": 3.852388,
-    "overlap_pct": 99.800007,
-    "loss_year": 2023
-   },
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       101.319859,
-       0.98833
-      ],
-      [
-       101.32163,
-       0.98833
-      ],
-      [
-       101.32163,
-       0.990101
-      ],
-      [
-       101.319859,
-       0.990101
-      ],
-      [
-       101.319859,
-       0.98833
-      ]
-     ]
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "non_compliant-013",
-   "properties": {
-    "id": "non_compliant-013",
     "category": "non_compliant",
     "expected_verdict": "Fail",
     "expected_status": "rejected",
@@ -574,9 +529,9 @@
   },
   {
    "type": "Feature",
-   "id": "non_compliant-014",
+   "id": "non_compliant-013",
    "properties": {
-    "id": "non_compliant-014",
+    "id": "non_compliant-013",
     "category": "non_compliant",
     "expected_verdict": "Fail",
     "expected_status": "rejected",
@@ -619,9 +574,9 @@
   },
   {
    "type": "Feature",
-   "id": "non_compliant-015",
+   "id": "non_compliant-014",
    "properties": {
-    "id": "non_compliant-015",
+    "id": "non_compliant-014",
     "category": "non_compliant",
     "expected_verdict": "Fail",
     "expected_status": "rejected",
@@ -664,9 +619,9 @@
   },
   {
    "type": "Feature",
-   "id": "non_compliant-016",
+   "id": "non_compliant-015",
    "properties": {
-    "id": "non_compliant-016",
+    "id": "non_compliant-015",
     "category": "non_compliant",
     "expected_verdict": "Fail",
     "expected_status": "rejected",
@@ -709,9 +664,9 @@
   },
   {
    "type": "Feature",
-   "id": "non_compliant-017",
+   "id": "non_compliant-016",
    "properties": {
-    "id": "non_compliant-017",
+    "id": "non_compliant-016",
     "category": "non_compliant",
     "expected_verdict": "Fail",
     "expected_status": "rejected",
@@ -754,9 +709,9 @@
   },
   {
    "type": "Feature",
-   "id": "non_compliant-018",
+   "id": "non_compliant-017",
    "properties": {
-    "id": "non_compliant-018",
+    "id": "non_compliant-017",
     "category": "non_compliant",
     "expected_verdict": "Fail",
     "expected_status": "rejected",
@@ -799,9 +754,9 @@
   },
   {
    "type": "Feature",
-   "id": "non_compliant-019",
+   "id": "non_compliant-018",
    "properties": {
-    "id": "non_compliant-019",
+    "id": "non_compliant-018",
     "category": "non_compliant",
     "expected_verdict": "Fail",
     "expected_status": "rejected",
@@ -844,9 +799,9 @@
   },
   {
    "type": "Feature",
-   "id": "non_compliant-020",
+   "id": "non_compliant-019",
    "properties": {
-    "id": "non_compliant-020",
+    "id": "non_compliant-019",
     "category": "non_compliant",
     "expected_verdict": "Fail",
     "expected_status": "rejected",
@@ -889,9 +844,9 @@
   },
   {
    "type": "Feature",
-   "id": "non_compliant-021",
+   "id": "non_compliant-020",
    "properties": {
-    "id": "non_compliant-021",
+    "id": "non_compliant-020",
     "category": "non_compliant",
     "expected_verdict": "Fail",
     "expected_status": "rejected",
@@ -934,9 +889,9 @@
   },
   {
    "type": "Feature",
-   "id": "non_compliant-022",
+   "id": "non_compliant-021",
    "properties": {
-    "id": "non_compliant-022",
+    "id": "non_compliant-021",
     "category": "non_compliant",
     "expected_verdict": "Fail",
     "expected_status": "rejected",
@@ -979,9 +934,9 @@
   },
   {
    "type": "Feature",
-   "id": "non_compliant-023",
+   "id": "non_compliant-022",
    "properties": {
-    "id": "non_compliant-023",
+    "id": "non_compliant-022",
     "category": "non_compliant",
     "expected_verdict": "Fail",
     "expected_status": "rejected",
@@ -1024,6 +979,51 @@
   },
   {
    "type": "Feature",
+   "id": "non_compliant-023",
+   "properties": {
+    "id": "non_compliant-023",
+    "category": "non_compliant",
+    "expected_verdict": "Fail",
+    "expected_status": "rejected",
+    "expected_rules": [
+     "high_risk_intersection"
+    ],
+    "label_rule": "construction: plot lies >= 99% inside one post-2020 loss polygon, so overlap is far above the material threshold",
+    "vertices": 4,
+    "overlap_ha": 2.452373,
+    "overlap_pct": 100,
+    "loss_year": 2023
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       100.979831,
+       0.081536
+      ],
+      [
+       100.981242,
+       0.081536
+      ],
+      [
+       100.981242,
+       0.082948
+      ],
+      [
+       100.979831,
+       0.082948
+      ],
+      [
+       100.979831,
+       0.081536
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
    "id": "boundary_overlap-024",
    "properties": {
     "id": "boundary_overlap-024",
@@ -1033,10 +1033,10 @@
     "expected_rules": [
      "high_risk_intersection"
     ],
-    "label_rule": "policy: overlap 0.326493 ha is >= max(0.1 ha, 5% of plot = 0.14776 ha)",
+    "label_rule": "policy: overlap 0.475311 ha is >= max(0.1 ha, 5% of plot = 0.224993 ha)",
     "vertices": 4,
-    "overlap_ha": 0.326493,
-    "overlap_pct": 11.048058,
+    "overlap_ha": 0.475311,
+    "overlap_pct": 10.562809,
     "near_threshold": false
    },
    "geometry": {
@@ -1044,24 +1044,24 @@
     "coordinates": [
      [
       [
-       101.5776,
-       -0.562844
+       101.076544,
+       0.206401
       ],
       [
-       101.57915,
-       -0.562844
+       101.078456,
+       0.206401
       ],
       [
-       101.57915,
-       -0.561295
+       101.078456,
+       0.208313
       ],
       [
-       101.5776,
-       -0.561295
+       101.076544,
+       0.208313
       ],
       [
-       101.5776,
-       -0.562844
+       101.076544,
+       0.206401
       ]
      ]
     ]
@@ -1072,366 +1072,6 @@
    "id": "boundary_overlap-025",
    "properties": {
     "id": "boundary_overlap-025",
-    "category": "boundary_overlap",
-    "expected_verdict": "Fail",
-    "expected_status": "rejected",
-    "expected_rules": [
-     "high_risk_intersection"
-    ],
-    "label_rule": "policy: overlap 2.742845 ha is >= max(0.1 ha, 5% of plot = 0.241561 ha)",
-    "vertices": 4,
-    "overlap_ha": 2.742845,
-    "overlap_pct": 56.773284,
-    "near_threshold": false
-   },
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       102.836509,
-       2.413324
-      ],
-      [
-       102.838491,
-       2.413324
-      ],
-      [
-       102.838491,
-       2.415306
-      ],
-      [
-       102.836509,
-       2.415306
-      ],
-      [
-       102.836509,
-       2.413324
-      ]
-     ]
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "boundary_overlap-026",
-   "properties": {
-    "id": "boundary_overlap-026",
-    "category": "boundary_overlap",
-    "expected_verdict": "Fail",
-    "expected_status": "rejected",
-    "expected_rules": [
-     "high_risk_intersection"
-    ],
-    "label_rule": "policy: overlap 1.651958 ha is >= max(0.1 ha, 5% of plot = 0.142548 ha)",
-    "vertices": 4,
-    "overlap_ha": 1.651958,
-    "overlap_pct": 57.944023,
-    "near_threshold": false
-   },
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       101.326114,
-       0.999112
-      ],
-      [
-       101.327636,
-       0.999112
-      ],
-      [
-       101.327636,
-       1.000634
-      ],
-      [
-       101.326114,
-       1.000634
-      ],
-      [
-       101.326114,
-       0.999112
-      ]
-     ]
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "boundary_overlap-027",
-   "properties": {
-    "id": "boundary_overlap-027",
-    "category": "boundary_overlap",
-    "expected_verdict": "Fail",
-    "expected_status": "rejected",
-    "expected_rules": [
-     "high_risk_intersection"
-    ],
-    "label_rule": "policy: overlap 0.972359 ha is >= max(0.1 ha, 5% of plot = 0.112163 ha)",
-    "vertices": 4,
-    "overlap_ha": 0.972359,
-    "overlap_pct": 43.345851,
-    "near_threshold": false
-   },
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       100.530347,
-       0.461825
-      ],
-      [
-       100.531697,
-       0.461825
-      ],
-      [
-       100.531697,
-       0.463175
-      ],
-      [
-       100.530347,
-       0.463175
-      ],
-      [
-       100.530347,
-       0.461825
-      ]
-     ]
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "boundary_overlap-028",
-   "properties": {
-    "id": "boundary_overlap-028",
-    "category": "boundary_overlap",
-    "expected_verdict": "Review",
-    "expected_status": "review",
-    "expected_rules": [
-     "loss_minor_overlap"
-    ],
-    "label_rule": "policy: overlap 0.061928 ha is < max(0.1 ha, 5% of plot = 0.065546 ha)",
-    "vertices": 4,
-    "overlap_ha": 0.061928,
-    "overlap_pct": 4.724025,
-    "near_threshold": false
-   },
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       101.610201,
-       -0.340016
-      ],
-      [
-       101.611233,
-       -0.340016
-      ],
-      [
-       101.611233,
-       -0.338984
-      ],
-      [
-       101.610201,
-       -0.338984
-      ],
-      [
-       101.610201,
-       -0.340016
-      ]
-     ]
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "boundary_overlap-029",
-   "properties": {
-    "id": "boundary_overlap-029",
-    "category": "boundary_overlap",
-    "expected_verdict": "Fail",
-    "expected_status": "rejected",
-    "expected_rules": [
-     "high_risk_intersection"
-    ],
-    "label_rule": "policy: overlap 0.433232 ha is >= max(0.1 ha, 5% of plot = 0.11689 ha)",
-    "vertices": 4,
-    "overlap_ha": 0.433232,
-    "overlap_pct": 18.531654,
-    "near_threshold": false
-   },
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       100.300936,
-       1.899712
-      ],
-      [
-       100.302314,
-       1.899712
-      ],
-      [
-       100.302314,
-       1.901091
-      ],
-      [
-       100.300936,
-       1.901091
-      ],
-      [
-       100.300936,
-       1.899712
-      ]
-     ]
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "boundary_overlap-030",
-   "properties": {
-    "id": "boundary_overlap-030",
-    "category": "boundary_overlap",
-    "expected_verdict": "Fail",
-    "expected_status": "rejected",
-    "expected_rules": [
-     "high_risk_intersection"
-    ],
-    "label_rule": "policy: overlap 1.144166 ha is >= max(0.1 ha, 5% of plot = 0.221211 ha)",
-    "vertices": 4,
-    "overlap_ha": 1.144166,
-    "overlap_pct": 25.861438,
-    "near_threshold": false
-   },
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       103.800214,
-       -1.009573
-      ],
-      [
-       103.80211,
-       -1.009573
-      ],
-      [
-       103.80211,
-       -1.007677
-      ],
-      [
-       103.800214,
-       -1.007677
-      ],
-      [
-       103.800214,
-       -1.009573
-      ]
-     ]
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "boundary_overlap-031",
-   "properties": {
-    "id": "boundary_overlap-031",
-    "category": "boundary_overlap",
-    "expected_verdict": "Fail",
-    "expected_status": "rejected",
-    "expected_rules": [
-     "high_risk_intersection"
-    ],
-    "label_rule": "policy: overlap 0.709018 ha is >= max(0.1 ha, 5% of plot = 0.093339 ha)",
-    "vertices": 4,
-    "overlap_ha": 0.709018,
-    "overlap_pct": 37.980986,
-    "near_threshold": false
-   },
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       101.462259,
-       0.223866
-      ],
-      [
-       101.463491,
-       0.223866
-      ],
-      [
-       101.463491,
-       0.225097
-      ],
-      [
-       101.462259,
-       0.225097
-      ],
-      [
-       101.462259,
-       0.223866
-      ]
-     ]
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "boundary_overlap-032",
-   "properties": {
-    "id": "boundary_overlap-032",
-    "category": "boundary_overlap",
-    "expected_verdict": "Fail",
-    "expected_status": "rejected",
-    "expected_rules": [
-     "high_risk_intersection"
-    ],
-    "label_rule": "policy: overlap 2.080808 ha is >= max(0.1 ha, 5% of plot = 0.154199 ha)",
-    "vertices": 4,
-    "overlap_ha": 2.080808,
-    "overlap_pct": 67.471341,
-    "near_threshold": false
-   },
-   "geometry": {
-    "type": "Polygon",
-    "coordinates": [
-     [
-      [
-       103.407833,
-       2.326516
-      ],
-      [
-       103.409417,
-       2.326516
-      ],
-      [
-       103.409417,
-       2.328099
-      ],
-      [
-       103.407833,
-       2.328099
-      ],
-      [
-       103.407833,
-       2.326516
-      ]
-     ]
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "id": "boundary_overlap-033",
-   "properties": {
-    "id": "boundary_overlap-033",
     "category": "boundary_overlap",
     "expected_verdict": "Review",
     "expected_status": "review",
@@ -1474,6 +1114,366 @@
   },
   {
    "type": "Feature",
+   "id": "boundary_overlap-026",
+   "properties": {
+    "id": "boundary_overlap-026",
+    "category": "boundary_overlap",
+    "expected_verdict": "Fail",
+    "expected_status": "rejected",
+    "expected_rules": [
+     "high_risk_intersection"
+    ],
+    "label_rule": "policy: overlap 0.518418 ha is >= max(0.1 ha, 5% of plot = 0.127616 ha)",
+    "vertices": 4,
+    "overlap_ha": 0.518418,
+    "overlap_pct": 20.311633,
+    "near_threshold": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.63328,
+       0.485286
+      ],
+      [
+       101.63472,
+       0.485286
+      ],
+      [
+       101.63472,
+       0.486726
+      ],
+      [
+       101.63328,
+       0.486726
+      ],
+      [
+       101.63328,
+       0.485286
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "boundary_overlap-027",
+   "properties": {
+    "id": "boundary_overlap-027",
+    "category": "boundary_overlap",
+    "expected_verdict": "Fail",
+    "expected_status": "rejected",
+    "expected_rules": [
+     "high_risk_intersection"
+    ],
+    "label_rule": "policy: overlap 0.657887 ha is >= max(0.1 ha, 5% of plot = 0.234495 ha)",
+    "vertices": 4,
+    "overlap_ha": 0.657887,
+    "overlap_pct": 14.027728,
+    "near_threshold": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.359899,
+       0.570651
+      ],
+      [
+       101.361851,
+       0.570651
+      ],
+      [
+       101.361851,
+       0.572603
+      ],
+      [
+       101.359899,
+       0.572603
+      ],
+      [
+       101.359899,
+       0.570651
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "boundary_overlap-028",
+   "properties": {
+    "id": "boundary_overlap-028",
+    "category": "boundary_overlap",
+    "expected_verdict": "Fail",
+    "expected_status": "rejected",
+    "expected_rules": [
+     "high_risk_intersection"
+    ],
+    "label_rule": "policy: overlap 2.329945 ha is >= max(0.1 ha, 5% of plot = 0.203862 ha)",
+    "vertices": 4,
+    "overlap_ha": 2.329945,
+    "overlap_pct": 57.145031,
+    "near_threshold": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       102.773714,
+       -0.124285
+      ],
+      [
+       102.775534,
+       -0.124285
+      ],
+      [
+       102.775534,
+       -0.122465
+      ],
+      [
+       102.773714,
+       -0.122465
+      ],
+      [
+       102.773714,
+       -0.124285
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "boundary_overlap-029",
+   "properties": {
+    "id": "boundary_overlap-029",
+    "category": "boundary_overlap",
+    "expected_verdict": "Fail",
+    "expected_status": "rejected",
+    "expected_rules": [
+     "high_risk_intersection"
+    ],
+    "label_rule": "policy: overlap 0.353 ha is >= max(0.1 ha, 5% of plot = 0.173162 ha)",
+    "vertices": 4,
+    "overlap_ha": 0.353,
+    "overlap_pct": 10.19275,
+    "near_threshold": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       103.014911,
+       2.248346
+      ],
+      [
+       103.016589,
+       2.248346
+      ],
+      [
+       103.016589,
+       2.250024
+      ],
+      [
+       103.014911,
+       2.250024
+      ],
+      [
+       103.014911,
+       2.248346
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "boundary_overlap-030",
+   "properties": {
+    "id": "boundary_overlap-030",
+    "category": "boundary_overlap",
+    "expected_verdict": "Fail",
+    "expected_status": "rejected",
+    "expected_rules": [
+     "high_risk_intersection"
+    ],
+    "label_rule": "policy: overlap 0.314973 ha is >= max(0.1 ha, 5% of plot = 0.093438 ha)",
+    "vertices": 4,
+    "overlap_ha": 0.314973,
+    "overlap_pct": 16.854612,
+    "near_threshold": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.766259,
+       1.946659
+      ],
+      [
+       101.767491,
+       1.946659
+      ],
+      [
+       101.767491,
+       1.947892
+      ],
+      [
+       101.766259,
+       1.947892
+      ],
+      [
+       101.766259,
+       1.946659
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "boundary_overlap-031",
+   "properties": {
+    "id": "boundary_overlap-031",
+    "category": "boundary_overlap",
+    "expected_verdict": "Fail",
+    "expected_status": "rejected",
+    "expected_rules": [
+     "high_risk_intersection"
+    ],
+    "label_rule": "policy: overlap 1.578762 ha is >= max(0.1 ha, 5% of plot = 0.13106 ha)",
+    "vertices": 4,
+    "overlap_ha": 1.578762,
+    "overlap_pct": 60.2305,
+    "near_threshold": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       102.70427,
+       2.585481
+      ],
+      [
+       102.70573,
+       2.585481
+      ],
+      [
+       102.70573,
+       2.586941
+      ],
+      [
+       102.70427,
+       2.586941
+      ],
+      [
+       102.70427,
+       2.585481
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "boundary_overlap-032",
+   "properties": {
+    "id": "boundary_overlap-032",
+    "category": "boundary_overlap",
+    "expected_verdict": "Fail",
+    "expected_status": "rejected",
+    "expected_rules": [
+     "high_risk_intersection"
+    ],
+    "label_rule": "policy: overlap 0.577696 ha is >= max(0.1 ha, 5% of plot = 0.073656 ha)",
+    "vertices": 4,
+    "overlap_ha": 0.577696,
+    "overlap_pct": 39.216067,
+    "near_threshold": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.672092,
+       0.613703
+      ],
+      [
+       101.673186,
+       0.613703
+      ],
+      [
+       101.673186,
+       0.614797
+      ],
+      [
+       101.672092,
+       0.614797
+      ],
+      [
+       101.672092,
+       0.613703
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "boundary_overlap-033",
+   "properties": {
+    "id": "boundary_overlap-033",
+    "category": "boundary_overlap",
+    "expected_verdict": "Review",
+    "expected_status": "review",
+    "expected_rules": [
+     "loss_minor_overlap"
+    ],
+    "label_rule": "policy: overlap 0.032794 ha is < max(0.1 ha, 5% of plot = 0.082887 ha)",
+    "vertices": 4,
+    "overlap_ha": 0.032794,
+    "overlap_pct": 1.978229,
+    "near_threshold": false
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       102.258596,
+       0.014045
+      ],
+      [
+       102.259757,
+       0.014045
+      ],
+      [
+       102.259757,
+       0.015205
+      ],
+      [
+       102.258596,
+       0.015205
+      ],
+      [
+       102.258596,
+       0.014045
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
    "id": "boundary_overlap-034",
    "properties": {
     "id": "boundary_overlap-034",
@@ -1483,10 +1483,10 @@
     "expected_rules": [
      "loss_minor_overlap"
     ],
-    "label_rule": "policy: overlap 0.070161 ha is < max(0.1 ha, 5% of plot = 0.22913 ha)",
+    "label_rule": "policy: overlap 0.105696 ha is < max(0.1 ha, 5% of plot = 0.208356 ha)",
     "vertices": 4,
-    "overlap_ha": 0.070161,
-    "overlap_pct": 1.531036,
+    "overlap_ha": 0.105696,
+    "overlap_pct": 2.536427,
     "near_threshold": false
    },
    "geometry": {
@@ -1494,24 +1494,24 @@
     "coordinates": [
      [
       [
-       102.051136,
-       0.185785
+       100.23733,
+       2.015185
       ],
       [
-       102.053065,
-       0.185785
+       100.23917,
+       2.015185
       ],
       [
-       102.053065,
-       0.187715
+       100.23917,
+       2.017026
       ],
       [
-       102.051136,
-       0.187715
+       100.23733,
+       2.017026
       ],
       [
-       102.051136,
-       0.185785
+       100.23733,
+       2.015185
       ]
      ]
     ]
@@ -1528,35 +1528,35 @@
     "expected_rules": [
      "loss_minor_overlap"
     ],
-    "label_rule": "policy: overlap 0.076918 ha is < max(0.1 ha, 5% of plot = 0.077451 ha)",
+    "label_rule": "policy: overlap 0.024423 ha is < max(0.1 ha, 5% of plot = 0.142657 ha)",
     "vertices": 4,
-    "overlap_ha": 0.076918,
-    "overlap_pct": 4.965589,
-    "near_threshold": true
+    "overlap_ha": 0.024423,
+    "overlap_pct": 0.855994,
+    "near_threshold": false
    },
    "geometry": {
     "type": "Polygon",
     "coordinates": [
      [
       [
-       100.640762,
-       1.552439
+       101.027864,
+       0.511809
       ],
       [
-       100.641884,
-       1.552439
+       101.029386,
+       0.511809
       ],
       [
-       100.641884,
-       1.553561
+       101.029386,
+       0.513332
       ],
       [
-       100.640762,
-       1.553561
+       101.027864,
+       0.513332
       ],
       [
-       100.640762,
-       1.552439
+       101.027864,
+       0.511809
       ]
      ]
     ]
@@ -1573,35 +1573,35 @@
     "expected_rules": [
      "loss_minor_overlap"
     ],
-    "label_rule": "policy: overlap 0.060212 ha is < max(0.1 ha, 5% of plot = 0.212783 ha)",
+    "label_rule": "policy: overlap 0.204861 ha is < max(0.1 ha, 5% of plot = 0.223869 ha)",
     "vertices": 4,
-    "overlap_ha": 0.060212,
-    "overlap_pct": 1.414855,
-    "near_threshold": false
+    "overlap_ha": 0.204861,
+    "overlap_pct": 4.575461,
+    "near_threshold": true
    },
    "geometry": {
     "type": "Polygon",
     "coordinates": [
      [
       [
-       101.473312,
-       -0.880555
+       101.979447,
+       1.417671
       ],
       [
-       101.475171,
-       -0.880555
+       101.981354,
+       1.417671
       ],
       [
-       101.475171,
-       -0.878695
+       101.981354,
+       1.419579
       ],
       [
-       101.473312,
-       -0.878695
+       101.979447,
+       1.419579
       ],
       [
-       101.473312,
-       -0.880555
+       101.979447,
+       1.417671
       ]
      ]
     ]
@@ -1618,10 +1618,10 @@
     "expected_rules": [
      "loss_minor_overlap"
     ],
-    "label_rule": "policy: overlap 0.027547 ha is < max(0.1 ha, 5% of plot = 0.186326 ha)",
+    "label_rule": "policy: overlap 0.033171 ha is < max(0.1 ha, 5% of plot = 0.088694 ha)",
     "vertices": 4,
-    "overlap_ha": 0.027547,
-    "overlap_pct": 0.739224,
+    "overlap_ha": 0.033171,
+    "overlap_pct": 1.869981,
     "near_threshold": false
    },
    "geometry": {
@@ -1629,24 +1629,24 @@
     "coordinates": [
      [
       [
-       101.767755,
-       0.554039
+       101.63415,
+       -0.617475
       ],
       [
-       101.769495,
-       0.554039
+       101.635351,
+       -0.617475
       ],
       [
-       101.769495,
-       0.555779
+       101.635351,
+       -0.616275
       ],
       [
-       101.767755,
-       0.555779
+       101.63415,
+       -0.616275
       ],
       [
-       101.767755,
-       0.554039
+       101.63415,
+       -0.617475
       ]
      ]
     ]
@@ -1663,35 +1663,35 @@
     "expected_rules": [
      "loss_minor_overlap"
     ],
-    "label_rule": "policy: overlap 0.036197 ha is < max(0.1 ha, 5% of plot = 0.067593 ha)",
+    "label_rule": "policy: overlap 0.1027 ha is < max(0.1 ha, 5% of plot = 0.112411 ha)",
     "vertices": 4,
-    "overlap_ha": 0.036197,
-    "overlap_pct": 2.677583,
-    "near_threshold": false
+    "overlap_ha": 0.1027,
+    "overlap_pct": 4.568073,
+    "near_threshold": true
    },
    "geometry": {
     "type": "Polygon",
     "coordinates": [
      [
       [
-       101.880476,
-       0.510471
+       103.161065,
+       2.294949
       ],
       [
-       101.881524,
-       0.510471
+       103.162417,
+       2.294949
       ],
       [
-       101.881524,
-       0.511519
+       103.162417,
+       2.296301
       ],
       [
-       101.880476,
-       0.511519
+       103.161065,
+       2.296301
       ],
       [
-       101.880476,
-       0.510471
+       103.161065,
+       2.294949
       ]
      ]
     ]
@@ -1708,10 +1708,10 @@
     "expected_rules": [
      "loss_minor_overlap"
     ],
-    "label_rule": "policy: overlap 0.14684 ha is < max(0.1 ha, 5% of plot = 0.187662 ha)",
+    "label_rule": "policy: overlap 0.142074 ha is < max(0.1 ha, 5% of plot = 0.202514 ha)",
     "vertices": 4,
-    "overlap_ha": 0.14684,
-    "overlap_pct": 3.912354,
+    "overlap_ha": 0.142074,
+    "overlap_pct": 3.507738,
     "near_threshold": true
    },
    "geometry": {
@@ -1719,24 +1719,24 @@
     "coordinates": [
      [
       [
-       100.731377,
-       1.561231
+       100.366073,
+       0.463593
       ],
       [
-       100.733123,
-       1.561231
+       100.367887,
+       0.463593
       ],
       [
-       100.733123,
-       1.562978
+       100.367887,
+       0.465407
       ],
       [
-       100.731377,
-       1.562978
+       100.366073,
+       0.465407
       ],
       [
-       100.731377,
-       1.561231
+       100.366073,
+       0.463593
       ]
      ]
     ]
@@ -1751,9 +1751,9 @@
     "expected_verdict": "Pass",
     "expected_status": "compliant",
     "expected_rules": [],
-    "label_rule": "construction: edge placed 13.3 m outside an axis-aligned loss edge; zero intersection with all layers; copy grown by 2x the gap touches the loss polygon",
+    "label_rule": "construction: edge placed 8.5 m outside an axis-aligned loss edge; zero intersection with all layers; copy grown by 2x the gap touches the loss polygon",
     "vertices": 4,
-    "gap_m": 13.3,
+    "gap_m": 8.5,
     "gap_class": "gap<=15m"
    },
    "geometry": {
@@ -1761,24 +1761,24 @@
     "coordinates": [
      [
       [
-       100.46162,
-       1.552236
+       103.612327,
+       1.455008
       ],
       [
-       100.462647,
-       1.552236
+       103.613561,
+       1.455008
       ],
       [
-       100.462647,
-       1.553264
+       103.613561,
+       1.456242
       ],
       [
-       100.46162,
-       1.553264
+       103.612327,
+       1.456242
       ],
       [
-       100.46162,
-       1.552236
+       103.612327,
+       1.455008
       ]
      ]
     ]
@@ -1793,9 +1793,9 @@
     "expected_verdict": "Pass",
     "expected_status": "compliant",
     "expected_rules": [],
-    "label_rule": "construction: edge placed 12.9 m outside an axis-aligned loss edge; zero intersection with all layers; copy grown by 2x the gap touches the loss polygon",
+    "label_rule": "construction: edge placed 12.5 m outside an axis-aligned loss edge; zero intersection with all layers; copy grown by 2x the gap touches the loss polygon",
     "vertices": 4,
-    "gap_m": 12.9,
+    "gap_m": 12.5,
     "gap_class": "gap<=15m"
    },
    "geometry": {
@@ -1803,24 +1803,24 @@
     "coordinates": [
      [
       [
-       100.405217,
-       1.250067
+       101.895194,
+       1.501653
       ],
       [
-       100.407033,
-       1.250067
+       101.896638,
+       1.501653
       ],
       [
-       100.407033,
-       1.251883
+       101.896638,
+       1.503097
       ],
       [
-       100.405217,
-       1.251883
+       101.895194,
+       1.503097
       ],
       [
-       100.405217,
-       1.250067
+       101.895194,
+       1.501653
       ]
      ]
     ]
@@ -1835,9 +1835,9 @@
     "expected_verdict": "Pass",
     "expected_status": "compliant",
     "expected_rules": [],
-    "label_rule": "construction: edge placed 8.0 m outside an axis-aligned loss edge; zero intersection with all layers; copy grown by 2x the gap touches the loss polygon",
+    "label_rule": "construction: edge placed 10.9 m outside an axis-aligned loss edge; zero intersection with all layers; copy grown by 2x the gap touches the loss polygon",
     "vertices": 4,
-    "gap_m": 8,
+    "gap_m": 10.9,
     "gap_class": "gap<=15m"
    },
    "geometry": {
@@ -1845,24 +1845,24 @@
     "coordinates": [
      [
       [
-       102.159072,
-       -1.140358
+       102.698537,
+       2.517975
       ],
       [
-       102.160287,
-       -1.140358
+       102.700463,
+       2.517975
       ],
       [
-       102.160287,
-       -1.139142
+       102.700463,
+       2.519902
       ],
       [
-       102.159072,
-       -1.139142
+       102.698537,
+       2.519902
       ],
       [
-       102.159072,
-       -1.140358
+       102.698537,
+       2.517975
       ]
      ]
     ]
@@ -1877,9 +1877,9 @@
     "expected_verdict": "Pass",
     "expected_status": "compliant",
     "expected_rules": [],
-    "label_rule": "construction: edge placed 9.7 m outside an axis-aligned loss edge; zero intersection with all layers; copy grown by 2x the gap touches the loss polygon",
+    "label_rule": "construction: edge placed 6.1 m outside an axis-aligned loss edge; zero intersection with all layers; copy grown by 2x the gap touches the loss polygon",
     "vertices": 4,
-    "gap_m": 9.7,
+    "gap_m": 6.1,
     "gap_class": "gap<=15m"
    },
    "geometry": {
@@ -1887,24 +1887,24 @@
     "coordinates": [
      [
       [
-       102.92789,
-       -0.935057
+       101.809671,
+       -0.922637
       ],
       [
-       102.92986,
-       -0.935057
+       101.811195,
+       -0.922637
       ],
       [
-       102.92986,
-       -0.933087
+       101.811195,
+       -0.921113
       ],
       [
-       102.92789,
-       -0.933087
+       101.809671,
+       -0.921113
       ],
       [
-       102.92789,
-       -0.935057
+       101.809671,
+       -0.922637
       ]
      ]
     ]
@@ -1919,9 +1919,9 @@
     "expected_verdict": "Pass",
     "expected_status": "compliant",
     "expected_rules": [],
-    "label_rule": "construction: edge placed 11.2 m outside an axis-aligned loss edge; zero intersection with all layers; copy grown by 2x the gap touches the loss polygon",
+    "label_rule": "construction: edge placed 8.0 m outside an axis-aligned loss edge; zero intersection with all layers; copy grown by 2x the gap touches the loss polygon",
     "vertices": 4,
-    "gap_m": 11.2,
+    "gap_m": 8,
     "gap_class": "gap<=15m"
    },
    "geometry": {
@@ -1929,24 +1929,24 @@
     "coordinates": [
      [
       [
-       101.411272,
-       0.990686
+       100.037508,
+       2.34504
       ],
       [
-       101.412649,
-       0.990686
+       100.038928,
+       2.34504
       ],
       [
-       101.412649,
-       0.992064
+       100.038928,
+       2.34646
       ],
       [
-       101.411272,
-       0.992064
+       100.037508,
+       2.34646
       ],
       [
-       101.411272,
-       0.990686
+       100.037508,
+       2.34504
       ]
      ]
     ]
@@ -1961,9 +1961,9 @@
     "expected_verdict": "Pass",
     "expected_status": "compliant",
     "expected_rules": [],
-    "label_rule": "construction: edge placed 7.9 m outside an axis-aligned loss edge; zero intersection with all layers; copy grown by 2x the gap touches the loss polygon",
+    "label_rule": "construction: edge placed 8.8 m outside an axis-aligned loss edge; zero intersection with all layers; copy grown by 2x the gap touches the loss polygon",
     "vertices": 4,
-    "gap_m": 7.9,
+    "gap_m": 8.8,
     "gap_class": "gap<=15m"
    },
    "geometry": {
@@ -1971,24 +1971,24 @@
     "coordinates": [
      [
       [
-       102.076321,
-       0.822829
+       101.458325,
+       -0.059673
       ],
       [
-       102.078164,
-       0.822829
+       101.459671,
+       -0.059673
       ],
       [
-       102.078164,
-       0.824671
+       101.459671,
+       -0.058327
       ],
       [
-       102.076321,
-       0.824671
+       101.458325,
+       -0.058327
       ],
       [
-       102.076321,
-       0.822829
+       101.458325,
+       -0.059673
       ]
      ]
     ]
@@ -2003,9 +2003,9 @@
     "expected_verdict": "Pass",
     "expected_status": "compliant",
     "expected_rules": [],
-    "label_rule": "construction: edge placed 37.1 m outside an axis-aligned loss edge; zero intersection with all layers; copy grown by 2x the gap touches the loss polygon",
+    "label_rule": "construction: edge placed 20.4 m outside an axis-aligned loss edge; zero intersection with all layers; copy grown by 2x the gap touches the loss polygon",
     "vertices": 4,
-    "gap_m": 37.1,
+    "gap_m": 20.4,
     "gap_class": "gap<=40m"
    },
    "geometry": {
@@ -2013,24 +2013,24 @@
     "coordinates": [
      [
       [
-       100.025248,
-       1.822041
+       102.872688,
+       -0.345057
       ],
       [
-       100.026415,
-       1.822041
+       102.874312,
+       -0.345057
       ],
       [
-       100.026415,
-       1.823209
+       102.874312,
+       -0.343434
       ],
       [
-       100.025248,
-       1.823209
+       102.872688,
+       -0.343434
       ],
       [
-       100.025248,
-       1.822041
+       102.872688,
+       -0.345057
       ]
      ]
     ]
@@ -2045,9 +2045,9 @@
     "expected_verdict": "Pass",
     "expected_status": "compliant",
     "expected_rules": [],
-    "label_rule": "construction: edge placed 33.0 m outside an axis-aligned loss edge; zero intersection with all layers; copy grown by 2x the gap touches the loss polygon",
+    "label_rule": "construction: edge placed 19.9 m outside an axis-aligned loss edge; zero intersection with all layers; copy grown by 2x the gap touches the loss polygon",
     "vertices": 4,
-    "gap_m": 33,
+    "gap_m": 19.9,
     "gap_class": "gap<=40m"
    },
    "geometry": {
@@ -2055,24 +2055,24 @@
     "coordinates": [
      [
       [
-       100.285798,
-       -0.546282
+       101.862889,
+       2.521599
       ],
       [
-       100.287612,
-       -0.546282
+       101.864361,
+       2.521599
       ],
       [
-       100.287612,
-       -0.544468
+       101.864361,
+       2.523071
       ],
       [
-       100.285798,
-       -0.544468
+       101.862889,
+       2.523071
       ],
       [
-       100.285798,
-       -0.546282
+       101.862889,
+       2.521599
       ]
      ]
     ]
@@ -2087,9 +2087,9 @@
     "expected_verdict": "Pass",
     "expected_status": "compliant",
     "expected_rules": [],
-    "label_rule": "construction: edge placed 22.2 m outside an axis-aligned loss edge; zero intersection with all layers; copy grown by 2x the gap touches the loss polygon",
+    "label_rule": "construction: edge placed 26.4 m outside an axis-aligned loss edge; zero intersection with all layers; copy grown by 2x the gap touches the loss polygon",
     "vertices": 4,
-    "gap_m": 22.2,
+    "gap_m": 26.4,
     "gap_class": "gap<=40m"
    },
    "geometry": {
@@ -2097,24 +2097,24 @@
     "coordinates": [
      [
       [
-       102.120762,
-       -0.372926
+       103.83541,
+       2.351083
       ],
       [
-       102.121988,
-       -0.372926
+       103.83734,
+       2.351083
       ],
       [
-       102.121988,
-       -0.3717
+       103.83734,
+       2.353013
       ],
       [
-       102.120762,
-       -0.3717
+       103.83541,
+       2.353013
       ],
       [
-       102.120762,
-       -0.372926
+       103.83541,
+       2.351083
       ]
      ]
     ]
@@ -2129,9 +2129,9 @@
     "expected_verdict": "Pass",
     "expected_status": "compliant",
     "expected_rules": [],
-    "label_rule": "construction: edge placed 34.4 m outside an axis-aligned loss edge; zero intersection with all layers; copy grown by 2x the gap touches the loss polygon",
+    "label_rule": "construction: edge placed 33.7 m outside an axis-aligned loss edge; zero intersection with all layers; copy grown by 2x the gap touches the loss polygon",
     "vertices": 4,
-    "gap_m": 34.4,
+    "gap_m": 33.7,
     "gap_class": "gap<=40m"
    },
    "geometry": {
@@ -2139,24 +2139,24 @@
     "coordinates": [
      [
       [
-       102.07881,
-       2.395432
+       102.423603,
+       2.243902
       ],
       [
-       102.079947,
-       2.395432
+       102.424897,
+       2.243902
       ],
       [
-       102.079947,
-       2.396568
+       102.424897,
+       2.245197
       ],
       [
-       102.07881,
-       2.396568
+       102.423603,
+       2.245197
       ],
       [
-       102.07881,
-       2.395432
+       102.423603,
+       2.243902
       ]
      ]
     ]
@@ -2171,9 +2171,9 @@
     "expected_verdict": "Pass",
     "expected_status": "compliant",
     "expected_rules": [],
-    "label_rule": "construction: edge placed 29.6 m outside an axis-aligned loss edge; zero intersection with all layers; copy grown by 2x the gap touches the loss polygon",
+    "label_rule": "construction: edge placed 25.5 m outside an axis-aligned loss edge; zero intersection with all layers; copy grown by 2x the gap touches the loss polygon",
     "vertices": 4,
-    "gap_m": 29.6,
+    "gap_m": 25.5,
     "gap_class": "gap<=40m"
    },
    "geometry": {
@@ -2181,24 +2181,24 @@
     "coordinates": [
      [
       [
-       103.670795,
-       2.521017
+       101.393695,
+       -0.326288
       ],
       [
-       103.672205,
-       2.521017
+       101.39477,
+       -0.326288
       ],
       [
-       103.672205,
-       2.522427
+       101.39477,
+       -0.325212
       ],
       [
-       103.670795,
-       2.522427
+       101.393695,
+       -0.325212
       ],
       [
-       103.670795,
-       2.521017
+       101.393695,
+       -0.326288
       ]
      ]
     ]
@@ -2213,9 +2213,9 @@
     "expected_verdict": "Pass",
     "expected_status": "compliant",
     "expected_rules": [],
-    "label_rule": "construction: edge placed 35.3 m outside an axis-aligned loss edge; zero intersection with all layers; copy grown by 2x the gap touches the loss polygon",
+    "label_rule": "construction: edge placed 27.8 m outside an axis-aligned loss edge; zero intersection with all layers; copy grown by 2x the gap touches the loss polygon",
     "vertices": 4,
-    "gap_m": 35.3,
+    "gap_m": 27.8,
     "gap_class": "gap<=40m"
    },
    "geometry": {
@@ -2223,24 +2223,24 @@
     "coordinates": [
      [
       [
-       103.622473,
-       0.247128
+       101.064001,
+       0.152932
       ],
       [
-       103.624027,
-       0.247128
+       101.065637,
+       0.152932
       ],
       [
-       103.624027,
-       0.248682
+       101.065637,
+       0.154568
       ],
       [
-       103.622473,
-       0.248682
+       101.064001,
+       0.154568
       ],
       [
-       103.622473,
-       0.247128
+       101.064001,
+       0.152932
       ]
      ]
     ]
@@ -2266,24 +2266,24 @@
     "coordinates": [
      [
       [
-       101.172402,
-       0.319035
+       101.985252,
+       0.528227
       ],
       [
-       101.173943,
-       0.320576
+       101.986749,
+       0.529724
       ],
       [
-       101.173943,
-       0.319035
+       101.986749,
+       0.528227
       ],
       [
-       101.172402,
-       0.320576
+       101.985252,
+       0.529724
       ],
       [
-       101.172402,
-       0.319035
+       101.985252,
+       0.528227
       ]
      ]
     ]
@@ -2309,24 +2309,24 @@
     "coordinates": [
      [
       [
-       100.624805,
-       0.546497
+       101.3684,
+       0.457648
       ],
       [
-       100.626203,
-       0.547895
+       101.369541,
+       0.45879
       ],
       [
-       100.626203,
-       0.546497
+       101.369541,
+       0.457648
       ],
       [
-       100.624805,
-       0.547895
+       101.3684,
+       0.45879
       ],
       [
-       100.624805,
-       0.546497
+       101.3684,
+       0.457648
       ]
      ]
     ]
@@ -2352,24 +2352,24 @@
     "coordinates": [
      [
       [
-       103.202581,
-       -0.210813
+       103.662095,
+       -1.084027
       ],
       [
-       103.203994,
-       -0.210813
+       103.663758,
+       -1.084027
       ],
       [
-       103.202581,
-       -0.209401
+       103.662095,
+       -1.082363
       ],
       [
-       103.203994,
-       -0.209401
+       103.663758,
+       -1.082363
       ],
       [
-       103.202581,
-       -0.210813
+       103.662095,
+       -1.084027
       ]
      ]
     ]
@@ -2395,20 +2395,20 @@
     "coordinates": [
      [
       [
-       100.737778,
-       1.876239
+       101.647162,
+       1.640963
       ],
       [
-       100.738849,
-       1.876239
+       101.648389,
+       1.640963
       ],
       [
-       100.738849,
-       1.877311
+       101.648389,
+       1.642189
       ],
       [
-       100.737778,
-       1.877311
+       101.647162,
+       1.642189
       ]
      ]
     ]
@@ -2434,24 +2434,24 @@
     "coordinates": [
      [
       [
-       101.216144,
-       1.568562
+       102.769695,
+       0.169078
       ],
       [
-       101.217302,
-       1.568562
+       102.771272,
+       0.169078
       ],
       [
-       101.217302,
-       1.568562
+       102.771272,
+       0.169078
       ],
       [
-       101.216144,
-       1.568562
+       102.769695,
+       0.169078
       ],
       [
-       101.216144,
-       1.568562
+       102.769695,
+       0.169078
       ]
      ]
     ]
@@ -2477,24 +2477,24 @@
     "coordinates": [
      [
       [
-       -1.084027,
-       103.662095
+       1.613926,
+       103.143578
       ],
       [
-       -1.084027,
-       103.663758
+       1.613926,
+       103.145321
       ],
       [
-       -1.082363,
-       103.663758
+       1.61567,
+       103.145321
       ],
       [
-       -1.082363,
-       103.662095
+       1.61567,
+       103.143578
       ],
       [
-       -1.084027,
-       103.662095
+       1.613926,
+       103.143578
       ]
      ]
     ]
@@ -2520,24 +2520,24 @@
     "coordinates": [
      [
       [
-       100.29553,
-       -0.719589
+       102.685445,
+       2.068791
       ],
       [
-       100.296763,
-       -0.719589
+       102.686864,
+       2.068791
       ],
       [
-       100.296763,
+       102.686864,
        95
       ],
       [
-       100.29553,
-       -0.718355
+       102.685445,
+       2.07021
       ],
       [
-       100.29553,
-       -0.719589
+       102.685445,
+       2.068791
       ]
      ]
     ]
@@ -2563,24 +2563,24 @@
     "coordinates": [
      [
       [
-       11.647161999999994,
-       1.640963
+       11.581254000000001,
+       1.369496
       ],
       [
-       11.648388999999995,
-       1.640963
+       11.582494999999994,
+       1.369496
       ],
       [
-       11.648388999999995,
-       1.642189
+       11.582494999999994,
+       1.370738
       ],
       [
-       11.647161999999994,
-       1.642189
+       11.581254000000001,
+       1.370738
       ],
       [
-       11.647161999999994,
-       1.640963
+       11.581254000000001,
+       1.369496
       ]
      ]
     ]
@@ -2604,28 +2604,28 @@
     "coordinates": [
      [
       [
-       101.649818,
-       -1.140206
+       102.806603,
+       -1.000701
       ],
       [
-       101.651695,
-       -1.140206
+       102.808285,
+       -1.000701
       ],
       [
-       101.651695,
-       -1.140206
+       102.808285,
+       -1.000701
       ],
       [
-       101.651695,
-       -1.138329
+       102.808285,
+       -0.999019
       ],
       [
-       101.649818,
-       -1.138329
+       102.806603,
+       -0.999019
       ],
       [
-       101.649818,
-       -1.140206
+       102.806603,
+       -1.000701
       ]
      ]
     ]
@@ -2644,31 +2644,31 @@
     ],
     "label_rule": "construction: plot >= 99% inside a protected polygon and touches no loss polygon",
     "vertices": 4,
-    "overlay": "Hutan Simpan Kekal Bukit Beruang"
+    "overlay": "Hutan Rizab Bukit Hantu"
    },
    "geometry": {
     "type": "Polygon",
     "coordinates": [
      [
       [
-       102.283142,
-       2.241605
+       103.466399,
+       1.731316
       ],
       [
-       102.284771,
-       2.241605
+       103.467452,
+       1.731316
       ],
       [
-       102.284771,
-       2.243235
+       103.467452,
+       1.732369
       ],
       [
-       102.283142,
-       2.243235
+       103.466399,
+       1.732369
       ],
       [
-       102.283142,
-       2.241605
+       103.466399,
+       1.731316
       ]
      ]
     ]
@@ -2687,31 +2687,31 @@
     ],
     "label_rule": "construction: plot >= 99% inside a protected polygon and touches no loss polygon",
     "vertices": 4,
-    "overlay": "Cagar Alam Batang Pangean II"
+    "overlay": "Bukit Timah Nature Reserve"
    },
    "geometry": {
     "type": "Polygon",
     "coordinates": [
      [
       [
-       101.204146,
-       -0.943025
+       103.779246,
+       1.357553
       ],
       [
-       101.205333,
-       -0.943025
+       103.780558,
+       1.357553
       ],
       [
-       101.205333,
-       -0.941838
+       103.780558,
+       1.358865
       ],
       [
-       101.204146,
-       -0.941838
+       103.779246,
+       1.358865
       ],
       [
-       101.204146,
-       -0.943025
+       103.779246,
+       1.357553
       ]
      ]
     ]
@@ -2730,31 +2730,31 @@
     ],
     "label_rule": "construction: plot >= 99% inside a protected polygon and touches no loss polygon",
     "vertices": 4,
-    "overlay": "Taman Negeri Rompin Pahang"
+    "overlay": "Restorasi Ekosistem Riau (RER Konsesi PT. Sinar Mutiara Nusa"
    },
    "geometry": {
     "type": "Polygon",
     "coordinates": [
      [
       [
-       103.269859,
-       2.591963
+       102.776291,
+       0.433167
       ],
       [
-       103.271174,
-       2.591963
+       102.77755,
+       0.433167
       ],
       [
-       103.271174,
-       2.593279
+       102.77755,
+       0.434427
       ],
       [
-       103.269859,
-       2.593279
+       102.776291,
+       0.434427
       ],
       [
-       103.269859,
-       2.591963
+       102.776291,
+       0.433167
       ]
      ]
     ]
@@ -2773,31 +2773,31 @@
     ],
     "label_rule": "construction: plot >= 99% inside a forest_baseline polygon and touches no loss polygon",
     "vertices": 4,
-    "overlay": "JRC GFC2020 v4 forest (Riau)"
+    "overlay": "Forest 2020 PROXY (Hansen treecover2000 minus loss 2001-2020"
    },
    "geometry": {
     "type": "Polygon",
     "coordinates": [
      [
       [
-       102.636333,
-       2.359865
+       100.782782,
+       1.611828
       ],
       [
-       102.638022,
-       2.359865
+       100.783939,
+       1.611828
       ],
       [
-       102.638022,
-       2.361555
+       100.783939,
+       1.612985
       ],
       [
-       102.636333,
-       2.361555
+       100.782782,
+       1.612985
       ],
       [
-       102.636333,
-       2.359865
+       100.782782,
+       1.611828
       ]
      ]
     ]
@@ -2816,31 +2816,31 @@
     ],
     "label_rule": "construction: plot >= 99% inside a forest_baseline polygon and touches no loss polygon",
     "vertices": 4,
-    "overlay": "JRC GFC2020 v4 forest (Riau)"
+    "overlay": "Forest 2020 PROXY (Hansen treecover2000 minus loss 2001-2020"
    },
    "geometry": {
     "type": "Polygon",
     "coordinates": [
      [
       [
-       103.659197,
-       -0.951101
+       102.576855,
+       1.034563
       ],
       [
-       103.660304,
-       -0.951101
+       102.57807,
+       1.034563
       ],
       [
-       103.660304,
-       -0.949994
+       102.57807,
+       1.035779
       ],
       [
-       103.659197,
-       -0.949994
+       102.576855,
+       1.035779
       ],
       [
-       103.659197,
-       -0.951101
+       102.576855,
+       1.034563
       ]
      ]
     ]
@@ -2859,31 +2859,31 @@
     ],
     "label_rule": "construction: plot >= 99% inside a forest_baseline polygon and touches no loss polygon",
     "vertices": 4,
-    "overlay": "JRC GFC2020 v4 forest (Riau)"
+    "overlay": "Forest 2020 PROXY (Hansen treecover2000 minus loss 2001-2020"
    },
    "geometry": {
     "type": "Polygon",
     "coordinates": [
      [
       [
-       100.638293,
-       0.298132
+       102.620937,
+       2.263859
       ],
       [
-       100.639748,
-       0.298132
+       102.622582,
+       2.263859
       ],
       [
-       100.639748,
-       0.299588
+       102.622582,
+       2.265504
       ],
       [
-       100.638293,
-       0.299588
+       102.620937,
+       2.265504
       ],
       [
-       100.638293,
-       0.298132
+       102.620937,
+       2.263859
       ]
      ]
     ]

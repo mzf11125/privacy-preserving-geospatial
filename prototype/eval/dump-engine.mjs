@@ -1,12 +1,17 @@
 // EVAL-B RQ1 helper: (1) generate a deterministic random plot set around the real loss/baseline/protected features,
 // (2) run the engine (the oracle's own layersFor + computeGeoVerdict path) over corpus + random plots for a grid of thresholds.
-// Output: results/eval/random-plots.geojson, results/eval/engine-verdicts.json
+// Output (default): results/eval/random-plots.geojson only with --regenerate-random,, results/eval/engine-verdicts.json
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { computeGeoVerdict } from '@geotrace/core';
 import { loadLayers } from '@paperb/oracle';
 const root = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
-const corpus = JSON.parse(readFileSync(root('data/corpus/corpus.geojson'), 'utf8')).features;
+// Args: --corpus <path> --random <frozen plots path> --out <verdicts path> --regenerate-random (generates plots near the CURRENT layers, they move with the baseline)
+const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
+const REGEN = process.argv.includes('--regenerate-random');
+const RANDOM_PATH = arg('--random', root('results/eval/random-plots.geojson'));
+const OUT_PATH = arg('--out', root('results/eval/engine-verdicts.json'));
+const corpus = JSON.parse(readFileSync(arg('--corpus', root('data/corpus/corpus.geojson')), 'utf8')).features;
 const layers = loadLayers();
 const rd = (f) => JSON.parse(readFileSync(root(`data/layers/${f}`), 'utf8')).features;
 function mulberry32(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -19,8 +24,8 @@ const protV = rd('layer_protected.geojson').flatMap((f) => (f.geometry.type === 
 const baseV = rd('layer_forest_baseline.geojson').flatMap((f) => (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates).flatMap((p) => p[0].filter((_, i) => i % 50 === 0)));
 const pickFrom = (a) => a[Math.floor(rnd() * a.length)];
 const N = 1500;
-const plots = [];
-for (let i = 0; i < N; i++) {
+const plots = REGEN ? [] : JSON.parse(readFileSync(RANDOM_PATH, 'utf8')).features; // frozen benchmark plots unless --regenerate-random
+for (let i = 0; i < (REGEN ? N : 0); i++) {
   const r = rnd();
   const a = r < 0.7 ? pickFrom(lossV) : r < 0.8 ? pickFrom(protV) : pickFrom(baseV);
   const jitter = 0.003; // about 330 m
@@ -33,8 +38,7 @@ for (let i = 0; i < N; i++) {
   ring.push(ring[0]);
   plots.push({ type: 'Feature', id: `rand-${String(i).padStart(4, '0')}`, properties: { id: `rand-${i}` }, geometry: { type: 'Polygon', coordinates: [ring] } });
 }
-mkdirSync(root('results/eval'), { recursive: true });
-writeFileSync(root('results/eval/random-plots.geojson'), JSON.stringify({ type: 'FeatureCollection', note: 'seed 20261201, 1500 random polygons around real layer features, EVAL-B', features: plots }));
+if (REGEN) writeFileSync(RANDOM_PATH, JSON.stringify({ type: 'FeatureCollection', note: 'seed 20261201, 1500 random polygons around real layer features, EVAL-B', features: plots }));
 
 const GRID = { minHa: [0.01, 0.05, 0.1, 0.2, 0.5, 1.0], fraction: [0.01, 0.02, 0.05, 0.1, 0.2] };
 function run(set, minHa, fraction) {
@@ -52,5 +56,5 @@ for (const mh of GRID.minHa) for (const fr of GRID.fraction) {
   out.random[key] = run(plots, mh, fr);
   process.stdout.write('.');
 }
-writeFileSync(root('results/eval/engine-verdicts.json'), JSON.stringify(out));
+writeFileSync(OUT_PATH, JSON.stringify(out));
 console.log('\ndone', Object.keys(out.corpus).length, 'threshold pairs');
