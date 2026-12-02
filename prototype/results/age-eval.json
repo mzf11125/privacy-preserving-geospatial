@@ -3,76 +3,85 @@
     "doi": "10.5281/zenodo.13379129",
     "version": "v1.2",
     "sha256": "82a0d87d5469478e6705d6eb1ba66fb5008eeb38a459ffabf89c3689dcb56f28",
+    "datasetEndYear": 2021,
+    "tilesManifestSha256": "3b1c1c336dea95dfa71dd306f3e24ec30b66f30d350281e91879e36723d19873",
     "tileCount": 25
   },
   "corpus_2021": {
     "total": 67,
     "referenceYear": 2021,
-    "hasPalmPixel": 35,
-    "rated": 31,
-    "unrated": 36,
+    "hasPalmPixel": 34,
+    "rated": 22,
+    "unrated": 45,
     "ageClassCounts": {
       "immature": 4,
       "young": 3,
-      "prime": 7,
-      "old": 17
+      "prime": 3,
+      "old": 12
     },
     "unratedReasons": {
       "no_palm_pixels": 29,
-      "mixed_age_classes": 4,
-      "outside_tiles": 3
+      "partial_palm_cover": 10,
+      "mixed_age_classes": 2,
+      "plot_too_small": 1,
+      "invalid_geometry": 2,
+      "outside_tiles": 1
     }
   },
   "random1500_2021": {
     "total": 1500,
     "referenceYear": 2021,
     "hasPalmPixel": 454,
-    "rated": 396,
-    "unrated": 1104,
+    "rated": 283,
+    "unrated": 1217,
     "ageClassCounts": {
-      "immature": 19,
-      "young": 37,
-      "prime": 190,
-      "old": 150
+      "immature": 13,
+      "young": 25,
+      "prime": 128,
+      "old": 117
     },
     "unratedReasons": {
       "no_palm_pixels": 1046,
-      "mixed_age_classes": 58
+      "partial_palm_cover": 135,
+      "mixed_age_classes": 36
     }
   },
   "corpus_2026": {
     "total": 67,
     "referenceYear": 2026,
-    "hasPalmPixel": 35,
-    "rated": 33,
-    "unrated": 34,
+    "hasPalmPixel": 34,
+    "rated": 24,
+    "unrated": 43,
     "ageClassCounts": {
       "immature": 0,
       "young": 4,
-      "prime": 10,
-      "old": 19
+      "prime": 7,
+      "old": 13
     },
     "unratedReasons": {
       "no_palm_pixels": 29,
-      "mixed_age_classes": 2,
-      "outside_tiles": 3
+      "partial_palm_cover": 10,
+      "plot_too_small": 1,
+      "invalid_geometry": 2,
+      "outside_tiles": 1
     }
   },
   "random1500_2026": {
     "total": 1500,
     "referenceYear": 2026,
     "hasPalmPixel": 454,
-    "rated": 413,
-    "unrated": 1087,
+    "rated": 289,
+    "unrated": 1211,
     "ageClassCounts": {
       "immature": 0,
-      "young": 19,
-      "prime": 147,
-      "old": 247
+      "young": 13,
+      "prime": 87,
+      "old": 189
     },
     "unratedReasons": {
       "no_palm_pixels": 1046,
-      "mixed_age_classes": 41
+      "partial_palm_cover": 135,
+      "mixed_age_classes": 30
     }
   }
 }

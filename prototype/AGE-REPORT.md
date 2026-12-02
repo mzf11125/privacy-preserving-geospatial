@@ -1,69 +1,79 @@
 # Derived Plantation Age for the Oracle Production Cap
 
-Branch `real-age` from `origin/main` in worktree `/home/zidan/Documents/Github/thesis-paper-real-age`. Nothing pushed. No changes to `contracts/`, `paper/main.tex`, or the ZK path.
+Branch `real-age` in worktree `/home/zidan/Documents/Github/thesis-paper-real-age`. Nothing pushed. No changes to `contracts/`, `paper/main.tex` or the ZK path. This revision answers the review in `/home/zidan/Documents/Github/review-age.md` (verdict NOT READY).
 
 ## Summary
 
-The oracle production cap (`packages/core/src/yieldCap.js`) previously relied on a self-declared `ageClass` string from the untrusted manifest. This branch replaces that self-declared lookup with an age class derived from the Descals et al. (2024) 30 m global oil palm planting year raster (`GlobalOilPalm_OP-YoP.zip`, Zenodo DOI `10.5281/zenodo.13379129`, version `v1.2`, CC BY 4.0). The manifest's `ageClass`, if supplied, is now only a consistency check: any disagreement with the derived age class fails closed to `Review` (`declared_age_mismatch`), and any plot that cannot be rated (`no_age_lookup`, `outside_tiles`, `no_palm_pixels`, `mixed_age_classes`, `invalid_planting_year`) also fails closed to `Review`.
+The production cap used to trust a self declared `ageClass`. It now derives the age class from the Descals et al. (2024) 30 m planting year raster. The manifest `ageClass` is only a consistency check (`declared_age_mismatch`). Every case that cannot be rated, including hostile or oversize input and any internal error, is unrated and the verdict is Review with no signature. A caller cannot inject a derived age: the `plot.derivedAge` path was removed from `computeYieldCap` (test: `plot.derivedAge is ignored`).
 
-## Dataset and Empirical Pixel Encoding
+## Dataset and pixel encoding (re-measured)
 
-Source: Descals et al. (2024), *Global mapping of oil palm planting year from 1990 to 2021*, Earth System Science Data 16, 5111 to 5129 (DOI `10.5194/essd-16-5111-2024`), dataset record `10.5281/zenodo.13379129` (`v1.2`, CC BY 4.0).
+Source: Descals, Gaveau, Wich, Szantoi, Meijaard (2024), "Global mapping of oil palm planting year from 1990 to 2021", Earth System Science Data 16(11), 5111 to 5129, DOI 10.5194/essd-16-5111-2024. Dataset: Descals (2024), "Global oil palm extent and planting year from 1990 to 2021", Zenodo v1.2, DOI 10.5281/zenodo.13379129, CC BY 4.0. Full citation fields, licence quotes and commands are in `data/layers/provenance.json` (`planting_year`). The raw data is not redistributed in the repo.
 
-Downloaded into `/home/zidan/Documents/Github/_raw-data/downloads/descals-yop/`:
+The earlier report histogram was wrong (it assumed every tile is 3334 x 3334). The counts below come from a full pass per tile, one tile in memory at a time (peak RSS 159 MB), over the 25 Riau tiles:
 
-- `GlobalOilPalm_OP-YoP.zip`: 146,494,272 bytes, MD5 verified `7c7404d8ffd8d290c36c191c118b5ad1`, SHA256 `82a0d87d5469478e6705d6eb1ba66fb5008eeb38a459ffabf89c3689dcb56f28`.
-- `Grid_OilPalm2016-2021.zip`: 81,956 bytes, MD5 `dddf5b71aebbee4c158922ee06534522`, SHA256 `c03ea55d80f1d61d32564a522afb30eca76288e710f4979e1ace28fd61aeab64`.
-- Intersecting `Grid_OilPalm2016-2021.shp` with the Riau bounding box (lon `100.0` to `103.9`, lat `-1.2` to `2.6`) selected 25 GeoTIFF tiles out of 609 (33 MB extracted into `_raw-data/downloads/descals-yop/riau_tiles/`).
+```
+nice -n 10 python3 -I scripts/age-tiles-audit.py <riau_tiles dir> data/layers/descals-yop-riau-tiles.manifest.json results/age-histogram.json
+```
 
-Neither the Zenodo record nor the ESSD paper states the GeoTIFF pixel encoding or nodata value. Inspection of the BigTIFF headers and a streamed full-pixel histogram across all 25 Riau tiles (277,888,900 pixels total) established empirically:
+| Quantity | Measured | Old report |
+|---|---|---|
+| Tile dimensions | 3334 or 3335 per axis (4 combinations, tiles overlap by one row or column) | 3334 x 3334 |
+| Total pixels | 277,955,584 | 277,888,900 |
+| Value 0 | 214,858,328 | 258,029,144 |
+| Value 1989 | 3,802,930 | 3,802,930 |
+| Values 1990 to 2021 | 59,285,392 | 16,047,892 |
+| Value 2022 | 8,934 | 8,934 |
+| Distinct values | 35 (0 and 1989 to 2022) | same set |
 
-- Format: BigTIFF (`version 43`), `3334 x 3334` pixels per tile, `uint16`, `LZW` compression (`Predictor=1`), `256 x 256` internal tiles, WGS84 (`EPSG:4326`), pixel scale `0.00026949458523585647` deg (~30 m). No `GDAL_NODATA` tag (42113) is present.
-- Value `0`: 258,029,144 pixels (non-palm background / nodata).
-- Value `1989`: 3,802,930 pixels (pre-1990 established oil palm bucket, given the paper's stated 1990 to 2021 range).
-- Values `1990` to `2021`: 16,047,892 pixels (literal calendar planting years).
-- Value `2022`: 8,934 pixels (small 2022 tail beyond the stated 2021 end).
-- Confidence: high, because `0` and `1989..2022` are the only pixel values present anywhere in the 25 Riau tiles.
+These agree exactly with the reviewer's independent figures (214,858,328, 59,285,392 and 277,955,584), no disagreement. Raw output, with per tile and per year counts: `results/age-histogram.json`.
 
-## Implementation
+Claim supported: only these 35 values occur. Claim NOT supported: what 1989 and 2022 mean. The Zenodo record and the ESSD paper do not document the pixel encoding or nodata (the strings 1989, nodata and pre-1990 do not occur in the paper text). The code reads 0 as no palm, 1989 as the year 1989 and 2022 as the year 2022. All three are INFERRED, and `ageLayer.js` says so in comments. Impact: 3.8 million pixels carry 1989 and are class `old` either way if it means "1989 or earlier". The paper says the product spans 1990 to 2021, so 2022 is itself an anomaly (0.003 percent of palm pixels). The raster year is the land preparation date (lowest NDWI), not the planting date.
 
-1. **Windowed GeoTIFF reader (`packages/oracle/src/geotiff.js`)**: Pure Node.js reader supporting classic TIFF and BigTIFF, tiled and stripped layouts, uncompressed, LZW, and Deflate compression. Only IFD metadata is read on open, and `readWindow` decodes only the 256x256 internal blocks overlapping the plot bounding box, with a bounded 32-block LRU cache.
-2. **Area-weighted age lookup (`packages/oracle/src/ageLayer.js`)**: `loadAgeTiles` indexes the 25 Riau GeoTIFFs by bounding box and samples `ageFor(geometry, params)` using 4x4 subpixel point-in-polygon testing (handling MultiPolygons and holes) weighted by WGS84 geodesic pixel area (`ellipsoidScale`).
-3. **Age classification and fail-closed cap (`packages/core/src/yieldCap.js`)**:
-   - `referenceYear` is an explicit parameter (default `2021`, the dataset end year, which is NOT current year 2026).
-   - Plantation age `age = referenceYear - plantingYear` maps to `immature` (0 to 2 years), `young` (3 to 7 years), `prime` (8 to 18 years), and `old` (19+ years). Planting years after `referenceYear` (`age < 0`) are rejected (`invalid_planting_year`).
-   - `aggregateAgeSamples` computes area-weighted shares per bucket and requires `majorityShare >= minMajorityShare` (default `0.60`). Plots with no palm pixels (`no_palm_pixels`), mixed ages beyond tolerance (`mixed_age_classes`), or outside tile coverage (`outside_tiles`) fail closed (`ok: false`).
-   - `computeYieldCap` uses the derived age class, rejects manifests with `declared_age_mismatch` when `plot.ageClass` disagrees, and rejects calls without `ageLookup` (`no_age_lookup`).
-   - `yieldRulesetId` binds `ageDataset` (`doi`, `version`, `sha256`), `referenceYear`, `minMajorityShare`, and `ageBuckets` alongside the yield table into the on-chain `rulesetVersion` hash.
-4. **Oracle and provenance (`packages/oracle/src/layers.js`, `packages/oracle/src/oracle.js`, `data/layers/provenance.json`)**: `loadLayers` attaches `ageFor` and `ageDataset`, `createOracle` wires them into `evaluateProduction` and `rulesetId`, and `provenance.json` records full dataset attribution.
+## What the fixes do
 
-## Yield Assumptions (UNVERIFIED)
+1. **Hostile geometry (HIGH).** `checkCoordinates` runs before any area or raster work: only finite JSON numbers, lon in [-180, 180], lat in [-90, 90], no null, string, NaN, Infinity or 1e999, at most 5,000 positions. Caps per plot (`DEFAULT_AGE_SAMPLING`, all bound into the ruleset id): the plot bounding box may cover at most 100,000 pixels (about 9,000 ha of bbox), and pixels x 16 subpixels x vertices may not exceed 100,000,000. Above a cap the plot is refused at once as `too_large` and nothing is read. The lookup is wrapped so any error returns `age_lookup_error`, `computeYieldCap` catches lookup and geometry errors, and the oracle wraps the production limb and the per plot geo verdict, so nothing throws out of `attest`. The lookup receives the normalized geometry that the area was computed from. The per subpixel string Set was replaced by one pass over a shared grid (each pixel belongs to one tile, first match wins) and typed arrays.
+2. **Partial coverage (MEDIUM).** `ageFor` measures the share of the polygon inside the tiles. Below 0.99 the plot is `partial_coverage` (unrated). A plot whose palm share of the covered area is below 0.8 is `partial_palm_cover`, because the cap multiplies the full polygon area. Both thresholds are ASSUMPTIONS and are bound into the ruleset id.
+3. **Tile integrity (MEDIUM).** `data/layers/descals-yop-riau-tiles.manifest.json` records sha256, size, dimensions and georeferencing per tile. At load every tile is hashed and compared, unlisted or missing tiles and grid mismatches fail, and the manifest's own sha256 is pinned in `DEFAULT_AGE_DATASET.tilesManifestSha256` (so it is in the ruleset id). Any failure makes the layer unrated (`tiles_integrity_failed`) with a logged warning. The directory is no longer hard coded: pass it, or set `GEOTRACE_AGE_TILES_DIR`. Unset or missing also fails closed with a warning. Hashes are checked at load only. All 25 manifest hashes were also compared with the same members read straight from the zip, 0 mismatches.
+4. **Claim year (MEDIUM).** Age is measured at a claim year. It comes from `attest(manifest, { claimYear })` or the manifest field `claimYear` (the option wins, a non integer is rejected as an invalid manifest, a year outside 1990 to 2100 is Review). It defaults to 2021, labelled the dataset end year and not the current year. The ruleset id depends on it (`oracle.rulesetIdFor(year)`), so a wallet pins one claim year. A claim year after 2021 sets `referenceYearBeyondDataset` on the rating.
+5. **Bucket boundaries (MEDIUM).** Plots whose age at the claim year is within one RMSE (2.65 years) of a bucket edge (2.5, 7.5, 18.5) get `nearBoundary: true`. Decision: flag, do not refuse. With edges 5 and 11 years apart and an RMSE of 2.65 (4.89 for smallholders) a large share of plots would be unrated, which removes the feature, and a wrong bucket is off by one neighbouring bucket. The flag is carried in the per plot result for a reviewer or a stricter policy. Nothing validates whether a bucket is correct.
+6. **SUB.** The 4 x 4 sampling is now `ageSampling.subpixels` and is bound into the ruleset id.
 
-All numeric FFB yield values in `DEFAULT_YIELD_PARAMS` (`immature: 0`, `young: 10`, `prime: 25`, `old: 15` t FFB/ha/yr) remain UNVERIFIED assumptions. No numeric yield-by-age table is claimed. Only the qualitative curve shape is cited from open-access sources verified by direct fetch:
+## Limitations to state in the paper
 
-- Monzon et al. (2023), DOI `10.1016/j.agsy.2023.103689`: modelled attainable yield peaks around 5 to 10 years after planting and gradually declines afterwards, with smallholder actual yield averaging 13.9 t FFB/ha/yr.
-- Zhao et al. (2023), DOI `10.1016/j.agsy.2023.103714`: in Riau, oil palm starts bearing around year 3, peaks around 8 to 9 years, maintains peak yield until 18 years, and declines gradually from 19 years onward.
+- Replanting, clearing or new planting after 2021 is invisible. A plot replanted in 2022 or later is still rated by its earlier year and can get a cap that is too high.
+- The Descals RMSE is 2.65 years overall and 4.89 for smallholders, comparable to the 3 to 5 year bucket widths, so a plot near an edge is uncertain.
+- The raster year is the land preparation date, so bearing age is lower by an UNVERIFIED gap.
+- The age buckets (3 to 7, 8 to 18, 19 and over) and the yield curve shape come from Monzon 2023 (DOI 10.1016/j.agsy.2023.103689) and Zhao 2023 (DOI 10.1016/j.agsy.2023.103714). Both are UNVERIFIED here: the DOIs redirect to Elsevier pages that give curl only a redirect stub (retried 2 Dec 2026), and Crossref has metadata but no abstract. The earlier text "verified by direct fetch" was wrong and is removed. The bucket edges and every t/ha number are assumptions, marked in `yieldCap.js`.
+- A policy wallet pinned to an earlier ruleset id reverts `WrongRuleset` on `settle` and `settleWithProof` until the timelocked ruleset rotation. The id changes because the params gained the claim year, the sampling caps, the palm share, the RMSE and the tile manifest hash.
+- `paper/main.tex` is not edited here. Its text that the age class is self declared is false once this merges, the cap uses an age derived as of the claim year, default 2021.
 
-## Evaluation Results
+## Timings of the hostile cases (real Riau tiles)
 
-Executed `nice -n 10 node eval/age-eval.mjs` (raw output in `prototype/results/age-eval.json`) on the 67 Riau corpus plots (`data/corpus/corpus.geojson`) and 1,500 deterministic seeded ~2.08 ha random square plots across Riau (lon `100.0` to `103.8`, lat `-1.2` to `2.6`). No ground-truth accuracy claim is made because Descals et al. (2024) is a 30 m Landsat-derived product ending in 2021 (reported overall RMSE 2.65 years, smallholder RMSE 4.89 years), not an authoritative plantation register.
+Before: commit 924779d, one plot through `computeYieldCap` with the real lookup, `nice -n 10`, same machine, scratch script not in the repo. After: `eval/hostile-timing.mjs`, output `results/hostile-timing.json`.
 
-| Dataset (referenceYear) | Total | Has palm pixel | Rated | Immature | Young | Prime | Old | Unrated | Unrated breakdown |
-|---|---|---|---|---|---|---|---|---|---|
-| Riau corpus (2021) | 67 | 35 | 31 | 4 | 3 | 7 | 17 | 36 | 29 no_palm_pixels, 4 mixed_age_classes, 3 outside_tiles |
-| Random 1,500 (2021) | 1,500 | 454 | 396 | 19 | 37 | 190 | 150 | 1,104 | 1,046 no_palm_pixels, 58 mixed_age_classes |
-| Riau corpus (2026) | 67 | 35 | 33 | 0 | 4 | 10 | 19 | 34 | 29 no_palm_pixels, 2 mixed_age_classes, 3 outside_tiles |
-| Random 1,500 (2026) | 1,500 | 454 | 413 | 0 | 19 | 147 | 247 | 1,087 | 1,046 no_palm_pixels, 41 mixed_age_classes |
+| Case | Before | After |
+|---|---|---|
+| Coordinates -1e999 and 1e999 | not finished after 150 s (killed), reviewer measured 16.9 s | 1 ms, `invalid_geometry` |
+| A null coordinate | 12.1 s here and a rating built from garbage (the reviewer's ring threw `Set maximum size exceeded`) | under 1 ms, `invalid_geometry` |
+| 11 km plot (0.1 degree) | 4.5 s here, reviewer 5.2 s | 3 ms, `too_large` |
+| Largest plot class that passes the caps (0.07 degree) | not measured | 146 ms |
+| 500 hostile plots in one call | not measured, a single 1e999 plot already exceeded 150 s | 72 ms total, 0.14 ms per plot, all 500 unrated |
 
-Updated production corpus eval (`nice -n 10 node eval/yield-corpus.mjs`, raw output in `prototype/results/yield-corpus.json`, `referenceYear = 2021`): at claim/cap factors `0.5` and `1.0`, `36` plots are flagged as unrated (`production_plot_unrated`), `0` as over-cap, and `10` are signable `compliant`. At factors `1.01` and `2.0`, `26` additional plots are flagged `production_exceeds_cap` and `2` remain `compliant` (zero-cap immature/zero-area plots where `0 * 1.01 = 0`).
+The tests assert these budgets (`packages/core/test/hostile-age.test.js`, `packages/oracle/test/hostile-age.test.js`).
 
-## Tests
+## Evaluation (re-run with the new rules)
 
-Run once in a clean `git archive HEAD` copy of the worktree with `@geotrace/*` and `@paperb/oracle` linked inside that copy:
+`GEOTRACE_AGE_TILES_DIR=<tiles> nice -n 10 node eval/age-eval.mjs`, output `results/age-eval.json`. The 1,500 random plots are uniform over the Riau bounding box and are NOT plantations: most are forest, water, peat or other crops. The share of all plots therefore says little. The meaningful rate is the share rated among plots that contain a palm pixel.
 
-- `packages/core`: 10 files, 154 passed, 0 failed (`test/yieldCap.test.js` has 22 tests covering derived age, fail-closed `no_age_lookup`, `declared_age_mismatch`, `classifyPlantingYear`, `aggregateAgeSamples`, and `yieldRulesetId` dataset binding).
-- `packages/oracle`: 5 files, 38 passed, 0 failed (`test/ageLayer.test.js` has 5 tests with synthetic GeoTIFF rasters, `test/production.test.js` has 14 tests).
-- `contracts/`: untouched, not re-run.
+| Set (claim year) | Total | With palm pixel | Rated | Rated among palm plots | Rated of all | Immature, young, prime, old |
+|---|---|---|---|---|---|---|
+| Corpus (2021) | 67 | 34 | 22 | 65 percent | 33 percent | 4, 3, 3, 12 |
+| Random (2021) | 1,500 | 454 | 283 | 62 percent | 19 percent | 13, 25, 128, 117 |
+| Corpus (2026) | 67 | 34 | 24 | 71 percent | 36 percent | 0, 4, 7, 13 |
+| Random (2026) | 1,500 | 454 | 289 | 64 percent | 19 percent | 0, 13, 87, 189 |
+
+The previous rates among palm plots (87 to 89 percent) were higher because plots only partly over palm or partly inside the tiles were rated from the covered part. They now fail closed, which is the intended correction. Unrated reasons, corpus 2021: 29 no palm pixel, 10 partial palm cover, 2 mixed ages, 2 invalid geometry (two deliberately bad corpus plots: `invalid_geometry-057` has lon and lat swapped, `-058` has latitude 95), 1 too small, 1 outside tiles. Random 2021: 1,046 no palm pixel, 135 partial palm cover, 36 mixed ages. No accuracy claim is made: the eval counts ratings and does not check them. `minMajorityShare` 0.6 and `minPalmShare` 0.8 are unvalidated. `results/yield-corpus.json` was regenerated with the new params.
 
 ## Reproduce
 
@@ -71,6 +81,6 @@ Run once in a clean `git archive HEAD` copy of the worktree with `@geotrace/*` a
 cd prototype
 nice -n 10 ./node_modules/.bin/vitest run --root packages/core
 nice -n 10 ./node_modules/.bin/vitest run --root packages/oracle
-nice -n 10 node eval/age-eval.mjs
-nice -n 10 node eval/yield-corpus.mjs
+GEOTRACE_AGE_TILES_DIR=<riau_tiles> nice -n 10 node eval/age-eval.mjs
+GEOTRACE_AGE_TILES_DIR=<riau_tiles> nice -n 10 node eval/hostile-timing.mjs
 ```

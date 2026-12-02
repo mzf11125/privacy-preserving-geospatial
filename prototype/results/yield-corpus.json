@@ -13,6 +13,15 @@
    "periodYears": 1,
    "referenceYear": 2021,
    "minMajorityShare": 0.6,
+   "minPalmShare": 0.8,
+   "ageRmseYears": 2.65,
+   "ageSampling": {
+    "subpixels": 4,
+    "maxWindowPixels": 100000,
+    "maxWork": 100000000,
+    "maxVertices": 5000,
+    "minCoverageShare": 0.99
+   },
    "ageBuckets": {
     "immatureMax": 2,
     "youngMax": 7,
@@ -21,30 +30,34 @@
    "ageDataset": {
     "doi": "10.5281/zenodo.13379129",
     "version": "v1.2",
-    "sha256": "82a0d87d5469478e6705d6eb1ba66fb5008eeb38a459ffabf89c3689dcb56f28"
+    "sha256": "82a0d87d5469478e6705d6eb1ba66fb5008eeb38a459ffabf89c3689dcb56f28",
+    "datasetEndYear": 2021,
+    "tilesManifestSha256": "3b1c1c336dea95dfa71dd306f3e24ec30b66f30d350281e91879e36723d19873"
    }
   },
   "ageSource": {
    "doi": "10.5281/zenodo.13379129",
    "version": "v1.2",
-   "sha256": "82a0d87d5469478e6705d6eb1ba66fb5008eeb38a459ffabf89c3689dcb56f28"
+   "sha256": "82a0d87d5469478e6705d6eb1ba66fb5008eeb38a459ffabf89c3689dcb56f28",
+   "datasetEndYear": 2021,
+   "tilesManifestSha256": "3b1c1c336dea95dfa71dd306f3e24ec30b66f30d350281e91879e36723d19873"
   },
   "byFactor": {
    "1": {
-    "productionFlagged": 36,
+    "productionFlagged": 45,
     "overCapFlagged": 0,
-    "unratedOrInvalidFlagged": 36,
+    "unratedOrInvalidFlagged": 45,
     "statusCounts": {
-     "review": 29,
-     "compliant": 10,
+     "review": 31,
+     "compliant": 8,
      "rejected": 28
     },
-    "signableCompliant": 10
+    "signableCompliant": 8
    },
    "2": {
-    "productionFlagged": 62,
-    "overCapFlagged": 26,
-    "unratedOrInvalidFlagged": 36,
+    "productionFlagged": 63,
+    "overCapFlagged": 18,
+    "unratedOrInvalidFlagged": 45,
     "statusCounts": {
      "review": 37,
      "compliant": 2,
@@ -53,20 +66,20 @@
     "signableCompliant": 2
    },
    "0.5": {
-    "productionFlagged": 36,
+    "productionFlagged": 45,
     "overCapFlagged": 0,
-    "unratedOrInvalidFlagged": 36,
+    "unratedOrInvalidFlagged": 45,
     "statusCounts": {
-     "review": 29,
-     "compliant": 10,
+     "review": 31,
+     "compliant": 8,
      "rejected": 28
     },
-    "signableCompliant": 10
+    "signableCompliant": 8
    },
    "1.01": {
-    "productionFlagged": 62,
-    "overCapFlagged": 26,
-    "unratedOrInvalidFlagged": 36,
+    "productionFlagged": 63,
+    "overCapFlagged": 18,
+    "unratedOrInvalidFlagged": 45,
     "statusCounts": {
      "review": 37,
      "compliant": 2,
@@ -155,31 +168,35 @@
   {
    "id": "compliant-002",
    "category": "compliant",
-   "derivedAgeClass": "prime",
-   "unratedWhy": null,
-   "capKg": 85140.33562174793,
+   "derivedAgeClass": null,
+   "unratedWhy": "partial_palm_cover",
+   "capKg": 0,
    "claims": {
     "1": {
-     "status": "compliant",
-     "rules": [],
-     "productionFlag": false
+     "status": "review",
+     "rules": [
+      "production_plot_unrated"
+     ],
+     "productionFlag": true
     },
     "2": {
      "status": "review",
      "rules": [
-      "production_exceeds_cap"
+      "production_plot_unrated"
      ],
      "productionFlag": true
     },
     "0.5": {
-     "status": "compliant",
-     "rules": [],
-     "productionFlag": false
+     "status": "review",
+     "rules": [
+      "production_plot_unrated"
+     ],
+     "productionFlag": true
     },
     "1.01": {
      "status": "review",
      "rules": [
-      "production_exceeds_cap"
+      "production_plot_unrated"
      ],
      "productionFlag": true
     }
@@ -1060,37 +1077,39 @@
   {
    "id": "boundary_overlap-025",
    "category": "boundary_overlap",
-   "derivedAgeClass": "prime",
-   "unratedWhy": null,
-   "capKg": 121308.25567150017,
+   "derivedAgeClass": null,
+   "unratedWhy": "partial_palm_cover",
+   "capKg": 0,
    "claims": {
     "1": {
      "status": "review",
      "rules": [
-      "loss_minor_overlap"
+      "loss_minor_overlap",
+      "production_plot_unrated"
      ],
-     "productionFlag": false
+     "productionFlag": true
     },
     "2": {
      "status": "review",
      "rules": [
       "loss_minor_overlap",
-      "production_exceeds_cap"
+      "production_plot_unrated"
      ],
      "productionFlag": true
     },
     "0.5": {
      "status": "review",
      "rules": [
-      "loss_minor_overlap"
+      "loss_minor_overlap",
+      "production_plot_unrated"
      ],
-     "productionFlag": false
+     "productionFlag": true
     },
     "1.01": {
      "status": "review",
      "rules": [
       "loss_minor_overlap",
-      "production_exceeds_cap"
+      "production_plot_unrated"
      ],
      "productionFlag": true
     }
@@ -1220,37 +1239,39 @@
   {
    "id": "boundary_overlap-029",
    "category": "boundary_overlap",
-   "derivedAgeClass": "old",
-   "unratedWhy": null,
-   "capKg": 51948.70546663833,
+   "derivedAgeClass": null,
+   "unratedWhy": "partial_palm_cover",
+   "capKg": 0,
    "claims": {
     "1": {
      "status": "rejected",
      "rules": [
-      "high_risk_intersection"
+      "high_risk_intersection",
+      "production_plot_unrated"
      ],
-     "productionFlag": false
+     "productionFlag": true
     },
     "2": {
      "status": "rejected",
      "rules": [
       "high_risk_intersection",
-      "production_exceeds_cap"
+      "production_plot_unrated"
      ],
      "productionFlag": true
     },
     "0.5": {
      "status": "rejected",
      "rules": [
-      "high_risk_intersection"
+      "high_risk_intersection",
+      "production_plot_unrated"
      ],
-     "productionFlag": false
+     "productionFlag": true
     },
     "1.01": {
      "status": "rejected",
      "rules": [
       "high_risk_intersection",
-      "production_exceeds_cap"
+      "production_plot_unrated"
      ],
      "productionFlag": true
     }
@@ -1300,37 +1321,39 @@
   {
    "id": "boundary_overlap-031",
    "category": "boundary_overlap",
-   "derivedAgeClass": "old",
-   "unratedWhy": null,
-   "capKg": 39318.01196953998,
+   "derivedAgeClass": null,
+   "unratedWhy": "partial_palm_cover",
+   "capKg": 0,
    "claims": {
     "1": {
      "status": "rejected",
      "rules": [
-      "high_risk_intersection"
+      "high_risk_intersection",
+      "production_plot_unrated"
      ],
-     "productionFlag": false
+     "productionFlag": true
     },
     "2": {
      "status": "rejected",
      "rules": [
       "high_risk_intersection",
-      "production_exceeds_cap"
+      "production_plot_unrated"
      ],
      "productionFlag": true
     },
     "0.5": {
      "status": "rejected",
      "rules": [
-      "high_risk_intersection"
+      "high_risk_intersection",
+      "production_plot_unrated"
      ],
-     "productionFlag": false
+     "productionFlag": true
     },
     "1.01": {
      "status": "rejected",
      "rules": [
       "high_risk_intersection",
-      "production_exceeds_cap"
+      "production_plot_unrated"
      ],
      "productionFlag": true
     }
@@ -1540,37 +1563,39 @@
   {
    "id": "boundary_overlap-037",
    "category": "boundary_overlap",
-   "derivedAgeClass": "old",
-   "unratedWhy": null,
-   "capKg": 26608.25107725796,
+   "derivedAgeClass": null,
+   "unratedWhy": "partial_palm_cover",
+   "capKg": 0,
    "claims": {
     "1": {
      "status": "review",
      "rules": [
-      "loss_minor_overlap"
+      "loss_minor_overlap",
+      "production_plot_unrated"
      ],
-     "productionFlag": false
+     "productionFlag": true
     },
     "2": {
      "status": "review",
      "rules": [
       "loss_minor_overlap",
-      "production_exceeds_cap"
+      "production_plot_unrated"
      ],
      "productionFlag": true
     },
     "0.5": {
      "status": "review",
      "rules": [
-      "loss_minor_overlap"
+      "loss_minor_overlap",
+      "production_plot_unrated"
      ],
-     "productionFlag": false
+     "productionFlag": true
     },
     "1.01": {
      "status": "review",
      "rules": [
       "loss_minor_overlap",
-      "production_exceeds_cap"
+      "production_plot_unrated"
      ],
      "productionFlag": true
     }
@@ -1580,7 +1605,7 @@
    "id": "boundary_overlap-038",
    "category": "boundary_overlap",
    "derivedAgeClass": null,
-   "unratedWhy": "mixed_age_classes",
+   "unratedWhy": "partial_palm_cover",
    "capKg": 0,
    "claims": {
     "1": {
@@ -1916,31 +1941,35 @@
   {
    "id": "adjacent_to_loss-047",
    "category": "adjacent_to_loss",
-   "derivedAgeClass": "old",
-   "unratedWhy": null,
-   "capKg": 39968.92619827405,
+   "derivedAgeClass": null,
+   "unratedWhy": "partial_palm_cover",
+   "capKg": 0,
    "claims": {
     "1": {
-     "status": "compliant",
-     "rules": [],
-     "productionFlag": false
+     "status": "review",
+     "rules": [
+      "production_plot_unrated"
+     ],
+     "productionFlag": true
     },
     "2": {
      "status": "review",
      "rules": [
-      "production_exceeds_cap"
+      "production_plot_unrated"
      ],
      "productionFlag": true
     },
     "0.5": {
-     "status": "compliant",
-     "rules": [],
-     "productionFlag": false
+     "status": "review",
+     "rules": [
+      "production_plot_unrated"
+     ],
+     "productionFlag": true
     },
     "1.01": {
      "status": "review",
      "rules": [
-      "production_exceeds_cap"
+      "production_plot_unrated"
      ],
      "productionFlag": true
     }
@@ -2171,41 +2200,45 @@
   {
    "id": "invalid_geometry-054",
    "category": "invalid_geometry",
-   "derivedAgeClass": "prime",
-   "unratedWhy": null,
+   "derivedAgeClass": null,
+   "unratedWhy": "partial_palm_cover",
    "capKg": 0,
    "claims": {
     "1": {
      "status": "rejected",
      "rules": [
       "self_intersection",
-      "area_too_small"
+      "area_too_small",
+      "production_plot_unrated"
      ],
-     "productionFlag": false
+     "productionFlag": true
     },
     "2": {
      "status": "rejected",
      "rules": [
       "self_intersection",
-      "area_too_small"
+      "area_too_small",
+      "production_plot_unrated"
      ],
-     "productionFlag": false
+     "productionFlag": true
     },
     "0.5": {
      "status": "rejected",
      "rules": [
       "self_intersection",
-      "area_too_small"
+      "area_too_small",
+      "production_plot_unrated"
      ],
-     "productionFlag": false
+     "productionFlag": true
     },
     "1.01": {
      "status": "rejected",
      "rules": [
       "self_intersection",
-      "area_too_small"
+      "area_too_small",
+      "production_plot_unrated"
      ],
-     "productionFlag": false
+     "productionFlag": true
     }
    }
   },
@@ -2250,7 +2283,7 @@
    "id": "invalid_geometry-056",
    "category": "invalid_geometry",
    "derivedAgeClass": null,
-   "unratedWhy": "outside_tiles",
+   "unratedWhy": "plot_too_small",
    "capKg": 0,
    "claims": {
     "1": {
@@ -2291,7 +2324,7 @@
    "id": "invalid_geometry-057",
    "category": "invalid_geometry",
    "derivedAgeClass": null,
-   "unratedWhy": "outside_tiles",
+   "unratedWhy": "invalid_geometry",
    "capKg": 0,
    "claims": {
     "1": {
@@ -2332,7 +2365,7 @@
    "id": "invalid_geometry-058",
    "category": "invalid_geometry",
    "derivedAgeClass": null,
-   "unratedWhy": "mixed_age_classes",
+   "unratedWhy": "invalid_geometry",
    "capKg": 0,
    "claims": {
     "1": {
@@ -2577,37 +2610,39 @@
   {
    "id": "protected_or_baseline-064",
    "category": "protected_or_baseline",
-   "derivedAgeClass": "prime",
-   "unratedWhy": null,
-   "capKg": 41177.94314769356,
+   "derivedAgeClass": null,
+   "unratedWhy": "partial_palm_cover",
+   "capKg": 0,
    "claims": {
     "1": {
      "status": "review",
      "rules": [
-      "protected_area_intersection"
+      "protected_area_intersection",
+      "production_plot_unrated"
      ],
-     "productionFlag": false
+     "productionFlag": true
     },
     "2": {
      "status": "review",
      "rules": [
       "protected_area_intersection",
-      "production_exceeds_cap"
+      "production_plot_unrated"
      ],
      "productionFlag": true
     },
     "0.5": {
      "status": "review",
      "rules": [
-      "protected_area_intersection"
+      "protected_area_intersection",
+      "production_plot_unrated"
      ],
-     "productionFlag": false
+     "productionFlag": true
     },
     "1.01": {
      "status": "review",
      "rules": [
       "protected_area_intersection",
-      "production_exceeds_cap"
+      "production_plot_unrated"
      ],
      "productionFlag": true
     }
@@ -2657,37 +2692,39 @@
   {
    "id": "protected_or_baseline-066",
    "category": "protected_or_baseline",
-   "derivedAgeClass": "old",
-   "unratedWhy": null,
-   "capKg": 49925.00484772702,
+   "derivedAgeClass": null,
+   "unratedWhy": "partial_palm_cover",
+   "capKg": 0,
    "claims": {
     "1": {
      "status": "review",
      "rules": [
-      "protected_area_intersection"
+      "protected_area_intersection",
+      "production_plot_unrated"
      ],
-     "productionFlag": false
+     "productionFlag": true
     },
     "2": {
      "status": "review",
      "rules": [
       "protected_area_intersection",
-      "production_exceeds_cap"
+      "production_plot_unrated"
      ],
      "productionFlag": true
     },
     "0.5": {
      "status": "review",
      "rules": [
-      "protected_area_intersection"
+      "protected_area_intersection",
+      "production_plot_unrated"
      ],
-     "productionFlag": false
+     "productionFlag": true
     },
     "1.01": {
      "status": "review",
      "rules": [
       "protected_area_intersection",
-      "production_exceeds_cap"
+      "production_plot_unrated"
      ],
      "productionFlag": true
     }
