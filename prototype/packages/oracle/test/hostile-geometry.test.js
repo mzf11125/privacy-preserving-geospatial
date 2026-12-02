@@ -105,3 +105,14 @@ describe('manifest evaluation budget', () => {
     expect(r.geo.status).not.toBe('compliant');
   });
 });
+
+describe('production limb stays bounded', () => {
+  it('500 valid plots that all overlap each other, with deliveries, finish in under 5 s and are never signed', async () => {
+    const plots = Array.from({ length: 500 }, (_, i) => plot(sq(X + i * 2e-5, Y, 0.0013), i));
+    const deliveries = plots.map((p) => ({ plot_id: p.plot_id, ffbKg: 1 }));
+    const t = performance.now();
+    const r = await mk().attest(manifest(plots, { deliveries }));
+    expect(performance.now() - t).toBeLessThan(5000);
+    expect(r.signed).toBe(false);
+  });
+});

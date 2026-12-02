@@ -51,6 +51,9 @@ export const DEFAULT_AGE_SAMPLING = Object.freeze({
   minCoverageShare: 0.99, // ASSUMPTION, UNVERIFIED
 });
 
+/** Most exact plot-vs-plot overlap tests per call, see computeYieldCap. */
+const MAX_OVERLAP_TESTS = 1500;
+
 export const DEFAULT_AGE_BUCKETS = Object.freeze({
   immatureMax: 2,
   youngMax: 7,
@@ -275,12 +278,16 @@ export function computeYieldCap(plots, params = {}) {
   });
   // partial overlaps between distinct geometries, bounding box prefilter then the engine's overlap test
   const boxes = rows.map((r) => (r.geom ? bbox(r.geom) : null));
+  let overlapTests = 0;
   for (let i = 0; i < rows.length; i++) {
     if (!rows[i].geom || seen.get(rows[i].key) !== i) continue;
     for (let j = i + 1; j < rows.length; j++) {
       if (!rows[j].geom || seen.get(rows[j].key) !== j || !boxesTouch(boxes[i], boxes[j])) continue;
       let hit;
-      try { hit = polygonsIntersect(rows[i].geom, rows[j].geom); } catch { hit = true; } // cannot decide, so fail closed
+      // Bounded work: 500 mutually overlapping plots would need 125,000 exact tests. Past the budget the pair is
+      // not tested and fails closed as overlapping (ASSUMPTION, UNVERIFIED: 1,500 tests, about 1.2 s, three touching neighbours per plot at 500 plots).
+      if (++overlapTests > MAX_OVERLAP_TESTS) hit = true;
+      else { try { hit = polygonsIntersect(rows[i].geom, rows[j].geom); } catch { hit = true; } } // cannot decide, so fail closed
       if (hit) { rows[i].bad = 'overlapping_plots'; rows[j].bad = 'overlapping_plots'; }
     }
   }
