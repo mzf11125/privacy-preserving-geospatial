@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { privateKeyToAccount } from 'viem/accounts';
 import { computeYieldCap, yieldRulesetId, legalityRulesetId, PAYLOAD_TYPEHASH, EUDR_VERDICT_DEFINITION } from '@geotrace/core';
 import { createOracle } from '../src/oracle.js';
@@ -12,7 +13,10 @@ const sq = (lng, lat, d = 0.002) => ({ type: 'Polygon', coordinates: [[[lng, lat
 const conc = (g, p = {}) => ({ type: 'Feature', properties: { PROVINCE: 'Riau', LEGAL_STAT: 'HGU', PO_COM: 'Test Co', ...p }, geometry: g });
 const concessions = [conc(sq(101.0, 0.0, 0.1))];
 const protectedAreas = [{ type: 'Feature', properties: { name: 'Test Reserve' }, geometry: sq(101.5, 0.0, 0.1) }];
-const mkLayers = (c = concessions) => ({ layersFor: () => ({ post2020Loss: [], forestBaselines: [], protectedAreas, concessions: c }) });
+const mkLayers = (c = concessions) => ({
+  ageFor: () => ({ ok: true, ageClass: 'prime', majorityPlantingYear: 2010, majorityShare: 1 }),
+  layersFor: () => ({ post2020Loss: [], forestBaselines: [], protectedAreas, concessions: c }),
+});
 const desc = { id: 'test-layer', version: 'test', sha256: 'c'.repeat(64), featureCount: 1 };
 const make = (over = {}) => createOracle({ chain, layers: mkLayers(), datasetEpoch: 1, wallet: WALLET, now: () => 1_700_000_000_000, legality: desc, ...over });
 const man = (geometry, extra = {}) => ({ escrowId: `0x${'ab'.repeat(32)}`, receiver: '0x000000000000000000000000000000000000beef', amountWei: '1', plots: [{ plot_id: 'A', geometry, ageClass: 'prime' }], ...extra });
@@ -49,7 +53,7 @@ describe('oracle legality limb', () => {
   });
   it('legality Pass does not rescue a production failure: Pass needs spatial, legality and production', async () => {
     const g = sq(101.02, 0.02);
-    const cap = computeYieldCap([{ plot_id: 'A', geometry: g, ageClass: 'prime' }]).capKg;
+    const cap = computeYieldCap([{ plot_id: 'A', geometry: g, ageClass: 'prime' }], { ageLookup: mkLayers().ageFor }).capKg;
     const ok = await make().attest(man(g, { deliveries: [{ plot_id: 'A', ffbKg: cap }] }));
     expect(ok.signed).toBe(true);
     const over = await make().attest(man(g, { deliveries: [{ plot_id: 'A', ffbKg: cap * 2 }] }));
@@ -105,19 +109,38 @@ describe('loadLayers concession layer', () => {
   });
 });
 
+// the committed Natural Earth Indonesia layer, a real polygon (not an empty region)
+const REGION_FEATURES = JSON.parse(readFileSync(new URL('../../../data/layers/layer_supported_region_idn.geojson', import.meta.url), 'utf8')).features;
+const regionDesc = { id: 'natural-earth-10m-admin-0-idn', version: 'test', sha256: 'e'.repeat(64), featureCount: REGION_FEATURES.length };
+
 describe('oracle supportedRegion and Scenario A behaviour', () => {
-  it('refuses a foreign protected-area plot with Review outside_supported_region, never Fail', async () => {
-    const reg = { type: 'Feature', properties: { NAME: 'IDN' }, geometry: sq(100.8, -0.2, 1.0) };
-    const foreignProt = { type: 'Feature', properties: { name: 'Bukit Timah Nature Reserve' }, geometry: sq(103.7, 1.3, 0.1) };
-    const layers = {
-      layersFor: () => ({ post2020Loss: [], forestBaselines: [], protectedAreas: [foreignProt], concessions: [], supportedRegion: [] }),
-    };
-    const r = await make({ layers }).attest(man(sq(103.75, 1.35)));
+  const foreignProt = { type: 'Feature', properties: { name: 'Bukit Timah Nature Reserve' }, geometry: sq(103.7, 1.3, 0.1) };
+  const regionLayers = (concs = concessions) => ({
+    ageFor: mkLayers().ageFor,
+    supportedRegion: regionDesc,
+    layersFor: () => ({ post2020Loss: [], forestBaselines: [], protectedAreas: [foreignProt, ...protectedAreas], concessions: concs, supportedRegion: REGION_FEATURES }),
+  });
+  it('refuses a foreign protected-area plot with Review outside_supported_region, never Fail (real Indonesia polygon)', async () => {
+    const r = await make({ layers: regionLayers(), legality: { ...desc, supportedRegion: regionDesc } }).attest(man(sq(103.75, 1.35)));
     expect(r.signed).toBe(false);
     expect(r.refusal.verdict).toBe('Review');
     expect(r.refusal.reasons).toContain('outside_supported_region');
     expect(r.refusal.reasons).not.toContain('unauthorized_land_use');
-    expect(reg.geometry.type).toBe('Polygon');
+  });
+  it('the same region lets a plot inside Indonesia and inside a concession through', async () => {
+    const land = conc(sq(101.4, 0.4, 0.1));
+    const r = await make({ layers: regionLayers([land]), legality: { ...desc, supportedRegion: regionDesc } }).attest(man(sq(101.42, 0.42)));
+    expect(r.signed).toBe(true);
+  });
+  it('the region is bound into the ruleset id even when the descriptor omits it (taken from the layers)', () => {
+    const withLayers = make({ layers: regionLayers() });
+    const explicit = make({ layers: regionLayers(), legality: { ...desc, supportedRegion: regionDesc } });
+    expect(withLayers.rulesetId).toBe(explicit.rulesetId);
+    expect(withLayers.rulesetId).not.toBe(make().rulesetId);
+  });
+  it('a region that the layers do not carry is never enforced and never bound', async () => {
+    const r = await make().attest(man(sq(103.75, 1.35))); // no supportedRegion anywhere: legality only
+    expect(r.refusal.reasons).not.toContain('outside_supported_region');
   });
 
   it('Scenario A: settles without legality, turns Review with legality unless plot matches a known-status concession', async () => {
