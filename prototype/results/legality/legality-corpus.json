@@ -1,0 +1,97 @@
+{
+ "layer": {
+  "id": "greenpeace-indonesia-oil-palm-concessions-2020-riau",
+  "version": "Greenpeace_Indonesia_Oil_Palm_Concessions_Map_Nov_2020 (PROVINCE=Riau)",
+  "sha256": "23c96480ed6307437b4baaa62b53ffbc32a67fe9dadb1c69a4d78a595764d792",
+  "featureCount": 795
+ },
+ "rulesetId": "EUDR-ID-HONESTY-1.0.0+YIELD:0xf0f54a4a3355b9094d8549bac0741f09257ba61c4ab721158fa026f3d64f2ee5+LEGAL:0x2cc6939a301d0803e233ab0ca9d32c63b54c1d15ae4ca9ad1115b175d6db0e77",
+ "sets": {
+  "corpus67": {
+   "plots": 67,
+   "legalityByRule": {
+    "no_concession_match": 44,
+    "concession_proxy_match": 8,
+    "concession_partial_overlap": 2,
+    "concession_status_unknown": 3,
+    "legality_unrated": 7,
+    "unauthorized_land_use": 3
+   },
+   "legalityByOutcome": {
+    "review": 56,
+    "pass": 8,
+    "fail": 3
+   },
+   "spatialStatus": {
+    "compliant": 25,
+    "rejected": 28,
+    "review": 14
+   },
+   "combinedStatus": {
+    "review": 34,
+    "compliant": 2,
+    "rejected": 31
+   },
+   "statusChangesCausedByLegality": {
+    "compliant->review": 23,
+    "review->rejected": 3
+   },
+   "signablePass": 2,
+   "byCategoryRule": {
+    "compliant:no_concession_match": 11,
+    "compliant:concession_proxy_match": 1,
+    "non_compliant:no_concession_match": 9,
+    "non_compliant:concession_proxy_match": 3,
+    "boundary_overlap:concession_proxy_match": 3,
+    "boundary_overlap:no_concession_match": 10,
+    "boundary_overlap:concession_partial_overlap": 2,
+    "boundary_overlap:concession_status_unknown": 1,
+    "adjacent_to_loss:no_concession_match": 9,
+    "adjacent_to_loss:concession_status_unknown": 2,
+    "adjacent_to_loss:concession_proxy_match": 1,
+    "invalid_geometry:legality_unrated": 7,
+    "invalid_geometry:no_concession_match": 2,
+    "protected_or_baseline:unauthorized_land_use": 3,
+    "protected_or_baseline:no_concession_match": 3
+   }
+  },
+  "random1500": {
+   "plots": 1500,
+   "legalityByRule": {
+    "concession_proxy_match": 122,
+    "no_concession_match": 1064,
+    "concession_partial_overlap": 137,
+    "concession_status_unknown": 105,
+    "unauthorized_land_use": 72
+   },
+   "legalityByOutcome": {
+    "pass": 122,
+    "review": 1306,
+    "fail": 72
+   },
+   "spatialStatus": {
+    "rejected": 813,
+    "review": 616,
+    "compliant": 71
+   },
+   "combinedStatus": {
+    "rejected": 847,
+    "review": 647,
+    "compliant": 6
+   },
+   "statusChangesCausedByLegality": {
+    "compliant->review": 65,
+    "review->rejected": 34
+   },
+   "signablePass": 6,
+   "byCategoryRule": {
+    "random:concession_proxy_match": 122,
+    "random:no_concession_match": 1064,
+    "random:concession_partial_overlap": 137,
+    "random:concession_status_unknown": 105,
+    "random:unauthorized_land_use": 72
+   }
+  }
+ },
+ "prefilterMismatches": []
+}

@@ -1,0 +1,55 @@
+{
+ "corpus67": {
+  "failByProtectedOverlay": {
+   "Hutan Rizab Bukit Hantu": 1,
+   "Bukit Timah Nature Reserve": 1,
+   "Restorasi Ekosistem Riau (RER Konsesi PT. Sinar Mutiara Nusantara)": 1
+  },
+  "outsideIndonesiaAmongFail": {
+   "yes": 0,
+   "no": 3
+  },
+  "passByLegalStat": {
+   "Location Permit": 1,
+   "HGU": 7
+  }
+ },
+ "random1500": {
+  "failByProtectedOverlay": {
+   "Cagar Alam Batang Pangean II": 2,
+   "Taman Nasional Zamrud": 1,
+   "Cagar Alam Batang Pangean I": 4,
+   "Restorasi Ekosistem Riau (RER Konsesi PT. Sinar Mutiara Nusantara)": 1,
+   "Taman Wisata Alam Sungai Dumai": 1,
+   "Taman Wisata Alam Air Putih": 1,
+   "Taman Nasional Tesso Nilo": 16,
+   "Taman Negara Endau-Rompin": 5,
+   "Cagar Alam Bukit Bungkuk": 2,
+   "Suaka Margasatwa Bukit Rimbang Bukit Baling": 7,
+   "Suaka Margasatwa Giam Siak Kecil": 7,
+   "Suaka Margasatwa Arau Hilir dan Air Terusan": 2,
+   "Cagar Alam Maninjau": 1,
+   "Taman Nasional Kerinci Seblat": 1,
+   "Rizab Jabatan Perlindungan Hidupan Liar dan Taman Negara Endau-Kota Tinggi": 2,
+   "Cagar Alam Pulau Berkey": 1,
+   "Taman Nasional Bukit Tiga Puluh": 4,
+   "Suaka Margasatwa Malampah Alahan Panjang": 2,
+   "Hutan Simpanan Kekal Labis Timur": 2,
+   "Suaka Margasatwa Balai Raja": 3,
+   "Hutan Simpanan Kekal Labis Utara": 1,
+   "Taman Wisata Alam Singgalang Tandikat": 1,
+   "Taman Hutan Raya Sultan Syarif Hasyim": 1,
+   "Central Catchment Nature Reserve": 1,
+   "Hutan Simpanan Kekal Gunung Arong": 1,
+   "Suaka Margasatwa Sebanga": 2
+  },
+  "outsideIndonesiaAmongFail": {
+   "yes": 0,
+   "no": 72
+  },
+  "passByLegalStat": {
+   "HGU": 121,
+   "Location Permit": 1
+  }
+ }
+}

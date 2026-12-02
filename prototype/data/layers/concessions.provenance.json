@@ -1,0 +1,16 @@
+{
+  "committed": false,
+  "note": "Metadata only. The derived layer file layer_concessions_riau.geojson is gitignored because the source states no licence (UNVERIFIED).",
+  "layer": "layer_concessions_riau.geojson",
+  "title": "Greenpeace Indonesia Oil Palm Concessions Map Nov 2020, PROVINCE = Riau subset",
+  "indicativeProxy": "INDICATIVE PROXY, no legal authority. The source metadata says it does not represent complete information on oil palm concessions in Indonesia.",
+  "sourceFile": "Greenpeace_Indonesia_Oil_Palm_Concessions_Map_Nov_2020.zip",
+  "sourceUrl": "UNVERIFIED (the zip was supplied by the owner, no URL or DOI was given and none was invented)",
+  "doi": "UNVERIFIED (none stated in the metadata)",
+  "licence": "UNVERIFIED (the .shp.xml states no licence or use terms, only a disclaimer, quoted in LEGALITY-REPORT.md)",
+  "retrievalDate": "UNVERIFIED (file supplied by the owner, extracted 2026-12-02)",
+  "sourceSha256": "1bdd42104ce6463034a3e645d443529b6942c38800d41cf9b74ebb36de61a92d",
+  "derivedSha256": "23c96480ed6307437b4baaa62b53ffbc32a67fe9dadb1c69a4d78a595764d792",
+  "derivedFeatures": 795,
+  "processingCommand": "nice -n 10 .venv-legality/bin/python -I prototype/scripts/legality/extract_riau.py /home/zidan/Documents/Github/_raw-data/downloads/greenpeace-concessions-2020 prototype/data/layers/layer_concessions_riau.geojson"
+}
