@@ -55,13 +55,14 @@ const BLOCKING = new Set(['missing_geometry', 'invalid_geometry', 'coordinate_ou
  * options: { limits: { minAreaHa, maxAreaHa } }
  */
 export function evaluateRules(plot, layers = EMPTY_LAYERS, options = {}) {
-  const { post2020Loss = [], forestBaselines = [], protectedAreas = [] } = layers || {};
   // Layer 1 already refused this geometry as too large (it is carried as null): report that, not 'missing'.
   const found = plot?.geometryRefusal?.rule === 'too_large'
     ? [{ rule: 'too_large', inputs: plot.geometryRefusal.inputs }]
     : inspectGeometry(plot?.geometry, options.limits);
   const results = found.map(f => fire(f.rule, f.inputs));
   if (found.some(f => BLOCKING.has(f.rule))) return results;
+  // Read the layers only now, so a caller can pass lazy getters and skip the lookup for a blocked plot.
+  const { post2020Loss = [], forestBaselines = [], protectedAreas = [] } = layers || {};
 
   const geometry = normalizeGeometry(plot.geometry);
 
