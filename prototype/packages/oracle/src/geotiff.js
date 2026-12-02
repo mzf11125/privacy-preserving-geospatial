@@ -176,7 +176,15 @@ export function openGeoTiff(filePath, { maxCachedBlocks = 32 } = {}) {
     const blocksAcross = isTiled ? Math.ceil(width / blockW) : 1;
 
     const cache = new Map();
+    let lastIdx = -1;
+    let lastBlock = null;
     function getBlock(idx) {
+      if (idx === lastIdx) return lastBlock; // fast path for scanning pixels row by row
+      lastIdx = idx;
+      lastBlock = getBlockSlow(idx);
+      return lastBlock;
+    }
+    function getBlockSlow(idx) {
       if (cache.has(idx)) {
         const v = cache.get(idx);
         cache.delete(idx);
@@ -228,7 +236,7 @@ export function openGeoTiff(filePath, { maxCachedBlocks = 32 } = {}) {
       return { col0, row0, cols, rows, originX, originY, scaleX, scaleY, data };
     }
 
-    return { filePath, width, height, bbox, originX, originY, scaleX, scaleY, nodata, readWindow };
+    return { filePath, width, height, bbox, originX, originY, scaleX, scaleY, nodata, readWindow, readPixel };
   } finally {
     closeSync(fd);
   }

@@ -3,59 +3,8 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { privateKeyToAccount } from 'viem/accounts';
-import { loadAgeTiles, createOracle } from '../src/index.js';
-
-/** Write a minimal classic little-endian GeoTIFF (uint16, single uncompressed strip) for testing. */
-function writeSyntheticGeoTiff(path, { width, height, originX, originY, scaleX, scaleY, pixels }) {
-  const pixelBytes = Buffer.alloc(width * height * 2);
-  for (let i = 0; i < width * height; i++) pixelBytes.writeUInt16LE(pixels[i] ?? 0, i * 2);
-
-  const scaleBuf = Buffer.alloc(24);
-  scaleBuf.writeDoubleLE(scaleX, 0);
-  scaleBuf.writeDoubleLE(scaleY, 8);
-  scaleBuf.writeDoubleLE(0, 16);
-
-  const tieBuf = Buffer.alloc(48);
-  tieBuf.writeDoubleLE(originX, 24);
-  tieBuf.writeDoubleLE(originY, 32);
-
-  const numTags = 10;
-  const ifdOffset = 8;
-  const ifdSize = 2 + numTags * 12 + 4;
-  const scaleOff = ifdOffset + ifdSize;
-  const tieOff = scaleOff + 24;
-  const dataOff = tieOff + 48;
-
-  const buf = Buffer.alloc(dataOff + pixelBytes.length);
-  buf.write('II', 0, 'ascii');
-  buf.writeUInt16LE(42, 2);
-  buf.writeUInt32LE(ifdOffset, 4);
-  buf.writeUInt16LE(numTags, ifdOffset);
-
-  const writeTag = (idx, tag, typ, cnt, valOrOff) => {
-    const o = ifdOffset + 2 + idx * 12;
-    buf.writeUInt16LE(tag, o);
-    buf.writeUInt16LE(typ, o + 2);
-    buf.writeUInt32LE(cnt, o + 4);
-    buf.writeUInt32LE(valOrOff, o + 8);
-  };
-  writeTag(0, 256, 4, 1, width);
-  writeTag(1, 257, 4, 1, height);
-  writeTag(2, 258, 3, 1, 16); // uint16
-  writeTag(3, 259, 3, 1, 1); // uncompressed
-  writeTag(4, 273, 4, 1, dataOff);
-  writeTag(5, 278, 4, 1, height);
-  writeTag(6, 279, 4, 1, pixelBytes.length);
-  writeTag(7, 339, 3, 1, 1); // uint
-  writeTag(8, 33550, 12, 3, scaleOff);
-  writeTag(9, 33922, 12, 6, tieOff);
-
-  buf.writeUInt32LE(0, ifdOffset + 2 + numTags * 12);
-  scaleBuf.copy(buf, scaleOff);
-  tieBuf.copy(buf, tieOff);
-  pixelBytes.copy(buf, dataOff);
-  writeFileSync(path, buf);
-}
+import { loadAgeTiles, createOracle, buildTileManifest } from '../src/index.js';
+import { writeSyntheticGeoTiff } from './synthTiff.js';
 
 const sq = (lng, lat, d = 0.002) => ({
   type: 'Polygon',
@@ -86,7 +35,9 @@ describe('ageLayer with synthetic GeoTIFF rasters', () => {
       width: 10, height: 10, originX: 101.0, originY: 0.010, scaleX: 0.001, scaleY: 0.001, pixels,
     });
 
-    ageLayer = loadAgeTiles(dir, { doi: '10.0000/test', version: 'test-1', sha256: 'abc123' });
+    const manifestPath = join(dir, 'manifest.json');
+    writeFileSync(manifestPath, JSON.stringify(buildTileManifest(dir, 'synthetic')));
+    ageLayer = loadAgeTiles(dir, { doi: '10.0000/test', version: 'test-1', sha256: 'abc123' }, { manifestPath });
     const acct = privateKeyToAccount('0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80');
     oracle = createOracle({
       chain: { chainId: 31337, attestorAddress: acct.address, signTypedData: (t) => acct.signTypedData(t) },

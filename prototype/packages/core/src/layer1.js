@@ -67,6 +67,7 @@ export function extractEvidenceBundle(manifest) {
   if (m.plots !== undefined && !Array.isArray(m.plots)) issues.push({ field: 'plots', problem: 'must be an array' });
   if (m.deliveries !== undefined && !Array.isArray(m.deliveries)) issues.push({ field: 'deliveries', problem: 'must be an array' });
   if (Array.isArray(m.plots) && m.plots.length > MAX_PLOTS) issues.push({ field: 'plots', problem: `at most ${MAX_PLOTS} plots per manifest` });
+  if (m.claimYear !== undefined && !Number.isInteger(m.claimYear)) issues.push({ field: 'claimYear', problem: 'must be an integer year' });
   if (issues.length) throw new InvalidManifestError(issues);
   const plots = (Array.isArray(m.plots) ? m.plots : []).map((p) => ({
     plot_id: str(p?.plot_id) ?? str(p?.id) ?? null,
@@ -92,6 +93,7 @@ export function extractEvidenceBundle(manifest) {
     plots,
     deliveries,
     intent,
+    ...(m.claimYear !== undefined ? { claimYear: m.claimYear } : {}), // untrusted proposal, bound into the signed ruleset id
     claims,
     untrustedText,
   };
