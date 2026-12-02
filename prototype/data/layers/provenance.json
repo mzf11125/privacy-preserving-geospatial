@@ -12,7 +12,7 @@
       "year": 2026,
       "yearNote": "tile files last modified 16 and 19 Mar 2026 (HTTP Last-Modified); journal article year 2013",
       "version": "GFC-2025-v1.13",
-      "doi": "10.1126/science.1244693 (the journal article the publisher asks to cite; the dataset version itself has no DOI on the page)",
+      "doi": "10.1126/science.1244693 (the journal article the publisher asks to cite; the dataset version itself has no DOI on the page). Status: resolves on Crossref (api.crossref.org/works/10.1126/science.1244693, seen 2026-12-02) as Science 342(6160) 850-853, Hansen et al. 2013. Only that was checked.",
       "landingUrl": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html",
       "source": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html",
       "tilesUsed": [
@@ -84,7 +84,7 @@
         "Publisher caveat, quoted: \"The integrated use of version 1.0 2000-2012 data and updated version 1.13 2011-2025 data should be performed with caution.\"",
         "Hansen 'loss' = stand-replacement disturbance of any tree canopy, including plantation clear-felling and replanting, not only deforestation. Use with the JRC GFC2020 forest baseline.",
         "Publisher: pixel counts are not valid area estimates, the maps are a relative indicator of trends.",
-        "Polygons < 5.0 ha removed, so small clearings are under-reported. Geometry simplified, not for legal boundaries.",
+        "Polygons < 5.0 ha removed, so small clearings are under-reported. The 5.0 ha filter is applied BEFORE Douglas-Peucker simplification, so a few simplified polygons are smaller than 5 ha (the smallest committed one is 4.61 ha). Geometry simplified, not for legal boundaries.",
         "v1.13 reprocesses 2011 onward, so 2021 to 2024 areas differ slightly from v1.12 (e.g. 2024: 74,297 ha to 74,366 ha)."
       ],
       "supersedes": "loss_gfc2024_v112_superseded"

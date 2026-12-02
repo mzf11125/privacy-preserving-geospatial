@@ -25,7 +25,7 @@ This document records every external dataset, literature source, and synthetic f
 - **Authors:** M. C. Hansen, P. V. Potapov, R. Moore, M. Hancher, S. A. Turubanova, A. Tyukavina, D. Thau, S. V. Stehman, S. J. Goetz, T. R. Loveland, A. Kommareddy, A. Egorov, L. Chini, C. O. Justice, and J. R. G. Townshend.
 - **Year:** 2013 (journal article), 2026 (v1.13 data release, tile files last modified March 2026).
 - **Version:** `GFC-2025-v1.13`.
-- **DOI:** `10.1126/science.1244693` (associated Science journal article). No separate dataset DOI is listed on the download page.
+- **DOI:** `10.1126/science.1244693` (associated Science journal article). No separate dataset DOI is listed on the download page. The DOI resolves on Crossref (`https://api.crossref.org/works/10.1126/science.1244693`, seen 2026-12-02) as Science 342(6160) 850-853. Only that was checked.
 - **Landing URLs fetched:**
   - Publisher dataset index: `https://glad.umd.edu/dataset` (links to `https://glad.earthengine.app/view/global-forest-change`)
   - Data download page: `https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html`
