@@ -1,4 +1,4 @@
-import { computeGeoVerdict, computeYieldCap, effectiveParams, checkProduction, extractEvidenceBundle, OracleRefusal, yieldRulesetId } from '@geotrace/core';
+import { computeGeoVerdict, checkGeometryCaps, EMPTY_LAYERS, computeYieldCap, effectiveParams, checkProduction, extractEvidenceBundle, OracleRefusal, yieldRulesetId } from '@geotrace/core';
 import { createVerdictAttestor } from './attestor.js';
 
 /**
@@ -14,7 +14,11 @@ import { createVerdictAttestor } from './attestor.js';
  * A wallet pinned to the ruleset id of an earlier build reverts WrongRuleset until the timelocked rotation.
  * NOT implemented here: legality (concession). core/massBalance.js (the ledger) is still not wired.
  */
-export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds = 3600, now, yieldParams }) {
+/** Wall clock budget for the per-plot geometry screening of one manifest. ASSUMPTION, UNVERIFIED: 5 s. Plots not reached
+ *  inside it fail closed to Review (`evaluation_budget_exceeded`), so one manifest cannot hold the event loop for long. */
+export const DEFAULT_EVALUATION_BUDGET_MS = 5000;
+
+export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds = 3600, now, yieldParams, evaluationBudgetMs = DEFAULT_EVALUATION_BUDGET_MS, clock = () => performance.now() }) {
   const effectiveYieldParams = layers?.ageDataset && !yieldParams?.ageDataset
     ? { ...yieldParams, ageDataset: layers.ageDataset }
     : yieldParams;
@@ -58,9 +62,14 @@ export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds =
   }
 
   function evaluate(bundle, { claimYear = bundle.claimYear ?? defaultClaimYear } = {}) {
+    const started = clock();
     const results = bundle.plots.map((p) => {
+      // Hard bound on the whole manifest: one plot is bounded by the geometry caps, the sum by this budget.
+      if (clock() - started > evaluationBudgetMs) return { plot_id: p.plot_id, status: 'review', rules: [{ rule: 'evaluation_budget_exceeded' }] };
       try {
-        return { plot_id: p.plot_id, ...computeGeoVerdict(p, layers.layersFor(p.geometry)) };
+        // The size caps run before the layer lookup too (layersFor reads every position of the plot).
+        const oversize = p.geometryRefusal ?? checkGeometryCaps(p.geometry);
+        return { plot_id: p.plot_id, ...computeGeoVerdict(p, oversize ? EMPTY_LAYERS : layers.layersFor(p.geometry)) };
       } catch {
         return { plot_id: p.plot_id, status: 'review', rules: [{ rule: 'geometry_evaluation_error' }] }; // fail closed
       }
