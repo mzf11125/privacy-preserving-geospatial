@@ -1,4 +1,4 @@
-import { computeGeoVerdict, computeYieldCap, checkProduction, extractEvidenceBundle, OracleRefusal, yieldRulesetId } from '@geotrace/core';
+import { computeGeoVerdict, computeYieldCap, checkProduction, extractEvidenceBundle, OracleRefusal, yieldRulesetId, legalityRulesetId, evaluateLegality } from '@geotrace/core';
 import { createVerdictAttestor } from './attestor.js';
 
 /**
@@ -8,10 +8,17 @@ import { createVerdictAttestor } from './attestor.js';
  * Production limb (mass balance): claimed FFB kg must not exceed core/yieldCap.js cap. It is FOLDED into the
  * same verdict (Pass only if spatial AND production hold), so the EIP-712 typehash is unchanged.
  * Default cap parameters are UNVERIFIED assumptions, see prototype/YIELD-REPORT.md.
- * NOT implemented here: legality (concession). core/massBalance.js (the ledger) is still not wired.
+ * Legality limb (core/legality.js), OPT IN via `legality` = { id, version, sha256, featureCount } (loadLayers(...).legality):
+ * a plot fully inside a protected area is Fail (unauthorized_land_use), a plot fully inside a recorded concession
+ * with a legal status passes this limb (concession_proxy_match), everything else is Review. It is folded into the
+ * same verdict (Pass only if spatial AND legality AND production hold) and the layer id, version and sha256 are
+ * bound into the ruleset id. The concession layer is an INDICATIVE PROXY with no legal authority, see LEGALITY-REPORT.md.
+ * Without `legality` the oracle makes NO legality claim and its ruleset id carries no +LEGAL suffix, so a wallet that
+ * pins the +LEGAL id rejects it. core/massBalance.js (the ledger) is still not wired.
  */
-export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds = 3600, now, yieldParams }) {
-  const rulesetId = yieldRulesetId(yieldParams); // throws at construction on a bad table
+export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds = 3600, now, yieldParams, legality }) {
+  const yieldId = yieldRulesetId(yieldParams); // throws at construction on a bad table
+  const rulesetId = legality ? legalityRulesetId(yieldId, legality) : yieldId; // throws on a bad descriptor
   const attestor = createVerdictAttestor({ chain, ttlSeconds, now });
 
   /** Production limb. No deliveries means no claim, so the limb is vacuous. Anything that cannot be rated
@@ -32,8 +39,16 @@ export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds =
   }
 
   function evaluate(bundle) {
-    const results = bundle.plots.map((p) => ({ plot_id: p.plot_id, ...computeGeoVerdict(p, layers.layersFor(p.geometry)) }));
     const rank = { compliant: 0, review: 1, rejected: 2 };
+    const results = bundle.plots.map((p) => {
+      const near = layers.layersFor(p.geometry);
+      const geo = computeGeoVerdict(p, near);
+      if (!legality) return { plot_id: p.plot_id, ...geo };
+      // an empty concession layer cannot distinguish "no concession here" from "no data", so it is unavailable
+      const leg = evaluateLegality(p, { concessions: legality.featureCount > 0 ? near.concessions : null, protectedAreas: near.protectedAreas });
+      const status = leg.outcome === 'fail' ? 'rejected' : leg.outcome === 'review' && rank[geo.status] < rank.review ? 'review' : geo.status;
+      return { plot_id: p.plot_id, ...geo, status: rank[status] > rank[geo.status] ? status : geo.status, rules: [...geo.rules, leg.rule], legality: leg };
+    });
     const worst = results.reduce((w, r) => (rank[r.status] > rank[w.status] ? r : w), { status: 'compliant' });
     const empty = bundle.plots.length === 0;
     let status = empty ? 'rejected' : worst.status;
