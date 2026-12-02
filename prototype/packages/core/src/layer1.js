@@ -65,6 +65,7 @@ export function extractEvidenceBundle(manifest) {
   const m = manifest;
   const { intent, issues } = validateIntent(m);
   if (m.plots !== undefined && !Array.isArray(m.plots)) issues.push({ field: 'plots', problem: 'must be an array' });
+  if (m.deliveries !== undefined && !Array.isArray(m.deliveries)) issues.push({ field: 'deliveries', problem: 'must be an array' });
   if (Array.isArray(m.plots) && m.plots.length > MAX_PLOTS) issues.push({ field: 'plots', problem: `at most ${MAX_PLOTS} plots per manifest` });
   if (issues.length) throw new InvalidManifestError(issues);
   const plots = (Array.isArray(m.plots) ? m.plots : []).map((p) => ({

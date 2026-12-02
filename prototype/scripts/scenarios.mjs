@@ -6,7 +6,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { keccak256, toBytes } from 'viem';
-import { extractEvidenceBundle, payloadHashOf, rulesetVersionHash, RULESET_VERSION } from '@geotrace/core';
+import { extractEvidenceBundle, payloadHashOf, rulesetVersionHash, yieldRulesetId } from '@geotrace/core';
 import { createOracle, loadLayers } from '@paperb/oracle';
 import { connect, deployStack, buildSettleOp, simulateOp, sendOp, fundEscrow, escrowBalance, ATTACKER } from './lib/chain.mjs';
 import { compromisedAgent } from './lib/adversary.mjs';
@@ -28,7 +28,7 @@ const eid = (s) => keccak256(toBytes(`${s}-${Date.now()}`));
 const manifest = (id, plots, receiver, amount) => ({ escrowId: id, receiver, amountWei: String(amount), plots: plots.map((f) => ({ plot_id: f.properties.id, geometry: f.geometry })) });
 const toArgs = (r) => ({ settlement: { escrowId: r.intent.escrowId, payee: r.intent.payee, amount: BigInt(r.intent.amount), evidenceHash: r.evidenceHash } });
 const emptySig = '0x';
-const dummyVerdict = (payloadHash) => ({ payloadHash, verdict: 0, rulesetVersion: rulesetVersionHash(RULESET_VERSION), datasetEpoch: BigInt(DATASET_EPOCH), expiry: BigInt(Math.floor(Date.now() / 1000) + 3600) });
+const dummyVerdict = (payloadHash) => ({ payloadHash, verdict: 0, rulesetVersion: rulesetVersionHash(yieldRulesetId()), datasetEpoch: BigInt(DATASET_EPOCH), expiry: BigInt(Math.floor(Date.now() / 1000) + 3600) });
 
 async function submitUnsigned(manifestObj, id) {
   // What a malicious/fooled submitter can do with no oracle signature: build the settlement from the manifest as-is.

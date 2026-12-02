@@ -1,4 +1,4 @@
-import { computeGeoVerdict, computeYieldCap, checkProduction, extractEvidenceBundle, OracleRefusal, RULESET_VERSION } from '@geotrace/core';
+import { computeGeoVerdict, computeYieldCap, checkProduction, extractEvidenceBundle, OracleRefusal, yieldRulesetId } from '@geotrace/core';
 import { createVerdictAttestor } from './attestor.js';
 
 /**
@@ -11,6 +11,7 @@ import { createVerdictAttestor } from './attestor.js';
  * NOT implemented here: legality (concession). core/massBalance.js (the ledger) is still not wired.
  */
 export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds = 3600, now, yieldParams }) {
+  const rulesetId = yieldRulesetId(yieldParams); // throws at construction on a bad table
   const attestor = createVerdictAttestor({ chain, ttlSeconds, now });
 
   /** Production limb. No deliveries means no claim, so the limb is vacuous. Anything that cannot be rated
@@ -22,7 +23,9 @@ export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds =
     if (bundle.deliveries.some((d) => d.plot_id === null || !ids.has(d.plot_id))) return { rule: { rule: 'production_untraceable_delivery' }, detail: null };
     const cap = computeYieldCap(bundle.plots, yieldParams);
     const claimedKg = bundle.deliveries.reduce((s, d) => s + d.ffbKg, 0);
-    const detail = { ...checkProduction(claimedKg, cap), unrated: cap.unrated };
+    const checked = checkProduction(claimedKg, cap);
+    const detail = { ...checked, unrated: cap.unrated };
+    if (checked.invalid) return { rule: { rule: 'production_claim_invalid' }, detail };
     if (cap.unrated.length) return { rule: { rule: 'production_plot_unrated', inputs: cap.unrated }, detail };
     if (!detail.ok) return { rule: { rule: 'production_exceeds_cap', inputs: { claimedKg, capKg: cap.capKg } }, detail };
     return { detail };
@@ -50,7 +53,7 @@ export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds =
     const geo = evaluate(bundle);
     try {
       const out = await attestor.signComplianceVerdict(geo, {
-        verifyingContract: wallet, evidenceHash, intent, rulesetVersion: RULESET_VERSION, datasetEpoch, allowNonPass,
+        verifyingContract: wallet, evidenceHash, intent, rulesetVersion: rulesetId, datasetEpoch, allowNonPass,
       });
       return { signed: true, geo, evidenceHash, intent, ...out };
     } catch (e) {
@@ -58,5 +61,5 @@ export function createOracle({ chain, layers, datasetEpoch, wallet, ttlSeconds =
       throw e;
     }
   }
-  return { attest, evaluate };
+  return { attest, evaluate, rulesetId };
 }
