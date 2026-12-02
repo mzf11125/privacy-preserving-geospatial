@@ -1,0 +1,1325 @@
+{
+  "generatedAt": "2026-12-02T00:50:46.826Z",
+  "command": "nice -n 10 node scripts/measure-tile-privacy.mjs --runs 5 --seed 20261202 --json ../../zk/tile-privacy-v2.json",
+  "seed": 20261202,
+  "prng": "mulberry32",
+  "runs": 5,
+  "window": {
+    "windowTiles": 4,
+    "windowCells": 32,
+    "nWindowTiles": 16,
+    "tileCells": 8
+  },
+  "dataset": {
+    "riauTiles": 133883,
+    "tilesBinBytes": 1606596,
+    "loadContextMs": 24349.177814,
+    "activeChunks64": 745,
+    "totalChunks64": 4096,
+    "validCorpusWindows": 64,
+    "nonEmptyChunk64Windows": 64,
+    "crossingBoundary64Windows": 9
+  },
+  "modes": {
+    "direct": {
+      "label": "direct",
+      "mode": "direct",
+      "chunkAnonymitySet": "1 window (0 chunks hidden)",
+      "tileAnonymitySet": "16 tiles (exact 4x4 window)",
+      "chunkAnonymityCount": 1,
+      "tileAnonymityCount": 16,
+      "runs": [
+        {
+          "runIndex": 0,
+          "seed": 20261202,
+          "chunksFetched": {
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "bytesTransferred": {
+            "min": 12512,
+            "median": 12512,
+            "p95": 12512,
+            "max": 12512,
+            "mean": 12512
+          },
+          "requestBytes": {
+            "min": 64,
+            "median": 64,
+            "p95": 64,
+            "max": 64,
+            "mean": 64
+          },
+          "responseBytes": {
+            "min": 12448,
+            "median": 12448,
+            "p95": 12448,
+            "max": 12448,
+            "mean": 12448
+          },
+          "latencyMs": {
+            "min": 0.023676000000705244,
+            "median": 0.03537099999812199,
+            "p95": 0.06954600000244682,
+            "max": 0.17029399999955785,
+            "mean": 0.04275803124988897
+          }
+        },
+        {
+          "runIndex": 1,
+          "seed": 20261203,
+          "chunksFetched": {
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "bytesTransferred": {
+            "min": 12512,
+            "median": 12512,
+            "p95": 12512,
+            "max": 12512,
+            "mean": 12512
+          },
+          "requestBytes": {
+            "min": 64,
+            "median": 64,
+            "p95": 64,
+            "max": 64,
+            "mean": 64
+          },
+          "responseBytes": {
+            "min": 12448,
+            "median": 12448,
+            "p95": 12448,
+            "max": 12448,
+            "mean": 12448
+          },
+          "latencyMs": {
+            "min": 0.013792999998258892,
+            "median": 0.024019000000407686,
+            "p95": 0.048318000001017936,
+            "max": 0.06272799999715062,
+            "mean": 0.03014599999977463
+          }
+        },
+        {
+          "runIndex": 2,
+          "seed": 20261204,
+          "chunksFetched": {
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "bytesTransferred": {
+            "min": 12512,
+            "median": 12512,
+            "p95": 12512,
+            "max": 12512,
+            "mean": 12512
+          },
+          "requestBytes": {
+            "min": 64,
+            "median": 64,
+            "p95": 64,
+            "max": 64,
+            "mean": 64
+          },
+          "responseBytes": {
+            "min": 12448,
+            "median": 12448,
+            "p95": 12448,
+            "max": 12448,
+            "mean": 12448
+          },
+          "latencyMs": {
+            "min": 0.01261499999964144,
+            "median": 0.01714699999865843,
+            "p95": 0.029136000001017237,
+            "max": 0.047959999999875436,
+            "mean": 0.019131015625021064
+          }
+        },
+        {
+          "runIndex": 3,
+          "seed": 20261205,
+          "chunksFetched": {
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "bytesTransferred": {
+            "min": 12512,
+            "median": 12512,
+            "p95": 12512,
+            "max": 12512,
+            "mean": 12512
+          },
+          "requestBytes": {
+            "min": 64,
+            "median": 64,
+            "p95": 64,
+            "max": 64,
+            "mean": 64
+          },
+          "responseBytes": {
+            "min": 12448,
+            "median": 12448,
+            "p95": 12448,
+            "max": 12448,
+            "mean": 12448
+          },
+          "latencyMs": {
+            "min": 0.012405000001308508,
+            "median": 0.016307999998389278,
+            "p95": 0.0283659999986412,
+            "max": 0.19478600000002189,
+            "mean": 0.02159632812458767
+          }
+        },
+        {
+          "runIndex": 4,
+          "seed": 20261206,
+          "chunksFetched": {
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "bytesTransferred": {
+            "min": 12512,
+            "median": 12512,
+            "p95": 12512,
+            "max": 12512,
+            "mean": 12512
+          },
+          "requestBytes": {
+            "min": 64,
+            "median": 64,
+            "p95": 64,
+            "max": 64,
+            "mean": 64
+          },
+          "responseBytes": {
+            "min": 12448,
+            "median": 12448,
+            "p95": 12448,
+            "max": 12448,
+            "mean": 12448
+          },
+          "latencyMs": {
+            "min": 0.01188199999887729,
+            "median": 0.02206799999839859,
+            "p95": 0.026977999998052837,
+            "max": 0.03198999999949592,
+            "mean": 0.02147379687494322
+          }
+        }
+      ],
+      "aggregate": {
+        "runMedianBytes": {
+          "min": 12512,
+          "median": 12512,
+          "max": 12512
+        },
+        "runP95Bytes": {
+          "min": 12512,
+          "median": 12512,
+          "max": 12512
+        },
+        "runMeanBytes": {
+          "min": 12512,
+          "median": 12512,
+          "max": 12512
+        },
+        "runMedianLatencyMs": {
+          "min": 0.016307999998389278,
+          "median": 0.02206799999839859,
+          "max": 0.03537099999812199
+        },
+        "runP95LatencyMs": {
+          "min": 0.026977999998052837,
+          "median": 0.029136000001017237,
+          "max": 0.06954600000244682
+        },
+        "pooledBytes": {
+          "min": 12512,
+          "median": 12512,
+          "p95": 12512,
+          "max": 12512,
+          "mean": 12512
+        },
+        "pooledLatencyMs": {
+          "min": 0.01188199999887729,
+          "median": 0.022300999997241888,
+          "p95": 0.048804999998537824,
+          "max": 0.19478600000002189,
+          "mean": 0.02702103437484311
+        }
+      }
+    },
+    "chunk-64": {
+      "label": "chunk-64",
+      "mode": "chunk",
+      "chunkBits": 6,
+      "chunkAnonymitySet": "1 chunk (or 2 to 4 on edges)",
+      "tileAnonymitySet": "4,096 tiles / chunk",
+      "chunkAnonymityCount": 1,
+      "tileAnonymityCount": 4096,
+      "runs": [
+        {
+          "runIndex": 0,
+          "seed": 20261202,
+          "chunksFetched": {
+            "min": 1,
+            "median": 1,
+            "p95": 2,
+            "max": 2,
+            "mean": 1.140625
+          },
+          "bytesTransferred": {
+            "min": 464,
+            "median": 3908,
+            "p95": 10700,
+            "max": 17792,
+            "mean": 4409.5625
+          },
+          "requestBytes": {
+            "min": 4,
+            "median": 4,
+            "p95": 8,
+            "max": 8,
+            "mean": 4.5625
+          },
+          "responseBytes": {
+            "min": 460,
+            "median": 3904,
+            "p95": 10696,
+            "max": 17784,
+            "mean": 4405
+          },
+          "latencyMs": {
+            "min": 1.6046499999974912,
+            "median": 56.99102899999707,
+            "p95": 128.91389100000015,
+            "max": 278.36662100000103,
+            "mean": 58.66388053124996
+          }
+        },
+        {
+          "runIndex": 1,
+          "seed": 20261203,
+          "chunksFetched": {
+            "min": 1,
+            "median": 1,
+            "p95": 2,
+            "max": 2,
+            "mean": 1.140625
+          },
+          "bytesTransferred": {
+            "min": 464,
+            "median": 3908,
+            "p95": 10700,
+            "max": 17792,
+            "mean": 4409.5625
+          },
+          "requestBytes": {
+            "min": 4,
+            "median": 4,
+            "p95": 8,
+            "max": 8,
+            "mean": 4.5625
+          },
+          "responseBytes": {
+            "min": 460,
+            "median": 3904,
+            "p95": 10696,
+            "max": 17784,
+            "mean": 4405
+          },
+          "latencyMs": {
+            "min": 1.7232089999997697,
+            "median": 47.87187800000174,
+            "p95": 118.15839099999721,
+            "max": 234.71528500000204,
+            "mean": 56.962869390625144
+          }
+        },
+        {
+          "runIndex": 2,
+          "seed": 20261204,
+          "chunksFetched": {
+            "min": 1,
+            "median": 1,
+            "p95": 2,
+            "max": 2,
+            "mean": 1.140625
+          },
+          "bytesTransferred": {
+            "min": 464,
+            "median": 3908,
+            "p95": 10700,
+            "max": 17792,
+            "mean": 4409.5625
+          },
+          "requestBytes": {
+            "min": 4,
+            "median": 4,
+            "p95": 8,
+            "max": 8,
+            "mean": 4.5625
+          },
+          "responseBytes": {
+            "min": 460,
+            "median": 3904,
+            "p95": 10696,
+            "max": 17784,
+            "mean": 4405
+          },
+          "latencyMs": {
+            "min": 1.617353000001458,
+            "median": 46.26787599999807,
+            "p95": 144.25857800000085,
+            "max": 238.23962799999936,
+            "mean": 56.02269295312499
+          }
+        },
+        {
+          "runIndex": 3,
+          "seed": 20261205,
+          "chunksFetched": {
+            "min": 1,
+            "median": 1,
+            "p95": 2,
+            "max": 2,
+            "mean": 1.140625
+          },
+          "bytesTransferred": {
+            "min": 464,
+            "median": 3908,
+            "p95": 10700,
+            "max": 17792,
+            "mean": 4409.5625
+          },
+          "requestBytes": {
+            "min": 4,
+            "median": 4,
+            "p95": 8,
+            "max": 8,
+            "mean": 4.5625
+          },
+          "responseBytes": {
+            "min": 460,
+            "median": 3904,
+            "p95": 10696,
+            "max": 17784,
+            "mean": 4405
+          },
+          "latencyMs": {
+            "min": 1.6495529999956489,
+            "median": 48.74391100000503,
+            "p95": 128.54325999999855,
+            "max": 228.21639899999718,
+            "mean": 56.46457354687527
+          }
+        },
+        {
+          "runIndex": 4,
+          "seed": 20261206,
+          "chunksFetched": {
+            "min": 1,
+            "median": 1,
+            "p95": 2,
+            "max": 2,
+            "mean": 1.140625
+          },
+          "bytesTransferred": {
+            "min": 464,
+            "median": 3908,
+            "p95": 10700,
+            "max": 17792,
+            "mean": 4409.5625
+          },
+          "requestBytes": {
+            "min": 4,
+            "median": 4,
+            "p95": 8,
+            "max": 8,
+            "mean": 4.5625
+          },
+          "responseBytes": {
+            "min": 460,
+            "median": 3904,
+            "p95": 10696,
+            "max": 17784,
+            "mean": 4405
+          },
+          "latencyMs": {
+            "min": 1.909895000004326,
+            "median": 55.371735000000626,
+            "p95": 151.9971249999944,
+            "max": 249.47391299999435,
+            "mean": 62.86535884374996
+          }
+        }
+      ],
+      "aggregate": {
+        "runMedianBytes": {
+          "min": 3908,
+          "median": 3908,
+          "max": 3908
+        },
+        "runP95Bytes": {
+          "min": 10700,
+          "median": 10700,
+          "max": 10700
+        },
+        "runMeanBytes": {
+          "min": 4409.5625,
+          "median": 4409.5625,
+          "max": 4409.5625
+        },
+        "runMedianLatencyMs": {
+          "min": 46.26787599999807,
+          "median": 48.74391100000503,
+          "max": 56.99102899999707
+        },
+        "runP95LatencyMs": {
+          "min": 118.15839099999721,
+          "median": 128.91389100000015,
+          "max": 151.9971249999944
+        },
+        "pooledBytes": {
+          "min": 464,
+          "median": 3908,
+          "p95": 12056,
+          "max": 17792,
+          "mean": 4409.5625
+        },
+        "pooledLatencyMs": {
+          "min": 1.6046499999974912,
+          "median": 51.46075099999871,
+          "p95": 158.00271500000235,
+          "max": 278.36662100000103,
+          "mean": 58.195875053125064
+        }
+      }
+    },
+    "decoy-64-k8": {
+      "label": "decoy-64-k8",
+      "mode": "decoy",
+      "chunkBits": 6,
+      "batchSize": 8,
+      "chunkAnonymitySet": "8 of 745 active chunks",
+      "tileAnonymitySet": "32,768 tiles",
+      "chunkAnonymityCount": 8,
+      "tileAnonymityCount": 32768,
+      "runs": [
+        {
+          "runIndex": 0,
+          "seed": 20261202,
+          "chunksFetched": {
+            "min": 8,
+            "median": 8,
+            "p95": 8,
+            "max": 8,
+            "mean": 8
+          },
+          "bytesTransferred": {
+            "min": 7112,
+            "median": 21740,
+            "p95": 32540,
+            "max": 40016,
+            "mean": 22426.4375
+          },
+          "requestBytes": {
+            "min": 32,
+            "median": 32,
+            "p95": 32,
+            "max": 32,
+            "mean": 32
+          },
+          "responseBytes": {
+            "min": 7080,
+            "median": 21708,
+            "p95": 32508,
+            "max": 39984,
+            "mean": 22394.4375
+          },
+          "latencyMs": {
+            "min": 1.2668630000043777,
+            "median": 53.97764499999903,
+            "p95": 137.77126000000135,
+            "max": 279.0476070000004,
+            "mean": 62.14106356250045
+          }
+        },
+        {
+          "runIndex": 1,
+          "seed": 20261203,
+          "chunksFetched": {
+            "min": 8,
+            "median": 8,
+            "p95": 8,
+            "max": 8,
+            "mean": 8
+          },
+          "bytesTransferred": {
+            "min": 9896,
+            "median": 20012,
+            "p95": 41288,
+            "max": 48092,
+            "mean": 22224.5
+          },
+          "requestBytes": {
+            "min": 32,
+            "median": 32,
+            "p95": 32,
+            "max": 32,
+            "mean": 32
+          },
+          "responseBytes": {
+            "min": 9864,
+            "median": 19980,
+            "p95": 41256,
+            "max": 48060,
+            "mean": 22192.5
+          },
+          "latencyMs": {
+            "min": 1.442402000000584,
+            "median": 47.71384399999806,
+            "p95": 129.16021500000352,
+            "max": 226.97719900000084,
+            "mean": 55.391025125000056
+          }
+        },
+        {
+          "runIndex": 2,
+          "seed": 20261204,
+          "chunksFetched": {
+            "min": 8,
+            "median": 8,
+            "p95": 8,
+            "max": 8,
+            "mean": 8
+          },
+          "bytesTransferred": {
+            "min": 9032,
+            "median": 21524,
+            "p95": 33812,
+            "max": 40532,
+            "mean": 21953
+          },
+          "requestBytes": {
+            "min": 32,
+            "median": 32,
+            "p95": 32,
+            "max": 32,
+            "mean": 32
+          },
+          "responseBytes": {
+            "min": 9000,
+            "median": 21492,
+            "p95": 33780,
+            "max": 40500,
+            "mean": 21921
+          },
+          "latencyMs": {
+            "min": 1.221854000003077,
+            "median": 50.58721499999956,
+            "p95": 125.3267199999973,
+            "max": 236.32823399999324,
+            "mean": 52.57893385937484
+          }
+        },
+        {
+          "runIndex": 3,
+          "seed": 20261205,
+          "chunksFetched": {
+            "min": 8,
+            "median": 8,
+            "p95": 8,
+            "max": 8,
+            "mean": 8
+          },
+          "bytesTransferred": {
+            "min": 7232,
+            "median": 21236,
+            "p95": 36068,
+            "max": 47996,
+            "mean": 22113.875
+          },
+          "requestBytes": {
+            "min": 32,
+            "median": 32,
+            "p95": 32,
+            "max": 32,
+            "mean": 32
+          },
+          "responseBytes": {
+            "min": 7200,
+            "median": 21204,
+            "p95": 36036,
+            "max": 47964,
+            "mean": 22081.875
+          },
+          "latencyMs": {
+            "min": 1.4586290000006557,
+            "median": 45.08415199999581,
+            "p95": 108.75540300000284,
+            "max": 230.909814000006,
+            "mean": 51.527206781250015
+          }
+        },
+        {
+          "runIndex": 4,
+          "seed": 20261206,
+          "chunksFetched": {
+            "min": 8,
+            "median": 8,
+            "p95": 8,
+            "max": 8,
+            "mean": 8
+          },
+          "bytesTransferred": {
+            "min": 8600,
+            "median": 21080,
+            "p95": 33584,
+            "max": 48164,
+            "mean": 22341.875
+          },
+          "requestBytes": {
+            "min": 32,
+            "median": 32,
+            "p95": 32,
+            "max": 32,
+            "mean": 32
+          },
+          "responseBytes": {
+            "min": 8568,
+            "median": 21048,
+            "p95": 33552,
+            "max": 48132,
+            "mean": 22309.875
+          },
+          "latencyMs": {
+            "min": 1.6886029999950551,
+            "median": 53.430340999999316,
+            "p95": 157.18213999999716,
+            "max": 249.59248800000205,
+            "mean": 59.70186937500023
+          }
+        }
+      ],
+      "aggregate": {
+        "runMedianBytes": {
+          "min": 20012,
+          "median": 21236,
+          "max": 21740
+        },
+        "runP95Bytes": {
+          "min": 32540,
+          "median": 33812,
+          "max": 41288
+        },
+        "runMeanBytes": {
+          "min": 21953,
+          "median": 22224.5,
+          "max": 22426.4375
+        },
+        "runMedianLatencyMs": {
+          "min": 45.08415199999581,
+          "median": 50.58721499999956,
+          "max": 53.97764499999903
+        },
+        "runP95LatencyMs": {
+          "min": 108.75540300000284,
+          "median": 129.16021500000352,
+          "max": 157.18213999999716
+        },
+        "pooledBytes": {
+          "min": 7112,
+          "median": 21236,
+          "p95": 36632,
+          "max": 48164,
+          "mean": 22211.9375
+        },
+        "pooledLatencyMs": {
+          "min": 1.221854000003077,
+          "median": 49.98436999999831,
+          "p95": 149.67649600000004,
+          "max": 279.0476070000004,
+          "mean": 56.26801974062512
+        }
+      }
+    },
+    "decoy-64-k16": {
+      "label": "decoy-64-k16",
+      "mode": "decoy",
+      "chunkBits": 6,
+      "batchSize": 16,
+      "chunkAnonymitySet": "16 of 745 active chunks",
+      "tileAnonymitySet": "65,536 tiles",
+      "chunkAnonymityCount": 16,
+      "tileAnonymityCount": 65536,
+      "runs": [
+        {
+          "runIndex": 0,
+          "seed": 20261202,
+          "chunksFetched": {
+            "min": 16,
+            "median": 16,
+            "p95": 16,
+            "max": 16,
+            "mean": 16
+          },
+          "bytesTransferred": {
+            "min": 23576,
+            "median": 41948,
+            "p95": 54320,
+            "max": 83804,
+            "mean": 42331.0625
+          },
+          "requestBytes": {
+            "min": 64,
+            "median": 64,
+            "p95": 64,
+            "max": 64,
+            "mean": 64
+          },
+          "responseBytes": {
+            "min": 23512,
+            "median": 41884,
+            "p95": 54256,
+            "max": 83740,
+            "mean": 42267.0625
+          },
+          "latencyMs": {
+            "min": 1.1286489999984042,
+            "median": 55.689007000000856,
+            "p95": 146.7467620000025,
+            "max": 270.96022000000085,
+            "mean": 62.259610718750196
+          }
+        },
+        {
+          "runIndex": 1,
+          "seed": 20261203,
+          "chunksFetched": {
+            "min": 16,
+            "median": 16,
+            "p95": 16,
+            "max": 16,
+            "mean": 16
+          },
+          "bytesTransferred": {
+            "min": 22364,
+            "median": 42248,
+            "p95": 57284,
+            "max": 71432,
+            "mean": 43595.1875
+          },
+          "requestBytes": {
+            "min": 64,
+            "median": 64,
+            "p95": 64,
+            "max": 64,
+            "mean": 64
+          },
+          "responseBytes": {
+            "min": 22300,
+            "median": 42184,
+            "p95": 57220,
+            "max": 71368,
+            "mean": 43531.1875
+          },
+          "latencyMs": {
+            "min": 1.6321489999972982,
+            "median": 59.26944300001196,
+            "p95": 148.93788399999903,
+            "max": 247.99004600000626,
+            "mean": 62.068665187499505
+          }
+        },
+        {
+          "runIndex": 2,
+          "seed": 20261204,
+          "chunksFetched": {
+            "min": 16,
+            "median": 16,
+            "p95": 16,
+            "max": 16,
+            "mean": 16
+          },
+          "bytesTransferred": {
+            "min": 16160,
+            "median": 42452,
+            "p95": 54344,
+            "max": 75704,
+            "mean": 42856.0625
+          },
+          "requestBytes": {
+            "min": 64,
+            "median": 64,
+            "p95": 64,
+            "max": 64,
+            "mean": 64
+          },
+          "responseBytes": {
+            "min": 16096,
+            "median": 42388,
+            "p95": 54280,
+            "max": 75640,
+            "mean": 42792.0625
+          },
+          "latencyMs": {
+            "min": 1.7117660000076285,
+            "median": 53.42594000000099,
+            "p95": 150.6054460000014,
+            "max": 293.19180999998935,
+            "mean": 61.61227729687562
+          }
+        },
+        {
+          "runIndex": 3,
+          "seed": 20261205,
+          "chunksFetched": {
+            "min": 16,
+            "median": 16,
+            "p95": 16,
+            "max": 16,
+            "mean": 16
+          },
+          "bytesTransferred": {
+            "min": 17312,
+            "median": 40616,
+            "p95": 58676,
+            "max": 65564,
+            "mean": 41693.9375
+          },
+          "requestBytes": {
+            "min": 64,
+            "median": 64,
+            "p95": 64,
+            "max": 64,
+            "mean": 64
+          },
+          "responseBytes": {
+            "min": 17248,
+            "median": 40552,
+            "p95": 58612,
+            "max": 65500,
+            "mean": 41629.9375
+          },
+          "latencyMs": {
+            "min": 1.8170790000003763,
+            "median": 49.31328699999722,
+            "p95": 136.8351740000071,
+            "max": 269.93051299999934,
+            "mean": 56.90942426562492
+          }
+        },
+        {
+          "runIndex": 4,
+          "seed": 20261206,
+          "chunksFetched": {
+            "min": 16,
+            "median": 16,
+            "p95": 16,
+            "max": 16,
+            "mean": 16
+          },
+          "bytesTransferred": {
+            "min": 22652,
+            "median": 39428,
+            "p95": 56972,
+            "max": 74564,
+            "mean": 41814.875
+          },
+          "requestBytes": {
+            "min": 64,
+            "median": 64,
+            "p95": 64,
+            "max": 64,
+            "mean": 64
+          },
+          "responseBytes": {
+            "min": 22588,
+            "median": 39364,
+            "p95": 56908,
+            "max": 74500,
+            "mean": 41750.875
+          },
+          "latencyMs": {
+            "min": 2.1333270000031916,
+            "median": 52.81197699999029,
+            "p95": 127.16231400000106,
+            "max": 229.6466389999987,
+            "mean": 57.3443852812502
+          }
+        }
+      ],
+      "aggregate": {
+        "runMedianBytes": {
+          "min": 39428,
+          "median": 41948,
+          "max": 42452
+        },
+        "runP95Bytes": {
+          "min": 54320,
+          "median": 56972,
+          "max": 58676
+        },
+        "runMeanBytes": {
+          "min": 41693.9375,
+          "median": 42331.0625,
+          "max": 43595.1875
+        },
+        "runMedianLatencyMs": {
+          "min": 49.31328699999722,
+          "median": 53.42594000000099,
+          "max": 59.26944300001196
+        },
+        "runP95LatencyMs": {
+          "min": 127.16231400000106,
+          "median": 146.7467620000025,
+          "max": 150.6054460000014
+        },
+        "pooledBytes": {
+          "min": 16160,
+          "median": 41732,
+          "p95": 58628,
+          "max": 83804,
+          "mean": 42458.225
+        },
+        "pooledLatencyMs": {
+          "min": 1.1286489999984042,
+          "median": 53.929498999990756,
+          "p95": 161.3792140000005,
+          "max": 293.19180999998935,
+          "mean": 60.038872550000086
+        }
+      }
+    },
+    "mirror": {
+      "label": "mirror",
+      "mode": "mirror",
+      "chunkAnonymitySet": "Full dataset (0 requests)",
+      "tileAnonymitySet": "133,883 non-empty (2^24 space)",
+      "chunkAnonymityCount": 745,
+      "tileAnonymityCount": 133883,
+      "runs": [
+        {
+          "runIndex": 0,
+          "seed": 20261202,
+          "chunksFetched": {
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "bytesTransferred": {
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "requestBytes": {
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "responseBytes": {
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "latencyMs": {
+            "min": 0.026989999998477288,
+            "median": 0.04969200000050478,
+            "p95": 0.09588199999416247,
+            "max": 0.1258430000016233,
+            "mean": 0.05660184374983146
+          }
+        },
+        {
+          "runIndex": 1,
+          "seed": 20261203,
+          "chunksFetched": {
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "bytesTransferred": {
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "requestBytes": {
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "responseBytes": {
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "latencyMs": {
+            "min": 0.020482000007177703,
+            "median": 0.029913999998825602,
+            "p95": 0.04556899999442976,
+            "max": 0.08132000001205597,
+            "mean": 0.031946046875191314
+          }
+        },
+        {
+          "runIndex": 2,
+          "seed": 20261204,
+          "chunksFetched": {
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "bytesTransferred": {
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "requestBytes": {
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "responseBytes": {
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "latencyMs": {
+            "min": 0.01999000000068918,
+            "median": 0.023983000006410293,
+            "p95": 0.028260999999474734,
+            "max": 0.04041400000278372,
+            "mean": 0.02471259374874535
+          }
+        },
+        {
+          "runIndex": 3,
+          "seed": 20261205,
+          "chunksFetched": {
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "bytesTransferred": {
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "requestBytes": {
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "responseBytes": {
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "latencyMs": {
+            "min": 0.019805000003543682,
+            "median": 0.0228110000025481,
+            "p95": 0.026696000000811182,
+            "max": 0.03865699999732897,
+            "mean": 0.02340070312516218
+          }
+        },
+        {
+          "runIndex": 4,
+          "seed": 20261206,
+          "chunksFetched": {
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "bytesTransferred": {
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "requestBytes": {
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "responseBytes": {
+            "min": 0,
+            "median": 0,
+            "p95": 0,
+            "max": 0,
+            "mean": 0
+          },
+          "latencyMs": {
+            "min": 0.019850000011501834,
+            "median": 0.02287600000272505,
+            "p95": 0.02538799999456387,
+            "max": 0.029605999996419996,
+            "mean": 0.022926640624973516
+          }
+        }
+      ],
+      "aggregate": {
+        "runMedianBytes": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "runP95Bytes": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "runMeanBytes": {
+          "min": 0,
+          "median": 0,
+          "max": 0
+        },
+        "runMedianLatencyMs": {
+          "min": 0.0228110000025481,
+          "median": 0.023983000006410293,
+          "max": 0.04969200000050478
+        },
+        "runP95LatencyMs": {
+          "min": 0.02538799999456387,
+          "median": 0.028260999999474734,
+          "max": 0.09588199999416247
+        },
+        "pooledBytes": {
+          "min": 0,
+          "median": 0,
+          "p95": 0,
+          "max": 0,
+          "mean": 0
+        },
+        "pooledLatencyMs": {
+          "min": 0.019805000003543682,
+          "median": 0.02461899998888839,
+          "p95": 0.06139400000392925,
+          "max": 0.1258430000016233,
+          "mean": 0.031917565624780764
+        }
+      }
+    }
+  },
+  "chunkSizeComparison": [
+    {
+      "chunkBits": 5,
+      "side": 32,
+      "tilesPerChunk": 1024,
+      "activeChunks": 2250,
+      "crossingWindows": 15,
+      "bytesTransferred": {
+        "min": 492,
+        "median": 1716,
+        "p95": 5356,
+        "max": 10984,
+        "mean": 2184.1875
+      },
+      "latencyMs": {
+        "min": 0.03184500000497792,
+        "median": 18.2301129999978,
+        "p95": 64.52874699998938,
+        "max": 129.093068999995,
+        "mean": 23.230282156250723
+      }
+    },
+    {
+      "chunkBits": 6,
+      "side": 64,
+      "tilesPerChunk": 4096,
+      "activeChunks": 745,
+      "crossingWindows": 9,
+      "bytesTransferred": {
+        "min": 464,
+        "median": 3908,
+        "p95": 10700,
+        "max": 17792,
+        "mean": 4409.5625
+      },
+      "latencyMs": {
+        "min": 1.7189440000074683,
+        "median": 62.06502800001181,
+        "p95": 132.92305700000725,
+        "max": 263.33897199999774,
+        "mean": 64.23506460937597
+      }
+    },
+    {
+      "chunkBits": 7,
+      "side": 128,
+      "tilesPerChunk": 16384,
+      "activeChunks": 213,
+      "crossingWindows": 4,
+      "bytesTransferred": {
+        "min": 400,
+        "median": 11080,
+        "p95": 24448,
+        "max": 35320,
+        "mean": 12141
+      },
+      "latencyMs": {
+        "min": 1.9349770000117132,
+        "median": 189.48820199999318,
+        "p95": 432.7255080000032,
+        "max": 513.2347270000027,
+        "mean": 208.53499003125035
+      }
+    }
+  ]
+}

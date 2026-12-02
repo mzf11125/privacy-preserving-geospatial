@@ -20,7 +20,7 @@ Branch `zk-v2-circuit`. All circuit, witness builder, fixture, soundness, mutant
 | `HonkVerifier` runtime bytes (runs=1) | 24,244 [eval/zk/out/anvil-eip170.json] | 24,245 (initcode 24,573, margin 331 under 24,576 EIP-170; `ZKTranscriptLib` 6,108) [clean `forge build --sizes` in eval/zk/work/v2-contracts] |
 | `HonkVerifier` deploy gas | n/a | 4,894,863 [forge test `PolicyWalletZkTest` in eval/zk/work/v2-contracts] |
 | `verifier.verify` gas | n/a | 2,712,830 [forge test `PolicyWalletZkTest` in eval/zk/work/v2-contracts] |
-| `settleWithProof` direct gas | 2,847,325 [eval/zk/out/anvil-gas.txt] | 2,805,483 (old `PolicyWallet`, 20/21 pass; `test_revert_wrongNCells` failed only on hardcoded 4 vs fixture `areaClass` 3) [forge test in eval/zk/work/v2-contracts] |
+| `settleWithProof` direct gas | 2,847,325 [eval/zk/out/anvil-gas.txt] | 2,805,604 (integrated `PolicyWallet`, 122/122 forge tests pass; earlier pre-integration run gave 2,805,483) [V2-INTEGRATION.md L37] |
 | Tail byte flip (5M gas cap) | 376 sampled, 0 accepted, 128 burned cap (pos 9408..9535) [eval/zk/out/proof-attacks.jsonl] | 389 sampled, 0 accepted, 128 burned cap (pos 10176..10303) [forge test `V2ByteFlipTest` in eval/zk/work/v2-contracts] |
 | `nargo test` | 59 pass [CIRCUIT-REPORT.md] | 81 pass [nargo test --test-threads 2] |
 | Corpus fit and agreement | 60 of 67 comparable (refused: `zero-area` 4, `outside-grid` 2, `window-too-large` 1), 32 bothNoLoss, 26 bothLoss, 2 vectorLossZkNoLoss, 0 zkLossVectorNoLoss, 60/60 circuitEqualsRaster [eval/zk/out/agree-v1.json] | 60 of 67 comparable (refused: `zero-area` 4, `outside-grid` 2, `window-too-large` 1), 32 bothNoLoss, 26 bothLoss, 2 vectorLossZkNoLoss, 0 zkLossVectorNoLoss, 60/60 circuitEqualsRaster [eval/zk/out/agree.json] |
