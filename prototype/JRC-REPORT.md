@@ -106,12 +106,12 @@ Cause of the 20 misses: 13 have a forest pixel in a cell that belongs to a blob 
 
 ## 10. Tests (clean copy of HEAD)
 
-Run in a fresh `git clone` with its own `npm install` and links inside that clone, nice 10.
+Run in a copy made with `git archive HEAD`, with its own `npm install` and `@geotrace/*` links inside that copy, nice 10.
 
 | Suite | Before the change (baseline) | After, clean clone |
 |---|---|---|
 | packages/core (vitest) | 150 pass | 150 pass |
-| packages/oracle (vitest) | 32 pass | 36 pass (4 new in `jrc-layer.test.js`: provenance binding, sha256 of every layer file, polygons valid and inside the bbox, a plot on forest goes to review) |
+| packages/oracle (vitest) | 32 pass | 37 pass (4 new in `jrc-layer.test.js`, and one existing corpus test split in two so the circular rebuilt-corpus check is separate, 32 + 4 + 1 in `jrc-layer.test.js`: provenance binding, sha256 of every layer file, polygons valid and inside the bbox, a plot on forest goes to review) |
 | `scripts/test_jrc_forest2020.py` (unittest) | none | 7 pass |
 
 The Python tests write tiny synthetic rasters inside the test: a forest patch across the tile seam stays one polygon, a small blob is removed by the minimum area, the 5 of 9 versus 4 of 9 pixel fraction threshold, an all non-forest input gives an empty layer, an unexpected pixel value (255) stops the build, a missing tile stops the build with no output file, and forest touching the bbox edge is clipped to the bbox. Contracts and Solidity were not touched so forge was not run.
