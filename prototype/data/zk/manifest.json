@@ -23,5 +23,5 @@
     "tileCells": 8,
     "sampling": "cell centre inside loss polygon (half-open on y)"
   },
-  "source": "prototype/data/layers/layer_loss.geojson (Hansen GFC-2024-v1.12 loss 2021-2024, see provenance.json)"
+  "source": "prototype/data/layers/layer_loss.geojson (Hansen GFC-2025-v1.13 loss 2021-2025, see provenance.json)"
 }

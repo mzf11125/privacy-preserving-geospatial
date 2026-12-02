@@ -13,7 +13,7 @@ That repository was not modified.
 | `contracts/lib/forge-std`, `contracts/lib/openzeppelin-contracts` | `contracts/lib/` | OpenZeppelin audits/certora/test/docs folders removed to save space |
 | `packages/core/src/*` (geometry, rules, verify, hash, eip712, abi, ...) | `packages/core/src/` | `api-types` dropped. `index.js` also exports `LOSS_THRESHOLDS`, `verdict.js`, `layer1.js` |
 | `packages/core/test/*` (existing suites) | `packages/core/test/` | none |
-| `data/layers/*` | `data/layers/` | none (Hansen GFC 2024 loss, OSM protected areas, forest baseline PROXY; see `provenance.json`) |
+| `data/layers/*` | `data/layers/` | none (Hansen GFC 2025 v1.13 loss, OSM protected areas, forest baseline PROXY; see `provenance.json`) |
 | `packages/oracle/src/attestor.js` | pattern of `packages/api-services/src/services/attestor.js` | rewritten for `EUDRComplianceVerdict`, same `chain` interface |
 
 New in this repo (not from GeoTrace): `contracts/src/{EUDRVerdictVerifier,PolicyWallet,Escrow}.sol`,

@@ -5,45 +5,89 @@
       "layerTable": "layer_loss",
       "file": "layer_loss.geojson",
       "real": true,
-      "title": "Hansen/UMD/Google/USGS/NASA Global Forest Change - tree-cover loss 2021-2024",
-      "source": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/download.html",
+      "proxy": false,
+      "title": "Global Forest Change 2000-2025 (Hansen/UMD/Google/USGS/NASA), version 1.13: lossyear and treecover2000, Riau tiles 10N_100E and 00N_100E",
+      "authors": "Hansen, M. C.; Potapov, P. V.; Moore, R.; Hancher, M.; Turubanova, S. A.; Tyukavina, A.; Thau, D.; Stehman, S. V.; Goetz, S. J.; Loveland, T. R.; Kommareddy, A.; Egorov, A.; Chini, L.; Justice, C. O.; Townshend, J. R. G.",
+      "publisher": "University of Maryland GLAD laboratory with Google, USGS and NASA (hosted by Earth Engine Partners)",
+      "year": 2026,
+      "yearNote": "tile files last modified 16 and 19 Mar 2026 (HTTP Last-Modified); journal article year 2013",
+      "version": "GFC-2025-v1.13",
+      "doi": "10.1126/science.1244693 (the journal article the publisher asks to cite; the dataset version itself has no DOI on the page)",
+      "landingUrl": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html",
+      "source": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html",
       "tilesUsed": [
-        "Hansen_GFC-2024-v1.12_{lossyear,treecover2000}_10N_100E.tif",
-        "Hansen_GFC-2024-v1.12_{lossyear,treecover2000}_00N_100E.tif"
+        "Hansen_GFC-2025-v1.13_{lossyear,treecover2000}_10N_100E.tif",
+        "Hansen_GFC-2025-v1.13_{lossyear,treecover2000}_00N_100E.tif"
       ],
       "tileUrls": [
-        "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_10N_100E.tif",
-        "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_10N_100E.tif",
-        "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_00N_100E.tif",
-        "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_00N_100E.tif"
+        "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/Hansen_GFC-2025-v1.13_lossyear_10N_100E.tif",
+        "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/Hansen_GFC-2025-v1.13_treecover2000_10N_100E.tif",
+        "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/Hansen_GFC-2025-v1.13_lossyear_00N_100E.tif",
+        "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/Hansen_GFC-2025-v1.13_treecover2000_00N_100E.tif"
       ],
-      "version": "GFC-2024-v1.12",
-      "licence": "CC BY 4.0 (Hansen et al. 2013, Science 342:850-853, doi:10.1126/science.1244693)",
-      "downloadDate": "2026-11-10",
+      "tileSha256": {
+        "Hansen_GFC-2025-v1.13_lossyear_00N_100E.tif": "4a676e1df62215ee7ec22f68d7ff610eac1ffcacbe091dcb398c49748759ca9c",
+        "Hansen_GFC-2025-v1.13_lossyear_10N_100E.tif": "cf448cb724c852c9e16542858d1fa52736612cd104b0060e1cd2724e9d23d420",
+        "Hansen_GFC-2025-v1.13_treecover2000_00N_100E.tif": "513e7116a37ae3f8b51b11839625b17519730a8dd7b6df9347f4305cb5821d69",
+        "Hansen_GFC-2025-v1.13_treecover2000_10N_100E.tif": "48646e738bb4e20bc05a8acb46e2f97b1d372866ea765c94d4bc5e4a49eb733c"
+      },
+      "tileBytes": {
+        "Hansen_GFC-2025-v1.13_lossyear_10N_100E.tif": 72209693,
+        "Hansen_GFC-2025-v1.13_lossyear_00N_100E.tif": 85664038,
+        "Hansen_GFC-2025-v1.13_treecover2000_10N_100E.tif": 199956397,
+        "Hansen_GFC-2025-v1.13_treecover2000_00N_100E.tif": 281247373
+      },
+      "licence": "\"This work is licensed under a Creative Commons Attribution 4.0 International License. You are free to copy and redistribute the material in any medium or format, and to transform and build upon the material for any purpose, even commercially. You must give appropriate credit, provide a link to the license, and indicate if changes were made.\"",
+      "licenceUrl": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html",
+      "requiredAttribution": "Display credit: \"Source: Hansen/UMD/Google/USGS/NASA\". Citation credit: \"Hansen, M. C., P. V. Potapov, R. Moore, M. Hancher, S. A. Turubanova, A. Tyukavina, D. Thau, S. V. Stehman, S. J. Goetz, T. R. Loveland, A. Kommareddy, A. Egorov, L. Chini, C. O. Justice, and J. R. G. Townshend. 2013. High-Resolution Global Maps of 21st-Century Forest Cover Change. Science 342 (15 November): 850-53. Data available on-line from: https://glad.earthengine.app/view/global-forest-change.\" Also indicate that the data was changed (polygonised, filtered, simplified).",
+      "redistributedInRepo": true,
+      "redistributionNote": "CC BY 4.0 as quoted allows copying and redistribution; only the derived polygon layer (layer_loss.geojson) is committed, never the raw tiles",
+      "retrievedAt": "2026-12-02",
+      "downloadDate": "2026-12-02",
       "resolution": "1 arc-second (~30 m)",
+      "processingCommand": "python3 -I prototype/scripts/hansen_loss_2025.py <tile dir> layer_loss.geojson results/hansen2025/loss-stats.json (rasterio sieve 1.0 ha 8-connectivity, mask lossyear 21..25 and treecover2000 >= 30, drop polygons < 5.0 ha, Douglas-Peucker 0.00018 deg, 1e-5 deg grid, WGS84 geodesic area); then node packages/zk/scripts/build-tree.mjs --epoch 2025",
       "processing": [
-        "Windowed read of lossyear + treecover2000 for the Riau bbox 100.0,-1.2,103.9,2.6 via HTTP range requests",
-        "Mask = lossyear in [21,24] AND treecover2000 >= 30%",
-        "rasterio sieve (8-connectivity) removes blobs < 1.0 ha (cached raw polygons); polygonised per loss year; polygons < 5.0 ha then dropped",
+        "Windowed read of local lossyear + treecover2000 for the Riau bbox 100.0,-1.2,103.9,2.6",
+        "Mask = lossyear in [21,25] AND treecover2000 >= 30%",
+        "rasterio sieve (8-connectivity) removes blobs < 1.0 ha; polygonised per loss year; polygons < 5.0 ha dropped",
         "Simplified (Douglas-Peucker, 0.00018 deg), snapped to 1e-5 deg grid, made valid; area via WGS84 geodesic"
       ],
+      "layerSha256": "900c5f2f5d15df7de76b00a40e7b1486e31b5204a43782799545455386be098d",
+      "zk": {
+        "epoch": 2025,
+        "root": "0x0ecf110a1344d47b46e4384f4c55436f1975ec4889cdb5cb734b1134785144ac",
+        "tiles": 163984,
+        "lossCells": 4781486,
+        "depth": 24,
+        "manifest": "prototype/data/zk/manifest.json"
+      },
       "stats": {
-        "features": 13838,
-        "fileMB": 16.57,
+        "features": 17283,
+        "fileMB": 20.89,
         "lossHaByYear": {
-          "2021": 70353,
-          "2022": 61784,
-          "2023": 89479,
-          "2024": 74297
+          "2021": 70361,
+          "2022": 61797,
+          "2023": 89507,
+          "2024": 74366,
+          "2025": 72194
         },
-        "totalHa": 295913
+        "totalHa": 368225,
+        "featuresByYear": {
+          "2021": 3403,
+          "2022": 2986,
+          "2023": 3982,
+          "2024": 3471,
+          "2025": 3441
+        }
       },
       "caveats": [
-        "Hansen 'loss' = stand-replacement disturbance of any tree canopy, not only natural forest: it includes oil-palm/acacia plantation clear-felling and replanting, so many hits in Riau are plantation rotation, not deforestation. Use together with the 2020 forest baseline layer.",
-        "Polygons < ~5.0 ha were removed; the layer under-reports small-scale clearing.",
-        "treecover2000 >= 30% is the canopy-density baseline; the loss year product ends in 2024 (data for later years not available).",
-        "Geometry simplified/quantised (~1 m grid); do not use for legal boundary determination."
-      ]
+        "Publisher caveat, quoted: \"The integrated use of version 1.0 2000-2012 data and updated version 1.13 2011-2025 data should be performed with caution.\"",
+        "Hansen 'loss' = stand-replacement disturbance of any tree canopy, including plantation clear-felling and replanting, not only deforestation. Use with the JRC GFC2020 forest baseline.",
+        "Publisher: pixel counts are not valid area estimates, the maps are a relative indicator of trends.",
+        "Polygons < 5.0 ha removed, so small clearings are under-reported. Geometry simplified, not for legal boundaries.",
+        "v1.13 reprocesses 2011 onward, so 2021 to 2024 areas differ slightly from v1.12 (e.g. 2024: 74,297 ha to 74,366 ha)."
+      ],
+      "supersedes": "loss_gfc2024_v112_superseded"
     },
     "protected": {
       "layerTable": "layer_protected",
@@ -55,7 +99,7 @@
       "landingUrl": "https://www.openstreetmap.org/copyright",
       "license": "OpenStreetMap is open data, licensed under the Open Data Commons Open Database License (ODbL) by the OpenStreetMap Foundation (OSMF). In summary: You are free to copy, distribute, transmit and adapt our data, as long as you credit OpenStreetMap and its contributors. If you alter or build upon our data, you may distribute the result only under the same license. (https://www.openstreetmap.org/copyright)",
       "licence": "OpenStreetMap is open data, licensed under the Open Data Commons Open Database License (ODbL) by the OpenStreetMap Foundation (OSMF). In summary: You are free to copy, distribute, transmit and adapt our data, as long as you credit OpenStreetMap and its contributors. If you alter or build upon our data, you may distribute the result only under the same license. (https://www.openstreetmap.org/copyright)",
-      "requiredAttribution": "Provide credit to OpenStreetMap by displaying our attribution notice ('© OpenStreetMap contributors' or '© OpenStreetMap' per https://osmfoundation.org/wiki/Licence/Attribution_Guidelines) and make clear that the data is available under the Open Database License (https://www.openstreetmap.org/copyright).",
+      "requiredAttribution": "Provide credit to OpenStreetMap by displaying our attribution notice ('\u00a9 OpenStreetMap contributors' or '\u00a9 OpenStreetMap' per https://osmfoundation.org/wiki/Licence/Attribution_Guidelines) and make clear that the data is available under the Open Database License (https://www.openstreetmap.org/copyright).",
       "redistributedInRepo": true,
       "retrievedAt": "2026-11-10",
       "version": "OSM live data at download date",
@@ -193,7 +237,7 @@
       "layerTable": "raster_planting_year",
       "real": true,
       "title": "Global oil palm extent and planting year from 1990 to 2021",
-      "authorsOrPublisher": "Descals, Adrià (the only creator listed on the Zenodo record)",
+      "authorsOrPublisher": "Descals, Adri\u00e0 (the only creator listed on the Zenodo record)",
       "year": 2024,
       "publicationDate": "2024-08-27",
       "version": "v1.2",
@@ -263,7 +307,7 @@
         "source": "https://essd.copernicus.org/articles/16/5111/2024/ fetched 2026-12-02 with curl",
         "title": "Global mapping of oil palm planting year from 1990 to 2021",
         "authors": [
-          "Descals, Adrià",
+          "Descals, Adri\u00e0",
           "Gaveau, David L. A.",
           "Wich, Serge",
           "Szantoi, Zoltan",
@@ -314,6 +358,58 @@
         "1:10m scale boundary is coarse near coasts and small islands, so coastal Indonesian plots may fall outside or straddle the polygon and route to Review (outside_supported_region).",
         "Used solely as a fail-closed supported-region filter so foreign protected-area overlays (Malaysia, Singapore) do not trigger Indonesian unauthorized_land_use Fails."
       ]
+    },
+    "loss_gfc2024_v112_superseded": {
+      "layerTable": "layer_loss",
+      "file": "layer_loss.geojson",
+      "real": true,
+      "title": "Hansen/UMD/Google/USGS/NASA Global Forest Change - tree-cover loss 2021-2024",
+      "source": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/download.html",
+      "tilesUsed": [
+        "Hansen_GFC-2024-v1.12_{lossyear,treecover2000}_10N_100E.tif",
+        "Hansen_GFC-2024-v1.12_{lossyear,treecover2000}_00N_100E.tif"
+      ],
+      "tileUrls": [
+        "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_10N_100E.tif",
+        "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_10N_100E.tif",
+        "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_00N_100E.tif",
+        "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_00N_100E.tif"
+      ],
+      "version": "GFC-2024-v1.12",
+      "licence": "CC BY 4.0 (Hansen et al. 2013, Science 342:850-853, doi:10.1126/science.1244693)",
+      "downloadDate": "2026-11-10",
+      "resolution": "1 arc-second (~30 m)",
+      "processing": [
+        "Windowed read of lossyear + treecover2000 for the Riau bbox 100.0,-1.2,103.9,2.6 via HTTP range requests",
+        "Mask = lossyear in [21,24] AND treecover2000 >= 30%",
+        "rasterio sieve (8-connectivity) removes blobs < 1.0 ha (cached raw polygons); polygonised per loss year; polygons < 5.0 ha then dropped",
+        "Simplified (Douglas-Peucker, 0.00018 deg), snapped to 1e-5 deg grid, made valid; area via WGS84 geodesic"
+      ],
+      "stats": {
+        "features": 13838,
+        "fileMB": 16.57,
+        "lossHaByYear": {
+          "2021": 70353,
+          "2022": 61784,
+          "2023": 89479,
+          "2024": 74297
+        },
+        "totalHa": 295913
+      },
+      "caveats": [
+        "Hansen 'loss' = stand-replacement disturbance of any tree canopy, not only natural forest: it includes oil-palm/acacia plantation clear-felling and replanting, so many hits in Riau are plantation rotation, not deforestation. Use together with the 2020 forest baseline layer.",
+        "Polygons < ~5.0 ha were removed; the layer under-reports small-scale clearing.",
+        "treecover2000 >= 30% is the canopy-density baseline; the loss year product ends in 2024 (data for later years not available).",
+        "Geometry simplified/quantised (~1 m grid); do not use for legal boundary determination."
+      ],
+      "superseded": {
+        "by": "loss_gfc2025_v113",
+        "on": "2026-12-02",
+        "reason": "Hansen GFC-2025-v1.13 adds loss year 2025 and reprocesses 2011 onward",
+        "layerSha256": "7b60ca002bd49a3804f51f8645417c8bf5a994980e278905357db6c4409664a9",
+        "zkEpoch": 2024,
+        "zkRoot": "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c"
+      }
     }
   },
   "bbox": {
@@ -323,15 +419,15 @@
     "north": 2.6,
     "note": "Riau province approximate bounding box (EPSG:4326). Single source of truth for all scripts."
   },
-  "generatedAt": "2026-11-10",
+  "generatedAt": "2026-12-02",
   "layerSet": {
-    "note": "Binding of the reference layers used by the engine. datasetEpoch 1 in the scripts now means this exact set. A change of any sha256 below is a new dataset epoch.",
+    "note": "Binding of the reference layers used by the engine. datasetEpoch 1 in the scripts now means this exact set. A change of any sha256 below is a new dataset epoch. Loss layer replaced by GFC-2025-v1.13 on 2026-12-02 (new layer set, ZK epoch 2025).",
     "files": {
-      "layer_loss.geojson": "7b60ca002bd49a3804f51f8645417c8bf5a994980e278905357db6c4409664a9",
+      "layer_loss.geojson": "900c5f2f5d15df7de76b00a40e7b1486e31b5204a43782799545455386be098d",
       "layer_forest_baseline.geojson": "7d398d3841817a5c671938c016855d4d3edfe99973b779cc2e50693bdaa704ab",
       "layer_protected.geojson": "c7d1441212a6278544cf4fda430dc8ff6f223adb184d6521ea4d97f5f98e0bda"
     },
-    "digestSha256": "96a6a4e96d2e734bf43ad489a8a0cb8fc76652a8029f32757b5f563d1531b9d7",
+    "digestSha256": "143705fc1ec7529ec41e4bc29445f2c7cd6139d5701047d90dc64839e1fbd166",
     "digestDefinition": "sha256 of the text made of one line per file, sorted by file name, formatted \"<sha256>  <file>\\n\" (the sha256sum listing of the three layer files)"
   },
   "forestBaselineUpdatedAt": "2026-12-02"
