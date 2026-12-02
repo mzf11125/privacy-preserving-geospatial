@@ -16,17 +16,24 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 GEOD = Geod(ellps='WGS84')
 INDO = (94.5, -11.5, 141.5, 6.5)
 MIN_OVERLAP_HA = 0.0001
+import os
 def load(p): return json.load(open(ROOT / p))['features']
-corpus = load('data/corpus/corpus.geojson')
-rand = load('results/eval/random-plots.geojson')
-eng = json.load(open(ROOT / 'results/eval/engine-verdicts.json'))
+# Paths can be overridden (env) so the FIXED original plots and a layer set can be run without overwriting the committed ZK-era results.
+CORPUS = os.environ.get('RQ1_CORPUS', 'data/corpus/corpus.geojson')
+RANDOM = os.environ.get('RQ1_RANDOM', 'results/eval/random-plots.geojson')
+ENGINE = os.environ.get('RQ1_ENGINE', 'results/eval/engine-verdicts.json')
+LAYERS = os.environ.get('RQ1_LAYERS', 'data/layers')
+OUT = os.environ.get('RQ1_OUT', 'results/eval/rq1.json')
+corpus = load(CORPUS)
+rand = load(RANDOM)
+eng = json.load(open(ROOT / ENGINE))
 GRID = eng['grid']
 
 def ha(g): return abs(GEOD.geometry_area_perimeter(g)[0]) / 10000.0
 
 class Layer:
     def __init__(self, name):
-        feats = load(f'data/layers/{name}.geojson')
+        feats = load(f'{LAYERS}/{name}.geojson')
         self.geoms = [shape(f['geometry']) for f in feats]
         self.tree = STRtree(self.geoms)
     def hits(self, g):
@@ -172,5 +179,5 @@ for mh in GRID['minHa']:
                 grid_dis.append({'minHa': mh, 'fraction': fr, 'id': f['id'], 'engine': CODE[e['status']], 'independent': ind, 'loss_ha_ind': lh, 'loss_ha_eng': e['overlapHa'], 'plot_ha_eng': e['plotHa'], 'threshold_ind': max(mh, ha(shape(f['geometry'])) * fr)})
 res['grid_disagreements_engine_vs_independent'] = grid_dis
 res['C_sensitivity'] = sens
-json.dump(res, open(ROOT / 'results/eval/rq1.json', 'w'), indent=1)
+json.dump(res, open(ROOT / OUT, 'w'), indent=1)
 print(json.dumps({'A': {k: res['A_corpus_default'][k] for k in ('total', 'ind_eq_label', 'eng_eq_label', 'ind_eq_eng')}, 'B': {k: res['B_random_default'][k] for k in ('n', 'agree', 'confusion_engine_rows_independent_cols', 'loss_overlap_abs_diff_ha', 'class_share_independent')}}, indent=1))
