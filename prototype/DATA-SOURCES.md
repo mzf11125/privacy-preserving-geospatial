@@ -6,7 +6,7 @@ This document records every external dataset, literature source, and synthetic f
 
 | Dataset / Source | Role in prototype | Version / Year | DOI | Licence status | Redistributed in repo |
 | --- | --- | --- | --- | --- | --- |
-| Hansen / UMD / Google / USGS / NASA Global Forest Change | Tree-cover loss 2021 to 2024 (`layer_loss.geojson`) and superseded 2020 baseline proxy | GFC-2024-v1.12 (2024) | `10.1126/science.1244693` (associated paper) | CC BY 4.0 (verified verbatim) | Yes (derived Riau vector layer) |
+| Hansen / UMD / Google / USGS / NASA Global Forest Change | Tree-cover loss 2021 to 2025 (`layer_loss.geojson`) and superseded 2020 baseline proxy | GFC-2025-v1.13 (2026) | `10.1126/science.1244693` (associated paper) | CC BY 4.0 (verified verbatim) | Yes (derived Riau vector layer) |
 | OpenStreetMap protected areas | Protected area overlap screen, WDPA proxy (`layer_protected.geojson`) | Live OSM extract (2026-11-10) | None | ODbL 1.0 (verified verbatim, share-alike question open for owner) | Yes (derived Riau vector layer) |
 | JRC GFC2020 v4 | 2020 forest baseline (`layer_forest_baseline.geojson`) | v4 (2026) | `10.2905/JRC.3KATEH8` | Free of charge, without restriction of use (verified verbatim, Copernicus Regulation URL not linked on page) | Yes (derived 83 m vector subset) |
 | Descals et al. 2024 Global Oil Palm Planting Year | Oil palm planting year raster for age class check (`raster_planting_year`) | v1.2 (2024) | `10.5281/zenodo.13379129` (dataset), `10.5194/essd-16-5111-2024` (paper) | CC BY 4.0 (verified verbatim) | No (manifest and audit histogram only) |
@@ -18,30 +18,30 @@ This document records every external dataset, literature source, and synthetic f
 
 ---
 
-## 1. Hansen Global Forest Change (GFC-2024-v1.12)
+## 1. Hansen Global Forest Change (GFC-2025-v1.13)
 
-- **What it is:** Global Landsat-derived tree-cover canopy density (year 2000) and annual gross tree-cover loss (2001 to 2024) at 1 arc-second resolution. Note that an update to `GFC-2025-v1.13` is being prepared on a separate branch (`hansen-2025`). The `loss` entry in `prototype/data/layers/provenance.json` is left untouched on this branch so `hansen-2025` can update it cleanly.
+- **What it is:** Global Landsat-derived tree-cover canopy density (year 2000) and annual gross tree-cover loss (2001 to 2025) at 1 arc-second resolution. The earlier release GFC-2024-v1.12 is superseded by this version (kept as `loss_gfc2024_v112_superseded` in `prototype/data/layers/provenance.json`).
 - **Publisher:** Global Land Analysis and Discovery (GLAD) laboratory, Department of Geographical Sciences, University of Maryland, in partnership with Google, USGS, NASA, and Global Forest Watch (GFW).
 - **Authors:** M. C. Hansen, P. V. Potapov, R. Moore, M. Hancher, S. A. Turubanova, A. Tyukavina, D. Thau, S. V. Stehman, S. J. Goetz, T. R. Loveland, A. Kommareddy, A. Egorov, L. Chini, C. O. Justice, and J. R. G. Townshend.
-- **Year:** 2013 (journal article), 2024 (v1.12 data release).
-- **Version:** `GFC-2024-v1.12`.
+- **Year:** 2013 (journal article), 2026 (v1.13 data release, tile files last modified March 2026).
+- **Version:** `GFC-2025-v1.13`.
 - **DOI:** `10.1126/science.1244693` (associated Science journal article). No separate dataset DOI is listed on the download page.
 - **Landing URLs fetched:**
   - Publisher dataset index: `https://glad.umd.edu/dataset` (links to `https://glad.earthengine.app/view/global-forest-change`)
-  - Data download page: `https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/download.html`
-- **Licence (verbatim from `https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/download.html`):**
+  - Data download page: `https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html`
+- **Licence (verbatim from `https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html`):**
   > "This work is licensed under a Creative Commons Attribution 4.0 International License. You are free to copy and redistribute the material in any medium or format, and to transform and build upon the material for any purpose, even commercially. You must give appropriate credit, provide a link to the license, and indicate if changes were made."
 - **Required attribution text (verbatim from the same page):**
   - Display credit:
     > "Source: Hansen/UMD/Google/USGS/NASA"
   - Citation credit:
     > "Hansen, M. C., P. V. Potapov, R. Moore, M. Hancher, S. A. Turubanova, A. Tyukavina, D. Thau, S. V. Stehman, S. J. Goetz, T. R. Loveland, A. Kommareddy, A. Egorov, L. Chini, C. O. Justice, and J. R. G. Townshend. 2013. High-Resolution Global Maps of 21st-Century Forest Cover Change. Science 342 (15 November): 850-53. Data available on-line from: https://glad.earthengine.app/view/global-forest-change."
-- **Retrieval date:** 2026-11-10 (tile subset), 2026-12-02 (licence and attribution page verified).
+- **Retrieval date:** 2026-11-10 (tile subset), 2026-12-02 (v1.13 licence and attribution page re-fetched and verified).
 - **SHA-256:**
-  - Derived file `prototype/data/layers/layer_loss.geojson`: `7b60ca002bd49a3804f51f8645417c8bf5a994980e278905357db6c4409664a9`
+  - Derived file `prototype/data/layers/layer_loss.geojson`: `900c5f2f5d15df7de76b00a40e7b1486e31b5204a43782799545455386be098d`
   - Raw source tiles (`10N_100E`, `00N_100E`): read via HTTP range requests, raw tiles not stored in `_raw-data`.
-- **Redistributed in repo:** Yes. `prototype/data/layers/layer_loss.geojson` (16.57 MB, 13,838 features). An earlier Hansen-derived 2020 forest baseline proxy (`forest_baseline_hansen_proxy_superseded` in `provenance.json`) is no longer in the repository and has been replaced by JRC GFC2020 v4.
-- **Prototype usage and limits:** Windowed read over the Riau bounding box (`100.0,-1.2,103.9,2.6`) for `lossyear` in 2021 to 2024 and `treecover2000 >= 30%`, sieved (`< 1.0 ha` raw, `< 5.0 ha` polygonised), simplified (Douglas-Peucker `0.00018 deg`), and snapped to a `1e-5 deg` grid. Limits: ~30 m native resolution, under-reports small-scale clearing under 5 ha, ends in 2024 in v1.12, and detects any stand-replacement tree-cover loss (including oil palm or acacia plantation rotation), not solely natural forest deforestation.
+- **Redistributed in repo:** Yes. `prototype/data/layers/layer_loss.geojson` (20.9 MB, 17,283 features, 368,225 ha). An earlier Hansen-derived 2020 forest baseline proxy (`forest_baseline_hansen_proxy_superseded` in `provenance.json`) is no longer in the repository and has been replaced by JRC GFC2020 v4.
+- **Prototype usage and limits:** Windowed read over the Riau bounding box (`100.0,-1.2,103.9,2.6`) for `lossyear` in 2021 to 2025 (values 21 to 25) and `treecover2000 >= 30%`, sieved (`< 1.0 ha` raw, `< 5.0 ha` polygonised, the 5 ha filter is applied before simplification so a few simplified polygons are smaller, the minimum is 4.61 ha), simplified (Douglas-Peucker `0.00018 deg`), and snapped to a `1e-5 deg` grid. Limits: ~30 m native resolution, under-reports small-scale clearing under 5 ha, ends in 2025 in v1.13, and detects any stand-replacement tree-cover loss (including oil palm or acacia plantation rotation), not solely natural forest deforestation.
 
 ---
 
