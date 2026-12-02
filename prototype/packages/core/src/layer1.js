@@ -1,4 +1,5 @@
 import { canonicalJson, keccakText } from './hash.js';
+import { checkGeometryCaps, MAX_MANIFEST_VERTICES, polygonsOf } from './geometry.js';
 
 /**
  * Layer 1 STUB (Paper B, section 3.1): deterministic, UNTRUSTED evidence extraction.
@@ -69,10 +70,20 @@ export function extractEvidenceBundle(manifest) {
   if (Array.isArray(m.plots) && m.plots.length > MAX_PLOTS) issues.push({ field: 'plots', problem: `at most ${MAX_PLOTS} plots per manifest` });
   if (m.claimYear !== undefined && !Number.isInteger(m.claimYear)) issues.push({ field: 'claimYear', problem: 'must be an integer year' });
   if (issues.length) throw new InvalidManifestError(issues);
-  const plots = (Array.isArray(m.plots) ? m.plots : []).map((p) => ({
+  // Size gate BEFORE anything walks the geometry (canonicalJson recurses, turf is superlinear). A plot over the caps
+  // is carried as geometry null with a `geometryRefusal` so Layer 2 reports `too_large` and never signs it.
+  const refusals = (Array.isArray(m.plots) ? m.plots : []).map((p) => checkGeometryCaps(p?.geometry));
+  const manifestVertices = (Array.isArray(m.plots) ? m.plots : []).reduce((n, p, i) => {
+    if (refusals[i]) return n;
+    return n + (polygonsOf(p?.geometry) ?? []).reduce((a, poly) => a + (Array.isArray(poly) ? poly.reduce((b, r) => b + (Array.isArray(r) ? r.length : 0), 0) : 0), 0);
+  }, 0);
+  if (manifestVertices > MAX_MANIFEST_VERTICES) issues.push({ field: 'plots', problem: `at most ${MAX_MANIFEST_VERTICES} positions in total per manifest` });
+  if (issues.length) throw new InvalidManifestError(issues);
+  const plots = (Array.isArray(m.plots) ? m.plots : []).map((p, i) => ({
     plot_id: str(p?.plot_id) ?? str(p?.id) ?? null,
     area: num(p?.declaredAreaHa),
-    geometry: p?.geometry ?? null,
+    geometry: refusals[i] ? null : (p?.geometry ?? null),
+    ...(refusals[i] ? { geometryRefusal: refusals[i] } : {}),
     ...(str(p?.ageClass) !== undefined ? { ageClass: str(p.ageClass) } : {}), // untrusted label, used only as a cap lookup key
   }));
   const deliveries = (Array.isArray(m.deliveries) ? m.deliveries : []).map((d) => ({

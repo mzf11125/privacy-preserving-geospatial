@@ -103,6 +103,70 @@ export function checkCoordinates(geometry, { maxVertices = MAX_COORD_VERTICES } 
   }
 }
 
+/**
+ * Hard caps on one plot, checked BEFORE any normalisation, kinks, buffering, union or intersection.
+ * ASSUMPTION, UNVERIFIED: the numbers are chosen from the measured Riau corpus (67 plots, at most 6 positions,
+ * 1 ring, 1 part) and the 1,500 seeded random plots (5 positions) with generous headroom, not from a standard.
+ * `maxVertices` bounds the O(n^2) self-intersection check, `maxRings` and `maxParts` bound the overlay work.
+ */
+export const GEOMETRY_CAPS = Object.freeze({ maxVertices: 2000, maxRings: 50, maxParts: 50 });
+
+/** Cap on the total positions of every plot in one manifest. ASSUMPTION, UNVERIFIED: 10,000 is about 3x the 3,000 positions of a 500 plot manifest of corpus-size plots, and 5 worst-case plots at the per-plot cap (about 0.4 s each) stay near 2 s. */
+export const MAX_MANIFEST_VERTICES = 10000;
+
+/** Deepest legitimate nesting: Feature > geometry > coordinates > polygon > ring > position > number is 7 levels. */
+const MAX_NEST_DEPTH = 10;
+/** Most values (arrays, objects, numbers) the structure scan will look at in one geometry. ASSUMPTION, UNVERIFIED. */
+const MAX_SCAN_NODES = 50000;
+const MAX_STRING_LENGTH = 64;
+
+/**
+ * Refuses a geometry that is too big or too deep to touch, WITHOUT recursion, normalisation or allocation
+ * proportional to the input: parts, rings and positions are counted and the scan stops at the first cap that is
+ * exceeded, then an iterative scan bounds nesting depth, node count and string length (so a 5,000 level nested
+ * array or a 2 MB string cannot reach canonicalJson or a turf call). Never throws, whatever the input is
+ * (a getter that throws, a million parts). Returns null when within the caps, else { rule: 'too_large', inputs }
+ * with the stable reason code `too_large`. A non-geometry input returns null (the other rules report it).
+ */
+export function checkGeometryCaps(geometry, caps = GEOMETRY_CAPS) {
+  const refuse = (what, count, max) => ({ rule: 'too_large', inputs: { what, count, max } });
+  try {
+    const polys = polygonsOf(geometry);
+    if (!polys) return null;
+    if (polys.length > caps.maxParts) return refuse('parts', polys.length, caps.maxParts);
+    let rings = 0;
+    let vertices = 0;
+    for (const poly of polys) {
+      if (!Array.isArray(poly)) continue;
+      rings += poly.length;
+      if (rings > caps.maxRings) return refuse('rings', rings, caps.maxRings);
+      for (const ring of poly) {
+        if (!Array.isArray(ring)) continue;
+        vertices += ring.length;
+        if (vertices > caps.maxVertices) return refuse('vertices', vertices, caps.maxVertices);
+      }
+    }
+    // Structure scan (explicit stack, no recursion). Everything reachable from the input counts, extra keys included.
+    const stack = [[geometry, 0]];
+    let nodes = 0;
+    while (stack.length) {
+      const [v, depth] = stack.pop();
+      if (++nodes > MAX_SCAN_NODES) return refuse('nodes', nodes, MAX_SCAN_NODES);
+      if (typeof v === 'string') {
+        if (v.length > MAX_STRING_LENGTH) return refuse('string_length', v.length, MAX_STRING_LENGTH);
+      } else if (v !== null && typeof v === 'object') {
+        if (depth > MAX_NEST_DEPTH) return refuse('depth', depth, MAX_NEST_DEPTH);
+        const kids = Array.isArray(v) ? v : Object.values(v);
+        if (kids.length > MAX_SCAN_NODES) return refuse('nodes', kids.length, MAX_SCAN_NODES);
+        for (const k of kids) stack.push([k, depth + 1]);
+      }
+    }
+    return null;
+  } catch {
+    return refuse('unreadable', 0, 0);
+  }
+}
+
 export function isValidRing(ring) {
   if (!Array.isArray(ring) || ring.length < 4 || !ring.every(isPosition)) return false;
   const [fx, fy] = ring[0];
@@ -233,6 +297,8 @@ const inBox = ([x, y], [minX, minY, maxX, maxY]) => x >= minX && x <= maxX && y 
 /** Every geometry check that does not need reference layers. Returns fired
  * findings [{ rule, inputs }] using the stable codes of reasons.js. */
 export function inspectGeometry(geometry, limits = {}) {
+  const oversize = checkGeometryCaps(geometry); // first: before any other read of the input
+  if (oversize) return [oversize];
   const lim = { ...DEFAULT_LIMITS, ...limits };
   const found = [];
   const polys = polygonsOf(geometry);

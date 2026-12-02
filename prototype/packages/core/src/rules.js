@@ -21,6 +21,7 @@ const LABELS = {
   swapped_lat_lng: ['Swapped Latitude/Longitude', 'Invalid Coordinates'],
   area_too_small: ['Area Too Small', 'Implausible Area'],
   area_too_large: ['Area Too Large', 'Implausible Area'],
+  too_large: ['Geometry Too Large', 'Refused Before Processing'],
   high_risk_intersection: ['Intersects Post-2020 Forest Loss', 'Potential Land-Cover Change'],
   loss_minor_overlap: ['Minor Overlap With Post-2020 Forest Loss', 'Manual Review Required'],
   protected_area_intersection: ['Intersects Protected or Forest Baseline Area', 'Manual Review Required'],
@@ -44,7 +45,9 @@ const lossThresholds = (limits = {}) => ({
 const firstHit = (plotGeometry, features = []) => features.find(f => f?.geometry && polygonsIntersect(plotGeometry, f.geometry));
 
 /** Rules that make the geometry unusable for any further screening. */
-const BLOCKING = new Set(['missing_geometry', 'invalid_geometry', 'coordinate_out_of_range', 'swapped_lat_lng', 'too_few_vertices']);
+// too_large: refused before any normalisation or overlay. area_too_large: a plot above the plausible area is never
+// screened against the layers (it goes to review without an overlay, which keeps the overlay work bounded).
+const BLOCKING = new Set(['missing_geometry', 'invalid_geometry', 'coordinate_out_of_range', 'swapped_lat_lng', 'too_few_vertices', 'too_large', 'area_too_large']);
 
 /**
  * Run every deterministic rule for a plot.
@@ -53,7 +56,10 @@ const BLOCKING = new Set(['missing_geometry', 'invalid_geometry', 'coordinate_ou
  */
 export function evaluateRules(plot, layers = EMPTY_LAYERS, options = {}) {
   const { post2020Loss = [], forestBaselines = [], protectedAreas = [] } = layers || {};
-  const found = inspectGeometry(plot?.geometry, options.limits);
+  // Layer 1 already refused this geometry as too large (it is carried as null): report that, not 'missing'.
+  const found = plot?.geometryRefusal?.rule === 'too_large'
+    ? [{ rule: 'too_large', inputs: plot.geometryRefusal.inputs }]
+    : inspectGeometry(plot?.geometry, options.limits);
   const results = found.map(f => fire(f.rule, f.inputs));
   if (found.some(f => BLOCKING.has(f.rule))) return results;
 
