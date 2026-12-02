@@ -28,7 +28,7 @@ export const DEFAULT_AGE_DATASET = Object.freeze({
   /** Last year the dataset covers (ESSD paper title: 1990 to 2021). Claim years after it are extrapolation. */
   datasetEndYear: 2021,
   /** sha256 of the committed per-tile manifest (data/layers/descals-yop-riau-tiles.manifest.json), verified at load. */
-  tilesManifestSha256: 'PLACEHOLDER',
+  tilesManifestSha256: '3b1c1c336dea95dfa71dd306f3e24ec30b66f30d350281e91879e36723d19873',
 });
 
 /**
