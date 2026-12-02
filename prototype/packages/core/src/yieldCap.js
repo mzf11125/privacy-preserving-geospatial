@@ -39,13 +39,16 @@ export const DEFAULT_AGE_DATASET = Object.freeze({
  * - maxWork: bound on pixels x subpixels^2 x vertices (point-in-polygon edge tests). Above it `too_large`.
  * - maxVertices: total positions in the geometry. Above it `invalid_geometry`.
  * - minCoverageShare: sampled share of the polygon that must lie inside the tiles, else `partial_coverage`.
+ *   ASSUMPTION, UNVERIFIED: 0.99 is a chosen tolerance, not derived from any accuracy study.
+ * - maxVertices, maxWindowPixels, maxWork: ASSUMPTION, UNVERIFIED work bounds (see GEOMETRY_CAPS in geometry.js for the
+ *   stricter per-plot gate, 2,000 positions, that runs first in the oracle).
  */
 export const DEFAULT_AGE_SAMPLING = Object.freeze({
   subpixels: 4,
   maxWindowPixels: 100000,
   maxWork: 100000000,
   maxVertices: 5000,
-  minCoverageShare: 0.99,
+  minCoverageShare: 0.99, // ASSUMPTION, UNVERIFIED
 });
 
 export const DEFAULT_AGE_BUCKETS = Object.freeze({
@@ -63,7 +66,7 @@ export const DEFAULT_YIELD_PARAMS = Object.freeze({
   periodYears: 1,
   /** Explicit reference year for plantation age = referenceYear - plantingYear. Default 2021 = dataset end year, NOT current. */
   referenceYear: 2021,
-  /** Minimum area-weighted share of palm pixels in the winning age bucket; below this, plot is mixed_age_classes (unrated). */
+  /** ASSUMPTION, UNVERIFIED: minimum area-weighted share of palm pixels in the winning age bucket; below this, plot is mixed_age_classes (unrated). */
   minMajorityShare: 0.6,
   /** ASSUMPTION, UNVERIFIED: min share of the covered polygon area that is palm. The cap multiplies the FULL polygon
    *  area, so a plot that is mostly not palm would otherwise get a cap for land that bears nothing. */
