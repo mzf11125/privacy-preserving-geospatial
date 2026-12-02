@@ -156,7 +156,7 @@ describe('computeYieldCap', () => {
     const mixed = aggregateAgeSamples([{ plantingYear: 2010, areaHa: 1.0 }, { plantingYear: 1995, areaHa: 1.0 }], { referenceYear: 2021 });
     expect(mixed.ok).toBe(false);
     expect(mixed.why).toBe('mixed_age_classes');
-    const ok = aggregateAgeSamples([{ plantingYear: 0, areaHa: 5 }, { plantingYear: 2010, areaHa: 1.5 }, { plantingYear: 1995, areaHa: 0.5 }], { referenceYear: 2021 });
+    const ok = aggregateAgeSamples([{ plantingYear: 0, areaHa: 5 }, { plantingYear: 2010, areaHa: 1.5 }, { plantingYear: 1995, areaHa: 0.5 }], { referenceYear: 2021, minPalmShare: 0.2 });
     expect(ok.ok).toBe(true);
     expect(ok.ageClass).toBe('prime');
     expect(ok.majorityPlantingYear).toBe(2010);

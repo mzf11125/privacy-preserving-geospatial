@@ -1,4 +1,4 @@
-import { hasGeometry, normalizeGeometry, polygonAreaHa, polygonsIntersect, polygonsOf } from './geometry.js';
+import { checkCoordinates, hasGeometry, normalizeGeometry, polygonAreaHa, polygonsIntersect, polygonsOf } from './geometry.js';
 import { canonicalJson, keccakText } from './hash.js';
 import { RULESET_VERSION } from './verify.js';
 
@@ -11,14 +11,41 @@ import { RULESET_VERSION } from './verify.js';
  * - Monzon et al. 2023 (DOI 10.1016/j.agsy.2023.103689): peak 5-10 years, smallholder mean 13.9 t FFB/ha/yr.
  * - Zhao et al. 2023 (DOI 10.1016/j.agsy.2023.103714): Riau peak 8-9 years, held to 18, gradual decline from 19.
  *
+ * UNVERIFIED: nobody on this branch read the Monzon 2023 or Zhao 2023 article text. Crossref gives only bibliographic
+ * metadata (no abstract), so the curve shape claims above and the bucket edges below (3-7, 8-18, 19+), which were
+ * copied from them, are UNVERIFIED. They are assumptions in the same sense as the t/ha numbers.
+ *
  * Age class is DERIVED from a planting-year raster (Descals et al. 2024, DOI 10.5281/zenodo.13379129, v1.2,
- * 30 m, coverage 1990-2021). The default referenceYear (2021) is the dataset end year, NOT current; callers
- * must pass an explicit referenceYear for the claim period when rating current harvests.
+ * 30 m, coverage 1990-2021). `referenceYear` is the CLAIM YEAR: the year the age is measured at. It defaults to 2021,
+ * which is the DATASET END YEAR, not the current year. The oracle takes it per request (`attest` option or the
+ * manifest field `claimYear`) and binds it into the ruleset id, so a wallet pinned to one id accepts one claim
+ * year only. Replanting or clearing after 2021 is invisible to the dataset.
  */
 export const DEFAULT_AGE_DATASET = Object.freeze({
   doi: '10.5281/zenodo.13379129',
   version: 'v1.2',
   sha256: '82a0d87d5469478e6705d6eb1ba66fb5008eeb38a459ffabf89c3689dcb56f28',
+  /** Last year the dataset covers (ESSD paper title: 1990 to 2021). Claim years after it are extrapolation. */
+  datasetEndYear: 2021,
+  /** sha256 of the committed per-tile manifest (data/layers/descals-yop-riau-tiles.manifest.json), verified at load. */
+  tilesManifestSha256: 'PLACEHOLDER',
+});
+
+/**
+ * Raster sampling caps for ONE plot (all bound into the ruleset id because they change verdicts):
+ * - subpixels: SxS point-in-polygon samples per 30 m pixel (the old hard-coded SUB = 4).
+ * - maxWindowPixels: the plot bounding box may cover at most this many pixels (100,000 is about 9,000 ha of bbox).
+ *   Above it the plot is refused at once with `too_large`, nothing is read.
+ * - maxWork: bound on pixels x subpixels^2 x vertices (point-in-polygon edge tests). Above it `too_large`.
+ * - maxVertices: total positions in the geometry. Above it `invalid_geometry`.
+ * - minCoverageShare: sampled share of the polygon that must lie inside the tiles, else `partial_coverage`.
+ */
+export const DEFAULT_AGE_SAMPLING = Object.freeze({
+  subpixels: 4,
+  maxWindowPixels: 100000,
+  maxWork: 100000000,
+  maxVertices: 5000,
+  minCoverageShare: 0.99,
 });
 
 export const DEFAULT_AGE_BUCKETS = Object.freeze({
@@ -38,6 +65,13 @@ export const DEFAULT_YIELD_PARAMS = Object.freeze({
   referenceYear: 2021,
   /** Minimum area-weighted share of palm pixels in the winning age bucket; below this, plot is mixed_age_classes (unrated). */
   minMajorityShare: 0.6,
+  /** ASSUMPTION, UNVERIFIED: min share of the covered polygon area that is palm. The cap multiplies the FULL polygon
+   *  area, so a plot that is mostly not palm would otherwise get a cap for land that bears nothing. */
+  minPalmShare: 0.8,
+  /** Descals 2024 reported planting-year RMSE: 2.65 years overall, 4.89 smallholder. Used to FLAG (not to refuse)
+   *  plots whose age is within this many years of a bucket edge. See AGE-REPORT.md for why it only flags. */
+  ageRmseYears: 2.65,
+  ageSampling: DEFAULT_AGE_SAMPLING,
   ageBuckets: DEFAULT_AGE_BUCKETS,
   ageDataset: DEFAULT_AGE_DATASET,
 });
@@ -54,6 +88,7 @@ export function effectiveParams(params = {}) {
     yieldTPerHaYear: { ...DEFAULT_YIELD_PARAMS.yieldTPerHaYear, ...rest.yieldTPerHaYear },
     ageBuckets: { ...DEFAULT_AGE_BUCKETS, ...rest.ageBuckets },
     ageDataset: { ...DEFAULT_AGE_DATASET, ...rest.ageDataset },
+    ageSampling: { ...DEFAULT_AGE_SAMPLING, ...rest.ageSampling },
   };
   for (const [name, v] of [['extractionFactor', p.extractionFactor], ['periodYears', p.periodYears]]) {
     if (!Number.isFinite(v) || v < 0) throw new RangeError(`${name} must be a non-negative number`);
@@ -63,6 +98,18 @@ export function effectiveParams(params = {}) {
   }
   if (!Number.isFinite(p.minMajorityShare) || p.minMajorityShare <= 0 || p.minMajorityShare > 1) {
     throw new RangeError('minMajorityShare must be in (0, 1]');
+  }
+  if (!Number.isFinite(p.minPalmShare) || p.minPalmShare <= 0 || p.minPalmShare > 1) {
+    throw new RangeError('minPalmShare must be in (0, 1]');
+  }
+  if (!Number.isFinite(p.ageRmseYears) || p.ageRmseYears < 0) throw new RangeError('ageRmseYears must be a non-negative number');
+  const sm = p.ageSampling;
+  if (!Number.isInteger(sm.subpixels) || sm.subpixels < 1 || sm.subpixels > 8) throw new RangeError('ageSampling.subpixels must be an integer in [1, 8]');
+  for (const k of ['maxWindowPixels', 'maxWork', 'maxVertices']) {
+    if (!Number.isInteger(sm[k]) || sm[k] < 1) throw new RangeError(`ageSampling.${k} must be a positive integer`);
+  }
+  if (!Number.isFinite(sm.minCoverageShare) || sm.minCoverageShare <= 0 || sm.minCoverageShare > 1) {
+    throw new RangeError('ageSampling.minCoverageShare must be in (0, 1]');
   }
   for (const [name, v] of Object.entries(p.ageBuckets)) {
     if (!Number.isInteger(v) || v < 0) throw new RangeError(`ageBuckets.${name} must be a non-negative integer`);
@@ -139,6 +186,11 @@ export function aggregateAgeSamples(samples, params = {}) {
     return { ok: false, why: 'no_palm_pixels', ageClass: null, palmAreaHa: 0, nonPalmAreaHa, bucketAreaHa, referenceYear: p.referenceYear, ageBasis };
   }
 
+  const palmShare = palmAreaHa / (palmAreaHa + nonPalmAreaHa);
+  if (palmShare < p.minPalmShare) {
+    return { ok: false, why: 'partial_palm_cover', ageClass: null, palmShare, palmAreaHa, nonPalmAreaHa, bucketAreaHa, referenceYear: p.referenceYear, ageBasis };
+  }
+
   let bestBucket = null;
   let bestArea = -1;
   for (const [cls, a] of Object.entries(bucketAreaHa)) {
@@ -162,11 +214,19 @@ export function aggregateAgeSamples(samples, params = {}) {
     }
   }
 
+  const ageAtReferenceYear = majorityPlantingYear !== null ? p.referenceYear - majorityPlantingYear : null;
+  // Bucket edges sit between integer ages (immatureMax + 0.5 and so on). Flag only, never refuse, see AGE-REPORT.md.
+  const edges = [p.ageBuckets.immatureMax, p.ageBuckets.youngMax, p.ageBuckets.primeMax].map((e) => e + 0.5);
+  const nearBoundary = ageAtReferenceYear !== null && edges.some((e) => Math.abs(ageAtReferenceYear - e) <= p.ageRmseYears);
+
   return {
     ok: true,
     ageClass: bestBucket,
     majorityPlantingYear,
-    ageAtReferenceYear: majorityPlantingYear !== null ? p.referenceYear - majorityPlantingYear : null,
+    ageAtReferenceYear,
+    nearBoundary,
+    referenceYearBeyondDataset: p.referenceYear > p.ageDataset.datasetEndYear,
+    palmShare,
     majorityShare,
     palmAreaHa,
     nonPalmAreaHa,
@@ -180,7 +240,10 @@ const failClosed = (why, params) => ({ capKg: NaN, perPlot: [], unrated: [{ plot
 
 /**
  * Area comes from the GIS engine (geodesic on WGS84, polygonAreaHa), never from the declared area.
- * Age class is DERIVED via `params.ageLookup(plot, effectiveParams)` (or `plot.derivedAge`).
+ * Age class is DERIVED via `params.ageLookup(plot, effectiveParams)` only. There is deliberately NO per-plot
+ * `derivedAge` input: a caller must never be able to inject a derived age through the plot object.
+ * Fails closed and NEVER throws: a bad coordinate, an oversize plot or any error inside the lookup makes that
+ * plot unrated (`invalid_geometry`, `age_lookup_error`).
  * The manifest's `plot.ageClass` is UNTRUSTED and used only as a consistency check: if present and it
  * disagrees with the derived age class, the plot is unrated (`declared_age_mismatch`, fail closed to Review).
  */
@@ -191,9 +254,15 @@ export function computeYieldCap(plots, params = {}) {
   const perPlot = [];
   const unrated = [];
   const rows = plots.map((plot) => {
-    const geom = hasGeometry(plot?.geometry) ? normalizeGeometry(plot.geometry) : null;
-    const areaHa = geom ? polygonAreaHa(geom) : 0;
-    return { plot, geom, areaHa, key: geom ? keccakText(canonicalJson(geom)) : null, bad: null };
+    try {
+      if (!hasGeometry(plot?.geometry)) return { plot, geom: null, areaHa: 0, key: null, bad: null };
+      // every coordinate is validated BEFORE area or raster work (finite numbers, valid ranges, vertex cap)
+      if (checkCoordinates(plot.geometry, { maxVertices: p.ageSampling.maxVertices })) return { plot, geom: null, areaHa: 0, key: null, bad: 'invalid_geometry' };
+      const geom = normalizeGeometry(plot.geometry);
+      return { plot, geom, areaHa: polygonAreaHa(geom), key: keccakText(canonicalJson(geom)), bad: null };
+    } catch {
+      return { plot, geom: null, areaHa: 0, key: null, bad: 'invalid_geometry' };
+    }
   });
   // exact duplicates: the same normalized geometry again adds nothing
   const seen = new Map();
@@ -207,7 +276,9 @@ export function computeYieldCap(plots, params = {}) {
     if (!rows[i].geom || seen.get(rows[i].key) !== i) continue;
     for (let j = i + 1; j < rows.length; j++) {
       if (!rows[j].geom || seen.get(rows[j].key) !== j || !boxesTouch(boxes[i], boxes[j])) continue;
-      if (polygonsIntersect(rows[i].geom, rows[j].geom)) { rows[i].bad = 'overlapping_plots'; rows[j].bad = 'overlapping_plots'; }
+      let hit;
+      try { hit = polygonsIntersect(rows[i].geom, rows[j].geom); } catch { hit = true; } // cannot decide, so fail closed
+      if (hit) { rows[i].bad = 'overlapping_plots'; rows[j].bad = 'overlapping_plots'; }
     }
   }
   let capKg = 0;
@@ -218,12 +289,17 @@ export function computeYieldCap(plots, params = {}) {
     let ageWhy = null;
     let resolvedAgeClass = null;
 
-    if (!r.geom) {
-      ageWhy = 'no_geometry';
-    } else if (r.bad) {
+    if (r.bad) {
       ageWhy = r.bad;
-    } else if (typeof params.ageLookup === 'function' || plot?.derivedAge) {
-      derived = plot?.derivedAge ?? params.ageLookup(plot, p);
+    } else if (!r.geom) {
+      ageWhy = 'no_geometry';
+    } else if (typeof params.ageLookup === 'function') {
+      try {
+        // the lookup gets the validated, normalized geometry that the area was computed from, not the raw one
+        derived = params.ageLookup({ ...plot, geometry: r.geom }, p);
+      } catch {
+        derived = { ok: false, why: 'age_lookup_error' };
+      }
       if (!derived || !derived.ok) {
         ageWhy = derived?.why ?? 'no_age_lookup';
       } else {
@@ -254,6 +330,8 @@ export function computeYieldCap(plots, params = {}) {
       declaredAgeClass: plot?.ageClass ?? null,
       plantingYear: derived?.majorityPlantingYear ?? null,
       majorityShare: derived?.majorityShare ?? null,
+      nearBoundary: derived?.nearBoundary ?? null,
+      referenceYearBeyondDataset: derived?.referenceYearBeyondDataset ?? null,
       capKg: kg,
     });
     capKg += kg;

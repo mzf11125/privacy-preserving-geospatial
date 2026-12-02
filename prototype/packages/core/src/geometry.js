@@ -67,6 +67,42 @@ export function hasGeometry(geometry) {
   return Boolean(polys && polys.length > 0 && polys[0]?.[0]);
 }
 
+/** Hard cap on the total number of positions the raster lookup will accept for one plot. */
+export const MAX_COORD_VERTICES = 5000;
+
+/**
+ * Validate every coordinate of a (Multi)Polygon BEFORE any raster or area work, so a hostile geometry cannot
+ * reach the expensive loops. Returns null when fine, else a short reason code. Accepts only real JSON numbers
+ * (no null, strings, NaN, Infinity or 1e999 which JSON.parse turns into Infinity), lon in [-180, 180], lat in
+ * [-90, 90], and at most `maxVertices` positions in total. It never throws, whatever the input is.
+ */
+export function checkCoordinates(geometry, { maxVertices = MAX_COORD_VERTICES } = {}) {
+  try {
+    const polys = polygonsOf(geometry);
+    if (!polys) return 'unsupported_geometry';
+    if (polys.length > maxVertices) return 'too_many_vertices';
+    let n = 0;
+    for (const poly of polys) {
+      if (!Array.isArray(poly)) return 'invalid_coordinates';
+      for (const ring of poly) {
+        if (!Array.isArray(ring)) return 'invalid_coordinates';
+        n += ring.length;
+        if (n > maxVertices) return 'too_many_vertices';
+        for (const pt of ring) {
+          if (!Array.isArray(pt) || pt.length < 2 || pt.length > 3) return 'invalid_coordinates';
+          const [x, y, z] = pt;
+          if (typeof x !== 'number' || typeof y !== 'number' || !Number.isFinite(x) || !Number.isFinite(y)) return 'invalid_coordinates';
+          if (z !== undefined && (typeof z !== 'number' || !Number.isFinite(z))) return 'invalid_coordinates';
+          if (x < -180 || x > 180 || y < -90 || y > 90) return 'coordinates_out_of_range';
+        }
+      }
+    }
+    return null;
+  } catch {
+    return 'invalid_coordinates';
+  }
+}
+
 export function isValidRing(ring) {
   if (!Array.isArray(ring) || ring.length < 4 || !ring.every(isPosition)) return false;
   const [fx, fy] = ring[0];
