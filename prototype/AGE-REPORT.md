@@ -84,3 +84,36 @@ nice -n 10 ./node_modules/.bin/vitest run --root packages/oracle
 GEOTRACE_AGE_TILES_DIR=<riau_tiles> nice -n 10 node eval/age-eval.mjs
 GEOTRACE_AGE_TILES_DIR=<riau_tiles> nice -n 10 node eval/hostile-timing.mjs
 ```
+
+## Hostile geometry denial of service in oracle.attest (found by the second review, fixed here)
+
+The stall is not age code. It exists on origin/main (9044624): `inspectGeometry` had no size cap before `normalizeGeometry` and the O(n^2) self intersection check, `layersFor` read every vertex first, and the 500 plot batch repeated the layer overlay for every oversized plot. A single unauthenticated manifest could hold the event loop for minutes. Measured on a clean copy of origin/main with a 10 s hard kill (raw lines in `results/hostile-geo-timing.txt`, script `eval/hostile-geo.mjs`):
+
+| Input | origin/main | this branch after the fix |
+|---|---|---|
+| 100,000 vertices | killed at 10 s | 7 ms, too_large |
+| 20,000 vertices, self intersecting | killed at 10 s | 6 ms, too_large |
+| 5,000 vertices, self intersecting | killed at 10 s | 3 ms, too_large |
+| 20,000 near duplicate vertices | killed at 10 s | 3 ms, too_large |
+| 1 ring plus 5,000 holes | 7.2 s | 3 ms, too_large |
+| 5,000 MultiPolygon parts | killed at 10 s | 2 ms, too_large |
+| 5,000 level nested arrays | crash, stack overflow in canonicalJson | 3 ms, too_large |
+| two MB coordinate strings | killed at 10 s | 2 ms, too_large |
+| enormous bounding box | killed at 10 s | 6 ms, area_too_large (review) |
+| 500 plots of 11 km | killed at 10 s | 73 ms, review |
+| 500 plots of 100,000 vertices | killed at 10 s | 23 ms, rejected |
+| 500 enormous bounding boxes | killed at 10 s | 50 ms, review |
+| 500 mixed hostile plots | killed at 10 s | 153 ms, rejected |
+| 500 mutually overlapping valid plots with deliveries | not measured before the fix (the overlap loop is unbounded in computeYieldCap) | 1.8 s, review |
+
+Caps (all ASSUMPTION, UNVERIFIED, none comes from a standard). Measured corpus: the 67 Riau corpus plots have at most 6 positions, 1 ring and 1 part, the 1,500 seeded random plots have 5 positions.
+- 2,000 positions per plot (about 330 times the corpus maximum). The worst plot that passes, a self intersecting one at the cap, takes about 0.25 to 0.45 s in the core test.
+- 50 rings and 50 parts per plot.
+- 10,000 positions per manifest, so at most five worst case plots (about 2 s). The existing limits stay: 500 plots per manifest and a 1 MB body in the HTTP server. Direct `attest` calls have no byte cap, the position cap bounds them instead.
+- Nesting depth 10, 50,000 scanned values and 64 character strings, checked with an explicit stack so hostile nesting never reaches the recursive `canonicalJson`.
+- A 5 s wall clock budget per manifest in the oracle. Plots not reached fail closed to review as `evaluation_budget_exceeded`.
+- At most 1,500 exact plot against plot overlap tests in `computeYieldCap`, beyond which pairs fail closed as overlapping.
+
+Above the caps the plot is refused before any normalisation, kinks, union or intersection with reason `too_large`, which is a fail severity and a BLOCKING rule, so the verdict is never a Pass and nothing is signed. `area_too_large` is now also blocking: a plot above the plausible area goes to review without the layer overlay, so it can no longer be rejected by a loss overlap, it stays review. Layer 1 carries a refused plot as `geometry: null` plus `geometryRefusal`, so the evidence hash covers the refusal and not the hostile content. The layer lookup is lazy so a blocked plot never pays for it.
+
+Not fixed: the age raster lookup keeps its own 5,000 position cap (it is bound into the yield ruleset id, changing it would change the id), it is now only reached after the 2,000 position gate. The timing is wall clock on one laptop and not a worst case proof for turf.
