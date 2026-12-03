@@ -10,7 +10,7 @@ That repository was not modified.
 | `contracts/test/PlotRegistry.t.sol`, `AttestationLedger.t.sol`, `Vectors.t.sol` | `contracts/test/` | none |
 | `contracts/script/Deploy.s.sol`, `foundry.toml`, `remappings.txt` | `contracts/` | none |
 | `contracts/abi/*.json` | `contracts/abi/` | `eip712.json` gained an `EUDRComplianceVerdict` section (also copied to `packages/core/src/contracts/`) |
-| `contracts/lib/forge-std`, `contracts/lib/openzeppelin-contracts` | `contracts/lib/` | OpenZeppelin audits/certora/test/docs folders removed to save space |
+| `contracts/lib/forge-std`, `contracts/lib/openzeppelin-contracts` | `contracts/lib/` | OpenZeppelin audits/certora/test/docs folders removed to save space. `package-lock.json` removed too: it is never installed or run (Foundry uses only `contracts/` through `remappings.txt`, no CI) and it carried all 180 open Dependabot alerts. The vendored `package.json` is kept |
 | `packages/core/src/*` (geometry, rules, verify, hash, eip712, abi, ...) | `packages/core/src/` | `api-types` dropped. `index.js` also exports `LOSS_THRESHOLDS`, `verdict.js`, `layer1.js` |
 | `packages/core/test/*` (existing suites) | `packages/core/test/` | none |
 | `data/layers/*` | `data/layers/` | none (Hansen GFC 2025 v1.13 loss, OSM protected areas, forest baseline PROXY; see `provenance.json`) |
