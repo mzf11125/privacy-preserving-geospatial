@@ -2,6 +2,8 @@
 
 Branch real-legality. Everything here is plumbing on an incomplete, indicative proxy. No accuracy claim is made and none can be, because there is no ground truth for legality in this repository.
 
+**Regenerated 3 Dec 2026 on the current engine.** Baseline JRC GFC2020 v4 forest layer, loss layer Hansen GFC-2025-v1.13 (2021 to 2025), Natural Earth 1:10m Indonesia as supported region, legality enabled, concession layer re-derived from the owner shapefile (derived sha256 23c96480ed6307437b4baaa62b53ffbc32a67fe9dadb1c69a4d78a595764d792, 795 features, untracked, license UNVERIFIED). The `rulesetId` inside `results/legality/legality-corpus.json` carries YIELD, FOREST, LOSS and LEGAL segments. Command, run in `prototype/`: `nice -n 10 node eval/legality-corpus.mjs` and `nice -n 10 node eval/legality-overlays.mjs` (the overlays file came out byte identical). The tables in this section below use these numbers. Older sections that quote 839 / 655 / 6 describe the superseded proxy baseline.
+
 ## 1. Audit of what was enforced before this change
 
 Read from prototype/packages/core/src/rules.js, reasons.js, verify.js and prototype/packages/oracle/src/oracle.js, layers.js.
@@ -110,18 +112,18 @@ Combined status (spatial only vs with legality), from `results/legality/legality
 
 | Mode | Rejected | Review | Compliant |
 | --- | --- | --- | --- |
-| Corpus 67 spatial only | 28 | 14 | 25 |
+| Corpus 67 spatial only | 28 | 18 | 21 |
 | Corpus 67 with legality (raw bbox) | 31 | 34 | 2 |
 | Corpus 65 with legality (excl. 2 verified foreign Fails) | 29 | 34 | 2 |
 | Corpus 67 with legality (with supportedRegion) | 29 | 36 | 2 |
-| Random 1500 spatial only | 813 | 616 | 71 |
-| Random 1500 with legality (raw bbox) | 847 | 647 | 6 |
-| Random 1488 with legality (excl. 12 verified foreign Fails) | 835 | 647 | 6 |
-| Random 1500 with legality (with supportedRegion) | 839 | 655 | 6 |
+| Random 1500 spatial only | 840 | 390 | 270 |
+| Random 1500 with legality (raw bbox) | 874 | 611 | 15 |
+| Random 1488 with legality (excl. 12 verified foreign Fails) | 862 | 611 | 15 |
+| Random 1500 with legality (with supportedRegion) | 866 | 619 | 15 |
 
-With `supportedRegion` enabled, plots outside `layer_supported_region_idn.geojson` route to `Review` (`outside_supported_region`) before `protectedAreas` is checked, so plots whose protected area overlap is foreign are never a `Fail` for an Indonesian EUDR claim. Legality moved 23 corpus plots and 65 random plots from compliant to review, and 1 corpus plot and 26 random plots from review to rejected (with `supportedRegion` enabled). The random set is biased toward loss and protected features, so these are not prevalence figures.
+With `supportedRegion` enabled, plots outside `layer_supported_region_idn.geojson` route to `Review` (`outside_supported_region`) before `protectedAreas` is checked, so plots whose protected area overlap is foreign are never a `Fail` for an Indonesian EUDR claim. Legality moved 19 corpus plots and 255 random plots from compliant to review, and 1 corpus plot and 26 random plots from review to rejected (with `supportedRegion` enabled). The random set is biased toward loss and protected features, so these are not prevalence figures.
 
-What the numbers do and do not say. The labelled corpus was built from loss, baseline and protected layers and was never matched to concessions, so most compliant labelled plots land outside the compilation. A plot with no concession match is Review by design. The 6 compliant plots left in the random set are those that passed all three conjuncts, not a measure of legality.
+What the numbers do and do not say. The labelled corpus was built from loss, baseline and protected layers and was never matched to concessions, so most compliant labelled plots land outside the compilation. A plot with no concession match is Review by design. The 15 compliant plots left in the random set are those that passed all three conjuncts, not a measure of legality.
 
 Overlays behind the Fail (`results/legality/legality-overlays.json`). Under the raw bbox, corpus has 3 Fails (`Hutan Rizab Bukit Hantu` 1, `Bukit Timah Nature Reserve` 1, `Restorasi Ekosistem Riau (RER Konsesi PT. Sinar Mutiara Nusantara)` 1) and random has 72 Fails across 26 named overlays (largest `Taman Nasional Tesso Nilo` 16, `Suaka Margasatwa Bukit Rimbang Bukit Baling` 7, `Suaka Margasatwa Giam Siak Kecil` 7, `Taman Negara Endau-Rompin` 5). With `supportedRegion` enabled, corpus has 1 Fail (`Restorasi Ekosistem Riau (RER Konsesi PT. Sinar Mutiara Nusantara)`) and random has 59 Fails across 19 Indonesian overlays (the 12 Malaysia/Singapore Fails and `rand-431` on `Cagar Alam Pulau Berkey` route to `outside_supported_region`). Two honest caveats remain. First, `supportedRegion` uses Natural Earth 1:10m, which is coarse near coasts and small islands (excluding `rand-431` on Pulau Berkey). Second, one Indonesian overlay is a restoration ecosystem concession tagged `protected_area` in OSM, so a protected tag does not always mean no permitted use. Both support treating this Fail as a screening signal that needs human confirmation, which the Fail wording says. Passes by status: HGU 7 and Location Permit 1 in the corpus, HGU 121 and Location Permit 1 in the random set.
 

@@ -6,8 +6,8 @@
 // Usage: nice -n 10 node eval/legality-corpus.mjs   (writes results/legality/legality-corpus.json)
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { computeGeoVerdict, evaluateLegality, legalityRulesetId, yieldRulesetId } from '@geotrace/core';
-import { loadLayers } from '@paperb/oracle';
+import { computeGeoVerdict, evaluateLegality } from '@geotrace/core';
+import { loadLayers, oracleRulesetId } from '@paperb/oracle';
 
 const root = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 const L = loadLayers();
@@ -49,7 +49,7 @@ function summarize(plots, useSupportedRegion) {
 
 const out = {
   layer: L.legality,
-  rulesetId: legalityRulesetId(yieldRulesetId(), L.legality),
+  rulesetId: oracleRulesetId({ layers: L, legality: L.legality }), // full id: YIELD + FOREST (JRC baseline) + LOSS (Hansen 2025) + LEGAL
   sets: {},
   setsWithoutSupportedRegion: {},
   setsExcludingVerifiedForeignFails: {},

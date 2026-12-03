@@ -11,7 +11,7 @@
    "featureCount": 1
   }
  },
- "rulesetId": "EUDR-ID-HONESTY-1.0.0+YIELD:0xf0f54a4a3355b9094d8549bac0741f09257ba61c4ab721158fa026f3d64f2ee5+LEGAL:0x40bc2b7ebe3e6c5a4be069dfe20d318a7fc3fa76461807e77387233f923eb8d2",
+ "rulesetId": "EUDR-ID-HONESTY-1.0.0+YIELD:0x60b38fa648393a377946c0f3481e2e52b360086e1b688662553640c7b78e7fbb+FOREST:0x05ceef04554c5b5ae381a0d8edd96eded223fe1551a3f0a052a86593811d6126+LOSS:0xb82a28a376ee9bbc0dadbd4635ec75572928f3c2f71555d2e57f1913b72266a0+LEGAL:0x40bc2b7ebe3e6c5a4be069dfe20d318a7fc3fa76461807e77387233f923eb8d2",
  "sets": {
   "corpus67": {
    "plots": 67,
@@ -30,9 +30,9 @@
     "fail": 1
    },
    "spatialStatus": {
-    "compliant": 25,
-    "rejected": 28,
-    "review": 14
+    "review": 18,
+    "compliant": 21,
+    "rejected": 28
    },
    "combinedStatus": {
     "review": 36,
@@ -40,7 +40,7 @@
     "rejected": 29
    },
    "statusChangesCausedByLegality": {
-    "compliant->review": 23,
+    "compliant->review": 19,
     "review->rejected": 1
    },
    "signablePass": 2,
@@ -84,20 +84,20 @@
     "fail": 59
    },
    "spatialStatus": {
-    "rejected": 813,
-    "review": 616,
-    "compliant": 71
+    "rejected": 840,
+    "compliant": 270,
+    "review": 390
    },
    "combinedStatus": {
-    "rejected": 839,
-    "review": 655,
-    "compliant": 6
+    "rejected": 866,
+    "review": 619,
+    "compliant": 15
    },
    "statusChangesCausedByLegality": {
-    "compliant->review": 65,
+    "compliant->review": 255,
     "review->rejected": 26
    },
-   "signablePass": 6,
+   "signablePass": 15,
    "byCategoryRule": {
     "random:concession_proxy_match": 122,
     "random:outside_supported_region": 288,
@@ -125,9 +125,9 @@
     "fail": 3
    },
    "spatialStatus": {
-    "compliant": 25,
-    "rejected": 28,
-    "review": 14
+    "review": 18,
+    "compliant": 21,
+    "rejected": 28
    },
    "combinedStatus": {
     "review": 34,
@@ -135,7 +135,7 @@
     "rejected": 31
    },
    "statusChangesCausedByLegality": {
-    "compliant->review": 23,
+    "compliant->review": 19,
     "review->rejected": 3
    },
    "signablePass": 2,
@@ -172,20 +172,20 @@
     "fail": 72
    },
    "spatialStatus": {
-    "rejected": 813,
-    "review": 616,
-    "compliant": 71
+    "rejected": 840,
+    "compliant": 270,
+    "review": 390
    },
    "combinedStatus": {
-    "rejected": 847,
-    "review": 647,
-    "compliant": 6
+    "rejected": 874,
+    "review": 611,
+    "compliant": 15
    },
    "statusChangesCausedByLegality": {
-    "compliant->review": 65,
+    "compliant->review": 255,
     "review->rejected": 34
    },
-   "signablePass": 6,
+   "signablePass": 15,
    "byCategoryRule": {
     "random:concession_proxy_match": 122,
     "random:no_concession_match": 1064,
@@ -212,9 +212,9 @@
     "fail": 1
    },
    "spatialStatus": {
-    "compliant": 25,
-    "rejected": 28,
-    "review": 12
+    "review": 16,
+    "compliant": 21,
+    "rejected": 28
    },
    "combinedStatus": {
     "review": 34,
@@ -222,7 +222,7 @@
     "rejected": 29
    },
    "statusChangesCausedByLegality": {
-    "compliant->review": 23,
+    "compliant->review": 19,
     "review->rejected": 1
    },
    "signablePass": 2,
@@ -259,20 +259,20 @@
     "fail": 60
    },
    "spatialStatus": {
-    "rejected": 809,
-    "review": 608,
-    "compliant": 71
+    "rejected": 836,
+    "compliant": 270,
+    "review": 382
    },
    "combinedStatus": {
-    "rejected": 835,
-    "review": 647,
-    "compliant": 6
+    "rejected": 862,
+    "review": 611,
+    "compliant": 15
    },
    "statusChangesCausedByLegality": {
-    "compliant->review": 65,
+    "compliant->review": 255,
     "review->rejected": 26
    },
-   "signablePass": 6,
+   "signablePass": 15,
    "byCategoryRule": {
     "random:concession_proxy_match": 122,
     "random:no_concession_match": 1064,
