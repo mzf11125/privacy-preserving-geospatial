@@ -27,7 +27,8 @@ Implemented in `packages/core/src/rulesetCompose.js` (`composeRulesetId`) and us
 
 1. `yieldRulesetId(yieldParams)`: `RULESET_VERSION + "+YIELD:" + keccak(canonical effective yield params)`. The effective params bind the yield table, the age sampling caps, the claim year (`referenceYear`, per request), the age buckets and the Descals dataset (DOI, version, sha256, dataset end year, tiles manifest sha256) which `createOracle` copies from the loaded tiles.
 2. Then `+FOREST:` plus keccak of the canonical JSON of the forest baseline rule version and the layer descriptor (id, version, sha256, feature count). Present whenever the loaded layers carry a forest baseline.
-3. Then `+LEGAL:` plus keccak of the canonical legality config (rule version, thresholds, known statuses, concession layer descriptor and, whenever it exists, the `supportedRegion` descriptor). Present only when the legality limb is enabled.
+3. Then `+LOSS:` plus keccak of the canonical JSON of the loss layer rule version `LOSS-LAYER-1` and the layer descriptor (id `hansen-gfc-2025-v1.13-riau-loss-2021-2025`, version `GFC-2025-v1.13`, sha256, feature count, loss year range 2021 to 2025). The sha256 is computed by `loadLayers` from the exact bytes of `layer_loss.geojson` at load time (not read from `provenance.json`, which records the same value). Present whenever the loaded layers carry a loss layer.
+4. Then `+LEGAL:` plus keccak of the canonical legality config (rule version, thresholds, known statuses, concession layer descriptor and, whenever it exists, the `supportedRegion` descriptor). Present only when the legality limb is enabled.
 
 Each segment hashes its own canonical JSON and is appended to the previous full id, so a change to any input changes that segment and every id after it. Segments carry distinct tags, so the same bytes bound as a forest baseline and as a legality layer give different ids. Two different inputs collide only through a keccak256 collision. Dropping a segment also changes the id. The region is enforced only when it is bound: it is taken from the legality descriptor, or from the loaded layers when the descriptor omits it, and the lookup alone never switches the check on.
 
@@ -35,7 +36,9 @@ Each segment hashes its own canonical JSON and is appended to the previous full 
 
 Tests: `packages/core/test/rulesetCompose.test.js` (25 tests) changes each of the following one at a time and asserts the id changes: yield table value, two sampling caps, claim year, Descals DOI, version, sha256 and tiles manifest sha256, forest baseline id, version, sha256, feature count and removal, legality id, version, sha256 and removal, supportedRegion sha256, version and removal. It also asserts determinism, the order, pairwise distinct ids over all variants, no cross collision between forest and legality, and a malformed descriptor throws. `packages/oracle/test/rulesetId.test.js` (6 tests) checks it on the real committed layers, the claim year, the order and `oracleRulesetId`.
 
-A wallet pinned to the id of any earlier build reverts `WrongRuleset` until the timelocked rotation, because the id now includes `+FOREST`. This is intended.
+A wallet pinned to the id of any earlier build reverts `WrongRuleset` until the timelocked rotation, because the id now includes `+FOREST` and `+LOSS`. This is intended.
+
+Signed id change of the Hansen 2025 round: the LOSS segment is new, so every oracle ruleset id differs from the one of the previous build. A wallet pinned to the previous id reverts with `WrongRuleset` on `settle` and `settleWithProof` until the ruleset is rotated (testnet prototype, no deployment exists). `datasetEpoch` is operator managed on the vector path and does not bind data, the `+LOSS` segment does.
 
 ## Review items
 Fixed, each in its own commit.

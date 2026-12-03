@@ -13,7 +13,7 @@ Branch `data-sources` in `/home/zidan/Documents/Github/thesis-paper-datasources`
 
 ## Measured vs assumed
 
-- Measured / verified: All verbatim licence quotes and attribution texts for Hansen GFC-2024-v1.12, OpenStreetMap, JRC GFC2020 v4, Descals et al. 2024, and Natural Earth 1:10m Admin 0 were fetched directly with `curl` on 2026-12-02, and Hansen, JRC, and OSM quotes were re-fetched and substring-verified at the end. Crossref metadata was fetched for Monzon et al. 2023 and Zhao et al. 2023. `provenance.json` and `concessions.provenance.json` parsed as valid JSON with `python3`.
+- Measured / verified: All verbatim licence quotes and attribution texts for Hansen GFC-2024-v1.12 (since superseded by GFC-2025-v1.13, see prototype/HANSEN-2025-REPORT.md), OpenStreetMap, JRC GFC2020 v4, Descals et al. 2024, and Natural Earth 1:10m Admin 0 were fetched directly with `curl` on 2026-12-02, and Hansen, JRC, and OSM quotes were re-fetched and substring-verified at the end. Crossref metadata was fetched for Monzon et al. 2023 and Zhao et al. 2023. `provenance.json` and `concessions.provenance.json` parsed as valid JSON with `python3`.
 - Left `UNVERIFIED`:
   - Greenpeace Indonesia Oil Palm Concessions Map (Nov 2020) `sourceUrl`, `doi`, `licence`, `requiredAttribution`, and `retrievalDate`: zip was owner-supplied, `.shp.xml` contains only a disclaimer and no licence, and web search found a Greenpeace report PDF referencing the map but no dataset landing page or licence terms.
   - JRC GFC2020 v4 Copernicus Regulation URL: the JRC page refers to "the Copernicus Regulation of the European Commission" as plain text without a hyperlink, so no unlinked URL was guessed.

@@ -16,13 +16,18 @@ contract CheatChain is Test {
     address mill = address(0xBEEF);
     bytes32 constant ESCROW = keccak256("escrow-1");
     bytes32 constant RULESET = keccak256("EUDR-ID-HONESTY-1.0.0");
+    /// Dataset epoch of the committed tile tree (GFC-2025-v1.13), the same value the fixture public inputs carry.
+    uint64 constant DATASET_EPOCH = 2025;
     HonkVerifier verifier;
+    MockEntryPoint ep;
     bytes32[] ctl; // C00 public inputs
 
     function setUp() public {
         vm.chainId(11155111);
         vm.warp(1_700_000_000);
         owner = vm.addr(ownerKey);
+        ep = new MockEntryPoint(); // create nonce 1, so the honest wallet can sit at nonce 2 like in PolicyWalletZk.t.sol
+        vm.setNonceUnsafe(address(this), 3);
         verifier = new HonkVerifier();
         ctl = _pi("C00");
     }
@@ -43,19 +48,24 @@ contract CheatChain is Test {
         }
     }
 
-    function _wallet(uint64 epoch, bytes32 root, bytes32 c, uint32 nCells) internal returns (PolicyWallet w) {
+    /// Wallet of the CURRENT PolicyWallet (areaClass registry, binding in the public inputs, 5 public inputs).
+    function _wallet(uint64 epoch, bytes32 root, bytes32 c, uint8 areaClass) internal returns (PolicyWallet w) {
+        return _walletEP(new MockEntryPoint(), epoch, root, c, areaClass);
+    }
+
+    function _walletEP(MockEntryPoint entry, uint64 epoch, bytes32 root, bytes32 c, uint8 areaClass) internal returns (PolicyWallet w) {
         address[] memory payees = new address[](1);
         payees[0] = mill;
         uint64[] memory epochs = new uint64[](1);
         epochs[0] = epoch;
         w = new PolicyWallet(
-            address(new MockEntryPoint()), owner, address(0x0AC1E), payees, epochs,
+            address(entry), owner, address(0x0AC1E), payees, epochs,
             PolicyWallet.Params({rulesetVersion: RULESET, maxValidity: 1 days, rotationDelay: 2 days, refundDelay: 30 days})
         );
         vm.startPrank(owner);
         w.setZkVerifier(address(verifier));
         w.setEpochRoot(epoch, root);
-        if (nCells > 0) w.registerPlot(c, nCells);
+        if (areaClass <= 3) w.registerPlot(c, areaClass);
         vm.stopPrank();
         w.escrow().fund{value: 10 ether}(ESCROW);
     }
@@ -69,8 +79,8 @@ contract CheatChain is Test {
     }
 
     function _name(bytes4 sel) internal pure returns (string memory) {
-        string[22] memory sigs = [
-            "InvalidProof()", "WrongRoot(bytes32,bytes32)", "UnregisteredCommitment(bytes32)", "WrongCellCount(uint256,uint32)",
+        string[23] memory sigs = [
+            "InvalidProof()", "WrongRoot(bytes32,bytes32)", "UnregisteredCommitment(bytes32)", "WrongAreaClass(uint256,uint8)", "WrongBinding(bytes32,bytes32)",
             "NullifierReplay(bytes32)", "SupersededDatasetEpoch(uint64)", "BadPublicInputs(uint256)", "EpochOutOfRange(uint256)",
             "UnauthorizedPayee(address)", "StaleAttestation(uint64,uint256)", "WrongRuleset(bytes32,bytes32)", "ZkVerifierNotSet()",
             "ProofLengthWrong()", "ProofLengthWrongWithLogN(uint256,uint256,uint256)", "PublicInputsLengthWrong()", "SumcheckFailed()",
@@ -121,12 +131,12 @@ contract CheatChain is Test {
             bytes32[] memory x = _pi(id);
             bytes memory proof = _unhex(string.concat(OUTD, "chain/", id, ".proof"));
             string memory src = vm.readFile(string.concat(OUTD, "chain/", id, ".meta"));
-            PolicyWallet ws = _wallet(2024, ctl[1], ctl[0], uint32(uint256(ctl[3])));
+            PolicyWallet ws = _wallet(DATASET_EPOCH, ctl[1], ctl[0], uint8(uint256(ctl[3])));
             (string memory a, uint256 ga) = _try(ws, proof, x, 30_000_000);
             string memory b = "n/a (claim does not fit the registry types)";
             uint256 gb;
-            if (uint256(x[2]) <= type(uint64).max && uint256(x[3]) <= type(uint32).max && uint256(x[3]) > 0 && x[1] != bytes32(0)) {
-                PolicyWallet wp = _wallet(uint64(uint256(x[2])), x[1], x[0], uint32(uint256(x[3])));
+            if (uint256(x[2]) <= type(uint64).max && uint256(x[3]) <= 3 && x[1] != bytes32(0)) {
+                PolicyWallet wp = _wallet(uint64(uint256(x[2])), x[1], x[0], uint8(uint256(x[3])));
                 (b, gb) = _try(wp, proof, x, 30_000_000);
             }
             (string memory c, uint256 gc) = _tryV(proof, x, 30_000_000);
@@ -148,9 +158,23 @@ contract ProofAttacks is CheatChain {
     }
 
     function _honest() internal returns (PolicyWallet w, bytes memory proof, bytes32[] memory x) {
-        x = _pi("C00");
-        proof = _unhex(string.concat(OUTD, "chain/C00.proof"));
-        w = _wallet(2024, x[1], x[0], uint32(uint256(x[3])));
+        // the committed fixture: its binding public input equals bindingOf(mill, 4 ether, ESCROW), which the wallet requires
+        bytes memory raw = _unhex("../zk/fixtures/public_inputs.hex");
+        x = new bytes32[](5);
+        for (uint256 i; i < 5; i++) {
+            bytes32 wd;
+            assembly {
+                wd := mload(add(add(raw, 32), mul(i, 32)))
+            }
+            x[i] = wd;
+        }
+        proof = _unhex("../zk/fixtures/proof.hex");
+        // The binding also commits to address(wallet). The fixture was generated for the wallet that PolicyWalletZk.t.sol
+        // deploys as the SECOND create of the default test contract, so put this wallet at the same address.
+        uint64 n0 = vm.getNonce(address(this));
+        vm.setNonceUnsafe(address(this), 2);
+        w = _walletEP(ep, DATASET_EPOCH, x[1], x[0], uint8(uint256(x[3])));
+        vm.setNonceUnsafe(address(this), n0);
     }
 
     function test_byteFlips() public {
@@ -203,19 +227,19 @@ contract ProofAttacks is CheatChain {
             _w("noncanonical", string.concat("pi[", vm.toString(i), "] + p, verifier only"), r, g);
         }
         // different wallet shares nothing: replay of the honest proof for another escrow and another wallet
-        PolicyWallet w2 = _wallet(2024, x[1], x[0], uint32(uint256(x[3])));
+        PolicyWallet w2 = _wallet(DATASET_EPOCH, x[1], x[0], uint8(uint256(x[3])));
         (string memory a1,) = _try(w, proof, x, 30_000_000);
         _w("replay", "same wallet, first use", a1, 0);
         (string memory a2,) = _try(w, proof, x, 30_000_000);
         _w("replay", "same wallet, same escrow, second use", a2, 0);
         (string memory a3,) = _try(w2, proof, x, 30_000_000);
-        _w("replay", "other wallet that registered the same C (bearer proof, not bound to wallet, payee or amount)", a3, 0);
+        _w("replay", "other wallet that registered the same C (the binding public input commits to the wallet address, payee, amount and escrow)", a3, 0);
         // second escrow in the same wallet: new nullifier, same proof
         bytes32 e2 = keccak256("escrow-2");
         w.escrow().fund{value: 10 ether}(e2);
         vm.prank(owner);
         try w.settleWithProof(PolicyWallet.Settlement({escrowId: e2, payee: mill, amount: 1 ether, evidenceHash: bytes32(0)}), _v(), proof, x) {
-            _w("replay", "same wallet, same plot C, a different escrow id (new nullifier)", "ACCEPTED", 0);
+            _w("replay", "same wallet, same plot C, a different escrow id (new nullifier, but the binding commits to the escrow id)", "ACCEPTED", 0);
         } catch (bytes memory r) {
             _w("replay", "same wallet, same plot C, a different escrow id", _name(bytes4(r)), 0);
         }

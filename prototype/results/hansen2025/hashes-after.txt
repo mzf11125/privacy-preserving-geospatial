@@ -1,0 +1,4 @@
+e58d56e92ad5b32cd5957a7529f20336b8ba02614d7050b348a68dc387e478d7  zk/fixtures/HonkVerifier.sol
+e58d56e92ad5b32cd5957a7529f20336b8ba02614d7050b348a68dc387e478d7  contracts/src/zk/HonkVerifier.sol
+d00b28f1b3e0861f5a3a07b5d592104df209b10e648eaad6aa2716ba15797a54  zk/spatial_noloss/src/main.nr
+29321d39c32a12e67fff8e1a06f482aac081359be9d870334f115e33e3ae7905  zk/spatial_noloss/target/vk/vk

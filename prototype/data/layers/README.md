@@ -13,7 +13,7 @@ This directory contains the spatial reference layers and provenance metadata use
 
 | File | Source | Licence |
 | --- | --- | --- |
-| `layer_loss.geojson` | Hansen / UMD / Google / USGS / NASA GFC-2024-v1.12 | CC BY 4.0 |
+| `layer_loss.geojson` | Hansen / UMD / Google / USGS / NASA GFC-2025-v1.13 (loss 2021 to 2025, changes made: windowed, filtered, polygonised, simplified) | CC BY 4.0 |
 | `layer_protected.geojson` | OpenStreetMap (Overpass extract, WDPA substitute) | ODbL 1.0 |
 | `layer_forest_baseline.geojson` | JRC GFC2020 v4 (`10.2905/JRC.3KATEH8`) | Free of charge, without restriction of use (citation required) |
 | `layer_supported_region_idn.geojson` | Natural Earth 1:10m Admin 0 Countries v5.1.1 | Public domain |

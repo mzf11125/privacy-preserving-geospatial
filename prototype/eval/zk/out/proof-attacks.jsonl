@@ -1,9 +1,76 @@
-{"kind":"flip","what":"pos 0","result":"ValueGeLimbMax()","gas":34211}
-{"kind":"flip","what":"pos 1","result":"ValueGeLimbMax()","gas":35542}
-{"kind":"flip","what":"pos 2","result":"ValueGeLimbMax()","gas":35988}
-{"kind":"flip","what":"pos 3","result":"ValueGeLimbMax()","gas":36449}
-{"kind":"flip","what":"pos 9532","result":"ShpleminiFailed()","gas":5170372}
-{"kind":"flip","what":"pos 9533","result":"ShpleminiFailed()","gas":5170302}
-{"kind":"flip","what":"pos 9534","result":"ShpleminiFailed()","gas":5170764}
-{"kind":"flip","what":"pos 9535","result":"ShpleminiFailed()","gas":5171225}
-{"kind":"flip-summary","what":"tried 376 accepted 0 burned the whole 5M cap 128 first/last burning pos 9408/9535","result":"done","gas":0}
+{"kind":"length","what":"proof length 0 (honest 10304)","result":"ProofLengthWrongWithLogN(uint256,uint256,uint256)","gas":11217}
+{"kind":"length","what":"proof length 1 (honest 10304)","result":"ProofLengthWrongWithLogN(uint256,uint256,uint256)","gas":8720}
+{"kind":"flip","what":"pos 0","result":"ValueGeLimbMax()","gas":35324}
+{"kind":"flip","what":"pos 1","result":"ValueGeLimbMax()","gas":36563}
+{"kind":"flip","what":"pos 2","result":"ValueGeLimbMax()","gas":37095}
+{"kind":"flip","what":"pos 3","result":"ValueGeLimbMax()","gas":37629}
+{"kind":"length","what":"proof length 10272 (honest 10304)","result":"ProofLengthWrongWithLogN(uint256,uint256,uint256)","gas":14930}
+{"kind":"length","what":"proof length 10303 (honest 10304)","result":"ProofLengthWrongWithLogN(uint256,uint256,uint256)","gas":15560}
+{"kind":"length","what":"proof length 10305 (honest 10304)","result":"ProofLengthWrongWithLogN(uint256,uint256,uint256)","gas":16151}
+{"kind":"length","what":"proof length 10336 (honest 10304)","result":"ProofLengthWrongWithLogN(uint256,uint256,uint256)","gas":16684}
+{"kind":"noncanonical","what":"pi[0] + p, verifier only","result":"ValueGeFieldOrder()","gas":320201}
+{"kind":"noncanonical","what":"pi[1] + p, verifier only","result":"ValueGeFieldOrder()","gas":320478}
+{"kind":"noncanonical","what":"pi[2] + p, verifier only","result":"ValueGeFieldOrder()","gas":320928}
+{"kind":"noncanonical","what":"pi[3] + p, verifier only","result":"ValueGeFieldOrder()","gas":321378}
+{"kind":"noncanonical","what":"pi[4] + p, verifier only","result":"ValueGeFieldOrder()","gas":321829}
+{"kind":"replay","what":"same wallet, first use","result":"ACCEPTED","gas":0}
+{"kind":"replay","what":"same wallet, same escrow, second use","result":"NullifierReplay(bytes32)","gas":0}
+{"kind":"replay","what":"other wallet that registered the same C (the binding public input commits to the wallet address, payee, amount and escrow)","result":"WrongBinding(bytes32,bytes32)","gas":0}
+{"kind":"replay","what":"same wallet, same plot C, a different escrow id","result":"WrongBinding(bytes32,bytes32)","gas":0}
+{"kind":"wallet-gas","what":"valid proof | tx gas limit 30000000","result":"ACCEPTED","gas":2815993}
+{"kind":"wallet-gas","what":"valid proof | tx gas limit 16777216","result":"ACCEPTED","gas":2784811}
+{"kind":"wallet-gas","what":"valid proof | tx gas limit 10000000","result":"ACCEPTED","gas":2784816}
+{"kind":"wallet-gas","what":"valid proof | tx gas limit 5000000","result":"ACCEPTED","gas":2784821}
+{"kind":"wallet-gas","what":"valid proof | tx gas limit 3500000","result":"ACCEPTED","gas":2784927}
+{"kind":"wallet-gas","what":"valid proof | tx gas limit 2800000","result":"ACCEPTED","gas":2784831}
+{"kind":"verifier-cap","what":"valid proof | verifier gas cap 3000000","result":"verify=true","gas":2711336}
+{"kind":"verifier-cap","what":"valid proof | verifier gas cap 3500000","result":"verify=true","gas":2706540}
+{"kind":"verifier-cap","what":"valid proof | verifier gas cap 4000000","result":"verify=true","gas":2706644}
+{"kind":"verifier-cap","what":"valid proof | verifier gas cap 5000000","result":"verify=true","gas":2706646}
+{"kind":"wallet-gas","what":"last byte flipped (malformed point) | tx gas limit 30000000","result":"InvalidProof()","gas":29534934}
+{"kind":"wallet-gas","what":"last byte flipped (malformed point) | tx gas limit 16777216","result":"InvalidProof()","gas":16528667}
+{"kind":"wallet-gas","what":"last byte flipped (malformed point) | tx gas limit 10000000","result":"InvalidProof()","gas":9859019}
+{"kind":"wallet-gas","what":"last byte flipped (malformed point) | tx gas limit 5000000","result":"InvalidProof()","gas":4938391}
+{"kind":"wallet-gas","what":"last byte flipped (malformed point) | tx gas limit 3500000","result":"InvalidProof()","gas":3462236}
+{"kind":"wallet-gas","what":"last byte flipped (malformed point) | tx gas limit 2800000","result":"InvalidProof()","gas":2773262}
+{"kind":"verifier-cap","what":"last byte flipped (malformed point) | verifier gas cap 3000000","result":"empty-revert(out of gas or precompile fail)","gas":3011781}
+{"kind":"verifier-cap","what":"last byte flipped (malformed point) | verifier gas cap 3500000","result":"ShpleminiFailed()","gas":3510195}
+{"kind":"verifier-cap","what":"last byte flipped (malformed point) | verifier gas cap 4000000","result":"ShpleminiFailed()","gas":4017283}
+{"kind":"verifier-cap","what":"last byte flipped (malformed point) | verifier gas cap 5000000","result":"ShpleminiFailed()","gas":5016968}
+{"kind":"wallet-gas","what":"byte 2000 flipped (well formed, wrong) | tx gas limit 30000000","result":"InvalidProof()","gas":633203}
+{"kind":"wallet-gas","what":"byte 2000 flipped (well formed, wrong) | tx gas limit 16777216","result":"InvalidProof()","gas":632723}
+{"kind":"wallet-gas","what":"byte 2000 flipped (well formed, wrong) | tx gas limit 10000000","result":"InvalidProof()","gas":632769}
+{"kind":"wallet-gas","what":"byte 2000 flipped (well formed, wrong) | tx gas limit 5000000","result":"InvalidProof()","gas":632814}
+{"kind":"wallet-gas","what":"byte 2000 flipped (well formed, wrong) | tx gas limit 3500000","result":"InvalidProof()","gas":632860}
+{"kind":"wallet-gas","what":"byte 2000 flipped (well formed, wrong) | tx gas limit 2800000","result":"InvalidProof()","gas":632906}
+{"kind":"verifier-cap","what":"byte 2000 flipped (well formed, wrong) | verifier gas cap 3000000","result":"SumcheckFailed()","gas":622974}
+{"kind":"verifier-cap","what":"byte 2000 flipped (well formed, wrong) | verifier gas cap 3500000","result":"SumcheckFailed()","gas":623226}
+{"kind":"verifier-cap","what":"byte 2000 flipped (well formed, wrong) | verifier gas cap 4000000","result":"SumcheckFailed()","gas":623151}
+{"kind":"verifier-cap","what":"byte 2000 flipped (well formed, wrong) | verifier gas cap 5000000","result":"SumcheckFailed()","gas":623296}
+{"kind":"wallet-gas","what":"all zero proof | tx gas limit 30000000","result":"InvalidProof()","gas":57833}
+{"kind":"wallet-gas","what":"all zero proof | tx gas limit 16777216","result":"InvalidProof()","gas":57114}
+{"kind":"wallet-gas","what":"all zero proof | tx gas limit 10000000","result":"InvalidProof()","gas":57268}
+{"kind":"wallet-gas","what":"all zero proof | tx gas limit 5000000","result":"InvalidProof()","gas":57313}
+{"kind":"wallet-gas","what":"all zero proof | tx gas limit 3500000","result":"InvalidProof()","gas":57247}
+{"kind":"wallet-gas","what":"all zero proof | tx gas limit 2800000","result":"InvalidProof()","gas":57291}
+{"kind":"verifier-cap","what":"all zero proof | verifier gas cap 3000000","result":"PointAtInfinity()","gas":48007}
+{"kind":"verifier-cap","what":"all zero proof | verifier gas cap 3500000","result":"PointAtInfinity()","gas":48153}
+{"kind":"verifier-cap","what":"all zero proof | verifier gas cap 4000000","result":"PointAtInfinity()","gas":48186}
+{"kind":"verifier-cap","what":"all zero proof | verifier gas cap 5000000","result":"PointAtInfinity()","gas":48220}
+{"kind":"wallet-gas","what":"pseudo random bytes | tx gas limit 30000000","result":"InvalidProof()","gas":50711}
+{"kind":"wallet-gas","what":"pseudo random bytes | tx gas limit 16777216","result":"InvalidProof()","gas":50304}
+{"kind":"wallet-gas","what":"pseudo random bytes | tx gas limit 10000000","result":"InvalidProof()","gas":50348}
+{"kind":"wallet-gas","what":"pseudo random bytes | tx gas limit 5000000","result":"InvalidProof()","gas":50394}
+{"kind":"wallet-gas","what":"pseudo random bytes | tx gas limit 3500000","result":"InvalidProof()","gas":50438}
+{"kind":"wallet-gas","what":"pseudo random bytes | tx gas limit 2800000","result":"InvalidProof()","gas":50482}
+{"kind":"verifier-cap","what":"pseudo random bytes | verifier gas cap 3000000","result":"ValueGeLimbMax()","gas":41510}
+{"kind":"verifier-cap","what":"pseudo random bytes | verifier gas cap 3500000","result":"ValueGeLimbMax()","gas":41775}
+{"kind":"verifier-cap","what":"pseudo random bytes | verifier gas cap 4000000","result":"ValueGeLimbMax()","gas":41925}
+{"kind":"verifier-cap","what":"pseudo random bytes | verifier gas cap 5000000","result":"ValueGeLimbMax()","gas":41843}
+{"kind":"min-gas","what":"verifier.verify valid proof, smallest gas stipend that succeeds (+-1000)","result":"verify=true","gas":2703490}
+{"kind":"min-gas","what":"wallet.settleWithProof valid proof, smallest call gas that succeeds (+-1000)","result":"ACCEPTED","gas":2773070}
+{"kind":"flip","what":"pos 10300","result":"ShpleminiFailed()","gas":5202601}
+{"kind":"flip","what":"pos 10301","result":"ShpleminiFailed()","gas":5203134}
+{"kind":"flip","what":"pos 10302","result":"ShpleminiFailed()","gas":5203667}
+{"kind":"flip","what":"pos 10303","result":"ShpleminiFailed()","gas":5204200}
+{"kind":"flip-summary","what":"tried 389 accepted 0 burned the whole 5M cap 128 first/last burning pos 10176/10303","result":"done","gas":0}

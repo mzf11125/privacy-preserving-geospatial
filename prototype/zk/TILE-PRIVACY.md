@@ -1,5 +1,7 @@
 # Tile Fetch Privacy (`@geotrace/zk`)
 
+> STALE NUMBERS (hansen-2025 update, 2 Dec 2026): the numbers below were measured on the epoch 2024 tile tree built from GFC-2024-v1.12 (133,883 tiles, 3,842,842 loss cells, root 0x1762...1f5c, tiles.bin 1,606,596 B). The current build is epoch 2025 from GFC-2025-v1.13 (163,984 tiles, 4,781,486 loss cells, root 0x0ecf...44ac, tiles.bin 1,967,808 B), see HANSEN-2025-REPORT.md. The circuit, proof size and gas are unchanged.
+
 ## Problem
 
 In `prototype/packages/zk`, `buildWitness` needs sixteen 64-bit tile `words` and sixteen 24-element Poseidon2 Merkle `paths` for the private `4x4` tile window `(tx0, ty0)` (`32x32` cells, `~889 m x 889 m` at the equator). If a prover queries a remote tile server directly for those sixteen Morton keys (`direct` mode), the server learns the exact `32x32`-cell plot window, even though the ZK proof itself hides the polygon and window coordinates.

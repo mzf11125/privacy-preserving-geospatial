@@ -7,8 +7,8 @@ Build: copy of `paper/` in a temp dir, `pdflatex, bibtex, pdflatex, pdflatex`. R
 |---|---|
 | Window 32x32 cells (4x4 tiles), 16 vertices, bounds 1,80,176,312,1025, order C,R,epoch,areaClass,binding | `prototype/zk/spatial_noloss/src/main.nr` |
 | Corpus 60/67 (4 zero-area, 2 outside, 1 window), 32 bothNoLoss, 26 bothLoss, 2 FN, 60/60 | `eval/zk/out/agree.json` corpus |
-| Random 559/1,500 (37.3%), 941 refused (934 window, 7 outside), 258+290 agree, 11 FN (0.0010 to 0.0607 ha), 559/559 | `agree.json` random |
-| 13 FN of 329 loss plots (28 corpus + 301 random) = 4.0% (earlier 4 of 71 = 5.6%) | computed: (26+2)+(290+11)=329 |
+| Random 559/1,500 (37.3%), 941 refused (934 window, 7 outside), 258+290 agree (epoch 2024 layer, now 252+296 on GFC-2025-v1.13), 11 FN (0.0010 to 0.0607 ha), 559/559 | `agree.json` random |
+| 13 FN of 329 loss plots (28 corpus + 301 random) = 4.0% on the epoch 2024 layer, STALE. On GFC-2025-v1.13 it is 13 of 335 (28 corpus + 307 random) = 3.9% (earlier 4 of 71 = 5.6%) | computed: (26+2)+(296+11)=335 |
 | Class split 130/145/142/142, corpus all class 0 (16 to 64 cells) | `v2-cell-distribution.json`, recomputed with the bounds |
 | 635,002 opcodes, 976,932 gates (6.76x of 144,499) | `cost.json` |
 | Execute 2.53 to 2.85 s, prove 7.30 to 7.73 s, RSS 1,559,684 to 1,575,600 KB (about 5.2 to 5.4x of 290 to 301 MB), verify 8 to 9 ms, proof 10,304 B, PI 160 B, vk 1,888 B | `cost.json` |

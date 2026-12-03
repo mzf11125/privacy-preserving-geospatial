@@ -46,6 +46,10 @@ export const FOREST_BASELINE_FILE = 'layer_forest_baseline.geojson';
 /** Identity of the forest baseline layer (JRC GFC2020 v4, Riau mask), bound into the ruleset id. */
 export const FOREST_BASELINE_ID = 'jrc-gfc2020-v4-riau-forest-mask';
 export const FOREST_BASELINE_VERSION = 'JRC GFC2020 v4 (doi 10.2905/JRC.3KATEH8), Riau forest mask aggregated to 0.00075 deg';
+export const LOSS_FILE = 'layer_loss.geojson';
+/** Identity of the tree-cover loss layer (Hansen GFC-2025-v1.13, Riau), bound into the ruleset id (LOSS segment). */
+export const LOSS_LAYER_ID = 'hansen-gfc-2025-v1.13-riau-loss-2021-2025';
+export const LOSS_LAYER_VERSION = 'GFC-2025-v1.13';
 export const SUPPORTED_REGION_FILE = 'layer_supported_region_idn.geojson';
 export const SUPPORTED_REGION_ID = 'natural-earth-10m-admin-0-idn';
 export const SUPPORTED_REGION_VERSION = 'Natural Earth 1:10m Admin 0 Countries v5.1.1 (ADM0_A3=IDN)';
@@ -71,8 +75,16 @@ export function loadLayers(dir = LAYER_DIR, { ageTilesDir = DEFAULT_AGE_TILES_DI
   const regBytes = existsSync(regPath) ? readFileSync(regPath) : null;
   const read = (f) => indexFeatures(readFileSync(`${dir}${f}`, 'utf8'));
   const forestBytes = readFileSync(`${dir}${FOREST_BASELINE_FILE}`);
-  const idx = { post2020Loss: read('layer_loss.geojson'), forestBaselines: indexFeatures(forestBytes.toString('utf8')), protectedAreas: read('layer_protected.geojson') };
+  const lossBytes = readFileSync(`${dir}${LOSS_FILE}`);
+  const idx = { post2020Loss: indexFeatures(lossBytes.toString('utf8')), forestBaselines: indexFeatures(forestBytes.toString('utf8')), protectedAreas: read('layer_protected.geojson') };
   const forestBaseline = { id: FOREST_BASELINE_ID, version: FOREST_BASELINE_VERSION, sha256: createHash('sha256').update(forestBytes).digest('hex'), featureCount: idx.forestBaselines.length };
+  // The loss layer sha256 is computed here from the exact file bytes at load time (not read from provenance.json),
+  // so the signed id always names the file the oracle actually evaluates. provenance.json layerSet records the same value.
+  const lossYears = idx.post2020Loss.map((e) => e.ft.properties?.year).filter(Number.isInteger);
+  const lossLayer = {
+    id: LOSS_LAYER_ID, version: LOSS_LAYER_VERSION, sha256: createHash('sha256').update(lossBytes).digest('hex'), featureCount: idx.post2020Loss.length,
+    lossYearFrom: lossYears.length ? Math.min(...lossYears) : 0, lossYearTo: lossYears.length ? Math.max(...lossYears) : 0,
+  };
   if (concBytes) idx.concessions = indexFeatures(concBytes.toString('utf8'));
   if (regBytes) idx.supportedRegion = indexFeatures(regBytes.toString('utf8'));
   const supportedRegion = regBytes
@@ -122,7 +134,7 @@ export function loadLayers(dir = LAYER_DIR, { ageTilesDir = DEFAULT_AGE_TILES_DI
   }
   const ageLayer = loadAgeTiles(ageTilesDir);
   return {
-    counts, layersFor, fullLayers, index: idx, legality, supportedRegion, forestBaseline,
+    counts, layersFor, fullLayers, index: idx, legality, supportedRegion, forestBaseline, lossLayer,
     ageFor: ageLayer.ageFor, ageDataset: ageLayer.datasetMeta, ageTileCount: ageLayer.tileCount,
   };
 }

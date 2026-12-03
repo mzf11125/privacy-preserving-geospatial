@@ -1,14 +1,14 @@
 {
-  "epoch": 2024,
-  "root": "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c",
-  "rootDecimal": "10576693107019330830409107884171661708273811027575128737600925735660963635036",
+  "epoch": 2025,
+  "root": "0x0ecf110a1344d47b46e4384f4c55436f1975ec4889cdb5cb734b1134785144ac",
+  "rootDecimal": "6698234823891465668405262706522460821801229487592219607023991267605345289388",
   "depth": 24,
   "hash": "Poseidon2 (barretenberg, BN254), @aztec/bb.js 5.0.0-nightly.20260324",
   "leaf": "Poseidon2([key, word]); empty leaf Poseidon2([0]); node Poseidon2([left, right])",
   "pathOrder": "path[i] = sibling at level i, level 0 = leaf; bit i of key (LSB first) = 1 means node is the right child",
-  "tiles": 133883,
-  "lossCells": 3842842,
-  "tilesBinSha256": "72cf9a72b8759e66e490f5596386d651ea0f2ade27459788071fc902948cd373",
+  "tiles": 163984,
+  "lossCells": 4781486,
+  "tilesBinSha256": "5813ae821c656c335b57d429f8fa79fff33c46280f6c9b03b3644e9b52062003",
   "tilesBinFormat": "repeated (key u32 LE, word u64 LE), sorted by key",
   "grid": {
     "cellFixedUnits": 250,
@@ -23,5 +23,5 @@
     "tileCells": 8,
     "sampling": "cell centre inside loss polygon (half-open on y)"
   },
-  "source": "prototype/data/layers/layer_loss.geojson (Hansen GFC-2024-v1.12 loss 2021-2024, see provenance.json)"
+  "source": "prototype/data/layers/layer_loss.geojson (Hansen GFC-2025-v1.13 loss 2021-2025, see provenance.json)"
 }

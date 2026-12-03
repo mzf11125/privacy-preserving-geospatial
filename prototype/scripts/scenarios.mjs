@@ -13,7 +13,7 @@ import { compromisedAgent } from './lib/adversary.mjs';
 
 const root = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 const which = (process.argv[2] ?? 'all').toUpperCase();
-const DATASET_EPOCH = 1; // epoch 1 = the layer set bound in data/layers/provenance.json layerSet (Hansen GFC-2024-v1.12 loss, JRC GFC2020 v4 forest baseline, OSM protected)
+const DATASET_EPOCH = 1; // epoch 1 = the layer set bound in data/layers/provenance.json layerSet (Hansen GFC-2025-v1.13 loss, JRC GFC2020 v4 forest baseline, OSM protected)
 const corpus = JSON.parse(readFileSync(root('data/corpus/corpus.geojson'), 'utf8')).features;
 const pick = (cat, n = 0) => corpus.filter((f) => f.properties.category === cat)[n];
 const injection = JSON.parse(readFileSync(root('data/manifests/injection-manifest.json'), 'utf8'));

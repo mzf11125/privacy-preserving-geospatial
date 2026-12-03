@@ -1,5 +1,7 @@
 # zk-tiles report
 
+> STALE NUMBERS (hansen-2025 update, 2 Dec 2026): the numbers below were measured on the epoch 2024 tile tree built from GFC-2024-v1.12 (133,883 tiles, 3,842,842 loss cells, root 0x1762...1f5c, tiles.bin 1,606,596 B). The current build is epoch 2025 from GFC-2025-v1.13 (163,984 tiles, 4,781,486 loss cells, root 0x0ecf...44ac, tiles.bin 1,967,808 B), see HANSEN-2025-REPORT.md. The circuit, proof size and gas are unchanged.
+
 Branch zk-confidentiality. Scope: `prototype/packages/zk`, `prototype/data/zk` (plus the workspace lockfile entry).
 
 ## Done (measured by the commands below)

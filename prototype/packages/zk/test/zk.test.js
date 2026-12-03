@@ -83,7 +83,7 @@ describe('witness on the published tree', () => {
 
   it('root matches the manifest (loadContext checks) and has epoch', () => {
     expect(hex(ctx.tree.root)).toBe(ctx.manifest.root);
-    expect(ctx.epoch).toBe(2024);
+    expect(ctx.epoch).toBe(2025);
   });
 
   it('builds a witness whose four paths all verify against R', async () => {

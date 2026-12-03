@@ -1,4 +1,5 @@
 {
+  "staleNote": "STALE: timings and layer counts (post2020Loss 13838) were measured on the GFC-2024-v1.12 loss layer. The current layer GFC-2025-v1.13 has 17,283 features and was not re-timed.",
   "hardware": {
     "cpu": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
     "logicalCores": 16,

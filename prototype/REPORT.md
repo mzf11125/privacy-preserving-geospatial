@@ -29,7 +29,7 @@ This report describes the state AFTER the fixes in `FIXES.md` (response to `eval
 4. **Policy mutability** (changed by F3 and F4): the payee whitelist, escrow binding, max validity window and delays are fixed at construction. The oracle key and the pinned ruleset change only through an owner proposal that waits `rotationDelay` (owner can cancel). Dataset epochs are one way: `supersedeEpoch` is immediate and irreversible, `enableEpoch` accepts only an epoch higher than any seen before. The escrow lets the payer take back the unreleased balance after `refundDelay`. This softens the outline's "immutable policy" and the owner key remains a trust point (not addressed).
 5. **Only Pass settles.** Review and Fail are refused by the oracle (`OracleRefusal`) and by the wallet (`VerdictNotPass`) even if signed.
 6. **EAS not used.** The outline says the oracle signs via the Ethereum Attestation Service. The brief asked for an EIP-712 type, so this prototype uses plain EIP-712 and a custom verifier. Aligning with EAS is open.
-7. `datasetEpoch` is a plain integer. Epoch 1 is assigned to GFC-2024-v1.12 (`data/layers/provenance.json`), an assumption of this prototype.
+7. `datasetEpoch` is a plain integer. It is operator managed and does not bind data on the vector path. The layers are bound by the ruleset id (`+FOREST`, `+LOSS`, `+LEGAL` segments, see INTEGRATION-REAL-DATA.md).
 
 ## Measured (local, Anvil + Node; one machine, one run set)
 Hardware: Intel Core i7-11800H @ 2.30 GHz, 16 logical cores, 15.4 GiB RAM, Linux 7.3.4, Node v24.18.0 (`results/latency.json`).
