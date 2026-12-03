@@ -15,5 +15,5 @@
     "measure:latency": "node scripts/measure-latency.mjs",
     "measure:gas": "node scripts/measure-gas.mjs"
   },
-  "overrides": { "viem": "2.55.13" }
+  "overrides": { "viem": "2.55.13", "ws": "8.23.1" }
 }
