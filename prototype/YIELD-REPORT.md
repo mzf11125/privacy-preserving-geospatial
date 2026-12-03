@@ -110,9 +110,42 @@ nice -n 10 node eval/yield-corpus.mjs
 4. Duplicate and overlapping plots, see the overlap section.
 5. Also fixed, low severity: a non-array `deliveries` field is now an `InvalidManifestError`, so it cannot make the production limb vacuous.
 
+## Yield sources read
+
+Documentation only. No default, computed value, test or result file changed. Retrieved 2026-12-03 by the owner side research pass. Every quote below is verbatim (marked as quotes) from the page named, nothing is recalled from memory.
+
+### Zhao et al. 2023, accepted manuscript, READ
+
+- Citation: Zhao J, Elmore AJ, Lee JSH, Numata I, Zhang X, Cochrane MA. Replanting and yield increase strategies for alleviating the potential decline in palm oil production in Indonesia. Agricultural Systems 210 (2023) 103714, DOI 10.1016/j.agsy.2023.103714.
+- URL fetched: https://par.nsf.gov/servlets/purl/10488429 (NSF Public Access Repository, labelled Accepted Manuscript). The publisher version was not read. License UNVERIFIED, the PDF is not committed.
+- Quote on age shape: "Approximately three years after planting, oil palms start to bear a few fruits. Annual yields increase very quickly thereafter and peak when around 8-9 years old (Woittiez et al., 2017). Peak yields are typically maintained until reaching 18 years old. From 19 years old onward, yields of palm oil decline gradually"
+- Quote on national yields: "average oil palm yields across Indonesia were only 15.3 and 19.7 tons FFB per hectare for smallholders and large plantations in 2020, which is far lower than the attainable yield of 30.6 ton FFB per hectare (Monzon et al., 2021)"
+- The 30.6 figure is cited in Zhao to Monzon et al. 2021, not to Monzon et al. 2023. That distinction is kept exact everywhere.
+
+### What it supports and what it does not
+
+| Item | Supported by the sources reached? |
+|---|---|
+| Age class boundaries 2, 7, 18 (bearing from about 3, peak about 8 to 9, maintained to 18, decline from 19) | Yes, consistent with the cited shape (qualitative) |
+| Tonnes per hectare by age | NO. Zhao Fig. 1 is an image with no readable axis values. No readable by-age table exists in the sources reached |
+| young 10, prime 25, old 15, immature 0 t FFB/ha/yr | ASSUMPTION, UNVERIFIED, from no source |
+| 15.3, 19.7 (2020 national means) and 30.6 (attainable), t FFB/ha/yr | Plausibility context only. Prime 25 lies between the means and the attainable, which is context and not a derivation |
+
+### Monzon et al. 2023, NOT readable
+
+DOI 10.1016/j.agsy.2023.103689. The full text download was truncated on every attempt. Only the abstract was read, via the Semantic Scholar API, and it has no tonnes by age. Nothing is attributed to it except what that abstract says ("Average yield represented 42% of the attainable yield, with largest yield gaps occurring in young plantations."). The earlier comment claims of a 5 to 10 year peak and a 13.9 t FFB/ha/yr mean were removed because nobody read them there.
+
+### Oil extraction rate and k
+
+The only OER figure found in a fetched page is 21 percent, "using an average OER of 21 % and no impact of BMPs on OER, that Indonesia could produce 3.6 MMT more CPO" (Sugianto et al. 2025, Agricultural Systems 224, 104269, DOI 10.1016/j.agsy.2025.104269, https://edepot.wur.nl/687788). It is an assumption inside a national scenario, not a measurement, and the same paper says dura-heavy smallholder fields have a lower OER. The claim in this prototype is in FFB, so k = 1 and no OER is applied. Nothing to apply. A CPO claim would need a cited OER range, which is UNVERIFIED beyond that single scenario value.
+
+### Not fetched
+
+yieldgap.org Indonesia oil palm page (the cited source of Zhao Fig. 1), Woittiez et al. 2017 full text (European Journal of Agronomy 83, 57-77), BPS Statistik Kelapa Sawit Indonesia, PPKS (IOPRI) standard yield tables, Monzon et al. 2021. These are the next targets for real by-age numbers.
+
 ## Open problems
 
-1. The yield table is invented. It needs a cited, locally calibrated source (and a read of that source) before any real claim.
+1. The tonnes per class are invented assumptions. Only the age class boundaries have a cited shape (Zhao et al. 2023, accepted manuscript read, see Yield sources read). A cited, locally calibrated by-age table (and a read of it) is needed before any real claim.
 2. Age class is self declared. A binding to verified planting data or a satellite derived age is needed, otherwise the cap is only as honest as the label.
 3. Overlapping plots are refused, not merged. A manifest of adjacent plots with tiny digitizing overlaps will be Review until fixed.
 4. The wallet cannot tell which limb failed, and a Pass with no deliveries is indistinguishable on chain from a Pass that was checked against the cap.

@@ -12,8 +12,8 @@ This document records every external dataset, literature source, and synthetic f
 | Descals et al. 2024 Global Oil Palm Planting Year | Oil palm planting year raster for age class check (`raster_planting_year`) | v1.2 (2024) | `10.5281/zenodo.13379129` (dataset), `10.5194/essd-16-5111-2024` (paper) | CC BY 4.0 (verified verbatim) | No (manifest and audit histogram only) |
 | Natural Earth 1:10m Admin 0 Countries | Supported region filter for Indonesia (`layer_supported_region_idn.geojson`) | v5.1.1 (2022) | None | Public domain (verified verbatim) | Yes (IDN subset GeoJSON) |
 | Greenpeace Indonesia Oil Palm Concessions Map | Indicative concession proxy for legality limb (`layer_concessions_riau.geojson`, gitignored) | Nov 2020 | `UNVERIFIED` | `UNVERIFIED` (disclaimer only, no licence found) | No (gitignored, provenance metadata only) |
-| Monzon et al. 2023 | Yield gap literature reference for production cap | 2023 | `10.1016/j.agsy.2023.103689` | Crossref lists Elsevier TDM and `http://creativecommons.org/licenses/by-nc-nd/4.0/` | No (citation metadata only, numbers `UNVERIFIED`) |
-| Zhao et al. 2023 | Replanting and yield literature reference for production cap | 2023 | `10.1016/j.agsy.2023.103714` | Crossref lists Elsevier TDM / STM-ASF policy links | No (citation metadata only, numbers `UNVERIFIED`) |
+| Monzon et al. 2023 | Yield gap literature reference for production cap | 2023 | `10.1016/j.agsy.2023.103689` | Crossref lists Elsevier TDM and `http://creativecommons.org/licenses/by-nc-nd/4.0/` | No (Crossref metadata, abstract only read, no numbers used, tonnes `UNVERIFIED`) |
+| Zhao et al. 2023 | Replanting and yield literature reference for production cap | 2023 | `10.1016/j.agsy.2023.103714` | Crossref lists Elsevier TDM / STM-ASF policy links | No (citation only, accepted manuscript read for the age shape, tonnes by age `UNVERIFIED`) |
 | Synthetic data (corpus, random plots, manifests) | Deterministic engine, evaluation, and prompt-injection fixtures | 2026 | None | Constructed by project authors (MIT in prototype) | Yes (`data/corpus/`, `data/manifests/`, `results/eval/`) |
 
 ---
@@ -184,7 +184,8 @@ This document records every external dataset, literature source, and synthetic f
 - **Landing URL fetched:** `https://api.crossref.org/works/10.1016/j.agsy.2023.103689` (Crossref metadata API, Elsevier publisher HTML pages were unreadable).
 - **Licence:** Crossref metadata lists `http://creativecommons.org/licenses/by-nc-nd/4.0/` (version of record, start 2023-05-24) and Elsevier TDM licences (`https://www.elsevier.com/tdm/userlicense/1.0/`, `https://www.elsevier.com/legal/tdmrep-license`).
 - **Required attribution text:** Standard academic citation.
-- **Retrieval date:** 2026-12-02.
+- **Read status (2026-12-03):** Abstract only, via the Semantic Scholar API. The full text was not readable (every download was truncated). Nothing numeric is attributed to this paper. The 30.6 t FFB/ha attainable yield is cited in Zhao et al. 2023 to Monzon et al. 2021, not to this paper.
+- **Retrieval date:** 2026-12-02 (Crossref metadata).
 - **SHA-256:** Not applicable (no data file).
 - **Redistributed in repo:** No.
 
@@ -200,13 +201,14 @@ This document records every external dataset, literature source, and synthetic f
 - **Landing URL fetched:** `https://api.crossref.org/works/10.1016/j.agsy.2023.103714` (Crossref metadata API, Elsevier publisher HTML pages were unreadable).
 - **Licence:** Crossref metadata lists Elsevier TDM licences (`https://www.elsevier.com/tdm/userlicense/1.0/`, `https://www.elsevier.com/legal/tdmrep-license`) and STM-ASF policy links (`https://doi.org/10.15223/policy-017` and related policies). Full open-access licence status is `UNVERIFIED` from Crossref alone.
 - **Required attribution text:** Standard academic citation.
-- **Retrieval date:** 2026-12-02.
+- **Read status (2026-12-03):** The accepted manuscript at `https://par.nsf.gov/servlets/purl/10488429` (NSF Public Access Repository, labelled Accepted Manuscript) was read by the owner side for the age shape (bearing from about 3 years, peak around 8 to 9, maintained to 18, decline from 19) and for the 2020 national means (15.3 and 19.7 t FFB/ha) and the attainable 30.6 t FFB/ha. The publisher version was not read. The PDF is not committed and its licence is `UNVERIFIED` (the PDF states none).
+- **Retrieval date:** 2026-12-02 (Crossref metadata), 2026-12-03 (accepted manuscript).
 - **SHA-256:** Not applicable (no data file).
 - **Redistributed in repo:** No.
 
 ### Prototype usage and limits for both papers
 
-The numerical yield parameters currently encoded in `DEFAULT_YIELD_PARAMS` in `prototype/packages/core/src/yieldCap.js` (`immature: 0`, `young: 10`, `prime: 25`, `old: 15` t FFB/ha/year, `k: 1`, `periodYears: 1`) are **invented implementation placeholders, not extracted from these papers**. Any yield numbers attributed to Monzon et al. 2023 or Zhao et al. 2023 remain `UNVERIFIED` because the full-text publisher pages could not be read.
+The numerical yield parameters currently encoded in `DEFAULT_YIELD_PARAMS` in `prototype/packages/core/src/yieldCap.js` (`immature: 0`, `young: 10`, `prime: 25`, `old: 15` t FFB/ha/year, `k: 1`, `periodYears: 1`) are **invented implementation placeholders, not extracted from these papers**. Only the age class boundaries are consistent with a cited shape (Zhao et al. 2023, accepted manuscript read). The tonnes per class remain `UNVERIFIED` assumptions. Monzon et al. 2023 was read as an abstract only and no number is attributed to it.
 
 ---
 
