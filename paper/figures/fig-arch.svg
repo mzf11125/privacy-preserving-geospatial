@@ -63,22 +63,22 @@
 
   <!-- Inside Layer 2: Reference Spatial Datasets -->
   <rect x="186" y="52" width="134" height="54" rx="3" fill="#ffffff" stroke="#6c757d" stroke-width="0.8"/>
-  <text x="192" y="64" font-family="Helvetica, Arial, sans-serif" font-size="7.5" font-weight="bold" fill="#000000">Spatial Reference Layers</text>
-  <text x="192" y="76" font-family="Helvetica, Arial, sans-serif" font-size="6.6" fill="#212529">• Hansen proxy (target: JRC GFC2020)</text>
-  <text x="192" y="88" font-family="Helvetica, Arial, sans-serif" font-size="6.6" fill="#212529">• Hansen loss &amp; 8x8 tile Merkle tree</text>
-  <text x="192" y="100" font-family="Helvetica, Arial, sans-serif" font-size="6.6" fill="#212529">• Protected conservation areas</text>
+  <text x="191" y="64" font-family="Helvetica, Arial, sans-serif" font-size="7.5" font-weight="bold" fill="#000000">Reference Data Layers</text>
+  <text x="191" y="76" font-family="Helvetica, Arial, sans-serif" font-size="6.1" fill="#212529">• JRC GFC2020 v4 (~83 m, 15 ha min)</text>
+  <text x="191" y="88" font-family="Helvetica, Arial, sans-serif" font-size="6.1" fill="#212529">• Hansen v1.13 loss 2021-25, 8x8 tiles</text>
+  <text x="191" y="100" font-family="Helvetica, Arial, sans-serif" font-size="6.1" fill="#212529">• Descals age; OSM &amp; opt-in proxy</text>
 
   <!-- Arrow down to GIS Engine -->
   <line x1="253" y1="106" x2="253" y2="116" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 
   <!-- Inside Layer 2: Verification Engine -->
   <rect x="186" y="118" width="134" height="72" rx="3" fill="#ffffff" stroke="#6c757d" stroke-width="0.8"/>
-  <text x="192" y="130" font-family="Helvetica, Arial, sans-serif" font-size="7.5" font-weight="bold" fill="#000000">Dual Verification Paths</text>
-  <text x="192" y="142" font-family="Helvetica, Arial, sans-serif" font-size="6.7" fill="#212529">• Vector GIS: R-tree, 0.1 ha / 5% rule</text>
-  <text x="192" y="153" font-family="Helvetica, Arial, sans-serif" font-size="6.7" fill="#212529">  (Oracle sees coordinates)</text>
-  <text x="192" y="164" font-family="Helvetica, Arial, sans-serif" font-size="6.7" fill="#212529">• ZK Noir UltraHonk: 32x32, &lt;=16v</text>
-  <text x="192" y="174" font-family="Helvetica, Arial, sans-serif" font-size="6.7" fill="#212529">  (Window plots only, spatial no-loss</text>
-  <text x="192" y="184" font-family="Helvetica, Arial, sans-serif" font-size="6.7" fill="#212529">  only, hidden from chain observers)</text>
+  <text x="191" y="130" font-family="Helvetica, Arial, sans-serif" font-size="7.5" font-weight="bold" fill="#000000">Dual Verification Paths</text>
+  <text x="191" y="142" font-family="Helvetica, Arial, sans-serif" font-size="6.1" fill="#212529">• Oracle: spatial, cap (oracle only),</text>
+  <text x="191" y="152" font-family="Helvetica, Arial, sans-serif" font-size="6.1" fill="#212529">  opt-in legality proxy (sees coords)</text>
+  <text x="191" y="164" font-family="Helvetica, Arial, sans-serif" font-size="6.2" fill="#212529">• ZK Noir UltraHonk: 32x32, &lt;=16v</text>
+  <text x="191" y="174" font-family="Helvetica, Arial, sans-serif" font-size="6.2" fill="#212529">  (Spatial no-loss only, hidden from</text>
+  <text x="191" y="184" font-family="Helvetica, Arial, sans-serif" font-size="6.2" fill="#212529">  chain observers)</text>
 
   <!-- Arrow down to EIP-712 Signer -->
   <line x1="253" y1="190" x2="253" y2="198" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>

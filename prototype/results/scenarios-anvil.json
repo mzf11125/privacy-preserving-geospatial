@@ -15,20 +15,20 @@
       "expected": "oracle signs, wallet accepts, payment settles",
       "oracle": {
         "signed": true,
-        "ms": 30,
+        "ms": 15,
         "plots": 2
       },
-      "fundTx": "0x098ab9b0100f6346f97084b101c36755d6b776d36faa2ce4202ecc3f064224dc",
-      "settleTx": "0x07143b4378a08deab5ea8581b811b0261973d3e31b48b98797387e3a288c2ef2",
+      "fundTx": "0x11d5146dbfa4532056c1b45397f53228158201bf656063128d6f480737b47d1b",
+      "settleTx": "0xf0b4eb5fc9f6e5c3ce64ae1aac2b141d453d8b4b5b6dc155b0e80e478ef4e917",
       "settleStatus": "success",
-      "gasUsed": "108013",
+      "gasUsed": "108001",
       "payeeReceivedWei": "1000000000000000000",
       "escrowRemaining": "0",
       "replayAttempt": {
         "ok": false,
         "error": "AttestationReplay",
         "args": [
-          "0x5db9dabbcd96078229715c917e9f3f4670f87ba26195d69529dd5e55b802d7b4"
+          "0x4a9cbb1b0ea362ffb41bc74e9feb005e9da062f02064ebe8e32796922c997365"
         ]
       }
     },
