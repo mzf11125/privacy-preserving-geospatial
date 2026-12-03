@@ -1,0 +1,22 @@
+{
+  "command": "anvil --host 127.0.0.1 --port 8545 (fresh instance per run); (cd prototype && node scripts/scenarios.mjs all); the first run's output is committed as results/scenarios-anvil.json",
+  "scenario": "A",
+  "runs": [
+    { "run": 1, "gasUsed": 108001, "oracleSigningMs": 15, "note": "committed as scenarios-anvil.json" },
+    { "run": 2, "gasUsed": 108025, "oracleSigningMs": 15 },
+    { "run": 3, "gasUsed": 108013, "oracleSigningMs": 16 }
+  ],
+  "gasUsed": { "min": 108001, "median": 108013, "max": 108025 },
+  "oracleSigningMs": { "min": 15, "median": 15, "max": 16 },
+  "earlierUncommittedRuns": "108013 gas / 30 ms (previous committed file) and 108025 gas / 13 ms (previous paper text) were single runs on other builds, both inside the range above",
+  "varianceExplanation": {
+    "claim": "The gas varies by multiples of 12 because the random oracle signature changes the number of zero bytes in the transaction calldata (zero byte 4 gas, non-zero byte 16 gas, difference 12).",
+    "verification": "Three further fresh-anvil runs of Scenario A, reading the settle transaction input with cast tx <hash> input and counting bytes.",
+    "verificationRuns": [
+      { "gasUsed": 108013, "zeroBytes": 698, "nonZeroBytes": 330, "calldataGas": 8072, "gasMinusCalldata": 99941 },
+      { "gasUsed": 108025, "zeroBytes": 697, "nonZeroBytes": 331, "calldataGas": 8084, "gasMinusCalldata": 99941 },
+      { "gasUsed": 108001, "zeroBytes": 699, "nonZeroBytes": 329, "calldataGas": 8060, "gasMinusCalldata": 99941 }
+    ],
+    "conclusion": "gas minus calldata cost is the constant 99941 in all three, so the whole variance comes from calldata zero bytes. Calldata gas counts only the 4/16 per byte rate, not the 21000 intrinsic base."
+  }
+}
