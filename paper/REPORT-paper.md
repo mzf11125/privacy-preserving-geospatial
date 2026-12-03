@@ -141,3 +141,17 @@ Per number table (old, new, source):
 
 Page budget (kept 6 pages): dropped secondary numbers that stay in the repo reports: 0.84 and 2.46 percent raster shares, 813 and 28 rejected, 15 only from 2025 polygons, mean overlap diff 0.000162 ha, 12,512 B direct tile fetch, 2,875,667 EntryPoint forge delta, 2.53 to 2.85 s execute, 3 to 8 vertices, 19 and 2 killed split of mutants, hostile geometry timings except the slowest (2.85 s), HTTP 5xx on signer outage sentence, "On comparable plots, ZK matches raster semantics 100 percent", cell size repeat (28 m, 0.0772 ha) in RQ1 and threat 2. Not removed: any caveat or limit.
 Not done: no 2025 recompute of the 20 of 1,500 raw check (labelled instead).
+
+## paper-yield-docs (documentation only, no code, value, test or result change)
+Per number table (old, new, source):
+
+| Claim | Old | New | Source |
+|---|---|---|---|
+| Age class boundaries 2, 7, 18 | Monzon and Zhao "not read", boundaries copied unverified | Consistent with a cited age shape (bearing from about 3, peak 8 to 9, maintained to 18, decline from 19), cites zhao2023 | Zhao 2023 accepted manuscript, https://par.nsf.gov/servlets/purl/10488429, quote in `prototype/YIELD-REPORT.md` |
+| Yield per class (0, 10, 25, 15) | invented placeholder | unverified assumption, unchanged values | no source |
+| National means 2020 | none | 15.3 (smallholders) and 19.7 (large plantations) t FFB per hectare, context only | Zhao 2023 accepted manuscript |
+| Attainable yield | none | 30.6 t FFB per hectare, context only, cited in Zhao to Monzon et al. 2021 (not Monzon 2023) | Zhao 2023 accepted manuscript |
+| monzon2023 | cited in the text | no longer cited in the text, stays UNVERIFIED in the bib (abstract only), no numeric claim | Semantic Scholar abstract |
+| zhao2023 bib status | UNVERIFIED | PARTIALLY VERIFIED (accepted manuscript read for the age shape and the three figures, publisher version not read, Crossref for bibliographic fields) | `paper/refs-B.bib` |
+| Build | 6 pages | 6 pages, 0 undefined, 0 Overfull, only line 103 of `main.tex` changed so the privacy sentences and Table II are byte identical to 9044624 | pdflatex, bibtex, pdflatex, pdflatex in a temp copy and in place |
+| Tests | 298 core, 124 oracle | 298 core, 124 oracle in a clean copy with links inside the copy | `npm test --workspace` |
