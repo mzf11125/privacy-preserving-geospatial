@@ -155,3 +155,12 @@ Per number table (old, new, source):
 | zhao2023 bib status | UNVERIFIED | PARTIALLY VERIFIED (accepted manuscript read for the age shape and the three figures, publisher version not read, Crossref for bibliographic fields) | `paper/refs-B.bib` |
 | Build | 6 pages | 6 pages, 0 undefined, 0 Overfull, only line 103 of `main.tex` changed so the privacy sentences and Table II are byte identical to 9044624 | pdflatex, bibtex, pdflatex, pdflatex in a temp copy and in place |
 | Tests | 298 core, 124 oracle | 298 core, 124 oracle in a clean copy with links inside the copy | `npm test --workspace` |
+
+## paper-b-5xx (infrastructure failure clause, author block)
+Per number table (old, new, source):
+
+| Claim | Old | New | Source |
+|---|---|---|---|
+| Infrastructure failure | not in the paper | "A signer or KMS outage returns HTTP 503 and an internal fault after acceptance returns 500, logged with message and stack and counted, so an infrastructure failure is never a 200 Refused and stays distinguishable from a compliance refusal." Hostile input still gets a 200 refusal with no signature (unchanged, already in the paper). | `prototype/packages/oracle/src/server.js` lines 13 to 14 and 49 to 52, `oracle.js` attest (OracleInfrastructureError), `oracle/test/server.test.js` signer_unavailable tests, `prototype/INTEGRATION-REAL-DATA.md` row a |
+| Author block | Anonymous Authors | name, affiliation and email as supplied by the owner | owner instruction |
+| Page budget | 6 pages | 6 pages. Dropped secondary numbers that stay in the repo reports: 45,000 threshold-pair evaluations, max overlap diff 0.000499 ha, 57 of 67 proxy label match, 8 signable and 2 zero cap plots in the cap check, 548 agreeing and 11 false negatives (stress), 635,002 ACIR opcodes, 148,199 gas wallet prefund and its 20.7x ratio, 3,908 B tile median, 122 known-status concession matches, corpus 29/36/2 combined verdicts, 2.85 s slowest hostile geometry, the 70/10/20 anchor split. All limitations kept. | `prototype/INTEGRATION-REAL-DATA.md`, earlier reports |
