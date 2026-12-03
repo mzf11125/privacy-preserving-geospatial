@@ -158,7 +158,7 @@ Three scenarios ran on local Anvil (Fig.~\ref{fig:scenarios}, Table~\ref{tab:sce
 \midrule
 Scenario A: Compliant plot, legality off &
 Compliant plots, clean history under JRC (legality off). &
-GIS passes, oracle signs, wallet validates attestation, and escrow settles in 108,025 gas. \\
+GIS passes, oracle signs, wallet validates attestation, and escrow settles in about 108,000 gas. \\
 Scenario B: Deforested Plot &
 Plot boundary intersects post-2020 forest loss raster. &
 GIS fails, oracle refuses signature, transaction lacks attestation, reverts with \texttt{Invalid\-EUDR\-Verification}. \\
@@ -169,7 +169,7 @@ GIS fails, oracle refuses signature, wallet independently rejects non-whiteliste
 \end{tabular}
 \end{table}
 
-In Scenario A (plots \texttt{compliant-001} and \texttt{-002}, Compliant under JRC with legality off, the earlier first plot is Review), the oracle signs in 13~ms and settles 1.0 ETH in 108,025 gas against 87,306 gas direct, while replay reverts with \texttt{AttestationReplay}. Scenarios B and C halt deforested plots and injected payees via oracle refusal and \texttt{UnauthorizedPayee} (deterministic stub, not an LLM). Opt-in legality would probably turn Scenario A to Review (11 of 12 compliant corpus plots lack a concession match, untested for these two).
+In Scenario A (\texttt{compliant-001} and \texttt{-002}, Compliant under JRC with legality off, the earlier first plot is Review), the oracle signs in 15 to 16~ms and settles 1.0 ETH in 108,001 to 108,025 gas over three deployments (calldata zero bytes of the random signature) against 87,306 gas direct, while replay reverts with \texttt{AttestationReplay}. Scenarios B and C halt deforested plots and injected payees via oracle refusal and \texttt{UnauthorizedPayee} (deterministic stub, not an LLM). Opt-in legality would probably turn Scenario A to Review (11 of 12 compliant corpus plots lack a concession match, untested for these two).
 
 \section{Empirical Evaluation and Results}
 \label{sec:eval}
