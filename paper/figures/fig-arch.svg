@@ -65,7 +65,7 @@
   <rect x="186" y="52" width="134" height="54" rx="3" fill="#ffffff" stroke="#6c757d" stroke-width="0.8"/>
   <text x="191" y="64" font-family="Helvetica, Arial, sans-serif" font-size="7.5" font-weight="bold" fill="#000000">Reference Data Layers</text>
   <text x="191" y="76" font-family="Helvetica, Arial, sans-serif" font-size="6.1" fill="#212529">• JRC GFC2020 v4 (~83 m, 15 ha min)</text>
-  <text x="191" y="88" font-family="Helvetica, Arial, sans-serif" font-size="6.1" fill="#212529">• Hansen loss v1.12 &amp; 8x8 tile tree</text>
+  <text x="191" y="88" font-family="Helvetica, Arial, sans-serif" font-size="6.1" fill="#212529">• Hansen v1.13 loss 2021-25, 8x8 tiles</text>
   <text x="191" y="100" font-family="Helvetica, Arial, sans-serif" font-size="6.1" fill="#212529">• Descals age; OSM &amp; opt-in proxy</text>
 
   <!-- Arrow down to GIS Engine -->

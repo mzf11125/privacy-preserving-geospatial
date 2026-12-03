@@ -1,14 +1,14 @@
 # Paper B report (ZK v2 update)
 
-Build: copy of `paper/` in a temp dir, `pdflatex, bibtex, pdflatex, pdflatex`. Result: 6 pages, 0 undefined references, 0 Overfull boxes. Prose has no em dashes, dash punctuation or semicolons (the only dashes in the PDF are IEEEtran template and bibliography ranges). Negated mentions of Sepolia and EAS remain as before.
+Build: copy of `paper/` in a temp dir, `pdflatex, bibtex, pdflatex, pdflatex`. Result (paper-real-final): 6 pages, 0 undefined references, 0 Overfull boxes, fig-arch 0.85 textwidth (`figure*`), fig-scenarios `\columnwidth`. Prose has no em dashes, dash punctuation or semicolons. Negated mentions of Sepolia and EAS remain as before.
 
 ## Number to source map (v2)
 | Value in `main.tex` | Source |
 |---|---|
 | Window 32x32 cells (4x4 tiles), 16 vertices, bounds 1,80,176,312,1025, order C,R,epoch,areaClass,binding | `prototype/zk/spatial_noloss/src/main.nr` |
 | Corpus 60/67 (4 zero-area, 2 outside, 1 window), 32 bothNoLoss, 26 bothLoss, 2 FN, 60/60 | `eval/zk/out/agree.json` corpus |
-| Random 559/1,500 (37.3%), 941 refused (934 window, 7 outside), 258+290 agree (epoch 2024 layer, now 252+296 on GFC-2025-v1.13), 11 FN (0.0010 to 0.0607 ha), 559/559 | `agree.json` random |
-| 13 FN of 329 loss plots (28 corpus + 301 random) = 4.0% on the epoch 2024 layer, STALE. On GFC-2025-v1.13 it is 13 of 335 (28 corpus + 307 random) = 3.9% (earlier 4 of 71 = 5.6%) | computed: (26+2)+(296+11)=335 |
+| Random 559/1,500 (37.3%), 941 refused (934 window, 7 outside), 258+290 agree (now 252+296 on GFC-2025-v1.13), 11 FN (0.0010 to 0.0607 ha), 559/559 | `agree.json` random |
+| 13 FN of 335 loss plots (28 corpus + 307 random) = 3.9% on GFC-2025-v1.13 (was 13 of 329 = 4.0% on 2024) | computed: (26+2)+(296+11)=335 |
 | Class split 130/145/142/142, corpus all class 0 (16 to 64 cells) | `v2-cell-distribution.json`, recomputed with the bounds |
 | 635,002 opcodes, 976,932 gates (6.76x of 144,499) | `cost.json` |
 | Execute 2.53 to 2.85 s, prove 7.30 to 7.73 s, RSS 1,559,684 to 1,575,600 KB (about 5.2 to 5.4x of 290 to 301 MB), verify 8 to 9 ms, proof 10,304 B, PI 160 B, vk 1,888 B | `cost.json` |
@@ -72,29 +72,35 @@ Build: temp copy and in-place `pdflatex, bibtex, pdflatex, pdflatex` (`nice -n 1
 - `monzon2023` (`10.1016/j.agsy.2023.103689`, Crossref metadata only, numbers unverified, `status = {UNVERIFIED}`)
 - `zhao2023` (`10.1016/j.agsy.2023.103714`, Crossref metadata only, numbers unverified, `status = {UNVERIFIED}`)
 
-## LOSS DEPENDENT NUMBERS TO REFRESH
-All numbers below depend on the Hansen loss layer (`GFC-2024-v1.12`, 2021 to 2024) or the ZK tile tree and were kept unchanged pending `hansen-2025` merge:
-- Loss vintage string: `GFC-2024-v1.12` (2021 to 2024) in Abstract, Section III.C.2, Fig. 1 caption, and Section VII
-- Corpus ZK fit and agreement: 60 of 67 fit (89.6 percent), 7 refused (4 zero-area, 2 outside, 1 overflow), 58 agree, 2 sub-cell false negatives, 60/60 raster match
-- Random ZK fit and agreement: 559 of 1,500 fit (37.3 percent), 941 refused (62.7 percent: 934 overflow, 7 outside), 548 agree, 11 sub-cell false negatives (0.0010 to 0.0607 ha overlap), 559/559 raster match
-- Combined ZK false negatives: 13 of 329 loss plots (4.0 percent)
-- ZK area class fit: class bounds `1, 80, 176, 312, 1025` fitted to the 559 random plots, 60 corpus plots (16 to 64 cells) in class 0
-- ZK circuit cost and prover metrics: 635,002 ACIR opcodes, 976,932 UltraHonk gates, 2.53 to 2.85 s execute, 7.30 to 7.73 s prove, 1.56 to 1.58 GB RSS, 8 to 9 ms verify, 10,304 B proof, 24,245 B `HonkVerifier`, 2,712,830 verify gas, 2,805,604 `settleWithProof` forge delta gas (32.0x oracle), 2,875,667 EntryPoint forge delta gas, 3,066,335 estimated tx gas (21.6x / 20.7x)
-- ZK soundness, mutants, and tail-byte griefing: 52 of 54 genuine cheats rejected (`S02`, `S47` blocked on-chain), 21 of 30 mutants killed, 160 tail-byte flips (last 128 burn 5M gas)
-- Tile fetch metrics: 64 valid corpus windows, 12,512 B direct, 3,908 B chunk median, decoy `k = 8` or `16`
-- Spatial rejected counts on fixed benchmark: 28 of 67 corpus rejected, 813 of 1,500 random rejected (and combined legality counts if `layer_loss` changes)
-- Unchanged Shapely vs Node.js overlap diff: mean 0.000158 ha, max 0.000499 ha
+## GFC-2025-v1.13 refresh (paper-real-final): per number change table
+Loss vintage everywhere is now `GFC-2025-v1.13` (loss 2021 to 2025), cited with `hansen2013` (Science paper, DOI on Crossref only) plus new `hansen2025data` (dataset page, CC BY 4.0, fetched 2 Dec 2026, from `prototype/DATA-SOURCES.md` and `HANSEN-2025-REPORT.md` section 1). Line numbers refer to `paper/main.tex` after this pass. Recomputes ran in a temp copy of `git archive HEAD prototype` (scratchpad, `node_modules` copied from `_evals-clean`, Greenpeace layer rebuilt from the local raw shapefile with `pyshp`, sha256 matched `23c96480...d792`, Descals tiles via `GEOTRACE_AGE_TILES_DIR`), all `nice -n 10`, nothing written into the repo.
 
-### Additions to the refresh list (paper-real-fix1, F3). Line numbers refer to `paper/main.tex` after this fix
-JRC baseline plus loss layer, source `prototype/results/eval/jrc/compare.json` and `rq1.jrc-original-sets.json`:
-- L180: random compliant 71 to 282 and review 616 to 405, 813 rejected; corpus compliant 25 to 21, review 14 to 18, 28 rejected, 57 of 67 (proxy 67 of 67); 20 of 1,500 and 0 of 67 layer-compliant despite a 10 m pixel; 0.84 and 2.46 percent drop shares.
-- L180: mean 0.000158 ha and max 0.000499 ha overlap diff (random set only, `B_random_default.loss_overlap_abs_diff_ha`). L249 repeats 20 of 1,500. L106 holds the 2,646 JRC features (baseline, not loss).
-- L182, L30, L242, L243, L256: 329 loss plots, 13 misses (4.0 percent), 89.6 and 37.3 percent fit, 62.7 percent refused.
-Age and cap, source `age-eval.json`, `yield-corpus.json` (depend on the loss limb through combined verdicts):
-- L184: 22 of 34 and 283 of 454 rated (these depend on the Descals layer, not loss); cap counts 45 flagged and 8 signable at 0.5 and 1.0 times, 63 flagged, 18 over cap and 2 signable at 1.01 and 2.0 times (spatial compliance gates which plots are signable).
-Legality and combined verdicts, source `legality-corpus.json`, `riau-profile.json`:
-- L184: 288 of 1,500 outside region, 59 Fail, 122 match, 839 rejected, 655 review, 6 compliant, corpus 29, 36, 2. L172: 11 of 12 compliant corpus plots lack a concession match. L103 and L249: 74 percent unknown status (Greenpeace, not loss).
-Scenario A (refreshed in part 2 from `prototype/results/scenarios-anvil.json`): plots `compliant-001` and `-002`, 108,013 gas, 30 ms. These depend on the loss layer through the spatial verdict, recheck the plot ids and gas after the hansen-2025 merge.
+| Line | Old | New | Source |
+|---|---|---|---|
+| 30, 93, 106, 256 | Hansen `GFC-2024-v1.12`, loss 2021 to 2024 | `GFC-2025-v1.13`, loss 2021 to 2025 | `HANSEN-2025-REPORT.md` s1, `results/hansen2025/loss-stats.json` |
+| 106 | (no counts) | 17,283 features, 368,225 ha, polygons under 5 ha dropped | `loss-stats.json` (`features`, `totalHa`), report s1 |
+| 122 | (no tree counts) | epoch 2025: 163,984 non-empty tiles, 4,781,486 loss cells | `data/zk/manifest.json`, report s3 |
+| 103 | ruleset id `+YIELD:`, `+FOREST:`, optional `+LEGAL:` | `+YIELD:`, `+FOREST:`, `+LOSS:`, optional `+LEGAL:`, loss hash bound, `WrongRuleset` on pinned old id, vector `datasetEpoch` operator managed, protected area layer unbound | report s4 (`rulesetCompose.js`) |
+| 30, 182, 242 | 13 FN of 329 loss plots (4.0 percent) | 13 of 335 (3.9 percent), 28 corpus + 307 random | `eval/zk/out/agree.json` (corpus 32/26/2, random 252/296/11), computed (26+2)+(296+11)=335 |
+| 182 | 58 and 548 agree, 60 and 559 fit, 7 and 941 refused, 11 FN | unchanged, rechecked: corpus 58 (32+26), random 548 (252+296), 559, 941 (934+7), 11, circuit equals raster 60 and 559 | `agree.json` |
+| 180 | overlap diff mean 0.000158 ha, max 0.000499 ha | mean 0.000162 ha, max 0.000499 ha, 1,500 of 1,500 agree, grid disagreements none | `results/hansen2025/rq1-2025.json` (`results/eval/rq1.json` is still the proxy baseline run and was NOT used) |
+| 180 | random 1,500 compliant 282, review 405, rejected 813 (2024 loss plus JRC) | 270, 390, 840 on 2025 loss plus JRC, 31 flips all stricter (19 review to rejected, 8 compliant to rejected, 4 compliant to review), 15 only because of 2025 polygons, corpus 21/18/28 unchanged, 57 of 67 vs labels unchanged | `results/hansen2025/engine-verdicts-summary.json`, `flip-ids.json`, `rq1-2025.json`, report s5. Stated as plumbing, not accuracy |
+| 180 | 71/616/813 proxy, 25/14/28 corpus proxy | unchanged (earlier proxy baseline on 2024 loss, labelled as such) | `results/eval/jrc/rq1.hansen-proxy-baseline.json` |
+| 184 | combined random 839 rejected, 655 review, 6 compliant | 866, 619, 15 on 2025 loss, legality on. Corpus 29/36/2 unchanged. 288 outside region, 59 Fail, 122 match unchanged | RECOMPUTED here: `node eval/legality-corpus.mjs` (output `legality-corpus.json`, `spatialStatus` random 270/390/840, corpus 21/18/28). The committed `results/legality/legality-corpus.json` is STALE (its `spatialStatus` is the proxy baseline 71/616/813 and 25/14/28, so even the old 839/655/6 was a proxy plus 2024 figure) |
+| 184 | 22 of 34, 283 of 454 rated, cap 45 flagged / 8 signable, 63 flagged, 18 over cap, 2 signable | unchanged, RECOMPUTED here: `age-eval.json` byte identical, `yield-corpus.json` `summary` identical (rows only gain `protected_area_intersection` tags) | `node eval/age-eval.mjs`, `node eval/yield-corpus.mjs` |
+| 161, 172 | Scenario A 108,013 gas, oracle 30 ms | 108,025 gas, 13 ms, same plots `compliant-001`, `-002` signed, replay `AttestationReplay` | RECOMPUTED: `node scripts/scenarios.mjs all` on local anvil in the temp copy (calldata hash bytes of the new ruleset id explain +12 gas) |
+| 172, 187 | direct 87,306, mock EntryPoint 112,801, real 142,182 and 148,199 | direct 87,306, mock 112,813, real 142,182 and 148,199 (7 run medians) | RECOMPUTED: `node eval/measure-feasibility.mjs`. Ratios 21.6x and 20.7x unchanged |
+| 30, 77, 137 | 123 Foundry, 289 core, 119 oracle, 23 zk (earlier), 81 Noir (earlier) | 127 Foundry, 298 core, 124 oracle, 23 zk now re-run, 81 Noir still earlier | RECOMPUTED in the temp copy: `forge test` 127 passed, `vitest` core 298 of 298, oracle 124 of 124, zk 23 of 23. Foundry split 50 and 27 dropped from text for space |
+| 189 | verify 2,712,830, settleWithProof 2,805,604 | unchanged, re-measured on the new build (`PolicyWalletZk.t.sol`), deploy 4,894,863 and 24,245 B also identical | report s5 |
+| 177 | cost, mutants, unlinkability, byte flips, EntryPoint gas, tile fetch from the v2 update | labelled as the earlier 2024 epoch, not re-run because circuit, vk, `HonkVerifier` are byte identical (hashes in `results/hansen2025/hashes-*.txt`) | `eval/zk/out/cost.json`, `mutants.json`, `unlink.json`, `tile-privacy-v2.json` (`staleNote`) |
+| 194 | tile fetch figures (12,512 B, 3,908 B, 745 chunks) | same numbers, labelled as measured on the 2024 tile set (133,883 tiles), not the 163,984 of 2025 | `zk/tile-privacy-v2.json` |
+| 229 | 66 rows, 52 of 54 cheats rejected, S02 and S47 | unchanged, rechecked: 49 reject, 10 accept, 5 info reject, 2 accept-circuit, public input root is the 2025 root `0x0ecf...44ac` | `eval/zk/out/soundness.json` |
+| 227 | 30 hostile manifests, 14/3/5/3/5 | unchanged but labelled "earlier proxy-baseline run, not re-run": `eval/adversarial.mjs` cannot complete on the JRC baseline because its clean plot `compliant-000` is Review there (crashes at D05 with undefined verdict). Pre-existing, not caused by the loss update | attempted rerun in temp copy |
+| fig-arch | "Hansen loss v1.12 and 8x8 tile tree" | "Hansen v1.13 loss 2021-25, 8x8 tiles", exported with `cairosvg fig-arch.svg -o fig-arch.pdf -W 504 -H 270`, viewed with `pdftoppm` (clear margins) | figure source |
+| future work | "Hansen 2025 loss update" | removed (implemented), added "binding the protected area layer into the ruleset id" | report s4 (gap remains) |
+| 249 | (none) | threat 9 adds: Hansen layer not field validated, publisher cautions against mixing v1.0 and v1.13 | `HANSEN-2025-REPORT.md` s1 |
+
+Not refreshed: cost.json numbers, mutants, unlinkability, EntryPoint gas and calldata, byte flips, tile fetch (earlier epoch, labelled), Noir test count 81 (not re-run, `main.nr` is the same blob), adversarial 30 manifest counts (harness cannot run on JRC, labelled), `eval/zk/anvil-gas.sh` numbers (v1, not used). The 7 Python JRC tests were not re-run (JRC unaffected). Page budget: about 25 lines of prose trimmed (duplicate caveats kept once, RQ4 flake sentence kept in threat 10 only, signing registry sentence kept in threat 9 only, hostile cap list compacted, the 50 and 27 Foundry split and two derived percentages dropped). No caveat or limit removed. Foundry, core and oracle numbers are from the temp copy of HEAD, which includes merge b15e652.
 
 ## paper-real-fix1 (reaudit F2 to F4, F6 to F12, F14, F15)
 - F2: yield table stated as invented unverified placeholder, Monzon and Zhao cited as literature to calibrate against only (still in bib as UNVERIFIED).
