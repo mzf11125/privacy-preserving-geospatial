@@ -5,9 +5,9 @@
   "params": {
    "yieldTPerHaYear": {
     "immature": 0,
-    "young": 30.6,
-    "prime": 30.6,
-    "old": 30.6
+    "young": 28,
+    "prime": 35,
+    "old": 27
    },
    "extractionFactor": 1,
    "periodYears": 1,
@@ -318,7 +318,7 @@
    "category": "compliant",
    "derivedAgeClass": "young",
    "unratedWhy": null,
-   "capKg": 75794.16214137504,
+   "capKg": 69354.13529276146,
    "claims": {
     "1": {
      "status": "compliant",
@@ -429,7 +429,7 @@
    "category": "compliant",
    "derivedAgeClass": "prime",
    "unratedWhy": null,
-   "capKg": 120036.77409812983,
+   "capKg": 137296.96383773017,
    "claims": {
     "1": {
      "status": "compliant",
@@ -499,7 +499,7 @@
    "category": "compliant",
    "derivedAgeClass": "prime",
    "unratedWhy": null,
-   "capKg": 71261.12485171384,
+   "capKg": 81507.82254280995,
    "claims": {
     "1": {
      "status": "compliant",
@@ -532,7 +532,7 @@
    "category": "non_compliant",
    "derivedAgeClass": "old",
    "unratedWhy": null,
-   "capKg": 67925.22245687402,
+   "capKg": 59934.01981488885,
    "claims": {
     "1": {
      "status": "rejected",
@@ -661,7 +661,7 @@
    "category": "non_compliant",
    "derivedAgeClass": "old",
    "unratedWhy": null,
-   "capKg": 105044.00080965055,
+   "capKg": 92685.88306733871,
    "claims": {
     "1": {
      "status": "rejected",
@@ -700,7 +700,7 @@
    "category": "non_compliant",
    "derivedAgeClass": "old",
    "unratedWhy": null,
-   "capKg": 91544.89531753628,
+   "capKg": 80774.90763312025,
    "claims": {
     "1": {
      "status": "rejected",
@@ -739,7 +739,7 @@
    "category": "non_compliant",
    "derivedAgeClass": "old",
    "unratedWhy": null,
-   "capKg": 38799.53568947725,
+   "capKg": 34234.88443189169,
    "claims": {
     "1": {
      "status": "rejected",
@@ -778,7 +778,7 @@
    "category": "non_compliant",
    "derivedAgeClass": "old",
    "unratedWhy": null,
-   "capKg": 75294.30741583777,
+   "capKg": 66436.1536022098,
    "claims": {
     "1": {
      "status": "rejected",
@@ -817,7 +817,7 @@
    "category": "non_compliant",
    "derivedAgeClass": "old",
    "unratedWhy": null,
-   "capKg": 77095.63453335411,
+   "capKg": 68025.55988237126,
    "claims": {
     "1": {
      "status": "rejected",
@@ -856,7 +856,7 @@
    "category": "non_compliant",
    "derivedAgeClass": "old",
    "unratedWhy": null,
-   "capKg": 87941.17171380576,
+   "capKg": 77595.15151218155,
    "claims": {
     "1": {
      "status": "rejected",
@@ -932,7 +932,7 @@
    "category": "non_compliant",
    "derivedAgeClass": "old",
    "unratedWhy": null,
-   "capKg": 41572.990809762385,
+   "capKg": 36682.05071449622,
    "claims": {
     "1": {
      "status": "rejected",
@@ -1016,7 +1016,7 @@
    "category": "boundary_overlap",
    "derivedAgeClass": "old",
    "unratedWhy": null,
-   "capKg": 137695.50053200783,
+   "capKg": 121496.02988118338,
    "claims": {
     "1": {
      "status": "rejected",
@@ -1096,7 +1096,7 @@
    "category": "boundary_overlap",
    "derivedAgeClass": "old",
    "unratedWhy": null,
-   "capKg": 78100.98648042229,
+   "capKg": 68912.63512978436,
    "claims": {
     "1": {
      "status": "rejected",
@@ -1344,7 +1344,7 @@
    "category": "boundary_overlap",
    "derivedAgeClass": "old",
    "unratedWhy": null,
-   "capKg": 45077.21699361198,
+   "capKg": 39774.01499436351,
    "claims": {
     "1": {
      "status": "rejected",
@@ -1428,7 +1428,7 @@
    "category": "boundary_overlap",
    "derivedAgeClass": "young",
    "unratedWhy": null,
-   "capKg": 127513.63516459145,
+   "capKg": 116679.14328786144,
    "claims": {
     "1": {
      "status": "review",
@@ -1832,7 +1832,7 @@
    "category": "adjacent_to_loss",
    "derivedAgeClass": "prime",
    "unratedWhy": null,
-   "capKg": 75887.29843436921,
+   "capKg": 86799.19755565106,
    "claims": {
     "1": {
      "status": "compliant",
@@ -2021,7 +2021,7 @@
    "category": "adjacent_to_loss",
    "derivedAgeClass": "young",
    "unratedWhy": null,
-   "capKg": 63070.51407915731,
+   "capKg": 57711.58151034002,
    "claims": {
     "1": {
      "status": "compliant",
@@ -2054,7 +2054,7 @@
    "category": "adjacent_to_loss",
    "derivedAgeClass": "old",
    "unratedWhy": null,
-   "capKg": 43567.29996796806,
+   "capKg": 38441.735265854164,
    "claims": {
     "1": {
      "status": "compliant",
