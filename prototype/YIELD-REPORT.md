@@ -1,7 +1,9 @@
 # Production cap (mass balance limb), oracle side
 
 Branch `yield-limb`, from origin/main (ZK v2 and the updated paper included). Nothing pushed.
-This is an implementation consistency result. There is no field ground truth, and every yield number below is an UNVERIFIED assumption.
+This is an implementation consistency result. There is no field ground truth.
+
+**Update 4 Dec 2026 (owner decision): the cap is a plausibility CEILING, not a yield estimate.** The per class yield numbers 10, 25 and 15 were invented placeholders and are gone. The defaults are now immature 0 and young, prime and old all 30.6 t FFB per hectare per year. The 30.6 is the attainable yield that Zhao et al. 2023 quote from Monzon et al. 2021 (never Monzon et al. 2023). See the section "The ceiling" below. Statements further down that call the yield numbers invented describe the superseded table and are kept only as history.
 
 ## Design
 
@@ -24,6 +26,24 @@ What it costs:
 - The wallet and anyone reading the verdict cannot tell which limb failed. A Review could be a spatial review or an over-cap claim. The reason is only in the oracle refusal and the off-chain evidence.
 - The cap parameters are committed through the ruleset id, see the next section.
 - An over-cap claim is Review, not Fail. Neither is signable, so the wallet outcome is the same.
+
+## The ceiling
+
+What it is. `DEFAULT_YIELD_PARAMS.yieldTPerHaYear` is `{ immature: 0, young: 30.6, prime: 30.6, old: 30.6 }` in t FFB per hectare per year, with k = 1 (the claim is in FFB) and a one year period. The cap of a plot is its engine area times 30.6 t times 1000 kg for a bearing age class, and 0 for an immature plot.
+
+Why it is a valid upper bound. Zhao et al. 2023 (accepted manuscript) say bearing starts about 3 years after planting, yields peak around 8 to 9 years, peak yields are typically maintained until 18 years and decline gradually from 19 years. So no bearing age should exceed the attainable peak, and one ceiling for every bearing class bounds them all. The same paper quotes the attainable yield of 30.6 t FFB per hectare from Monzon et al. 2021. The age class boundaries (immatureMax 2, youngMax 7, primeMax 18) are consistent with that shape.
+
+Where it is loose. Young and old palms yield less than the peak, and no source we could read gives by how much, so for them the ceiling is looser than reality. Using one ceiling for all bearing classes is a design decision, not a finding. The per class structure is kept so an operator can load a calibrated table.
+
+What it cannot do. It does not catch a claim that is inflated but still below the ceiling. A plot whose real yield is 12 t per hectare can claim 25 t and pass. It only refuses claims no palm could physically deliver on that area, or any claim from a plot the oracle cannot rate. The age class is derived from the Descals raster, so a wrong raster year can also change whether a plot counts as immature (cap 0).
+
+Context, not used in the cap. Zhao et al. 2023 report 2020 national means for Indonesia of 15.3 t FFB per hectare for smallholders and 19.7 for large plantations. They are shown only to say how far real yields sit below the ceiling.
+
+Still unvalidated and tagged ASSUMPTION in the code: `minMajorityShare`, `minPalmShare`, the sampling coverage and work caps, the 1,500 overlap test budget and the 500 plot bound.
+
+Effect on the ruleset id. The id hashes the effective parameters, so it changed: the default `yieldRulesetId()` is now `EUDR-ID-HONESTY-1.0.0+YIELD:0x47b8baf7aeab58b3629f9b3a66e34a72491720e1b3be8c976aa791bd76a37f7f`, and the composed legality id in `results/legality/legality-corpus.json` follows. A policy wallet pinned to the previous ruleset id reverts `WrongRuleset` on `settle` and `settleWithProof` until the timelocked rotation to the new id.
+
+Measured on 4 Dec 2026 (clean copy of the branch, see Reproduce). Core 300 tests passed, oracle 124 passed. Corpus eval: the summary counts by claim factor (flagged, over cap, unrated, status counts, signable) are identical before and after, because 45 of 67 plots are unrated (no palm, partial palm, mixed ages, invalid, too small, outside tiles) and 4 are immature with cap 0, and every claim is a multiple of the plot's own cap, so a larger cap moves the claim with it. Only `capKg` of the 18 rated bearing plots changed (they got larger, 3 young, 3 prime, 12 old) and the 4 immature plots stay at 0. Rule lists in `results/yield-corpus.json` also differ from the file committed before, for `protected_area_intersection`. That difference is not from this change: re-running the previous yield table on the current layers gives the same rule lists as the new ceiling. The committed file had been generated against older layers.
 
 ## Ruleset id per yield table
 
@@ -48,29 +68,27 @@ What a wallet and an auditor can now know:
 
 The age class is self declared and untrusted. The code only uses it as a lookup key. A farmer who declares `prime` for an old plot raises their own cap, and nothing in this change detects that. A test documents it.
 
-## Assumptions list (all UNVERIFIED, none sourced, none a claim of agronomic accuracy)
+## Parameter status
 
-| Parameter | Default | Where |
+| Parameter | Default | Status |
 |---|---|---|
-| FFB yield t/ha/year, immature | 0 | `DEFAULT_YIELD_PARAMS` |
-| young | 10 | same |
-| prime | 25 | same |
-| old | 15 | same |
-| extraction factor k | 1 (the claim is in FFB) | same |
-| claim period | 1 year | same |
-| age class of every corpus plot in the eval | prime | `eval/yield-corpus.mjs` |
+| FFB ceiling, immature | 0 | No or few fruits before about age 3 (Zhao et al. 2023, accepted manuscript) |
+| FFB ceiling, young, prime, old | 30.6 t/ha/yr each | Attainable yield, Zhao et al. 2023 quoting Monzon et al. 2021. One ceiling for all bearing classes is a design decision |
+| extraction factor k | 1 (the claim is in FFB) | Design choice |
+| claim period | 1 year | Design choice |
+| minMajorityShare 0.6, minPalmShare 0.8, coverage 0.99, work caps | as in code | ASSUMPTION, UNVERIFIED |
 
-The age class is declared by the manifest and is untrusted. A farmer who declares a higher yielding class raises their own cap. The cap therefore only bounds claims against the declared class, it does not verify the class.
+The age class is derived from the planting year raster, the manifest label is only a consistency check (see AGE-REPORT.md). The sections below that describe an invented table or a self declared age describe earlier states of the branch.
 
 ## Measured
 
 Tests, run once at the end (one heavy job at a time, `nice -n 10`):
 
-| Suite | Result | Before this branch |
-|---|---|---|
-| packages/core (vitest) | 150 passed (10 files) | 132 |
-| packages/oracle (vitest) | 32 passed (4 files) | 19 |
-| contracts (`forge test`) | 123 passed, 0 failed, 0 skipped | 122 (derived, the only added test is one) |
+| Suite | Result |
+|---|---|
+| packages/core (vitest) | 300 passed (15 files), 298 before the ceiling change |
+| packages/oracle (vitest) | 124 passed (11 files) |
+| contracts (`forge test`) | not re-run for the ceiling change, no contract changed |
 
 These were run once in a clean copy of the worktree (`git archive HEAD` into the scratchpad, workspace links resolving inside the copy). The scripts that need a local chain (`scenarios.mjs`, `anvil-gas.sh`) were not run, they only changed to pin `yieldRulesetId()`.
 
@@ -83,14 +101,16 @@ New tests:
 
 Corpus eval (`eval/yield-corpus.mjs`, output `results/yield-corpus.json`): 67 plots, one synthetic claim per plot at a multiple of that plot's own cap, with the layers loaded by `loadLayers`.
 
-| Claim / cap | Production flagged | Signable (status compliant) |
-|---|---|---|
-| 0.5 | 0 of 67 | 25 |
-| 1.0 (exactly at cap) | 0 of 67 | 25 |
-| 1.01 | 63 of 67 | 0 |
-| 2.0 | 63 of 67 | 0 |
+Current run (4 Dec 2026, 30.6 ceiling, real Descals tiles):
 
-The 4 never flagged are the zero area invalid geometries (`invalid_geometry-052`, `-053`, `-054`, `-056`). Their cap is 0 and the synthetic claim is 0, and they already fail the spatial limb. The 25 signable are the spatial result alone (12 compliant, 12 adjacent_to_loss, 1 invalid_geometry that still evaluates as compliant under the engine, unchanged by this branch). This shows the gate behaves consistently with its definition. It says nothing about real over-reporting.
+| Claim / cap | Production flagged | Over cap | Signable (status compliant) |
+|---|---|---|---|
+| 0.5 | 45 of 67 | 0 | 8 |
+| 1.0 (exactly at cap) | 45 of 67 | 0 | 8 |
+| 1.01 | 63 of 67 | 18 | 2 |
+| 2.0 | 63 of 67 | 18 | 2 |
+
+The 45 flagged at 0.5 and 1.0 are the unrated plots (no palm pixel, partial palm cover, mixed ages, invalid geometry, too small, outside tiles). The 18 over cap at 1.01 are the rated bearing plots (3 young, 3 prime, 12 old). The 4 immature plots have cap 0 and a claim of 0. These counts are identical to the run with the old table. This shows the gate behaves consistently with its definition. It says nothing about real over-reporting.
 
 ## Reproduce
 
@@ -99,7 +119,7 @@ cd prototype
 nice -n 10 npx vitest run --root packages/core
 nice -n 10 npx vitest run --root packages/oracle
 (cd contracts && nice -n 10 forge test)
-nice -n 10 node eval/yield-corpus.mjs
+GEOTRACE_AGE_TILES_DIR=<25 Descals riau tiles> nice -n 10 node eval/yield-corpus.mjs
 ```
 
 ## What changed after the independent review
@@ -112,7 +132,7 @@ nice -n 10 node eval/yield-corpus.mjs
 
 ## Yield sources read
 
-Documentation only. No default, computed value, test or result file changed. Retrieved 2026-12-03 by the owner side research pass. Every quote below is verbatim (marked as quotes) from the page named, nothing is recalled from memory.
+Retrieved 2026-12-03 by the owner side research pass. Every quote below is verbatim (marked as quotes) from the page named, nothing is recalled from memory.
 
 ### Zhao et al. 2023, accepted manuscript, READ
 
@@ -128,8 +148,10 @@ Documentation only. No default, computed value, test or result file changed. Ret
 |---|---|
 | Age class boundaries 2, 7, 18 (bearing from about 3, peak about 8 to 9, maintained to 18, decline from 19) | Yes, consistent with the cited shape (qualitative) |
 | Tonnes per hectare by age | NO. Zhao Fig. 1 is an image with no readable axis values. No readable by-age table exists in the sources reached |
-| young 10, prime 25, old 15, immature 0 t FFB/ha/yr | ASSUMPTION, UNVERIFIED, from no source |
-| 15.3, 19.7 (2020 national means) and 30.6 (attainable), t FFB/ha/yr | Plausibility context only. Prime 25 lies between the means and the attainable, which is context and not a derivation |
+| 30.6 t FFB/ha/yr attainable yield | Yes, as quoted by Zhao et al. 2023 from Monzon et al. 2021 (accepted manuscript read, Monzon et al. 2021 itself not read). Used as the single ceiling for young, prime and old |
+| immature 0 | Yes, qualitatively (bearing starts about 3 years after planting) |
+| 15.3, 19.7 (2020 national means) | Context only, not used in the cap |
+| young 10, prime 25, old 15 (the earlier table) | Removed. They were from no source |
 
 ### Monzon et al. 2023, NOT readable
 
@@ -141,15 +163,15 @@ The only OER figure found in a fetched page is 21 percent, "using an average OER
 
 ### Not fetched
 
-yieldgap.org Indonesia oil palm page (the cited source of Zhao Fig. 1), Woittiez et al. 2017 full text (European Journal of Agronomy 83, 57-77), BPS Statistik Kelapa Sawit Indonesia, PPKS (IOPRI) standard yield tables, Monzon et al. 2021. These are the next targets for real by-age numbers.
+yieldgap.org Indonesia oil palm page (the cited source of Zhao Fig. 1), Woittiez et al. 2017 full text (European Journal of Agronomy 83, 57-77), BPS Statistik Kelapa Sawit Indonesia, PPKS (IOPRI) standard yield tables, Monzon et al. 2021. These are the next targets for real by-age numbers. Monzon et al. 2021 is the original source of the 30.6.
 
 ## Open problems
 
-1. The tonnes per class are invented assumptions. Only the age class boundaries have a cited shape (Zhao et al. 2023, accepted manuscript read, see Yield sources read). A cited, locally calibrated by-age table (and a read of it) is needed before any real claim. Decision (4 Dec 2026, delegated to the maintainers by the owner): the per class yields stay explicit placeholders and no value is changed without a source that can be read in full, because replacing them with a cited ceiling would change the cap and force a new evaluation and audit for a number that still would not be a by age yield. A real calibration needs either the full text of Monzon et al. 2023 (for example through the university library) or local plantation records supplied by an operator, and it is listed as future work in the paper.
-2. Age class is self declared. A binding to verified planting data or a satellite derived age is needed, otherwise the cap is only as honest as the label.
+1. The cap is a ceiling, not a yield. There is no readable by age yield table, so young and old palms get the same 30.6 as the peak, and inflation below the ceiling (25 t claimed where 12 t is real) is not caught. Decision (4 Dec 2026, owner): the earlier decision of 4 Dec 2026 that the invented per class placeholders stay is SUPERSEDED. The cap now uses the cited attainable yield 30.6 (Zhao et al. 2023 quoting Monzon et al. 2021) for every bearing class and 0 for immature, and says openly that it is a ceiling. A calibrated by age table, from the full text of Monzon et al. 2023 or from operator plantation records, remains future work and can replace the single ceiling through the existing per class override.
+2. The age class is now derived from the Descals planting year raster (see AGE-REPORT.md). Its error (RMSE 2.65 years overall, 4.89 smallholder) can move a plot across a class edge, and an immature plot has a cap of 0.
 3. Overlapping plots are refused, not merged. A manifest of adjacent plots with tiny digitizing overlaps will be Review until fixed.
 4. The wallet cannot tell which limb failed, and a Pass with no deliveries is indistinguishable on chain from a Pass that was checked against the cap.
 5. The claim is a single annual FFB figure. No period split, no carry over stock, no conversion to CPO, and `core/massBalance.js` (the ledger) is still not wired. Float summation can differ from a single multiplication in the last digits (about 5e-7 kg for 500 plots), so split deliveries exactly at the cap may be refused.
 6. The cap is not on the ZK path by design. The ZK layer exposes only a coarse area class, so an exact cap there would reintroduce the area leak. The oracle sees the exact geometry, so the cap leaks nothing new to the oracle.
-7. The corpus eval is circular. Claims are multiples of the oracle's own cap and every plot is assumed prime, so it checks plumbing only.
+7. The corpus eval is circular. Claims are multiples of the oracle's own cap, so it checks plumbing only.
 8. Environment note: `prototype/node_modules` in this worktree is an untracked directory of symlinks into the main checkout's dependencies, with `@geotrace/*` and `@paperb/oracle` pointing at this worktree. Not part of any commit.

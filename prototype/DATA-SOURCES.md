@@ -208,7 +208,7 @@ This document records every external dataset, literature source, and synthetic f
 
 ### Prototype usage and limits for both papers
 
-The numerical yield parameters currently encoded in `DEFAULT_YIELD_PARAMS` in `prototype/packages/core/src/yieldCap.js` (`immature: 0`, `young: 10`, `prime: 25`, `old: 15` t FFB/ha/year, `k: 1`, `periodYears: 1`) are **invented implementation placeholders, not extracted from these papers**. Only the age class boundaries are consistent with a cited shape (Zhao et al. 2023, accepted manuscript read). The tonnes per class remain `UNVERIFIED` assumptions. Monzon et al. 2023 was read as an abstract only and no number is attributed to it.
+Use in the prototype (updated 4 Dec 2026, owner decision). `DEFAULT_YIELD_PARAMS` in `prototype/packages/core/src/yieldCap.js` is a plausibility ceiling, not a yield estimate: `immature: 0` and `young`, `prime`, `old` all `30.6` t FFB/ha/year, `k: 1`, `periodYears: 1`. The 30.6 is the attainable yield that Zhao et al. 2023 (accepted manuscript read, publisher version not read) quote from Monzon et al. 2021, so cite it as "Zhao et al. 2023, quoting Monzon et al. 2021", never as Monzon et al. 2023. The age class boundaries (2, 7, 18) are consistent with the Zhao age shape (bearing from about 3 years, peak around 8 to 9, maintained to 18, decline from 19). Using one ceiling for every bearing class is a design decision, and it is looser than reality for young and old palms because no source read gives their numbers. The national means 15.3 and 19.7 t FFB/ha (2020) are context only and are not used in the cap. Monzon et al. 2023 was read as an abstract only and no number is attributed to it. The earlier invented values (10, 25, 15) were removed.
 
 ---
 
