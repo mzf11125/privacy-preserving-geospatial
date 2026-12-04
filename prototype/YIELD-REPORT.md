@@ -3,7 +3,7 @@
 Branch `yield-limb`, from origin/main (ZK v2 and the updated paper included). Nothing pushed.
 This is an implementation consistency result. There is no field ground truth.
 
-**Update 4 Dec 2026 (owner decision, second update): the cap is a plausibility CEILING built from an official POTENTIAL yield table by age, not a yield estimate.** The per class values are 0 (immature), 28.0 (young), 35.0 (prime) and 27.0 (old) t FFB per hectare per year, from Permentan 131/2013 Tabel 3 (PPKS 2009), best land class S1, maximum over the ages in each class. They replace the flat 30.6 ceiling of the first update on the same day, which replaced the invented 10, 25, 15 placeholders. See the section "The ceiling". Text further down that describes the 30.6 table or the invented table is history.
+**Update 4 Dec 2026 (owner decision, second update, wording corrected the same day): the cap is a TYPICAL-HIGH SCREEN built from an official POTENTIAL yield table by age, not a yield estimate and not a ceiling against observation.** Observed large company blocks exceed it (see "Observed company yields"), so it can send a true high yielder to Review. The per class values are 0 (immature), 28.0 (young), 35.0 (prime) and 27.0 (old) t FFB per hectare per year, from Permentan 131/2013 Tabel 3 (PPKS 2009), best land class S1, maximum over the ages in each class. They replace the flat 30.6 ceiling of the first update on the same day, which replaced the invented 10, 25, 15 placeholders. See the section "The ceiling". Text further down that describes the 30.6 table or the invented table is history.
 
 ## Design
 
@@ -42,9 +42,9 @@ What it is. `DEFAULT_YIELD_PARAMS.yieldTPerHaYear` is `{ immature: 0, young: 28.
 
 Why class maxima and not a per year lookup. The Descals derived age has an RMSE of 2.65 years overall and 4.89 for smallholders, and plots can mix ages, so a per year lookup would claim precision the age does not have. The maximum over the class is the valid upper bound. Why S1. The plot's land class is unknown, so the best case is the only safe bound. A lower class would be tighter (S2 maxima 26, 32, 26 and S3 maxima 23, 30, 24).
 
-Why it is an upper bound and why it is loose. These are potentials (best case, good practice), not observed yields. They sit far above the 2020 national means from Zhao et al. 2023, 15.3 for smallholders and 19.7 for large plantations, which are context only. The prime value 35.0 is also above the attainable 30.6 that Zhao quote from Monzon et al. 2021 (the S2 peak 32.0 and S3 peak 30.0 bracket it). The young value is driven by age 7 and is more than four times the age 3 value of 6.0.
+Why it is a loose screen and not a ceiling. These are potentials (best case, good practice), not observed yields. They sit far above the 2020 national means from Zhao et al. 2023, 15.3 for smallholders and 19.7 for large plantations, which are context only. The prime value 35.0 is also above the attainable 30.6 that Zhao quote from Monzon et al. 2021 (the S2 peak 32.0 and S3 peak 30.0 bracket it). The young value is driven by age 7 and is more than four times the age 3 value of 6.0.
 
-What it cannot do. It does not catch a claim that is inflated but still below the ceiling. A plot whose real yield is 12 t per hectare can claim 25 t and pass. It only refuses claims no palm could deliver even at the potential, and any claim from a plot the oracle cannot rate. The age class is derived from the Descals raster, so a wrong raster year can move a plot to another class, and an immature plot has a cap of 0.
+What it cannot do. It does not catch a claim that is inflated but still below the cap, and it is not a ceiling against observation, because the best company blocks exceed it (next section), so it can send a true high yielder to Review. A plot whose real yield is 12 t per hectare can claim 25 t and pass. It only refuses claims no palm could deliver even at the potential, and any claim from a plot the oracle cannot rate. The age class is derived from the Descals raster, so a wrong raster year can move a plot to another class, and an immature plot has a cap of 0.
 
 Discrepancy kept open. The table peaks at ages 10 to 12 and declines from 13, while Zhao et al. 2023 say the peak is around 8 to 9 and held to 18, with decline from 19. The age class boundaries (immatureMax 2, youngMax 7, primeMax 18) follow the Zhao shape. Because each class takes the table maximum, the discrepancy cannot make the cap lower than the table, but it means the class edges are not tuned to the table.
 
@@ -164,9 +164,17 @@ Retrieved 2026-12-03 by the owner side research pass. Every quote below is verba
 | 15.3, 19.7 (2020 national means) | Context only, not used in the cap |
 | young 10, prime 25, old 15 (the earlier table) | Removed. They were from no source |
 
-### Monzon et al. 2023, NOT readable
+### Observed company yields (Monzon et al. 2023, full text read 2026-12-04, Fig. 4 as a plot only)
 
-DOI 10.1016/j.agsy.2023.103689. The full text download was truncated on every attempt. Only the abstract was read, via the Semantic Scholar API, and it has no tonnes by age. Nothing is attributed to it except what that abstract says ("Average yield represented 42% of the attainable yield, with largest yield gaps occurring in young plantations."). The earlier comment claims of a 5 to 10 year peak and a 13.9 t FFB/ha/yr mean were removed because nobody read them there.
+Monzon et al. 2023, Agricultural Systems 210:103689, DOI 10.1016/j.agsy.2023.103689. The full text was read from the open access copy at https://edepot.wur.nl/636416 (13 pages, sha256 `98884c2d...ffa1fac`). It is a READ source only: no data file was copied and nothing is redistributed. Licence, verbatim from page 1: "This is an open access article under the CC BY-NC-ND license (http://creativecommons.org/licenses/by-nc-nd/4.0/)." No derivatives, so only short attributed quotes are used.
+
+Fig. 4 plots measured FFB yield by palm age for large plantations, "207 commercial blocks located in mineral soils in Sumatra and Kalimantan between 2010 and 2020 (total of 1908 block-year observations)" from "two private oil palm companies". The values below were read BY EYE from a plot, so they are APPROXIMATE (about +/- 2 t) and are not citable numbers: about 40 to 46 t FFB/ha/yr at ages 7 to 10 for the best large company block-years (n=1908, two companies, Sumatra and Kalimantan), the ten best blocks per age about 36 to 43 at ages 6 to 12 and about 28 to 33 beyond age 19. So the Permentan class maxima 28, 35 and 27 are NOT a ceiling against observation. A legitimate high yielding company block can exceed them and be sent to Review.
+
+The same paper (Sec. 2.3) treated smallholder fields with annual FFB yield above 35 t/ha as unrealistic: "in some fields, annual FFB yield exceeded 35 t FFB ha-1, suggesting that the reported harvested FFB may have included bunches from other adjacent fields". Those fields were excluded after verification. This is consistent with the 35.0 prime value as a screen for smallholder claims, but it is a data cleaning rule of that paper and not a measured ceiling.
+
+Open item: calibration needs the underlying data. The company block database is described in Agus et al. 2023 (cited inside Monzon, not fetched) and could also come from company records. Until then no percentile (P90, P95) can be proposed.
+
+The earlier statement that only the abstract was read is superseded. The abstract quote ("Average yield represented 42% of the attainable yield, with largest yield gaps occurring in young plantations.") stays valid.
 
 ### Oil extraction rate and k
 
@@ -178,7 +186,7 @@ yieldgap.org Indonesia oil palm page (the cited source of Zhao Fig. 1), Woittiez
 
 ## Open problems
 
-1. The cap is a ceiling, not a yield. Decision (4 Dec 2026, owner): the earlier decisions of that day (placeholders stay, then a flat 30.6) are SUPERSEDED. The cap now uses the class maxima of the official potential table (0, 28.0, 35.0, 27.0, Permentan 131/2013 Tabel 3, PPKS 2009, S1). These are potentials far above observed means, so inflation below the ceiling (25 t claimed where 12 t is real) is not caught, the table and Zhao disagree on the age of the peak, the land class is unknown so S1 is used, and ages beyond 25 are assumed not to exceed the age 19 value. A calibrated observed by age table, from operator plantation records or a readable observed source, remains future work and can replace the table through the per class override.
+1. The cap is a typical-high screen, not a yield and not a ceiling against observation. Decision (4 Dec 2026, owner): the earlier decisions of that day (placeholders stay, then a flat 30.6) are SUPERSEDED. The cap now uses the class maxima of the official potential table (0, 28.0, 35.0, 27.0, Permentan 131/2013 Tabel 3, PPKS 2009, S1). These are potentials far above observed means, so inflation below the cap (25 t claimed where 12 t is real) is not caught, the best observed company blocks exceed it so a true high yielder can go to Review (Monzon et al. 2023 Fig. 4, approximate), the table and Zhao disagree on the age of the peak, the land class is unknown so S1 is used, and ages beyond 25 are assumed not to exceed the age 19 value. A calibrated observed by age table needs the underlying data (Agus et al. 2023 or company records) and remains future work and can replace the table through the per class override.
 2. The age class is now derived from the Descals planting year raster (see AGE-REPORT.md). Its error (RMSE 2.65 years overall, 4.89 smallholder) can move a plot across a class edge, and an immature plot has a cap of 0.
 3. Overlapping plots are refused, not merged. A manifest of adjacent plots with tiny digitizing overlaps will be Review until fixed.
 4. The wallet cannot tell which limb failed, and a Pass with no deliveries is indistinguishable on chain from a Pass that was checked against the cap.
