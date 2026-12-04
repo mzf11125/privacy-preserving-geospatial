@@ -208,7 +208,20 @@ This document records every external dataset, literature source, and synthetic f
 
 ### Prototype usage and limits for both papers
 
-Use in the prototype (updated 4 Dec 2026, owner decision). `DEFAULT_YIELD_PARAMS` in `prototype/packages/core/src/yieldCap.js` is a plausibility ceiling, not a yield estimate: `immature: 0` and `young`, `prime`, `old` all `30.6` t FFB/ha/year, `k: 1`, `periodYears: 1`. The 30.6 is the attainable yield that Zhao et al. 2023 (accepted manuscript read, publisher version not read) quote from Monzon et al. 2021, so cite it as "Zhao et al. 2023, quoting Monzon et al. 2021", never as Monzon et al. 2023. The age class boundaries (2, 7, 18) are consistent with the Zhao age shape (bearing from about 3 years, peak around 8 to 9, maintained to 18, decline from 19). Using one ceiling for every bearing class is a design decision, and it is looser than reality for young and old palms because no source read gives their numbers. The national means 15.3 and 19.7 t FFB/ha (2020) are context only and are not used in the cap. Monzon et al. 2023 was read as an abstract only and no number is attributed to it. The earlier invented values (10, 25, 15) were removed.
+Use in the prototype (updated 4 Dec 2026, owner decision, second update). `DEFAULT_YIELD_PARAMS` in `prototype/packages/core/src/yieldCap.js` is a plausibility ceiling, not a yield estimate. The per class values come from section 7c below (Permentan 131/2013 Tabel 3): `immature: 0`, `young: 28.0`, `prime: 35.0`, `old: 27.0` t FFB/ha/year, `k: 1`, `periodYears: 1`. The earlier flat 30.6 (Zhao et al. 2023 quoting Monzon et al. 2021) is superseded as the cap and is context only, as are the 2020 national means 15.3 and 19.7. The age class boundaries (2, 7, 18) are consistent with the Zhao age shape. Monzon et al. 2023 was read as an abstract only and no number is attributed to it. The earlier invented values (10, 25, 15) were removed.
+
+### 7c. Permentan 131/2013, Tabel 3 (potential FFB by age)
+
+- **What it is:** Annex of the Indonesian Ministry of Agriculture regulation, Tabel 3 "Potensi Produksi Kelapa Sawit Umur 3-25 Tahun Pada Setiap Kelas Kesesuaian Lahan" (potential production by age 3 to 25 and land suitability class S1, S2, S3), unit "TBS = Tandan Buah Segar (ton/ha/th)", credited inside the document "Sumber : PPKS (2009)" (Pusat Penelitian Kelapa Sawit). The text says "Tingkat produksi kelapa sawit yang dapat dicapai untuk setiap kelas kesesuaian lahan S1, S2, dan S3 secara potensial dapat dilihat pada Tabel 3." These are potentials (best case, good practice), mineral soil, national, no region, smallholder and estate not separated.
+- **Publisher:** Kementerian Pertanian Republik Indonesia (Menteri Pertanian).
+- **Title and number:** Lampiran Peraturan Menteri Pertanian Nomor 131/Permentan/OT.140/12/2013 tanggal 31 Desember 2013, "Pedoman Budidaya Kelapa Sawit (Elais guineensis) yang Baik".
+- **Landing URL fetched:** `https://peraturan.bpk.go.id/Download/152995/Lamp.%20Permentan%20Nomor%20131%20Tahun%202013.pdf`, 1,476,064 bytes (equals Content-Length), 60 pages.
+- **SHA-256:** `6a0860a20e90b1a0172a763f8b0ac8517b120e6c8fd74c4562a5bf1168a05a73` (recomputed 2026-12-04).
+- **Retrieval date:** 2026-12-04.
+- **Licence or reuse:** `UNVERIFIED`. The PDF states no reuse terms. Required attribution: `UNVERIFIED`, so cite the regulation and the PPKS (2009) credit.
+- **Redistributed in repo:** No. Neither the PDF nor the whole table is committed, only four derived class ceilings.
+- **Processing:** `pdftotext -layout permentan131.pdf out.txt`, then Tabel 3 was read and the S1 maximum taken over the ages in each class. Printed means 27.1, 25.0, 23.0 match the recomputed means of the 23 rows.
+- **Numbers used:** young 3 to 7 is 28.0 (age 7, S1), prime 8 to 18 is 35.0 (ages 10 to 12, S1), old 19 and over is 27.0 (age 19, S1, the table ends at age 25 and ages beyond are assumed not to exceed the age 19 value), immature 0 to 2 is 0 (the table starts at age 3). Provenance entry: `data/layers/provenance.json`, `datasets.yield_potential_table`.
 
 ---
 

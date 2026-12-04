@@ -410,6 +410,31 @@
         "zkEpoch": 2024,
         "zkRoot": "0x1762323743d0105333a967d6d5cf9a3a490daf88a616d0f35707c97460a61f5c"
       }
+    },
+    "yield_potential_table": {
+      "real": true,
+      "proxy": false,
+      "layerTable": null,
+      "file": null,
+      "title": "Pedoman Budidaya Kelapa Sawit (Elais guineensis) yang Baik, Lampiran Peraturan Menteri Pertanian Nomor 131/Permentan/OT.140/12/2013, Tabel 3 Potensi Produksi Kelapa Sawit Umur 3-25 Tahun Pada Setiap Kelas Kesesuaian Lahan",
+      "authors": "Menteri Pertanian Republik Indonesia (Kementerian Pertanian). The table is credited inside the document 'Sumber : PPKS (2009)' (Pusat Penelitian Kelapa Sawit)",
+      "publisher": "Kementerian Pertanian Republik Indonesia, hosted at peraturan.bpk.go.id",
+      "year": 2013,
+      "date": "2013-12-31",
+      "version": "Permentan No. 131/Permentan/OT.140/12/2013",
+      "doi": "none",
+      "url": "https://peraturan.bpk.go.id/Download/152995/Lamp.%20Permentan%20Nomor%20131%20Tahun%202013.pdf",
+      "bytes": 1476064,
+      "pages": 60,
+      "sha256": "6a0860a20e90b1a0172a763f8b0ac8517b120e6c8fd74c4562a5bf1168a05a73",
+      "retrievedAt": "2026-12-04",
+      "license": "UNVERIFIED (the PDF states no reuse terms)",
+      "licenseUrl": null,
+      "redistributedInRepo": false,
+      "requiredAttribution": "UNVERIFIED (cite the regulation and the credit 'Sumber : PPKS (2009)')",
+      "natureOfNumbers": "POTENTIAL yield (secara potensial), best case, mineral soil, national guideline, no region, smallholder and estate not separated. Unit TBS ton/ha/th (FFB).",
+      "usedValues": "Only four class ceilings in packages/core/src/yieldCap.js: immature 0 (table starts at age 3), young 28.0 (age 7, S1), prime 35.0 (ages 10 to 12, S1), old 27.0 (age 19, S1). The PDF and the full table are not committed.",
+      "processing": "curl -L -o permentan131.pdf <url>; sha256sum permentan131.pdf; pdftotext -layout permentan131.pdf out.txt; Tabel 3 read and the S1 maximum taken over the ages inside each age class by hand, checked with the printed means 27.1 25.0 23.0"
     }
   },
   "bbox": {
