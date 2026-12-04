@@ -38,7 +38,7 @@ EUDR compliance, zero-knowledge proofs, UltraHonk, geospatial verification, ERC-
 \label{sec:intro}
 
 \subsection{The EUDR Challenge}
-Regulation (EU) 2023/1115 \cite{reg20231115} mandates proof that production parcels had no deforestation after December 31, 2020. Regulation (EU) 2025/2650 \cite{reg20252650} deferred application to December 30, 2026 for large operators and to June 30, 2027 for micro and small enterprises. Our title names the overarching goal, whereas measured privacy applies only to the spatial conjunct for plots fitting the $32 \times 32$ window against chain observers and counterparties, leaving the registration anchor, the area class, tile fetch region, and the oracle path exposed.
+Regulation (EU) 2023/1115 \cite{reg20231115} mandates proof that production parcels had no deforestation after December 31, 2020. Regulation (EU) 2025/2650 \cite{reg20252650} deferred application to December 30, 2026 (large operators) and June 30, 2027 (micro and small enterprises). Our title names the overarching goal, but measured privacy applies only to the spatial conjunct for plots fitting the $32 \times 32$ window against chain observers and counterparties, leaving the registration anchor, the area class, tile fetch region, and the oracle path exposed.
 
 Under Article 2(28) \cite{reg20231115}, plots above 4~ha need six-digit polygons and smaller plots a point. Article 3 requires deforestation-free, legally produced commodities with due diligence. Articles 2(3) and 2(4) set the December 31, 2020 cutoff and define forest as over 0.5~ha with canopy above 10 percent and 5~m trees. One non-compliant plot blocks a shipment, and verifying fragmented smallholders remains a bottleneck \cite{gaveau2022}.
 
@@ -232,7 +232,7 @@ On ZK, 66 cheat and control rows include 10 accept controls, 2 honest rejects, a
 \label{sec:principles}
 
 \subsection{Design Principles Stated as Hypotheses}
-\textbf{DP1 (Dual-Path Verification):} Off-chain computation gates settlement via EIP-712 attestations for large plots with spatial, Descals-aged production cap, and opt-in indicative legality checks, or via ZK spatial no-loss proofs (2,712,830 forge verify gas) for fitting parcels.
+\textbf{DP1 (Dual-Path Verification):} Off-chain computation gates settlement via EIP-712 attestations (large plots, with the Descals-aged production screen and opt-in indicative legality checks) or via ZK spatial no-loss proofs for fitting parcels.
 \textbf{DP2 (Enforcement over Computation):} Decoupling spatial checks cuts gas by an estimated $19.6\times$ (ZK forge delta) to $630\times$ (oracle receipt) against the 55M gas native EVM estimate.
 \textbf{DP3 (Subordinated Agency):} Confining Layer 1 to untrusted prep prevents scripted prompt injections from moving funds, given honest oracle keys or registration.
 
@@ -253,7 +253,7 @@ Eleven threats bound these findings:
 \section{Conclusion and Future Work}
 \label{sec:conclusion}
 
-We presented a geospatial compliance architecture for EUDR palm oil supply chains on Ethereum. Using a Noir UltraHonk circuit and an ERC-4337 \texttt{PolicyWallet}, it settles spatial no-loss claims for 37.3 percent of the anchored stress plots (not field rates) fitting the $32 \times 32$ window at 32.0 times the oracle path gas (forge delta). Privacy holds only for plots within the window, against chain observers and counterparties, not against the registrar or the oracle path, and the area class, tile queries, and registration stay exposed. On the oracle path, a Descals-derived typical-high production screen and an opt-in legality proxy are folded into the verdict. Unimplemented future work covers authoritative concession and KLHK registries if public, a 0.5~ha forest baseline, binding the protected area layer into the ruleset id, age class beyond 2021, an observed by age yield table, ZK production checks, on-chain delivery commitments, mass-balance ledger wiring, an oracle TEE, larger ZK plots, PIR, and live deployment.
+We presented a geospatial EUDR palm oil compliance architecture on Ethereum. Combining GIS cross-checked by an independent reimplementation over JRC GFC2020 v4 and Hansen GFC-2025-v1.13, a Noir UltraHonk circuit, and an ERC-4337 \texttt{PolicyWallet}, it settles spatial no-loss claims for 37.3 percent of the anchored stress plots (not field rates) fitting the $32 \times 32$ window at 32.0 times the oracle path gas (forge delta). Privacy holds only for plots within the window, against chain observers and counterparties, not against the registrar or the oracle path, and the area class, tile queries, and registration stay exposed. On the oracle path, a Descals-derived typical-high production screen and an opt-in legality proxy are folded into the verdict. Future work covers authoritative concession and KLHK registries if public, a 0.5~ha forest baseline, binding the protected area layer into the ruleset id, age class beyond 2021, an observed by age yield table, ZK production checks, on-chain delivery commitments, mass-balance ledger wiring, an oracle TEE, larger ZK plots, PIR, and live deployment.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs-B}
