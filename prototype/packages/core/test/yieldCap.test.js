@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   computeYieldCap, checkProduction, polygonAreaHa, yieldRulesetId, rulesetVersionHash, RULESET_VERSION,
-  classifyPlantingYear, aggregateAgeSamples, DEFAULT_YIELD_PARAMS, YIELD_CEILING_T_FFB_HA_YEAR,
+  classifyPlantingYear, aggregateAgeSamples, DEFAULT_YIELD_PARAMS,
 } from '../src/index.js';
 import { square } from './fixtures.js';
 
@@ -165,7 +165,7 @@ describe('computeYieldCap', () => {
   it('yieldRulesetId binds dataset DOI, version, sha256, and referenceYear', () => {
     const d = yieldRulesetId();
     expect(yieldRulesetId({})).toBe(d);
-    expect(yieldRulesetId({ yieldTPerHaYear: { prime: 30.6 } })).toBe(d);
+    expect(yieldRulesetId({ yieldTPerHaYear: { prime: 35 } })).toBe(d);
     expect(yieldRulesetId({ yieldTPerHaYear: { prime: 26 } })).not.toBe(d);
     expect(yieldRulesetId({ extractionFactor: 0.2 })).not.toBe(d);
     expect(yieldRulesetId({ periodYears: 2 })).not.toBe(d);
@@ -177,20 +177,19 @@ describe('computeYieldCap', () => {
     expect(() => yieldRulesetId({ extractionFactor: -1 })).toThrow(RangeError);
     expect(() => yieldRulesetId({ referenceYear: 1800 })).toThrow(RangeError);
   });
-  it('default production cap is a ceiling: 30.6 t FFB/ha/yr for young, prime and old, 0 for immature', () => {
-    const y = DEFAULT_YIELD_PARAMS.yieldTPerHaYear;
-    expect(y).toEqual({ immature: 0, young: 30.6, prime: 30.6, old: 30.6 });
-    expect(YIELD_CEILING_T_FFB_HA_YEAR).toBe(30.6);
-    const ha = polygonAreaHa(square(101, 0.1, 0.01));
-    for (const [cls, per] of [['young', 30.6], ['prime', 30.6], ['old', 30.6], ['immature', 0]]) {
-      const plot = { plot_id: cls, geometry: square(101, 0.1, 0.01), ageClass: cls };
-      const cap = computeYieldCap([plot], { ageLookup: (pl) => ({ ok: true, ageClass: pl.ageClass }) });
+  it('default production cap is the Permentan 131/2013 Tabel 3 S1 class maximum: 0, 28, 35, 27 t FFB/ha/yr', () => {
+    expect(DEFAULT_YIELD_PARAMS.yieldTPerHaYear).toEqual({ immature: 0, young: 28.0, prime: 35.0, old: 27.0 });
+    const g = square(101, 0.1, 0.01);
+    const ha = polygonAreaHa(g);
+    for (const [cls, per] of [['young', 28], ['prime', 35], ['old', 27], ['immature', 0]]) {
+      const cap = computeYieldCap([{ plot_id: cls, geometry: g, ageClass: cls }], { ageLookup: (pl) => ({ ok: true, ageClass: pl.ageClass }) });
       expect(cap.capKg).toBeCloseTo(ha * per * 1000, 3);
     }
   });
-  it('the ceiling table changes the derived ruleset id versus the old placeholder table (10, 25, 15)', () => {
-    const old = yieldRulesetId({ yieldTPerHaYear: { immature: 0, young: 10, prime: 25, old: 15 } });
-    expect(old).not.toBe(yieldRulesetId());
-    expect(yieldRulesetId()).toBe(yieldRulesetId({ yieldTPerHaYear: { immature: 0, young: 30.6, prime: 30.6, old: 30.6 } }));
+  it('the ruleset id differs from the old 10/25/15 table and from the flat 30.6 table', () => {
+    const d = yieldRulesetId();
+    expect(yieldRulesetId({ yieldTPerHaYear: { immature: 0, young: 10, prime: 25, old: 15 } })).not.toBe(d);
+    expect(yieldRulesetId({ yieldTPerHaYear: { immature: 0, young: 30.6, prime: 30.6, old: 30.6 } })).not.toBe(d);
+    expect(yieldRulesetId({ yieldTPerHaYear: { immature: 0, young: 28, prime: 35, old: 27 } })).toBe(d);
   });
 });

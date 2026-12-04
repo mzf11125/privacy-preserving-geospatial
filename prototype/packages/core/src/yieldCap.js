@@ -7,24 +7,28 @@ import { RULESET_VERSION } from './verify.js';
  *
  * cap(plots) = sum over plots of area_ha(P) x yieldPerHa(derived age class of P) x k x periodYears x 1000
  *
- * The cap is a plausibility CEILING (an upper bound), not a yield estimate. Real data exists for a ceiling, not for
- * yield by age:
- * - Zhao et al. 2023 (DOI 10.1016/j.agsy.2023.103714, accepted manuscript https://par.nsf.gov/servlets/purl/10488429)
- *   states: oil palms bear from about 3 years after planting, yields peak around 8 to 9 years (citing Woittiez et al.
- *   2017), peak yields are typically maintained until 18 years, and decline gradually from 19 years. The boundaries
- *   immatureMax 2, youngMax 7 and primeMax 18 are consistent with that shape.
- * - The attainable yield of 30.6 t FFB per hectare per year is quoted by Zhao et al. 2023 from Monzon et al. 2021
- *   (cite it as "Zhao et al. 2023, quoting Monzon et al. 2021", never as Monzon et al. 2023).
- * - DESIGN DECISION (owner, 4 Dec 2026): immature = 0 (no or few fruits before about age 3), and young, prime and old
- *   all use the single ceiling 30.6. Every bearing age is at most the attainable peak, so this is a valid upper
- *   bound, but it is LOOSER than reality for young and old palms because no source gives their numbers. The cap
- *   cannot catch a claim inflated below the ceiling (for example 25 t claimed where the real yield is 12). The
- *   per class structure is kept so an operator can override it with a calibrated table.
- * - Context only, not used in the cap: Zhao et al. 2023 report 2020 national mean yields in Indonesia of 15.3
- *   (smallholders) and 19.7 (large plantations) t FFB/ha/yr.
- * - Monzon et al. 2023 (DOI 10.1016/j.agsy.2023.103689): only the abstract was read, the full text was not readable.
- *   Nothing numeric is attributed to it.
+ * The cap is a plausibility CEILING (an upper bound), not a yield estimate. The per class values are the maxima of the
+ * official POTENTIAL yield table by age:
+ * - Menteri Pertanian Republik Indonesia, Lampiran Peraturan Menteri Pertanian No. 131/Permentan/OT.140/12/2013 of
+ *   31 Dec 2013, "Pedoman Budidaya Kelapa Sawit (Elais guineensis) yang Baik", Tabel 3 "Potensi Produksi Kelapa Sawit
+ *   Umur 3-25 Tahun Pada Setiap Kelas Kesesuaian Lahan", unit TBS (FFB) ton/ha/th, credited "Sumber : PPKS (2009)".
+ *   These are POTENTIALS (best case, good practice, mineral soil, national, no region), not observed yields.
+ * - Land class S1 (best case) is used because the plot's land class is unknown, a lower class would be tighter.
+ * - Class value = the MAXIMUM of the table over the ages inside the class, not a per year lookup, because the
+ *   Descals derived age has an RMSE of 2.65 years (4.89 smallholder) and plots can mix ages.
+ *   immature (age 0 to 2) = 0: the table starts at age 3 (6.0), no source value before it, so no production claim.
+ *   young (3 to 7) = 28.0 (age 7). prime (8 to 18) = 35.0 (ages 10 to 12). old (19 and over) = 27.0 (age 19).
+ *   The table ends at age 25, ages beyond 25 are ASSUMED not to exceed the age 19 value (the table declines).
+ * - Limits: the values are far above the 2020 national means of 15.3 (smallholders) and 19.7 (large plantations)
+ *   t FFB/ha/yr (Zhao et al. 2023, context only), and the prime 35.0 is above the attainable 30.6 that Zhao et al. 2023
+ *   quote from Monzon et al. 2021 (S2 peak 32.0 and S3 peak 30.0 bracket it). So the cap cannot detect a claim inflated
+ *   below it. The table peaks at ages 10 to 12 and declines from 13, Zhao et al. 2023 say peak around 8 to 9 and held
+ *   to 18, that discrepancy is open.
+ * - The age class boundaries immatureMax 2, youngMax 7 and primeMax 18 are consistent with the Zhao age shape (bearing
+ *   from about 3 years, peak 8 to 9, maintained to 18, decline from 19).
+ * - Monzon et al. 2023 (DOI 10.1016/j.agsy.2023.103689): only the abstract was read. Nothing numeric is attributed to it.
  * - Still ASSUMPTION, UNVERIFIED (not validated): minMajorityShare, minPalmShare, coverage and work caps.
+ * An operator may override the table with a calibrated one.
  *
  * Age class is DERIVED from a planting-year raster (Descals et al. 2024, DOI 10.5281/zenodo.13379129, v1.2,
  * 30 m, coverage 1990-2021). `referenceYear` is the CLAIM YEAR: the year the age is measured at. It defaults to 2021,
@@ -72,15 +76,11 @@ export const DEFAULT_AGE_BUCKETS = Object.freeze({
   primeMax: 18,
 });
 
-/** Attainable yield, t FFB per hectare per year. Zhao et al. 2023, quoting Monzon et al. 2021. */
-export const YIELD_CEILING_T_FFB_HA_YEAR = 30.6;
-
 export const DEFAULT_YIELD_PARAMS = Object.freeze({
-  /** Plausibility CEILING in tonnes of fresh fruit bunches (FFB) per hectare per year, by age class. 30.6 is the
-   *  attainable yield (Zhao et al. 2023, quoting Monzon et al. 2021). Design decision: one ceiling for every bearing
-   *  class, so young and old are looser than reality (no source gives their numbers). Immature 0. An operator may
-   *  override with a calibrated table. The 15.3 and 19.7 national means are context only and are not used here. */
-  yieldTPerHaYear: Object.freeze({ immature: 0, young: YIELD_CEILING_T_FFB_HA_YEAR, prime: YIELD_CEILING_T_FFB_HA_YEAR, old: YIELD_CEILING_T_FFB_HA_YEAR }),
+  /** Plausibility CEILING in tonnes of fresh fruit bunches (FFB) per hectare per year, by age class: the maximum of
+   *  Permentan 131/2013 Tabel 3 (PPKS 2009), land class S1, over the ages in the class (see the header). Potentials,
+   *  not yields. Immature 0 (table starts at age 3). */
+  yieldTPerHaYear: Object.freeze({ immature: 0, young: 28.0, prime: 35.0, old: 27.0 }),
   /** Extraction factor k applied to the cap. 1 means the claim is in FFB (a design choice, not a measured factor). */
   extractionFactor: 1,
   /** ASSUMPTION, UNVERIFIED: the claim period is one year, so the cap is an annual cap. */
