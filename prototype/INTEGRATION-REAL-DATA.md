@@ -72,7 +72,7 @@ Not run: `packages/zk` tests (untouched), `scripts/scenarios.mjs` against anvil 
 ## Still open
 - The age layer tiles are not committed (untrusted raw data), so the committed oracle tests use synthetic tiles. The real tile path is covered by the age evaluation result files only.
 - Legality stays opt in, and enabling it in `scenarios.mjs` would make Scenario A refuse (11 of 12 compliant corpus plots are `no_concession_match`).
-- The concession layer licence is UNVERIFIED, so it is not committed. The OSM ShareAlike question for the owner is in `LEGALITY-REPORT.md`.
+- The concession layer licence is UNVERIFIED, so it is not committed. The OSM ShareAlike question was decided on 4 Dec 2026: the derived layer is released under ODbL 1.0, see `DATA-SOURCES.md`.
 - The JRC licence is quoted verbatim but not a named licence.
 - `/attest` has no authentication, local use only.
 
