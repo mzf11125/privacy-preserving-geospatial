@@ -433,8 +433,32 @@
       "redistributedInRepo": false,
       "requiredAttribution": "UNVERIFIED (cite the regulation and the credit 'Sumber : PPKS (2009)')",
       "natureOfNumbers": "POTENTIAL yield (secara potensial), best case, mineral soil, national guideline, no region, smallholder and estate not separated. Unit TBS ton/ha/th (FFB).",
-      "usedValues": "Only four class ceilings in packages/core/src/yieldCap.js: immature 0 (table starts at age 3), young 28.0 (age 7, S1), prime 35.0 (ages 10 to 12, S1), old 27.0 (age 19, S1). The PDF and the full table are not committed.",
+      "usedValues": "Only four class values (a typical-high screen) in packages/core/src/yieldCap.js: immature 0 (table starts at age 3), young 28.0 (age 7, S1), prime 35.0 (ages 10 to 12, S1), old 27.0 (age 19, S1). The PDF and the full table are not committed. These are a typical-high screen, not a ceiling against observation: the best large company blocks exceed them (Monzon et al. 2023 Fig. 4, approximate), so a true high yielder can go to Review, and inflation below them is not caught.",
       "processing": "curl -L -o permentan131.pdf <url>; sha256sum permentan131.pdf; pdftotext -layout permentan131.pdf out.txt; Tabel 3 read and the S1 maximum taken over the ages inside each age class by hand, checked with the printed means 27.1 25.0 23.0"
+    },
+    "yield_observed_monzon2023": {
+      "real": true,
+      "proxy": false,
+      "layerTable": null,
+      "file": null,
+      "title": "Agronomy explains large yield gaps in smallholder oil palm fields",
+      "authors": "Juan Pablo Monzon, Ya Li Lim, Fatima A. Tenorio, Rana Farrasati, Iput Pradiko, Hendra Sugianto, Christopher R. Donough, Juan I. Rattalino Edreira, Suroso Rahutomo, Fahmuddin Agus, Maja A. Slingerland, Mink Zijlstra, Shofia Saleh, Fakhrizal Nashr, Denni Nurdwiansyah, Nadib Ulfaria, Nurul L. Winarni, Nurbaya Zulhakim, Patricio Grassini (from Crossref)",
+      "publisher": "Elsevier BV, Agricultural Systems 210, article 103689",
+      "year": 2023,
+      "date": "2023-08",
+      "version": "Version of record, open access copy",
+      "doi": "10.1016/j.agsy.2023.103689",
+      "url": "https://edepot.wur.nl/636416",
+      "pages": 13,
+      "sha256": "98884c2dbd75b57e79774f951dc807d7a97bc627593ca9b91f04776eaffa1fac",
+      "retrievedAt": "2026-12-04",
+      "license": "\"This is an open access article under the CC BY-NC-ND license (http://creativecommons.org/licenses/by-nc-nd/4.0/).\"",
+      "licenseUrl": "https://edepot.wur.nl/636416 (page 1 footer)",
+      "redistributedInRepo": false,
+      "requiredAttribution": "Cite the article (CC BY-NC-ND 4.0 requires attribution, no derivatives, non commercial). No data or figure copied.",
+      "natureOfNumbers": "READ source only. Fig. 4 (large company blocks, 207 blocks, 1908 block-years, Sumatra and Kalimantan, 2010 to 2020) read by eye from a plot, APPROXIMATE (about +/- 2 t): best blocks about 40 to 46 t FFB/ha/yr at ages 7 to 10, ten best per age about 36 to 43 at ages 6 to 12 and about 28 to 33 beyond age 19. Sec. 2.3 treats smallholder yield above 35 t/ha as unrealistic.",
+      "usedValues": "None in code. Used for wording only: the Permentan class maxima 28, 35, 27 are not a ceiling against observation. Open item: calibration needs the underlying data (Agus et al. 2023 or company records).",
+      "processing": "curl -L -o monzon2023.pdf https://edepot.wur.nl/636416 (the server resets connections, retry); sha256sum monzon2023.pdf; pdftotext -layout monzon2023.pdf out.txt; Fig. 4 viewed with pdftoppm -r 110 -f 7 -l 7. No data extracted."
     }
   },
   "bbox": {
