@@ -8,6 +8,7 @@ This directory contains the spatial reference layers and provenance metadata use
 
 - Attribution: **© OpenStreetMap contributors** (`https://www.openstreetmap.org/copyright`)
 - Licence: Available under the **Open Data Commons Open Database License (ODbL) 1.0** (`https://www.openstreetmap.org/copyright`)
+- This layer is a Derived Database made available under ODbL 1.0: you may use and share it under those terms, and an adapted version must also be shared under ODbL. The code in this repository is MIT and is not covered by this.
 
 ## Committed Layers
 

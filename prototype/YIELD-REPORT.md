@@ -145,7 +145,7 @@ yieldgap.org Indonesia oil palm page (the cited source of Zhao Fig. 1), Woittiez
 
 ## Open problems
 
-1. The tonnes per class are invented assumptions. Only the age class boundaries have a cited shape (Zhao et al. 2023, accepted manuscript read, see Yield sources read). A cited, locally calibrated by-age table (and a read of it) is needed before any real claim.
+1. The tonnes per class are invented assumptions. Only the age class boundaries have a cited shape (Zhao et al. 2023, accepted manuscript read, see Yield sources read). A cited, locally calibrated by-age table (and a read of it) is needed before any real claim. Decision (4 Dec 2026, delegated to the maintainers by the owner): the per class yields stay explicit placeholders and no value is changed without a source that can be read in full, because replacing them with a cited ceiling would change the cap and force a new evaluation and audit for a number that still would not be a by age yield. A real calibration needs either the full text of Monzon et al. 2023 (for example through the university library) or local plantation records supplied by an operator, and it is listed as future work in the paper.
 2. Age class is self declared. A binding to verified planting data or a satellite derived age is needed, otherwise the cap is only as honest as the label.
 3. Overlapping plots are refused, not merged. A manifest of adjacent plots with tiny digitizing overlaps will be Review until fixed.
 4. The wallet cannot tell which limb failed, and a Pass with no deliveries is indistinguishable on chain from a Pass that was checked against the cap.
