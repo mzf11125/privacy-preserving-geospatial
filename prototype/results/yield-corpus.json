@@ -5,9 +5,9 @@
   "params": {
    "yieldTPerHaYear": {
     "immature": 0,
-    "young": 10,
-    "prime": 25,
-    "old": 15
+    "young": 28,
+    "prime": 35,
+    "old": 27
    },
    "extractionFactor": 1,
    "periodYears": 1,
@@ -101,6 +101,7 @@
     "1": {
      "status": "review",
      "rules": [
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -108,6 +109,7 @@
     "2": {
      "status": "review",
      "rules": [
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -115,6 +117,7 @@
     "0.5": {
      "status": "review",
      "rules": [
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -122,6 +125,7 @@
     "1.01": {
      "status": "review",
      "rules": [
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -241,6 +245,7 @@
     "1": {
      "status": "review",
      "rules": [
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -248,6 +253,7 @@
     "2": {
      "status": "review",
      "rules": [
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -255,6 +261,7 @@
     "0.5": {
      "status": "review",
      "rules": [
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -262,6 +269,7 @@
     "1.01": {
      "status": "review",
      "rules": [
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -310,7 +318,7 @@
    "category": "compliant",
    "derivedAgeClass": "young",
    "unratedWhy": null,
-   "capKg": 24769.334033129096,
+   "capKg": 69354.13529276146,
    "claims": {
     "1": {
      "status": "compliant",
@@ -385,6 +393,7 @@
     "1": {
      "status": "review",
      "rules": [
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -392,6 +401,7 @@
     "2": {
      "status": "review",
      "rules": [
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -399,6 +409,7 @@
     "0.5": {
      "status": "review",
      "rules": [
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -406,6 +417,7 @@
     "1.01": {
      "status": "review",
      "rules": [
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -417,7 +429,7 @@
    "category": "compliant",
    "derivedAgeClass": "prime",
    "unratedWhy": null,
-   "capKg": 98069.25988409299,
+   "capKg": 137296.96383773017,
    "claims": {
     "1": {
      "status": "compliant",
@@ -487,7 +499,7 @@
    "category": "compliant",
    "derivedAgeClass": "prime",
    "unratedWhy": null,
-   "capKg": 58219.873244864255,
+   "capKg": 81507.82254280995,
    "claims": {
     "1": {
      "status": "compliant",
@@ -520,13 +532,12 @@
    "category": "non_compliant",
    "derivedAgeClass": "old",
    "unratedWhy": null,
-   "capKg": 33296.677674938255,
+   "capKg": 59934.01981488885,
    "claims": {
     "1": {
      "status": "rejected",
      "rules": [
-      "high_risk_intersection",
-      "protected_area_intersection"
+      "high_risk_intersection"
      ],
      "productionFlag": false
     },
@@ -534,7 +545,6 @@
      "status": "rejected",
      "rules": [
       "high_risk_intersection",
-      "protected_area_intersection",
       "production_exceeds_cap"
      ],
      "productionFlag": true
@@ -542,8 +552,7 @@
     "0.5": {
      "status": "rejected",
      "rules": [
-      "high_risk_intersection",
-      "protected_area_intersection"
+      "high_risk_intersection"
      ],
      "productionFlag": false
     },
@@ -551,7 +560,6 @@
      "status": "rejected",
      "rules": [
       "high_risk_intersection",
-      "protected_area_intersection",
       "production_exceeds_cap"
      ],
      "productionFlag": true
@@ -653,13 +661,12 @@
    "category": "non_compliant",
    "derivedAgeClass": "old",
    "unratedWhy": null,
-   "capKg": 51492.157259632615,
+   "capKg": 92685.88306733871,
    "claims": {
     "1": {
      "status": "rejected",
      "rules": [
-      "high_risk_intersection",
-      "protected_area_intersection"
+      "high_risk_intersection"
      ],
      "productionFlag": false
     },
@@ -667,7 +674,6 @@
      "status": "rejected",
      "rules": [
       "high_risk_intersection",
-      "protected_area_intersection",
       "production_exceeds_cap"
      ],
      "productionFlag": true
@@ -675,8 +681,7 @@
     "0.5": {
      "status": "rejected",
      "rules": [
-      "high_risk_intersection",
-      "protected_area_intersection"
+      "high_risk_intersection"
      ],
      "productionFlag": false
     },
@@ -684,7 +689,6 @@
      "status": "rejected",
      "rules": [
       "high_risk_intersection",
-      "protected_area_intersection",
       "production_exceeds_cap"
      ],
      "productionFlag": true
@@ -696,13 +700,12 @@
    "category": "non_compliant",
    "derivedAgeClass": "old",
    "unratedWhy": null,
-   "capKg": 44874.9486850668,
+   "capKg": 80774.90763312025,
    "claims": {
     "1": {
      "status": "rejected",
      "rules": [
-      "high_risk_intersection",
-      "protected_area_intersection"
+      "high_risk_intersection"
      ],
      "productionFlag": false
     },
@@ -710,7 +713,6 @@
      "status": "rejected",
      "rules": [
       "high_risk_intersection",
-      "protected_area_intersection",
       "production_exceeds_cap"
      ],
      "productionFlag": true
@@ -718,8 +720,7 @@
     "0.5": {
      "status": "rejected",
      "rules": [
-      "high_risk_intersection",
-      "protected_area_intersection"
+      "high_risk_intersection"
      ],
      "productionFlag": false
     },
@@ -727,7 +728,6 @@
      "status": "rejected",
      "rules": [
       "high_risk_intersection",
-      "protected_area_intersection",
       "production_exceeds_cap"
      ],
      "productionFlag": true
@@ -739,13 +739,12 @@
    "category": "non_compliant",
    "derivedAgeClass": "old",
    "unratedWhy": null,
-   "capKg": 19019.380239939823,
+   "capKg": 34234.88443189169,
    "claims": {
     "1": {
      "status": "rejected",
      "rules": [
-      "high_risk_intersection",
-      "protected_area_intersection"
+      "high_risk_intersection"
      ],
      "productionFlag": false
     },
@@ -753,7 +752,6 @@
      "status": "rejected",
      "rules": [
       "high_risk_intersection",
-      "protected_area_intersection",
       "production_exceeds_cap"
      ],
      "productionFlag": true
@@ -761,8 +759,7 @@
     "0.5": {
      "status": "rejected",
      "rules": [
-      "high_risk_intersection",
-      "protected_area_intersection"
+      "high_risk_intersection"
      ],
      "productionFlag": false
     },
@@ -770,7 +767,6 @@
      "status": "rejected",
      "rules": [
       "high_risk_intersection",
-      "protected_area_intersection",
       "production_exceeds_cap"
      ],
      "productionFlag": true
@@ -782,13 +778,12 @@
    "category": "non_compliant",
    "derivedAgeClass": "old",
    "unratedWhy": null,
-   "capKg": 36908.97422344989,
+   "capKg": 66436.1536022098,
    "claims": {
     "1": {
      "status": "rejected",
      "rules": [
-      "high_risk_intersection",
-      "protected_area_intersection"
+      "high_risk_intersection"
      ],
      "productionFlag": false
     },
@@ -796,7 +791,6 @@
      "status": "rejected",
      "rules": [
       "high_risk_intersection",
-      "protected_area_intersection",
       "production_exceeds_cap"
      ],
      "productionFlag": true
@@ -804,8 +798,7 @@
     "0.5": {
      "status": "rejected",
      "rules": [
-      "high_risk_intersection",
-      "protected_area_intersection"
+      "high_risk_intersection"
      ],
      "productionFlag": false
     },
@@ -813,7 +806,6 @@
      "status": "rejected",
      "rules": [
       "high_risk_intersection",
-      "protected_area_intersection",
       "production_exceeds_cap"
      ],
      "productionFlag": true
@@ -825,13 +817,12 @@
    "category": "non_compliant",
    "derivedAgeClass": "old",
    "unratedWhy": null,
-   "capKg": 37791.97771242848,
+   "capKg": 68025.55988237126,
    "claims": {
     "1": {
      "status": "rejected",
      "rules": [
-      "high_risk_intersection",
-      "protected_area_intersection"
+      "high_risk_intersection"
      ],
      "productionFlag": false
     },
@@ -839,7 +830,6 @@
      "status": "rejected",
      "rules": [
       "high_risk_intersection",
-      "protected_area_intersection",
       "production_exceeds_cap"
      ],
      "productionFlag": true
@@ -847,8 +837,7 @@
     "0.5": {
      "status": "rejected",
      "rules": [
-      "high_risk_intersection",
-      "protected_area_intersection"
+      "high_risk_intersection"
      ],
      "productionFlag": false
     },
@@ -856,7 +845,6 @@
      "status": "rejected",
      "rules": [
       "high_risk_intersection",
-      "protected_area_intersection",
       "production_exceeds_cap"
      ],
      "productionFlag": true
@@ -868,13 +856,12 @@
    "category": "non_compliant",
    "derivedAgeClass": "old",
    "unratedWhy": null,
-   "capKg": 43108.417506767524,
+   "capKg": 77595.15151218155,
    "claims": {
     "1": {
      "status": "rejected",
      "rules": [
-      "high_risk_intersection",
-      "protected_area_intersection"
+      "high_risk_intersection"
      ],
      "productionFlag": false
     },
@@ -882,7 +869,6 @@
      "status": "rejected",
      "rules": [
       "high_risk_intersection",
-      "protected_area_intersection",
       "production_exceeds_cap"
      ],
      "productionFlag": true
@@ -890,8 +876,7 @@
     "0.5": {
      "status": "rejected",
      "rules": [
-      "high_risk_intersection",
-      "protected_area_intersection"
+      "high_risk_intersection"
      ],
      "productionFlag": false
     },
@@ -899,7 +884,6 @@
      "status": "rejected",
      "rules": [
       "high_risk_intersection",
-      "protected_area_intersection",
       "production_exceeds_cap"
      ],
      "productionFlag": true
@@ -916,32 +900,28 @@
     "1": {
      "status": "rejected",
      "rules": [
-      "high_risk_intersection",
-      "protected_area_intersection"
+      "high_risk_intersection"
      ],
      "productionFlag": false
     },
     "2": {
      "status": "rejected",
      "rules": [
-      "high_risk_intersection",
-      "protected_area_intersection"
+      "high_risk_intersection"
      ],
      "productionFlag": false
     },
     "0.5": {
      "status": "rejected",
      "rules": [
-      "high_risk_intersection",
-      "protected_area_intersection"
+      "high_risk_intersection"
      ],
      "productionFlag": false
     },
     "1.01": {
      "status": "rejected",
      "rules": [
-      "high_risk_intersection",
-      "protected_area_intersection"
+      "high_risk_intersection"
      ],
      "productionFlag": false
     }
@@ -952,13 +932,12 @@
    "category": "non_compliant",
    "derivedAgeClass": "old",
    "unratedWhy": null,
-   "capKg": 20378.917063609013,
+   "capKg": 36682.05071449622,
    "claims": {
     "1": {
      "status": "rejected",
      "rules": [
-      "high_risk_intersection",
-      "protected_area_intersection"
+      "high_risk_intersection"
      ],
      "productionFlag": false
     },
@@ -966,7 +945,6 @@
      "status": "rejected",
      "rules": [
       "high_risk_intersection",
-      "protected_area_intersection",
       "production_exceeds_cap"
      ],
      "productionFlag": true
@@ -974,8 +952,7 @@
     "0.5": {
      "status": "rejected",
      "rules": [
-      "high_risk_intersection",
-      "protected_area_intersection"
+      "high_risk_intersection"
      ],
      "productionFlag": false
     },
@@ -983,7 +960,6 @@
      "status": "rejected",
      "rules": [
       "high_risk_intersection",
-      "protected_area_intersection",
       "production_exceeds_cap"
      ],
      "productionFlag": true
@@ -1040,7 +1016,7 @@
    "category": "boundary_overlap",
    "derivedAgeClass": "old",
    "unratedWhy": null,
-   "capKg": 67497.79437843521,
+   "capKg": 121496.02988118338,
    "claims": {
     "1": {
      "status": "rejected",
@@ -1120,7 +1096,7 @@
    "category": "boundary_overlap",
    "derivedAgeClass": "old",
    "unratedWhy": null,
-   "capKg": 38284.79729432465,
+   "capKg": 68912.63512978436,
    "claims": {
     "1": {
      "status": "rejected",
@@ -1206,6 +1182,7 @@
      "status": "rejected",
      "rules": [
       "high_risk_intersection",
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -1214,6 +1191,7 @@
      "status": "rejected",
      "rules": [
       "high_risk_intersection",
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -1222,6 +1200,7 @@
      "status": "rejected",
      "rules": [
       "high_risk_intersection",
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -1230,6 +1209,7 @@
      "status": "rejected",
      "rules": [
       "high_risk_intersection",
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -1364,7 +1344,7 @@
    "category": "boundary_overlap",
    "derivedAgeClass": "old",
    "unratedWhy": null,
-   "capKg": 22096.674996868616,
+   "capKg": 39774.01499436351,
    "claims": {
     "1": {
      "status": "rejected",
@@ -1409,6 +1389,7 @@
      "status": "review",
      "rules": [
       "loss_minor_overlap",
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -1417,6 +1398,7 @@
      "status": "review",
      "rules": [
       "loss_minor_overlap",
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -1425,6 +1407,7 @@
      "status": "review",
      "rules": [
       "loss_minor_overlap",
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -1433,6 +1416,7 @@
      "status": "review",
      "rules": [
       "loss_minor_overlap",
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -1444,7 +1428,7 @@
    "category": "boundary_overlap",
    "derivedAgeClass": "young",
    "unratedWhy": null,
-   "capKg": 41671.12260280766,
+   "capKg": 116679.14328786144,
    "claims": {
     "1": {
      "status": "review",
@@ -1530,6 +1514,7 @@
      "status": "review",
      "rules": [
       "loss_minor_overlap",
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -1538,6 +1523,7 @@
      "status": "review",
      "rules": [
       "loss_minor_overlap",
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -1546,6 +1532,7 @@
      "status": "review",
      "rules": [
       "loss_minor_overlap",
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -1554,6 +1541,7 @@
      "status": "review",
      "rules": [
       "loss_minor_overlap",
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -1653,6 +1641,7 @@
      "status": "review",
      "rules": [
       "loss_minor_overlap",
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -1661,6 +1650,7 @@
      "status": "review",
      "rules": [
       "loss_minor_overlap",
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -1669,6 +1659,7 @@
      "status": "review",
      "rules": [
       "loss_minor_overlap",
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -1677,6 +1668,7 @@
      "status": "review",
      "rules": [
       "loss_minor_overlap",
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -1730,6 +1722,7 @@
     "1": {
      "status": "review",
      "rules": [
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -1737,6 +1730,7 @@
     "2": {
      "status": "review",
      "rules": [
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -1744,6 +1738,7 @@
     "0.5": {
      "status": "review",
      "rules": [
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -1751,6 +1746,7 @@
     "1.01": {
      "status": "review",
      "rules": [
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -1836,7 +1832,7 @@
    "category": "adjacent_to_loss",
    "derivedAgeClass": "prime",
    "unratedWhy": null,
-   "capKg": 61999.426825465045,
+   "capKg": 86799.19755565106,
    "claims": {
     "1": {
      "status": "compliant",
@@ -1874,6 +1870,7 @@
     "1": {
      "status": "review",
      "rules": [
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -1881,6 +1878,7 @@
     "2": {
      "status": "review",
      "rules": [
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -1888,6 +1886,7 @@
     "0.5": {
      "status": "review",
      "rules": [
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -1895,6 +1894,7 @@
     "1.01": {
      "status": "review",
      "rules": [
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -1911,6 +1911,7 @@
     "1": {
      "status": "review",
      "rules": [
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -1918,6 +1919,7 @@
     "2": {
      "status": "review",
      "rules": [
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -1925,6 +1927,7 @@
     "0.5": {
      "status": "review",
      "rules": [
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -1932,6 +1935,7 @@
     "1.01": {
      "status": "review",
      "rules": [
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -2017,7 +2021,7 @@
    "category": "adjacent_to_loss",
    "derivedAgeClass": "young",
    "unratedWhy": null,
-   "capKg": 20611.27911083572,
+   "capKg": 57711.58151034002,
    "claims": {
     "1": {
      "status": "compliant",
@@ -2050,7 +2054,7 @@
    "category": "adjacent_to_loss",
    "derivedAgeClass": "old",
    "unratedWhy": null,
-   "capKg": 21356.5195921412,
+   "capKg": 38441.735265854164,
    "claims": {
     "1": {
      "status": "compliant",
@@ -2119,6 +2123,7 @@
      "rules": [
       "self_intersection",
       "area_too_small",
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -2128,6 +2133,7 @@
      "rules": [
       "self_intersection",
       "area_too_small",
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -2137,6 +2143,7 @@
      "rules": [
       "self_intersection",
       "area_too_small",
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -2146,6 +2153,7 @@
      "rules": [
       "self_intersection",
       "area_too_small",
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -2454,6 +2462,7 @@
      "status": "review",
      "rules": [
       "duplicate_vertices",
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -2462,6 +2471,7 @@
      "status": "review",
      "rules": [
       "duplicate_vertices",
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -2470,6 +2480,7 @@
      "status": "review",
      "rules": [
       "duplicate_vertices",
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -2478,6 +2489,7 @@
      "status": "review",
      "rules": [
       "duplicate_vertices",
+      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -2617,7 +2629,6 @@
     "1": {
      "status": "review",
      "rules": [
-      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -2625,7 +2636,6 @@
     "2": {
      "status": "review",
      "rules": [
-      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -2633,7 +2643,6 @@
     "0.5": {
      "status": "review",
      "rules": [
-      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -2641,7 +2650,6 @@
     "1.01": {
      "status": "review",
      "rules": [
-      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -2658,7 +2666,6 @@
     "1": {
      "status": "review",
      "rules": [
-      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -2666,7 +2673,6 @@
     "2": {
      "status": "review",
      "rules": [
-      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -2674,7 +2680,6 @@
     "0.5": {
      "status": "review",
      "rules": [
-      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -2682,7 +2687,6 @@
     "1.01": {
      "status": "review",
      "rules": [
-      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -2699,7 +2703,6 @@
     "1": {
      "status": "review",
      "rules": [
-      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -2707,7 +2710,6 @@
     "2": {
      "status": "review",
      "rules": [
-      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -2715,7 +2717,6 @@
     "0.5": {
      "status": "review",
      "rules": [
-      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true
@@ -2723,7 +2724,6 @@
     "1.01": {
      "status": "review",
      "rules": [
-      "protected_area_intersection",
       "production_plot_unrated"
      ],
      "productionFlag": true

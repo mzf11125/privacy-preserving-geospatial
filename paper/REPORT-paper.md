@@ -170,3 +170,43 @@ Restored exactly (had been cut, audit caveats): "(measured with the 2024 loss la
 Newly cut (pure secondary numbers, in repo reports): C01 and C04 test names, "163,984 tiles of 2025", "about 14 km" chunk size, "1.56 to 1.58 GB peak RSS", "15 to 16 ms" signing time, "over three deployments", "170 m to 1.7 km" plot size range, the "(ZK forge delta)" and "(oracle receipt)" glosses in DP2. Earlier cuts stay: 45,000 evaluations, 548 agreeing, 11 false negatives (stress), 122 match, corpus 29/36/2, 8 signable, 2 signable zero cap, 148,199 prefund and 20.7x, calldata gloss, 635,002 opcodes, 3,908 B, 2.85 s.
 Build: 6 pages, 0 undefined, no Overfull, exit statuses 0 0 0 0.
 - Orchestrator fix on top of 7c62793: DP2 gas ratios regain their basis labels, 19.6x (ZK forge delta) and 630x (oracle receipt), which had been cut for space. Still 6 pages.
+
+## paper-yield-ceiling (4 Dec 2026, owner decision: the production cap is a plausibility ceiling)
+Per number table (old, new, source). The earlier entries above that call the yields an invented placeholder describe superseded states.
+
+| Claim | Old | New | Source |
+|---|---|---|---|
+| Production cap yield per class | immature 0, young 10, prime 25, old 15 t FFB/ha/yr, invented placeholder | immature 0, young, prime and old all 30.6 t FFB per hectare per year, a plausibility ceiling and not a yield estimate | `prototype/packages/core/src/yieldCap.js`, `prototype/YIELD-REPORT.md` |
+| Source of 30.6 | context only in the text | cited as "Zhao et al. 2023, quoting Monzon et al. 2021" (the paper cites zhao2023 only, nothing is attributed to Monzon 2023, monzon2023 is not cited in the text) | Zhao 2023 accepted manuscript, https://par.nsf.gov/servlets/purl/10488429 |
+| Looseness | not stated | looser than reality for young and old palms, cannot detect a claim inflated below the ceiling | design decision, stated in Section III and threat 11 |
+| 15.3 and 19.7 national means | context sentence in Section III | dropped from the paper for the page budget (kept in `YIELD-REPORT.md` as context) | Zhao 2023 accepted manuscript |
+| Age class boundaries 2, 7, 18 | consistent with the Zhao age shape | unchanged | Zhao 2023 |
+| Future work | "a cited and field-validated yield table" | "a calibrated by age yield table" | owner decision |
+| Abstract, conclusion | "built on unverified assumed yields", "production cap" | "a plausibility ceiling from a cited attainable yield, not a yield estimate", "production ceiling" | as above |
+| Threat 11 | "Yields, sampling thresholds ... are unverified assumptions" | "The single ceiling is not a by age yield and cannot catch inflation below it, and the sampling thresholds (0.6, 0.8) and hostile caps ... are unverified assumptions" | as above |
+| Core test count | 298 | 300 (2 new ceiling tests), oracle 124, zk 23 unchanged, Foundry 127 not re-run (no contract change) | clean copy of `git archive HEAD`, `npx vitest run` in `packages/core`, `oracle`, `zk` |
+| Corpus cap run | 45 flagged and 8 signable at 0.5 and 1.0, 63 flagged and 18 over cap and 2 signable at 1.01 and 2.0 | identical counts, only `capKg` of the 18 rated bearing plots changed | `prototype/results/yield-corpus.json`, regenerated |
+| Ruleset id | `+YIELD:0x60b38fa6...` | `+YIELD:0x47b8baf7...`, wallets pinned to the old id revert `WrongRuleset` until rotation | `results/legality/legality-corpus.json` |
+| zhao2023 bib status | PARTIALLY VERIFIED | stays PARTIALLY VERIFIED, note adds that 30.6 is used as the ceiling | `paper/refs-B.bib` |
+| monzon2023 bib status | UNVERIFIED | stays UNVERIFIED, no number attributed | `paper/refs-B.bib` |
+
+Page budget (kept 6 pages): dropped secondary numbers that stay in the repo reports: 59 percent by area (concession unknown status), 20 of 1,500 stress plots (JRC small patches), 368,225 ha (Hansen loss), scan depth 16 and string length 100,000 (hostile caps), and "definition" after "0.5~ha". The 15.3 and 19.7 means are not in the paper text any more. Caveats kept.
+Build: `rm main.pdf main.log`, pdflatex, bibtex, pdflatex, pdflatex with `-halt-on-error`, exit statuses 0 0 0 0, fresh PDF, 6 pages, 0 undefined, 0 Overfull, no em dash or semicolon in the added prose. Title and Table II byte identical to 9044624. fig-arch 0.85 textwidth (figure*), fig-scenarios columnwidth.
+
+## paper-yield-permentan (4 Dec 2026, second owner update: class ceilings from Permentan 131/2013 Tabel 3)
+Supersedes the flat 30.6 rows of paper-yield-ceiling above. Per number table (old, new, source):
+
+| Claim | Old | New | Source |
+|---|---|---|---|
+| Cap per class | immature 0, young, prime, old 30.6 (flat) | immature 0, young 28.0, prime 35.0, old 27.0 t FFB/ha/yr, potentials, S1, maximum over the ages in each class | Permentan 131/Permentan/OT.140/12/2013 Tabel 3 (PPKS 2009), `prototype/YIELD-REPORT.md`, `yieldCap.js` |
+| Source | Zhao 2023 quoting Monzon 2021 | cited as `permentan131` (new bib entry, status VERIFIED for title, number, date, issuer and the PPKS 2009 credit, reuse terms not stated, PDF not redistributed). Zhao stays cited for the 2020 national means and the age shape | fetched PDF, sha256 6a0860a2...a05a73, 1,476,064 bytes, retrieved 2026-12-04 |
+| Text in the paper | "attainable 30.6 ... for every bearing class" | "maximum of the official potential yield table by age (PPKS 2009, best land class) over each age class, 28, 35, and 27 t FFB per hectare per year, zero before bearing. Potentials, not observed yields, far above the 2020 national means, so the cap cannot detect a claim inflated below it" | as above |
+| Open discrepancy (reports only, no room in the paper) | none | the table peaks at ages 10 to 12 and declines from 13, Zhao says peak 8 to 9 and held to 18. The prime ceiling 35.0 is above the attainable 30.6 | `YIELD-REPORT.md` |
+| Future work | "a calibrated by age yield table" | "an observed by age yield table" | owner decision |
+| Ruleset id | `+YIELD:0x47b8baf7...` | `+YIELD:0xa57f5d7e...` (third change, wallets pinned to earlier ids revert `WrongRuleset`, testnet only) | `results/legality/legality-corpus.json` |
+| Corpus cap run | 45/45/63/63 flagged, 8/8/2/2 signable, 18 over cap | identical, only `capKg` of the 18 rated plots changed | `results/yield-corpus.json` |
+| Test counts | core 300, oracle 124 | core 300, oracle 124, zk 23 | clean copy |
+| zhao2023, monzon2023 | PARTIALLY VERIFIED, UNVERIFIED | unchanged | `refs-B.bib` |
+
+Page budget (kept 6 pages, secondary numbers only): dropped the 270, 390, 840 stress counts after the 2025 loss ("stricter" kept), i7-11800H and the 8 to 9 ms verify time, 133,883 tiles and 64 valid windows, the 55M gas native bound, "about 330 m jitter", "transaction" before gas. Caveats kept.
+Build: `rm main.pdf main.log`, pdflatex, bibtex, pdflatex, pdflatex with `-halt-on-error`, exit statuses 0 0 0 0, fresh PDF, 6 pages, 0 undefined, 0 Overfull, no em dash or semicolon in added prose, title, Table II and the privacy sentences identical to 9044624, fig-arch 0.85 textwidth, fig-scenarios columnwidth.
