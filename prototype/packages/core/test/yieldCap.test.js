@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   computeYieldCap, checkProduction, polygonAreaHa, yieldRulesetId, rulesetVersionHash, RULESET_VERSION,
-  classifyPlantingYear, aggregateAgeSamples,
+  classifyPlantingYear, aggregateAgeSamples, DEFAULT_YIELD_PARAMS, YIELD_CEILING_T_FFB_HA_YEAR,
 } from '../src/index.js';
 import { square } from './fixtures.js';
 
@@ -165,7 +165,7 @@ describe('computeYieldCap', () => {
   it('yieldRulesetId binds dataset DOI, version, sha256, and referenceYear', () => {
     const d = yieldRulesetId();
     expect(yieldRulesetId({})).toBe(d);
-    expect(yieldRulesetId({ yieldTPerHaYear: { prime: 25 } })).toBe(d);
+    expect(yieldRulesetId({ yieldTPerHaYear: { prime: 30.6 } })).toBe(d);
     expect(yieldRulesetId({ yieldTPerHaYear: { prime: 26 } })).not.toBe(d);
     expect(yieldRulesetId({ extractionFactor: 0.2 })).not.toBe(d);
     expect(yieldRulesetId({ periodYears: 2 })).not.toBe(d);
@@ -176,5 +176,21 @@ describe('computeYieldCap', () => {
     expect(rulesetVersionHash(d)).not.toBe(rulesetVersionHash(yieldRulesetId({ periodYears: 2 })));
     expect(() => yieldRulesetId({ extractionFactor: -1 })).toThrow(RangeError);
     expect(() => yieldRulesetId({ referenceYear: 1800 })).toThrow(RangeError);
+  });
+  it('default production cap is a ceiling: 30.6 t FFB/ha/yr for young, prime and old, 0 for immature', () => {
+    const y = DEFAULT_YIELD_PARAMS.yieldTPerHaYear;
+    expect(y).toEqual({ immature: 0, young: 30.6, prime: 30.6, old: 30.6 });
+    expect(YIELD_CEILING_T_FFB_HA_YEAR).toBe(30.6);
+    const ha = polygonAreaHa(square(101, 0.1, 0.01));
+    for (const [cls, per] of [['young', 30.6], ['prime', 30.6], ['old', 30.6], ['immature', 0]]) {
+      const plot = { plot_id: cls, geometry: square(101, 0.1, 0.01), ageClass: cls };
+      const cap = computeYieldCap([plot], { ageLookup: (pl) => ({ ok: true, ageClass: pl.ageClass }) });
+      expect(cap.capKg).toBeCloseTo(ha * per * 1000, 3);
+    }
+  });
+  it('the ceiling table changes the derived ruleset id versus the old placeholder table (10, 25, 15)', () => {
+    const old = yieldRulesetId({ yieldTPerHaYear: { immature: 0, young: 10, prime: 25, old: 15 } });
+    expect(old).not.toBe(yieldRulesetId());
+    expect(yieldRulesetId()).toBe(yieldRulesetId({ yieldTPerHaYear: { immature: 0, young: 30.6, prime: 30.6, old: 30.6 } }));
   });
 });
