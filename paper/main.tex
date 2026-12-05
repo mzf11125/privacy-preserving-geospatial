@@ -95,6 +95,13 @@ The architecture has three layers (Fig.~\ref{fig:arch}): untrusted Layer 1 prep,
 \label{fig:arch}
 \end{figure*}
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig-process-flow.pdf}
+\caption{Palm oil process flow from harvest to export. Codes mark stages outside the verification claim (O), stages receiving signed EUDR verdicts on the oracle path (V), stages whose plot witness is hidden when a fitting plot settles with a ZK proof (Z), and stages exposed through the oracle path or registration (E).}
+\label{fig:process}
+\end{figure*}
+
 \subsection{Layer 1: Compliance Data Preparation (Untrusted)}
 Layer 1 converts manifests and GPS surveys into evidence bundles without signing authority, so failures hurt liveness, not soundness.
 
@@ -165,14 +172,7 @@ Enclave key extraction \cite{chuang2026, vanschaik2024, munoz2023} motivates ZK.
 \label{sec:proto}
 
 \subsection{Prototype Architecture and Implementation Facts}
-The prototype has a Node.js GIS oracle, a Noir circuit, and Solidity contracts. Fig.~\ref{fig:data_model} gives artifact fields and the contributions give test counts. The 81 Noir tests were not rerun.
-
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.8\textwidth]{figures/fig-data-model.pdf}
-\caption{Prototype artifact entities. Hidden fields are in Fig.~\ref{fig:adversary}.}
-\label{fig:data_model}
-\end{figure*}
+The prototype has a Node.js GIS oracle, a Noir circuit, and Solidity contracts. The contributions give the test counts. The 81 Noir tests were not rerun. The artifact model is in the figure source directory.
 
 \subsection{Operational Scenarios}
 \begin{figure}[t]
