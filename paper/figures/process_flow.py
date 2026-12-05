@@ -18,7 +18,7 @@ SVG = HERE / "fig-process-flow.svg"
 PDF = HERE / "fig-process-flow.pdf"
 
 W = 504
-H = 170
+H = 108
 
 STAGES = [
     ("Plantation", "harvest of", "fresh fruit bunches", "O", "white", "dash"),
@@ -62,29 +62,28 @@ def build_svg() -> str:
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}pt" height="{H}pt" viewBox="0 0 {W} {H}">',
         box(0.5, 0.5, W - 1, H - 1, "white", "#444444", False),
-        txt(8, 11, "Palm oil process flow and verification boundary", 9, "bold"),
-        txt(8, 18, "Stages 1 to 10 run in order from field to export. Codes mark what the verification layer covers.", 7),
+        txt(8, 9, "Palm oil process flow and verification boundary", 9, "bold"),
+        txt(8, 15, "Stages 1 to 10 run in order from field to export. Codes mark what the verification layer covers.", 7),
     ]
-    bw, gap, top = 94, 8, 24
+    bw, gap, top = 94, 8, 18
     for idx, (a, b, c, codes, fill, stroke_kind) in enumerate(STAGES):
         row, col = divmod(idx, 5)
         x = 2 + col * (bw + gap)
-        y = top + row * 58
-        parts.append(box(x, y, bw, 48, fill, "black" if stroke_kind == "solid" else "#666666", stroke_kind == "dash"))
-        parts.append(txt(x + 4, y + 9, f"{idx + 1}.", 7.5, "bold"))
-        parts.append(txt(x + 4, y + 17, a, 7.2, "bold"))
-        parts.append(txt(x + 4, y + 25, b, 7))
+        y = top + row * 36
+        parts.append(box(x, y, bw, 34, fill, "black" if stroke_kind == "solid" else "#666666", stroke_kind == "dash"))
+        parts.append(txt(x + 4, y + 6, f"{idx + 1}.", 7.5, "bold"))
+        parts.append(txt(x + 4, y + 12, a, 7.2, "bold"))
+        parts.append(txt(x + 4, y + 19, b, 7))
         if c:
-            parts.append(txt(x + 4, y + 33, c, 7))
-        parts.append(txt(x + 4, y + 44, codes, 7, "bold", "#333333"))
+            parts.append(txt(x + 4, y + 25, c, 7))
+        parts.append(txt(x + 4, y + 31, codes, 7, "bold", "#333333"))
         if col < 4:
-            parts.append(arrow(x + bw, y + 24, x + bw + gap - 1, y + 24))
-    parts.append(arrow(2 + 4 * (bw + gap) + bw - 20, top + 52, 2 + bw / 2, top + 58))
-    ly = 138
-    parts.append(txt(8, ly, "O outside verification claim   V signed EUDR verdict on oracle path", 7.2, "bold"))
-    parts.append(txt(8, ly + 10, "Z plot witness hidden by ZK proof   E exposed through oracle path or registration", 7.2, "bold"))
-    parts.append(txt(8, ly + 20, "Claim: spatial no loss for plots inside the 32 by 32 window, against chain observers and counterparties.", 7))
-    parts.append(txt(8, ly + 30, "Registrar and oracle path are outside the claim. Area class, tile queries and registration stay exposed.", 7))
+            parts.append(arrow(x + bw, y + 17, x + bw + gap - 1, y + 17))
+    parts.append(arrow(2 + 4 * (bw + gap) + bw - 20, top + 34, 2 + bw / 2, top + 36))
+    ly = 88
+    parts.append(txt(8, ly, "O outside claim   V signed oracle verdict   Z plot witness hidden by ZK proof   E exposed through oracle path or registration", 7.2, "bold"))
+    parts.append(txt(8, ly + 9, "Claim: spatial no loss for plots inside the 32 by 32 window, against chain observers and counterparties.", 7))
+    parts.append(txt(8, ly + 18, "Registrar and oracle path are outside the claim. Area class, tile queries and registration stay exposed.", 7))
     parts.append("</svg>")
     return "\n".join(parts)
 
