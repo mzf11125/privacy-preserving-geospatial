@@ -18,7 +18,7 @@ SVG = HERE / "fig-process-flow.svg"
 PDF = HERE / "fig-process-flow.pdf"
 
 W = 504
-H = 108
+H = 128
 
 STAGES = [
     ("Plantation", "harvest of", "fresh fruit bunches", "O", "white", "dash"),
@@ -68,7 +68,7 @@ def build_svg() -> str:
     bw, gap, top = 94, 8, 18
     for idx, (a, b, c, codes, fill, stroke_kind) in enumerate(STAGES):
         row, col = divmod(idx, 5)
-        x = 2 + col * (bw + gap)
+        x = 2 + col * (bw + gap) if row == 0 else 2 + (4 - col) * (bw + gap)
         y = top + row * 36
         parts.append(box(x, y, bw, 34, fill, "black" if stroke_kind == "solid" else "#666666", stroke_kind == "dash"))
         parts.append(txt(x + 4, y + 6, f"{idx + 1}.", 7.5, "bold"))
@@ -78,9 +78,13 @@ def build_svg() -> str:
             parts.append(txt(x + 4, y + 25, c, 7))
         parts.append(txt(x + 4, y + 31, codes, 7, "bold", "#333333"))
         if col < 4:
-            parts.append(arrow(x + bw, y + 17, x + bw + gap - 1, y + 17))
-    parts.append(arrow(2 + 4 * (bw + gap) + bw - 20, top + 34, 2 + bw / 2, top + 36))
-    ly = 88
+            if row == 0:
+                parts.append(arrow(x + bw, y + 17, x + bw + gap - 1, y + 17))
+            else:
+                parts.append(arrow(x, y + 17, x - (gap - 1), y + 17))
+    wrap_x = 2 + 4 * (bw + gap) + bw / 2
+    parts.append(arrow(wrap_x, top + 34, wrap_x, top + 36))
+    ly = 96
     parts.append(txt(8, ly, "O outside claim   V signed oracle verdict   Z plot witness hidden by ZK proof   E exposed through oracle path or registration", 7.2, "bold"))
     parts.append(txt(8, ly + 9, "Claim: spatial no loss for plots inside the 32 by 32 window, against chain observers and counterparties.", 7))
     parts.append(txt(8, ly + 18, "Registrar and oracle path are outside the claim. Area class, tile queries and registration stay exposed.", 7))
