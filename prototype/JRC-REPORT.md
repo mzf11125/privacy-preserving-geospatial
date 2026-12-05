@@ -82,6 +82,8 @@ Corpus labels: the original labels were constructed against the proxy layers. Th
 
 ## 8. Limits of the committed layer: aggregation and the 15 ha minimum blob size
 
+A follow up check that reads only committed files is in `FINER-THRESHOLD-REPORT.md`. It measures 2,646 polygons with a smallest area of 8.3078 ha and zero polygons below 0.5 ha, so applying a 0.5 ha filter to the committed geometry changes no verdict. That is not a finer baseline. The raw 10 m tiles are outside the repository, so the finer resolution counts in this section are cited from earlier work and were not recomputed from repository data.
+
 The layer is not the 10 m map. The EUDR forest definition (quoted in section 3) starts at more than 0.5 ha, while the layer drops forest blobs under about 15 ha (22 cells of about 0.69 ha) and cannot see anything smaller than one cell. This is a real limitation, and it was chosen to match the old proxy, not for a reason in the definition.
 
 Measured from the raw 10 m tiles with `eval/jrc_blob_analysis.py` (`results/eval/jrc/blob.random.json`, grid part):
