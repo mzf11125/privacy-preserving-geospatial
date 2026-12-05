@@ -73,3 +73,11 @@ PATH=/home/linuxbrew/.linuxbrew/bin:$PATH \
 ```
 
 Neither script installs a package. The diagram virtual environment supplies `erdantic`, the system Python supplies `cairosvg`, and Graphviz is on the path given above.
+
+### `fig-process-flow`
+
+`process_flow.py` writes `fig-process-flow.svg` with plain Python and converts it to `fig-process-flow.pdf` with the same `cairosvg`. It shows ten numbered stages from harvest to export and codes for the verification boundary. Text is at least 7 pt at paper width and colors are print safe black and gray.
+
+```bash
+/usr/bin/python3 paper/figures/process_flow.py
+```
