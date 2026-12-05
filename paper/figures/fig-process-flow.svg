@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="504pt" height="108pt" viewBox="0 0 504 108">
-<rect x="0.5" y="0.5" width="503.0" height="107.0" fill="white" stroke="#444444" stroke-width="1.0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="504pt" height="128pt" viewBox="0 0 504 128">
+<rect x="0.5" y="0.5" width="503.0" height="127.0" fill="white" stroke="#444444" stroke-width="1.0"/>
 <text x="8.0" y="9.0" font-family="Helvetica,Arial,sans-serif" font-size="9.0" font-weight="bold" fill="#000000">Palm oil process flow and verification boundary</text>
 <text x="8.0" y="15.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="normal" fill="#000000">Stages 1 to 10 run in order from field to export. Codes mark what the verification layer covers.</text>
 <rect x="2.0" y="18.0" width="94.0" height="34.0" fill="white" stroke="#666666" stroke-width="1.0" stroke-dasharray="3 2"/>
@@ -32,38 +32,38 @@
 <text x="414.0" y="30.0" font-family="Helvetica,Arial,sans-serif" font-size="7.2" font-weight="bold" fill="#000000">Bulking and</text>
 <text x="414.0" y="37.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="normal" fill="#000000">storage</text>
 <text x="414.0" y="49.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="bold" fill="#333333">O</text>
-<rect x="2.0" y="54.0" width="94.0" height="34.0" fill="#dddddd" stroke="black" stroke-width="1.0"/>
-<text x="6.0" y="60.0" font-family="Helvetica,Arial,sans-serif" font-size="7.5" font-weight="bold" fill="#000000">6.</text>
-<text x="6.0" y="66.0" font-family="Helvetica,Arial,sans-serif" font-size="7.2" font-weight="bold" fill="#000000">Custody</text>
-<text x="6.0" y="73.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="normal" fill="#000000">transfer</text>
-<text x="6.0" y="85.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="bold" fill="#333333">V Z</text>
-<line x1="96.0" y1="71.0" x2="103.0" y2="71.0" stroke="#555555" stroke-width="1.0"/><polygon points="103.0,71.0 99.0,68.0 99.0,74.0" fill="#555555"/>
-<rect x="104.0" y="54.0" width="94.0" height="34.0" fill="#dddddd" stroke="black" stroke-width="1.0"/>
-<text x="108.0" y="60.0" font-family="Helvetica,Arial,sans-serif" font-size="7.5" font-weight="bold" fill="#000000">7.</text>
-<text x="108.0" y="66.0" font-family="Helvetica,Arial,sans-serif" font-size="7.2" font-weight="bold" fill="#000000">Split into</text>
-<text x="108.0" y="73.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="normal" fill="#000000">child lots</text>
-<text x="108.0" y="85.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="bold" fill="#333333">V Z</text>
-<line x1="198.0" y1="71.0" x2="205.0" y2="71.0" stroke="#555555" stroke-width="1.0"/><polygon points="205.0,71.0 201.0,68.0 201.0,74.0" fill="#555555"/>
+<rect x="410.0" y="54.0" width="94.0" height="34.0" fill="#dddddd" stroke="black" stroke-width="1.0"/>
+<text x="414.0" y="60.0" font-family="Helvetica,Arial,sans-serif" font-size="7.5" font-weight="bold" fill="#000000">6.</text>
+<text x="414.0" y="66.0" font-family="Helvetica,Arial,sans-serif" font-size="7.2" font-weight="bold" fill="#000000">Custody</text>
+<text x="414.0" y="73.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="normal" fill="#000000">transfer</text>
+<text x="414.0" y="85.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="bold" fill="#333333">V Z</text>
+<line x1="410.0" y1="71.0" x2="403.0" y2="71.0" stroke="#555555" stroke-width="1.0"/><polygon points="403.0,71.0 407.0,68.0 407.0,74.0" fill="#555555"/>
+<rect x="308.0" y="54.0" width="94.0" height="34.0" fill="#dddddd" stroke="black" stroke-width="1.0"/>
+<text x="312.0" y="60.0" font-family="Helvetica,Arial,sans-serif" font-size="7.5" font-weight="bold" fill="#000000">7.</text>
+<text x="312.0" y="66.0" font-family="Helvetica,Arial,sans-serif" font-size="7.2" font-weight="bold" fill="#000000">Split into</text>
+<text x="312.0" y="73.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="normal" fill="#000000">child lots</text>
+<text x="312.0" y="85.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="bold" fill="#333333">V Z</text>
+<line x1="308.0" y1="71.0" x2="301.0" y2="71.0" stroke="#555555" stroke-width="1.0"/><polygon points="301.0,71.0 305.0,68.0 305.0,74.0" fill="#555555"/>
 <rect x="206.0" y="54.0" width="94.0" height="34.0" fill="#dddddd" stroke="black" stroke-width="1.0"/>
 <text x="210.0" y="60.0" font-family="Helvetica,Arial,sans-serif" font-size="7.5" font-weight="bold" fill="#000000">8.</text>
 <text x="210.0" y="66.0" font-family="Helvetica,Arial,sans-serif" font-size="7.2" font-weight="bold" fill="#000000">Merge into</text>
 <text x="210.0" y="73.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="normal" fill="#000000">certified blend</text>
 <text x="210.0" y="85.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="bold" fill="#333333">V Z</text>
-<line x1="300.0" y1="71.0" x2="307.0" y2="71.0" stroke="#555555" stroke-width="1.0"/><polygon points="307.0,71.0 303.0,68.0 303.0,74.0" fill="#555555"/>
-<rect x="308.0" y="54.0" width="94.0" height="34.0" fill="white" stroke="#666666" stroke-width="1.0" stroke-dasharray="3 2"/>
-<text x="312.0" y="60.0" font-family="Helvetica,Arial,sans-serif" font-size="7.5" font-weight="bold" fill="#000000">9.</text>
-<text x="312.0" y="66.0" font-family="Helvetica,Arial,sans-serif" font-size="7.2" font-weight="bold" fill="#000000">Administrative</text>
-<text x="312.0" y="73.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="normal" fill="#000000">freeze and</text>
-<text x="312.0" y="79.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="normal" fill="#000000">suspension</text>
-<text x="312.0" y="85.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="bold" fill="#333333">O</text>
-<line x1="402.0" y1="71.0" x2="409.0" y2="71.0" stroke="#555555" stroke-width="1.0"/><polygon points="409.0,71.0 405.0,68.0 405.0,74.0" fill="#555555"/>
-<rect x="410.0" y="54.0" width="94.0" height="34.0" fill="white" stroke="black" stroke-width="1.0"/>
-<text x="414.0" y="60.0" font-family="Helvetica,Arial,sans-serif" font-size="7.5" font-weight="bold" fill="#000000">10.</text>
-<text x="414.0" y="66.0" font-family="Helvetica,Arial,sans-serif" font-size="7.2" font-weight="bold" fill="#000000">Retirement</text>
-<text x="414.0" y="73.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="normal" fill="#000000">or export</text>
-<text x="414.0" y="85.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="bold" fill="#333333">V O</text>
-<line x1="484.0" y1="52.0" x2="49.0" y2="54.0" stroke="#555555" stroke-width="1.0"/><polygon points="49.0,54.0 53.0,51.0 53.0,57.0" fill="#555555"/>
-<text x="8.0" y="88.0" font-family="Helvetica,Arial,sans-serif" font-size="7.2" font-weight="bold" fill="#000000">O outside claim   V signed oracle verdict   Z plot witness hidden by ZK proof   E exposed through oracle path or registration</text>
-<text x="8.0" y="97.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="normal" fill="#000000">Claim: spatial no loss for plots inside the 32 by 32 window, against chain observers and counterparties.</text>
-<text x="8.0" y="106.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="normal" fill="#000000">Registrar and oracle path are outside the claim. Area class, tile queries and registration stay exposed.</text>
+<line x1="206.0" y1="71.0" x2="199.0" y2="71.0" stroke="#555555" stroke-width="1.0"/><polygon points="199.0,71.0 203.0,68.0 203.0,74.0" fill="#555555"/>
+<rect x="104.0" y="54.0" width="94.0" height="34.0" fill="white" stroke="#666666" stroke-width="1.0" stroke-dasharray="3 2"/>
+<text x="108.0" y="60.0" font-family="Helvetica,Arial,sans-serif" font-size="7.5" font-weight="bold" fill="#000000">9.</text>
+<text x="108.0" y="66.0" font-family="Helvetica,Arial,sans-serif" font-size="7.2" font-weight="bold" fill="#000000">Administrative</text>
+<text x="108.0" y="73.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="normal" fill="#000000">freeze and</text>
+<text x="108.0" y="79.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="normal" fill="#000000">suspension</text>
+<text x="108.0" y="85.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="bold" fill="#333333">O</text>
+<line x1="104.0" y1="71.0" x2="97.0" y2="71.0" stroke="#555555" stroke-width="1.0"/><polygon points="97.0,71.0 101.0,68.0 101.0,74.0" fill="#555555"/>
+<rect x="2.0" y="54.0" width="94.0" height="34.0" fill="white" stroke="black" stroke-width="1.0"/>
+<text x="6.0" y="60.0" font-family="Helvetica,Arial,sans-serif" font-size="7.5" font-weight="bold" fill="#000000">10.</text>
+<text x="6.0" y="66.0" font-family="Helvetica,Arial,sans-serif" font-size="7.2" font-weight="bold" fill="#000000">Retirement</text>
+<text x="6.0" y="73.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="normal" fill="#000000">or export</text>
+<text x="6.0" y="85.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="bold" fill="#333333">V O</text>
+<line x1="457.0" y1="52.0" x2="457.0" y2="54.0" stroke="#555555" stroke-width="1.0"/><polygon points="457.0,54.0 453.0,51.0 453.0,57.0" fill="#555555"/>
+<text x="8.0" y="96.0" font-family="Helvetica,Arial,sans-serif" font-size="7.2" font-weight="bold" fill="#000000">O outside claim   V signed oracle verdict   Z plot witness hidden by ZK proof   E exposed through oracle path or registration</text>
+<text x="8.0" y="105.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="normal" fill="#000000">Claim: spatial no loss for plots inside the 32 by 32 window, against chain observers and counterparties.</text>
+<text x="8.0" y="114.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="normal" fill="#000000">Registrar and oracle path are outside the claim. Area class, tile queries and registration stay exposed.</text>
 </svg>
