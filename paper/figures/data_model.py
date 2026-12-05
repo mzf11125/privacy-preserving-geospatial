@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Data model diagram for the thesis paper.
 
-The dataclasses below mirror artifacts in the prototype and the paper. Fields
-come from data/corpus/corpus.geojson, data/zk/manifest.json,
+The dataclasses mirror artifacts in the prototype and the paper. Field names
+are kept short so the diagram stays readable when placed small in the paper.
+Sources are data/corpus/corpus.geojson, data/zk/manifest.json,
 contracts/src/PolicyWallet.sol and contracts/src/EUDRVerdictVerifier.sol.
 
 Run with the installed diagram virtual environment:
@@ -11,15 +12,14 @@ Run with the installed diagram virtual environment:
 
 erdantic writes fig-data-model.svg. The cairosvg already installed for
 /usr/bin/python3 converts it to fig-data-model.pdf. No package is installed.
-Node font is 9 pt and edge font is 7 pt. The drawing is kept below 650 pt wide
-so it stays at or above 7 pt when included at 504 pt width. Colors are print
-safe black and gray.
+Node text is 9.5 pt at source, which stays at or above 7 pt at 0.56 text width.
+Colors are print safe black and gray.
 """
 from __future__ import annotations
 
 import os
 import subprocess
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 import erdantic as er
@@ -31,20 +31,20 @@ PDF = HERE / "fig-data-model.pdf"
 
 @dataclass
 class Epoch:
-    epoch_id: int
+    id: int
     root: bytes
 
 
 @dataclass
 class Tile:
-    morton_key: int
+    key: int
     epoch: Epoch
 
 
 @dataclass
 class Plot:
-    plot_id: str
-    wkt: str
+    id: str
+    cmt: bytes
 
 
 @dataclass
@@ -55,31 +55,27 @@ class Verdict:
 
 @dataclass
 class Ruleset:
-    ruleset_id: str
-    ruleset_hash: bytes
+    id: str
     legal: bool
 
 
 @dataclass
 class Attestation:
-    payload_hash: bytes
+    payload: bytes
     verdict: Verdict
     ruleset: Ruleset
 
 
 @dataclass
 class ZKProof:
-    commitment: bytes
-    root: bytes
-    area_class: int
+    cmt: bytes
     plot: Plot
 
 
 @dataclass
 class PolicyWalletState:
     owner: str
-    ruleset_version: bytes
-    attestations: list[Attestation]
+    atts: list[Attestation]
 
 
 def main() -> None:
@@ -95,12 +91,12 @@ def main() -> None:
         PolicyWalletState,
         out=str(SVG),
         graph_attr={
-            "rankdir": "LR",
+            "rankdir": "TB",
             "fontname": "Helvetica",
             "fontsize": "9.5",
-            "nodesep": "0.07",
-            "ranksep": "0.07",
-            "margin": "0.04",
+            "nodesep": "0.06",
+            "ranksep": "0.06",
+            "margin": "0.03",
         },
         node_attr={
             "shape": "box",
