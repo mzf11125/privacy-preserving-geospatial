@@ -17,7 +17,7 @@ SVG = HERE / "fig-adversary-boundary.svg"
 PDF = HERE / "fig-adversary-boundary.pdf"
 
 WIDTH = 504
-HEIGHT = 132
+HEIGHT = 145
 
 ADVERSARIES = [
     (
