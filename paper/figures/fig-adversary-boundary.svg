@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="504pt" height="132pt" viewBox="0 0 504 132">
-<rect x="0.5" y="0.5" width="503.0" height="131.0" fill="#ffffff" stroke="#444444" stroke-width="1.0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="504pt" height="145pt" viewBox="0 0 504 145">
+<rect x="0.5" y="0.5" width="503.0" height="144.0" fill="#ffffff" stroke="#444444" stroke-width="1.0"/>
 <text x="10.0" y="12.0" font-family="Helvetica,Arial,sans-serif" font-size="10.0" font-weight="bold" fill="#000000">Adversary model and confidentiality boundary</text>
 <text x="10.0" y="20.0" font-family="Helvetica,Arial,sans-serif" font-size="7.5" font-weight="normal" fill="#333333">Claim holds only for window plots, against honest but curious observers</text>
 <text x="10.0" y="28.0" font-family="Helvetica,Arial,sans-serif" font-size="8.0" font-weight="bold" fill="#000000">Adversary and role</text>
