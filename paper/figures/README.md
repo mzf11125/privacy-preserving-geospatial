@@ -50,3 +50,26 @@ All figures are rendered in print-safe black and white / grayscale following IEE
 - **Stroke Weights**: 1.2 pt for primary card borders, 1.4 pt dashed for trust boundaries, 0.8 pt for internal field containers.
 - **Typography**: Helvetica/Arial sans-serif and Courier/monospace. Header labels 8–9 pt, body descriptions 7–7.5 pt, ensuring full legibility above the IEEE 7 pt minimum threshold.
 - **Format Delivery**: Direct vector PDF for LaTeX `\includegraphics` inclusion, standard SVG for web/vector editors, and JSON `.excalidraw` for collaborative canvas editing.
+
+## Generated diagrams from Python
+
+Two further figures are generated from code in this directory. They use black and gray only. Node text is at least 8 pt and edge or annotation text is at least 7 pt at a 504 pt inclusion width.
+
+### `fig-data-model`
+
+`data_model.py` declares dataclasses that mirror the corpus plot, loss tile, epoch root, ruleset, verdict, EIP 712 attestation, UltraHonk proof, and policy wallet state. `erdantic` renders the entity relationship diagram to `fig-data-model.svg`. The system Python `cairosvg` converts it to `fig-data-model.pdf`.
+
+```bash
+PATH=/home/linuxbrew/.linuxbrew/bin:$PATH \
+  /tmp/opencode/diagram-venv/bin/python paper/figures/data_model.py
+```
+
+### `fig-adversary-boundary`
+
+`adversary_boundary.py` writes `fig-adversary-boundary.svg` with plain Python string building and converts it to `fig-adversary-boundary.pdf` with the same `cairosvg`.
+
+```bash
+/usr/bin/python3 paper/figures/adversary_boundary.py
+```
+
+Neither script installs a package. The diagram virtual environment supplies `erdantic`, the system Python supplies `cairosvg`, and Graphviz is on the path given above.
