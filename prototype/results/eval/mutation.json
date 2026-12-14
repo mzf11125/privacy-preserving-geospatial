@@ -27,7 +27,7 @@
   "mutant": "M3 drop payee whitelist",
   "result": "KILLED",
   "caught_by": [
-   "[FAIL: assertion failed: 58225538 != 0]",
+   "[FAIL: assertion failed: 397 != 0]",
    "[FAIL: assertion failed]",
    "test_revert_wrongPayee_evenWithValidSignatureForThatPayee()",
    "test_stolenOracleCannotPayNonWhitelisted()",
@@ -113,7 +113,7 @@
   "caught_by": [
    "testFuzz_strangerCannotReleaseEscrow(address,uint96)",
    "test_escrowOnlySettler()",
-   "test_noRefundPath()"
+   "test_payerRefundAfterDeadline_ownerStillCannotRelease()"
   ]
  },
  {

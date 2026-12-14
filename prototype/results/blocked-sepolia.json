@@ -1,0 +1,12 @@
+{
+  "status": "BLOCKED",
+  "network": "sepolia",
+  "reason": "RPC_URL sourced from the supplied testnet env does not resolve (placeholder host example.invalid). No Sepolia transaction was sent, so no Sepolia result data exists.",
+  "deployer": "0x483872751F1D1d0aed0D049b250C0Bc365EF8d4F",
+  "oracle": "0xe059cA0EDd3cf8391090Eb59008c2070aCCD51A4",
+  "mill": "0xdd04338126d7aa81D04fEd861c4e54674869d9E4",
+  "balanceCheck": "cast balance failed because the RPC endpoint does not resolve. Balance is unknown.",
+  "transactions": [],
+  "sepoliaEthSpent": 0,
+  "note": "This file records a block, not a run. No Sepolia gas, addresses, transaction hashes or timings were invented."
+}

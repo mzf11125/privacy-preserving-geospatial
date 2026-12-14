@@ -1,17 +1,17 @@
 {
-  "staleNote": "STALE: timings and layer counts (post2020Loss 13838) were measured on the GFC-2024-v1.12 loss layer. The current layer GFC-2025-v1.13 has 17,283 features and was not re-timed.",
   "hardware": {
     "cpu": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
     "logicalCores": 16,
     "memGiB": 15.4,
-    "os": "Linux 7.3.4-200.fc44.x86_64",
+    "os": "Linux 7.3.6-200.fc44.x86_64",
     "node": "v24.18.0"
   },
   "reps": 15,
   "layers": {
-    "post2020Loss": 13838,
-    "forestBaselines": 12260,
-    "protectedAreas": 89
+    "post2020Loss": 17283,
+    "forestBaselines": 2646,
+    "protectedAreas": 89,
+    "supportedRegion": 1
   },
   "notes": [
     "GIS time uses core computeGeoVerdict (turf) with the bbox/part prefilter in packages/oracle/src/layers.js (a stand-in for a spatial index), single Node thread, no TEE, no network.",
@@ -21,141 +21,142 @@
   "gisByPolygonCount": {
     "1": {
       "n": 15,
-      "median_ms": 0.55,
-      "p95_ms": 3.6,
-      "min_ms": 0.47,
-      "max_ms": 3.6
+      "median_ms": 2.81,
+      "p95_ms": 10.62,
+      "min_ms": 2.37,
+      "max_ms": 10.62
     },
     "5": {
       "n": 15,
-      "median_ms": 2.99,
-      "p95_ms": 5.19,
-      "min_ms": 2.72,
-      "max_ms": 5.19
+      "median_ms": 8.26,
+      "p95_ms": 15.42,
+      "min_ms": 6.52,
+      "max_ms": 15.42
     },
     "10": {
       "n": 15,
-      "median_ms": 9.21,
-      "p95_ms": 18.17,
-      "min_ms": 8.39,
-      "max_ms": 18.17
+      "median_ms": 15.63,
+      "p95_ms": 22.9,
+      "min_ms": 14.8,
+      "max_ms": 22.9
     },
     "25": {
       "n": 15,
-      "median_ms": 26.39,
-      "p95_ms": 33.65,
-      "min_ms": 24.31,
-      "max_ms": 33.65
+      "median_ms": 34.25,
+      "p95_ms": 40.67,
+      "min_ms": 29.99,
+      "max_ms": 40.67
     },
     "50": {
       "n": 15,
-      "median_ms": 53.71,
-      "p95_ms": 59.99,
-      "min_ms": 50.5,
-      "max_ms": 59.99
+      "median_ms": 63.68,
+      "p95_ms": 71.06,
+      "min_ms": 62.44,
+      "max_ms": 71.06
     },
     "100": {
       "n": 15,
-      "median_ms": 95.51,
-      "p95_ms": 107.18,
-      "min_ms": 90.94,
-      "max_ms": 107.18
+      "median_ms": 122.92,
+      "p95_ms": 135.57,
+      "min_ms": 118.83,
+      "max_ms": 135.57
     }
   },
   "gisByVertexCount": {
     "4": {
       "n": 15,
-      "median_ms": 0.36,
-      "p95_ms": 0.44,
-      "min_ms": 0.34,
-      "max_ms": 0.44,
+      "median_ms": 2.5,
+      "p95_ms": 3.18,
+      "min_ms": 2.22,
+      "max_ms": 3.18,
       "status": "compliant"
     },
     "16": {
       "n": 15,
-      "median_ms": 0.42,
-      "p95_ms": 0.51,
-      "min_ms": 0.37,
-      "max_ms": 0.51,
+      "median_ms": 2.6,
+      "p95_ms": 3.1,
+      "min_ms": 2.31,
+      "max_ms": 3.1,
       "status": "compliant"
     },
     "64": {
       "n": 15,
-      "median_ms": 0.6,
-      "p95_ms": 0.72,
-      "min_ms": 0.54,
-      "max_ms": 0.72,
+      "median_ms": 2.99,
+      "p95_ms": 8.79,
+      "min_ms": 2.51,
+      "max_ms": 8.79,
       "status": "compliant"
     },
     "256": {
       "n": 15,
-      "median_ms": 2.8,
-      "p95_ms": 4.27,
-      "min_ms": 2.47,
-      "max_ms": 4.27,
+      "median_ms": 5.08,
+      "p95_ms": 9.07,
+      "min_ms": 4.63,
+      "max_ms": 9.07,
       "status": "compliant"
     },
     "1024": {
       "n": 5,
-      "median_ms": 28.86,
-      "p95_ms": 33.05,
-      "min_ms": 27.87,
-      "max_ms": 33.05,
+      "median_ms": 35.44,
+      "p95_ms": 36.87,
+      "min_ms": 31.75,
+      "max_ms": 36.87,
       "status": "compliant"
     },
     "4096": {
       "n": 5,
-      "median_ms": 272.68,
-      "p95_ms": 316.32,
-      "min_ms": 263.17,
-      "max_ms": 316.32,
-      "status": "compliant"
+      "median_ms": 3.26,
+      "p95_ms": 4.14,
+      "min_ms": 2.69,
+      "max_ms": 4.14,
+      "status": "rejected"
     }
   },
   "gisNaiveFullScan": {
     "n": 3,
-    "median_ms": 1221.19,
-    "p95_ms": 1494.31,
-    "min_ms": 1204.32,
-    "max_ms": 1494.31,
+    "median_ms": 801.25,
+    "p95_ms": 991.6,
+    "min_ms": 755.39,
+    "max_ms": 991.6,
     "features": {
-      "post2020Loss": 13838,
-      "forestBaselines": 12260,
-      "protectedAreas": 89
+      "post2020Loss": 17283,
+      "forestBaselines": 2646,
+      "protectedAreas": 89,
+      "supportedRegion": 1
     },
     "note": "no spatial index: every feature tested"
   },
   "roundTripByPolygonCount": {
     "1": {
       "n": 15,
-      "median_ms": 5.54,
-      "p95_ms": 7.3,
-      "min_ms": 4.86,
-      "max_ms": 7.3,
+      "median_ms": 8.79,
+      "p95_ms": 23.93,
+      "min_ms": 7.03,
+      "max_ms": 23.93,
       "signed": true
     },
     "10": {
       "n": 15,
-      "median_ms": 12.54,
-      "p95_ms": 14.41,
-      "min_ms": 10.87,
-      "max_ms": 14.41,
+      "median_ms": 20.23,
+      "p95_ms": 20.99,
+      "min_ms": 19.17,
+      "max_ms": 20.99,
       "signed": true
     },
     "50": {
       "n": 15,
-      "median_ms": 48.76,
-      "p95_ms": 52.92,
-      "min_ms": 47.23,
-      "max_ms": 52.92,
+      "median_ms": 69.94,
+      "p95_ms": 93.86,
+      "min_ms": 67.93,
+      "max_ms": 93.86,
       "signed": true
     }
   },
   "signOnly": {
     "n": 15,
-    "median_ms": 0.44,
-    "p95_ms": 0.74,
-    "min_ms": 0.41,
-    "max_ms": 0.74
+    "median_ms": 0.45,
+    "p95_ms": 0.81,
+    "min_ms": 0.42,
+    "max_ms": 0.81
   }
 }

@@ -34,5 +34,7 @@ see `eval/REPORT.md` for the original review and `FIXES.md` for what was changed
 node eval/adversarial.mjs && node eval/measure-feasibility.mjs   # need anvil
 ```
 Sepolia: export the variables in `.env.example` in your shell, then run the same scripts. They deploy a
-fresh MockEntryPoint, PolicyWallet and Escrow, so the deployer needs Sepolia ETH. Not run in this session
-(no owner-supplied env).
+fresh MockEntryPoint, PolicyWallet and Escrow, so the deployer needs Sepolia ETH. An end to end run was
+attempted with owner supplied testnet keys. The supplied RPC URL is a placeholder host that does not
+resolve, so no Sepolia transaction could be sent and no Sepolia result numbers exist. See
+`SEPOLIA-REPORT.md` for the local pass counts, the Anvil ZK deployment and the block reason.

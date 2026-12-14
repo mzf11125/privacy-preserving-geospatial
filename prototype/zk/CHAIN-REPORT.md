@@ -1,6 +1,6 @@
 # ZK-CHAIN report: on-chain verification of the spatial no-loss proof
 
-Branch zk-confidentiality. Circuit commit 06ba7fb (public inputs C, R, epoch, n_cells), tiles commit 483ae4f. Everything below was run on one machine on a local EVM, none of it on a public network.
+Branch zk-confidentiality. Circuit commit 06ba7fb (public inputs C, R, epoch, n_cells), tiles commit 483ae4f. Everything below was run on one machine on a local EVM. A Sepolia attempt was made later in the `prototype/sepolia-e2e` worktree and was blocked by a non resolving RPC URL. See `../SEPOLIA-REPORT.md`.
 
 ## Versions
 - nargo 1.0.0-beta.21, bb 5.0.0-nightly.20260324 (`bb --version`), forge 1.5.1-stable, solc 0.8.38 (from the build metadata), evm_version prague in `prototype/contracts`, cancun in `prototype/zk/aa`.
@@ -36,7 +36,7 @@ Branch zk-confidentiality. Circuit commit 06ba7fb (public inputs C, R, epoch, n_
 | proof / public inputs / vk | 9,152 / 128 / 1,888 bytes | `ls -l` |
 
 Notes. The direct and EntryPoint figures differ because the two test projects compile with different settings (contracts: runs=200, wallet cold in the measurement. aa: via-IR runs=1,000,000, wallet touched before) and the verifier artifact is the same runs=1 build in both. They are single runs, not a distribution. For comparison the oracle path costs 109,105 gas direct (`test_gas_settleDirect`), so the proof path is about 30 times more.
-EIP-170: the verifier fits only with `optimizer_runs = 1` for that one file. This is configured with `additional_compiler_profiles` and `compilation_restrictions` in `prototype/contracts/foundry.toml`, other contracts keep runs=200. Because it fits, no Anvil size override was needed and a Sepolia deployment is not blocked by contract size. Deployment needs the library `ZKTranscriptLib` deployed and linked first. A Sepolia deployment was NOT attempted. About 3.3M gas per settlement is within a block but expensive.
+EIP-170: the verifier fits only with `optimizer_runs = 1` for that one file. This is configured with `additional_compiler_profiles` and `compilation_restrictions` in `prototype/contracts/foundry.toml`, other contracts keep runs=200. Because it fits, no Anvil size override was needed and contract size does not block a Sepolia deployment. Deployment needs the library `ZKTranscriptLib` deployed and linked first. A Sepolia deployment was not achieved because the supplied RPC URL does not resolve. About 3.3M gas per settlement is within a block but expensive.
 
 ## Tests (`forge test` in prototype/contracts: 113 passed, 0 failed, 6 suites. Earlier 95 plus 18 new in `test/PolicyWalletZk.t.sol`)
 Happy path with a real proof, bad proof (last byte flipped), flipped public input byte (C flipped and registered, so only the proof can reject it), wrong root, superseded epoch, unregistered commitment, wrong n_cells, nullifier replay, wrong payee, expired, validity window too long, wrong ruleset, caller not owner or EntryPoint, wrong public input count, setters once and owner only, and three gas tests. Not tested: the userOp path with a bad proof (only the good path through the real EntryPoint), a flipped byte in R or n_cells reaching the verifier (the wallet rejects them first by design).
@@ -61,7 +61,7 @@ The proof was produced with `bb prove` directly (nargo execute then bb prove), n
 ## Open problems
 - Dataset root set by the owner (`setEpochRoot`); registration trust anchor (`registerPlot`).
 - Bad-proof gas burn on the last 128 bytes (no gas cap was put on the verifier call).
-- Not deployed on Sepolia. `contracts/script/DeployZk.s.sol` deploys cleanly on a fresh local Anvil without any `--code-size-limit` override (`HonkVerifier` 24,244 bytes, `ZKTranscriptLib` 6,108 bytes, `PolicyWallet` 12,575 bytes).
+- Not deployed on Sepolia. The block is the RPC endpoint, not the bytecode. `contracts/script/DeployZk.s.sol` was run successfully on a fresh local Anvil without any `--code-size-limit` override in the `prototype/sepolia-e2e` worktree. It deployed `ZKTranscriptLib`, `HonkVerifier`, a mock entry point, `PolicyWallet` and an escrow. Addresses and local transaction hashes are in `../SEPOLIA-REPORT.md`.
 
 ## Hardening and calldata gas fix (ZK-HARDEN)
 - **Gas measurement fix (`PolicyWalletZk.t.sol`)**: Previously `test_gas_verifyOnly` (`3,162,425`) and `test_gas_settleWithProof_direct` (`3,256,952`) read `proof` from contract storage inside the `gasleft()` window (~290 cold SLOADs, inflating gas by ~0.65M). Copying `proof` and `pi` to memory before `gasleft()` passes them as calldata on the external call.
