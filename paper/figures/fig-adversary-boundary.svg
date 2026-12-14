@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="504pt" height="145pt" viewBox="0 0 504 145">
 <rect x="0.5" y="0.5" width="503.0" height="144.0" fill="#ffffff" stroke="#444444" stroke-width="1.0"/>
-<text x="10.0" y="12.0" font-family="Helvetica,Arial,sans-serif" font-size="10.0" font-weight="bold" fill="#000000">Adversary model and confidentiality boundary</text>
+<text x="10.0" y="12.0" font-family="Helvetica,Arial,sans-serif" font-size="10.0" font-weight="normal" fill="#000000">Adversary model and confidentiality boundary</text>
 <text x="10.0" y="20.0" font-family="Helvetica,Arial,sans-serif" font-size="7.5" font-weight="normal" fill="#333333">Claim holds only for window plots, against honest but curious observers</text>
-<text x="10.0" y="28.0" font-family="Helvetica,Arial,sans-serif" font-size="8.0" font-weight="bold" fill="#000000">Adversary and role</text>
-<text x="136.0" y="28.0" font-family="Helvetica,Arial,sans-serif" font-size="8.0" font-weight="bold" fill="#000000">Hidden by the proof</text>
-<text x="294.0" y="28.0" font-family="Helvetica,Arial,sans-serif" font-size="8.0" font-weight="bold" fill="#000000">Exposed outside the proof</text>
+<text x="10.0" y="28.0" font-family="Helvetica,Arial,sans-serif" font-size="8.0" font-weight="normal" fill="#000000">Adversary and role</text>
+<text x="136.0" y="28.0" font-family="Helvetica,Arial,sans-serif" font-size="8.0" font-weight="normal" fill="#000000">Hidden by the proof</text>
+<text x="294.0" y="28.0" font-family="Helvetica,Arial,sans-serif" font-size="8.0" font-weight="normal" fill="#000000">Exposed outside the proof</text>
 <rect x="8.0" y="32.0" width="118.0" height="23.0" fill="#ffffff" stroke="#555555" stroke-width="1.0"/>
-<text x="12.0" y="40.0" font-family="Helvetica,Arial,sans-serif" font-size="8.0" font-weight="bold" fill="#000000">Chain observer</text>
+<text x="12.0" y="40.0" font-family="Helvetica,Arial,sans-serif" font-size="8.0" font-weight="normal" fill="#000000">Chain observer</text>
 <text x="12.0" y="47.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="normal" fill="#333333">public C, R, epoch, aClass, binding</text>
 <text x="12.0" y="54.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="normal" fill="#333333">nullifier N, proof, timing</text>
 <rect x="132.0" y="32.0" width="154.0" height="23.0" fill="#ffffff" stroke="#777777" stroke-width="1.0" stroke-dasharray="3 2"/>
@@ -16,7 +16,7 @@
 <text x="296.0" y="40.0" font-family="Helvetica,Arial,sans-serif" font-size="7.2" font-weight="normal" fill="#000000">two bit area class</text>
 <text x="296.0" y="50.0" font-family="Helvetica,Arial,sans-serif" font-size="7.2" font-weight="normal" fill="#000000">linkability if C or wallet repeats</text>
 <rect x="8.0" y="56.0" width="118.0" height="23.0" fill="#ffffff" stroke="#555555" stroke-width="1.0"/>
-<text x="12.0" y="64.0" font-family="Helvetica,Arial,sans-serif" font-size="8.0" font-weight="bold" fill="#000000">Curious verifier</text>
+<text x="12.0" y="64.0" font-family="Helvetica,Arial,sans-serif" font-size="8.0" font-weight="normal" fill="#000000">Curious verifier</text>
 <text x="12.0" y="71.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="normal" fill="#333333">public inputs and proof</text>
 <rect x="132.0" y="56.0" width="154.0" height="23.0" fill="#ffffff" stroke="#777777" stroke-width="1.0" stroke-dasharray="3 2"/>
 <text x="136.0" y="64.0" font-family="Helvetica,Arial,sans-serif" font-size="7.2" font-weight="normal" fill="#000000">vertices, n, salt, window</text>
@@ -25,7 +25,7 @@
 <text x="296.0" y="64.0" font-family="Helvetica,Arial,sans-serif" font-size="7.2" font-weight="normal" fill="#000000">area class, R, epoch</text>
 <text x="296.0" y="74.0" font-family="Helvetica,Arial,sans-serif" font-size="7.2" font-weight="normal" fill="#000000">registration link</text>
 <rect x="8.0" y="80.0" width="118.0" height="23.0" fill="#ffffff" stroke="#555555" stroke-width="1.0"/>
-<text x="12.0" y="88.0" font-family="Helvetica,Arial,sans-serif" font-size="8.0" font-weight="bold" fill="#000000">Counterparty</text>
+<text x="12.0" y="88.0" font-family="Helvetica,Arial,sans-serif" font-size="8.0" font-weight="normal" fill="#000000">Counterparty</text>
 <text x="12.0" y="95.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="normal" fill="#333333">public inputs, pass verdict</text>
 <text x="12.0" y="102.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="normal" fill="#333333">escrow terms</text>
 <rect x="132.0" y="80.0" width="154.0" height="23.0" fill="#ffffff" stroke="#777777" stroke-width="1.0" stroke-dasharray="3 2"/>
@@ -35,7 +35,7 @@
 <text x="296.0" y="88.0" font-family="Helvetica,Arial,sans-serif" font-size="7.2" font-weight="normal" fill="#000000">area class</text>
 <text x="296.0" y="98.0" font-family="Helvetica,Arial,sans-serif" font-size="7.2" font-weight="normal" fill="#000000">external registration correlation</text>
 <rect x="8.0" y="104.0" width="118.0" height="23.0" fill="#ffffff" stroke="#555555" stroke-width="1.0"/>
-<text x="12.0" y="112.0" font-family="Helvetica,Arial,sans-serif" font-size="8.0" font-weight="bold" fill="#000000">Tile server</text>
+<text x="12.0" y="112.0" font-family="Helvetica,Arial,sans-serif" font-size="8.0" font-weight="normal" fill="#000000">Tile server</text>
 <text x="12.0" y="119.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="normal" fill="#333333">k chunk keys or exact window</text>
 <text x="12.0" y="126.0" font-family="Helvetica,Arial,sans-serif" font-size="7.0" font-weight="normal" fill="#333333">query time and repeats</text>
 <rect x="132.0" y="104.0" width="154.0" height="23.0" fill="#ffffff" stroke="#777777" stroke-width="1.0" stroke-dasharray="3 2"/>

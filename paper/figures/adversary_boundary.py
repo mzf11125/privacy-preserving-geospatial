@@ -71,16 +71,16 @@ def build_svg() -> str:
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}pt" height="{HEIGHT}pt" '
         f'viewBox="0 0 {WIDTH} {HEIGHT}">',
         rect(0.5, 0.5, WIDTH - 1, HEIGHT - 1, "#444444"),
-        text(10, 12, "Adversary model and confidentiality boundary", 10, "bold"),
+        text(10, 12, "Adversary model and confidentiality boundary", 10, "normal"),
         text(10, 20, "Claim holds only for window plots, against honest but curious observers", 7.5, "normal", "#333333"),
-        text(10, 28, "Adversary and role", 8, "bold"),
-        text(136, 28, "Hidden by the proof", 8, "bold"),
-        text(294, 28, "Exposed outside the proof", 8, "bold"),
+        text(10, 28, "Adversary and role", 8, "normal"),
+        text(136, 28, "Hidden by the proof", 8, "normal"),
+        text(294, 28, "Exposed outside the proof", 8, "normal"),
     ]
     for i, (name, role, seen, hidden, exposed) in enumerate(ADVERSARIES):
         y = 32 + i * 24
         parts.append(rect(8, y, 118, 23, "#555555"))
-        parts.append(text(12, y + 8, name, 8, "bold"))
+        parts.append(text(12, y + 8, name, 8, "normal"))
         for j, line in enumerate(seen):
             parts.append(text(12, y + 15 + j * 7, line, 7, "normal", "#333333"))
         parts.append(rect(132, y, 154, 23, "#777777", dash="3 2"))

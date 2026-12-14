@@ -62,7 +62,7 @@ def build_svg() -> str:
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}pt" height="{H}pt" viewBox="0 0 {W} {H}">',
         box(0.5, 0.5, W - 1, H - 1, "white", "#444444", False),
-        txt(8, 9, "Palm oil process flow and verification boundary", 9, "bold"),
+        txt(8, 9, "Palm oil process flow and verification boundary", 9, "normal"),
         txt(8, 15, "Stages 1 to 10 run in order from field to export. Codes mark what the verification layer covers.", 7),
     ]
     bw, gap, top = 94, 8, 18
@@ -71,12 +71,12 @@ def build_svg() -> str:
         x = 2 + col * (bw + gap) if row == 0 else 2 + (4 - col) * (bw + gap)
         y = top + row * 36
         parts.append(box(x, y, bw, 34, fill, "black" if stroke_kind == "solid" else "#666666", stroke_kind == "dash"))
-        parts.append(txt(x + 4, y + 6, f"{idx + 1}.", 7.5, "bold"))
-        parts.append(txt(x + 4, y + 12, a, 7.2, "bold"))
+        parts.append(txt(x + 4, y + 6, f"{idx + 1}.", 7.5, "normal"))
+        parts.append(txt(x + 4, y + 12, a, 7.2, "normal"))
         parts.append(txt(x + 4, y + 19, b, 7))
         if c:
             parts.append(txt(x + 4, y + 25, c, 7))
-        parts.append(txt(x + 4, y + 31, codes, 7, "bold", "#333333"))
+        parts.append(txt(x + 4, y + 31, codes, 7, "normal", "#333333"))
         if col < 4:
             if row == 0:
                 parts.append(arrow(x + bw, y + 17, x + bw + gap - 1, y + 17))
@@ -85,7 +85,7 @@ def build_svg() -> str:
     wrap_x = 2 + 4 * (bw + gap) + bw / 2
     parts.append(arrow(wrap_x, top + 34, wrap_x, top + 36))
     ly = 96
-    parts.append(txt(8, ly, "O outside claim   V signed oracle verdict   Z plot witness hidden by ZK proof   E exposed through oracle path or registration", 7.2, "bold"))
+    parts.append(txt(8, ly, "O outside claim   V signed oracle verdict   Z plot witness hidden by ZK proof   E exposed through oracle path or registration", 7.2, "normal"))
     parts.append(txt(8, ly + 9, "Claim: spatial no loss for plots inside the 32 by 32 window, against chain observers and counterparties.", 7))
     parts.append(txt(8, ly + 18, "Registrar and oracle path are outside the claim. Area class, tile queries and registration stay exposed.", 7))
     parts.append("</svg>")
