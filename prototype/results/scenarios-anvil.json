@@ -2,9 +2,9 @@
   "network": "anvil",
   "chainId": 31337,
   "deployed": {
-    "entryPoint": "0x2279b7a0a67db372996a5fab50d91eaa73d2ebe6",
-    "policyWallet": "0x8a791620dd6260079bf849dc5567adc3f2fdc318",
-    "escrow": "0x8aCd85898458400f7Db866d53FCFF6f0D49741FF"
+    "entryPoint": "0xd8a5a9b31c3c0232e196d518e89fd8bf83acad43",
+    "policyWallet": "0xdc11f7e700a4c898ae5caddb1082cffa76512add",
+    "escrow": "0xD6CcB4Cfb12893d8090ACf4205FEDda604B50691"
   },
   "deployGas": {
     "entryPoint": "368355",
@@ -15,20 +15,20 @@
       "expected": "oracle signs, wallet accepts, payment settles",
       "oracle": {
         "signed": true,
-        "ms": 15,
+        "ms": 13,
         "plots": 2
       },
-      "fundTx": "0x1f39e45aaded0eac55837691b6f4bc2f1b85efcc4a22d705bb4603186ff419c2",
-      "settleTx": "0xbbff788ebeb133a2d8b4cd9e4d9b61f778ebdd94296412d537058617d07c4677",
+      "fundTx": "0xbbda7849a8dba88a799481dd8d68cfb09c49af589f28b0f69d49541a7d26d676",
+      "settleTx": "0xa586c5da201cb06c955979277e7793e7f442bd410f103cc974cf491d14d6e207",
       "settleStatus": "success",
-      "gasUsed": "107989",
+      "gasUsed": "108001",
       "payeeReceivedWei": "1000000000000000000",
       "escrowRemaining": "0",
       "replayAttempt": {
         "ok": false,
         "error": "AttestationReplay",
         "args": [
-          "0x9e9f2bdca96aa8c2bd4190dab1073dd1b4d9bb4100b59e4d68a175b5752664cc"
+          "0x16c1b817ef447e08813a2252b1805ef909afc47c3830d8e0cf85cf92cd461cd3"
         ]
       }
     },

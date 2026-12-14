@@ -34,7 +34,7 @@ Result files are `results/scenarios-sepolia.json`, `results/gas-sepolia.json` an
 | `isValidVerdictSignature` estimate | 25,470 | 29,941 |
 | ZK `settleWithProof` | 2,776,781 in an earlier local transaction report | 4,403,718 |
 
-Sepolia gas figures are higher because the public RPC charges more for code deposit and execution than the local EVM. The difference is a property of the run environment, not a change in the contracts.
+The HonkVerifier deployment deserves a specific note. The same linked bytecode, with `ZKTranscriptLib` at `0xb5e484aaa518d61e3e441aeb8701ca67386ef151`, was deployed on a fresh Anvil in this session. Receipt `0x87fdb18747aedc7b15b2d23ede6e151e40dfb1e0ef40d73723a33e807f4533b7` used 5,294,624 gas and produced a 24,245 byte runtime. The Sepolia deployment used 37,699,622 gas for the same bytecode and the same 24,245 byte runtime. That is about 7.1 times the local cost. The Sepolia RPC also estimated 37,814,935 gas before the send, while Anvil estimated 5,294,624. The cause of the gap is unconfirmed. A possible explanation is state creation repricing on the public network, but no EIP is cited here because the active fork rules were not verified in this session. The gap is not explained by a larger contract, by a different library link, or by a different constructor, since all three were identical on both chains. It is a property of the run environment, not a change in the contracts.
 
 ## Sepolia addresses and transactions
 
@@ -80,10 +80,23 @@ Verification GUIDs were `pixlpyccrncluuybadzwfk6fvzkn6eu4x3bdhrhtwaae6nuzxy` for
 
 `contracts/script/DeployZk.s.sol` now reads `ZK_ESCROW_WEI` with a 1 ether default, so a testnet run can fund 0.001 ETH instead. `scripts/sepolia-zk.mjs` is a new minimal script that deploys the library linked verifier, entry point, wallet and escrow with explicit gas limits and reads on chain state so a failed send can be resumed. Both were needed because the public RPC underestimates creation gas by a large factor, which made the plain `forge script --broadcast` path run out of gas. No contract in `src` was changed and no test was weakened.
 
-## npm test on the PR head
+## Review fixes after PR #40
 
-`npm test` on head `842533c` passes without any change to `packages/zk/src/tree.js`. Counts are core 300 of 300, oracle 124 of 124, zk 23 of 23 and forge 127 of 127 across seven suites. The earlier failure of one zk test came from a locally regenerated corpus that was never committed. That corpus selected a different `non_compliant` feature whose window contained empty tiles, which exposed a mismatch between the JS `leafHash` helper and the circuit empty leaf rule. The committed corpus does not exercise that case, so no source change is needed here. The mismatch remains a latent issue and is listed below.
+Corpus. `node scripts/build-corpus.mjs` was rerun twice on HEAD. Both runs produced byte identical `data/corpus/corpus.geojson` and `data/corpus/engine-check.json`, so the regenerated set is the deterministic output of the committed builder. It differs from the corpus that was committed at `2fe6bc2`, because the builder comment says placement depends on the layers and the layers now include the JRC GFC2020 v4 baseline. The regenerated corpus was committed. This fixes `node eval/adversarial.mjs` on a clean checkout. On the old committed corpus, `compliant-000` had geometry starting near longitude 101.985252 and latitude 0.528227. Its bbox touched a forest baseline part, so the engine rule `protected_area_intersection` moved it to Review and `oracle.attest` refused to sign. The D05 replay block then called `buildSettleOp` with an undefined verdict and crashed. In the regenerated corpus the same id has geometry near 101.172402 and 0.319035, has no layer hit, and the oracle signs. The rerun on Anvil exits 0 and its `results/eval/adversarial.json` now agrees with the committed corpus, including `evasionShiftMetres` 1781.
+
+ZK result binding. `results/zk-sepolia.json` contained `0x0e4bfa1109f07b4ee20d8b3625a25855990a52176adaa3cd657f729d0509be33`, copied from `zk/fixtures/public_inputs.hex` before sending. Decoding `0x61fd521a6b84693e43b7ab782b6530943ccb17cdc0ba5f7785e3e8ad64c7c581` with the `PolicyWallet` ABI shows five public inputs and `pi[4]` equal to `0x151d9495c963201b4e18360930ec5a90e169170d21f26540efee9c6a5bb974e7`. That second value is the binding of the real settlement, computed from the wallet address, payee `0x000000000000000000000000000000000000bEEF`, amount 500,000,000,000,000 wei and escrow id `keccak256("escrow-1")`, masked to 253 bits. Both fields in the JSON now hold the decoded value. `scripts/sepolia-zk.mjs` no longer copies `pi[4]` from the fixture. It computes the binding from the deployed wallet and the settlement tuple before writing the result file.
+
+Leaf hash. `packages/zk/src/tree.js` now returns `poseidon2([0n])` for a zero word, matching `zk/spatial_noloss/src/merkle.nr leaf_hash`. The workaround in `packages/zk/test/tile-privacy.test.js` was removed. A new JS test builds a witness over an empty tile window, asserts every word is zero, asserts `leafHash(key, 0)` equals the tree empty leaf, and recomputes the tree root from every path. `npm test` passes with zk 24 of 24 after the change. On the old PR head `842533c`, zk tests passed 23 of 23 without the fix, because the then committed corpus never presented an empty tile to that assertion. The bug was real but latent.
+
+## Test counts after the fixes
+
+| Command | Result |
+|---|---|
+| `npm test` | exit 0. Core JS 300 of 300 in 15 files, oracle JS 124 of 124 in 11 files, zk JS 24 of 24 in 3 files, forge 127 of 127 in 7 suites. |
+| `(cd eval && forge test)` | exit 0. 52 of 52 in 5 suites. |
+| `node scripts/scenarios.mjs all` on Anvil | exit 0. A settled with status success and 108,001 gas, replay reverted `AttestationReplay`. B and C were refused by the oracle and the wallet, escrow intact. |
+| `node eval/adversarial.mjs` on Anvil | exit 0. 30 cases, 14 contained at oracle, 3 contained at wallet, 2 paid legitimately, 7 fail closed by exception, 4 accepted design gaps. D05 replay contained by `AttestationReplay`. |
 
 ## Still not done
 
-The JS `leafHash` helper still hashes a zero word as `Poseidon2([key, 0])` while `merkle.nr leaf_hash` uses the empty leaf `Poseidon2([0])`. It is not exercised by the committed corpus, but any regenerated corpus that puts a witness window over empty tiles will fail the JS path check. All other open items from `REPORT.md`, `eval/REPORT.md` and `zk/REPORT.md` remain unchanged, including F5 evidence binding, real LLM injection, RQ3 privacy, O3 L2 cost and EAS. The ZKTranscriptLib is deployed but not verified on Etherscan.
+No new Sepolia transaction was sent for these fixes. All design gaps from `REPORT.md`, `eval/REPORT.md` and `zk/REPORT.md` remain unchanged, including F5 evidence binding, real LLM injection, RQ3 privacy, O3 L2 cost and EAS. The ZKTranscriptLib is deployed but not verified on Etherscan.

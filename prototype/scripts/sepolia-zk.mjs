@@ -10,6 +10,11 @@ import { connect } from './lib/chain.mjs';
 const root = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 const artifact = (file, name) => JSON.parse(readFileSync(root(`contracts/out/${file}/${name}.json`), 'utf8'));
 const bx = (s) => (s.startsWith('0x') ? s : `0x${s}`);
+// Settlement tuple used for the one full ZK settlement. The proof must be generated with pi[4] equal to
+// this binding, computed on the deployed wallet address, never copied from zk/fixtures/public_inputs.hex.
+const PAYEE = '0x000000000000000000000000000000000000beef';
+const AMOUNT = 500_000_000_000_000n;
+const ESCROW_ID = keccak256(toBytes('escrow-1'));
 const ctx = await connect();
 if (ctx.local) throw new Error('sepolia-zk.mjs is for Sepolia only');
 
@@ -23,6 +28,7 @@ if (step === 'deploy') {
   const piHex = '0x' + readFileSync(root('zk/fixtures/public_inputs.hex'), 'utf8').trim();
   const pi = [];
   for (let i = 0; i < 5; i++) pi.push(`0x${piHex.slice(2 + i * 64, 2 + (i + 1) * 64)}`);
+  // pi[4] is overwritten below with the binding of the real settlement on the deployed wallet.
 
   const vArt = artifact('HonkVerifier.sol', 'HonkVerifier');
   const placeholder = vArt.bytecode.object.match(/__\$[0-9a-fA-F]+\$__/)[0];
@@ -71,11 +77,17 @@ if (step === 'deploy') {
     : await write('registerPlot', w.address, wArt.abi, 'registerPlot', [pi[0], Number(BigInt(pi[3]))], undefined, 500_000n);
   const escrowAddr = await read(w.address, wArt.abi, 'escrow');
   const eArt = artifact('Escrow.sol', 'Escrow');
-  const escrowId = keccak256(toBytes('escrow-1'));
+  const escrowId = ESCROW_ID;
   const funded = await read(escrowAddr, eArt.abi, 'balanceOf', [escrowId]);
   const fund = funded > 0n ? { alreadySet: true }
     : await write('fund', escrowAddr, eArt.abi, 'fund', [escrowId], 10n ** 15n, 500_000n);
 
+  const rawBinding = keccak256(encodeAbiParameters(
+    [{ type: 'address' }, { type: 'address' }, { type: 'uint256' }, { type: 'bytes32' }],
+    [w.address, PAYEE, AMOUNT, escrowId],
+  ));
+  const binding = `0x${(BigInt(rawBinding) & ((1n << 253n) - 1n)).toString(16).padStart(64, '0')}`;
+  pi[4] = binding;
   const codeV = await ctx.pub.getCode({ address: v.address });
   const codeW = await ctx.pub.getCode({ address: w.address });
   out = {
@@ -83,6 +95,7 @@ if (step === 'deploy') {
     honkVerifier: v, mockEntryPoint: ep, policyWallet: w, escrow: escrowAddr,
     calls: { setVerifier, setRoot, register, fund },
     runtimeBytes: { honkVerifier: (codeV.length - 2) / 2, policyWallet: (codeW.length - 2) / 2 },
+    settlement: { payee: PAYEE, amountWei: AMOUNT.toString(), escrowId, binding },
     pi,
   };
   writeFileSync(outFile, JSON.stringify(out, null, 2) + '\n');

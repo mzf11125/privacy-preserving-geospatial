@@ -11,7 +11,13 @@ export async function emptyHashes(depth = TREE_DEPTH) {
   return e; // e[i] = root of an empty subtree of height i
 }
 
-export const leafHash = (key, word) => poseidon2([BigInt(key), BigInt(word)]);
+// Match merkle.nr leaf_hash: a zero word is an absent tile and uses the empty leaf
+// Poseidon2([0]) rather than Poseidon2([key, 0]). The tree builder never stores a zero word.
+export async function leafHash(key, word) {
+  const w = BigInt(word);
+  if (w === 0n) return poseidon2([0n]);
+  return poseidon2([BigInt(key), w]);
+}
 
 export class SparseTree {
   constructor(levels, empty, depth) {
