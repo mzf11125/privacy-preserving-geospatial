@@ -44,7 +44,8 @@ contract DeployZk is Script {
         uint256 areaClassRaw = uint256(pi[3]);
         require(areaClassRaw <= 3, "PI_HEX[3] areaClass > 3");
         w.registerPlot(pi[0], uint8(areaClassRaw));
-        w.escrow().fund{value: 1 ether}(keccak256("escrow-1"));
+        // Testnet budgets: override with ZK_ESCROW_WEI (wei). Local default stays 1 ether.
+        w.escrow().fund{value: vm.envOr("ZK_ESCROW_WEI", uint256(1 ether))}(keccak256("escrow-1"));
         vm.stopBroadcast();
         console.log("VERIFIER", address(v));
         console.log("WALLET", address(w));

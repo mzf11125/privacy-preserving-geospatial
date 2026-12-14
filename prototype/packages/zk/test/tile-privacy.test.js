@@ -60,10 +60,23 @@ describe('TileSource on synthetic tree (boundary & shape invariants)', () => {
         expect(w.private.paths).toEqual(base.private.paths);
         for (let j = 0; j < G.N_WINDOW_TILES; j++) {
           const k = w.private.keys[j];
-          const leaf = w.private.words[j] === 0n ? tree.empty[0] : await leafHash(k, w.private.words[j]);
-          expect(await rootFromPath(leaf, k, w.private.paths[j])).toBe(tree.root);
+          expect(await rootFromPath(await leafHash(k, w.private.words[j]), k, w.private.paths[j])).toBe(tree.root);
         }
       }
+    }
+  });
+
+  it('empty tile leaf matches the Noir rule and verifies against the root', async () => {
+    // merkle.nr leaf_hash returns poseidon::hash([0]) for word == 0.
+    // This window has no loss tiles, so every word is zero and every leaf is the empty leaf.
+    const ring = ringAtTile(300, 300);
+    const w = await buildWitness(ring, { tiles, tree, epoch: 2025, salt: 42n });
+    expect(w.private.words).toHaveLength(G.N_WINDOW_TILES);
+    expect(w.private.words.every((word) => word === 0n)).toBe(true);
+    for (let j = 0; j < G.N_WINDOW_TILES; j++) {
+      const k = w.private.keys[j];
+      expect(await leafHash(k, 0n)).toBe(tree.empty[0]);
+      expect(await rootFromPath(await leafHash(k, w.private.words[j]), k, w.private.paths[j])).toBe(tree.root);
     }
   });
 

@@ -7,7 +7,7 @@ import { keccak256, toBytes } from 'viem';
 import { extractEvidenceBundle, computeGeoVerdict } from '@geotrace/core';
 import turfIntersect from '@turf/intersect';
 import { feature, featureCollection } from '@turf/helpers';
-import { createOracle, loadLayers } from '@paperb/oracle';
+import { createOracle, loadLayers, oracleRulesetId } from '@paperb/oracle';
 import { connect, deployStack, buildSettleOp, simulateOp, fundEscrow, ATTACKER } from '../scripts/lib/chain.mjs';
 
 const root = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
@@ -20,7 +20,7 @@ const EPOCH = 1;
 
 const ctx = await connect();
 const layers = loadLayers();
-const stack = await deployStack(ctx, { epochs: [EPOCH] });
+const stack = await deployStack(ctx, { epochs: [EPOCH], rulesetId: oracleRulesetId({ layers }) }); // pin the id the oracle signs under
 const oracleClient = { chainId: ctx.chainId, attestorAddress: ctx.oracle.address, signTypedData: (t) => ctx.oracle.signTypedData(t) };
 const oracle = createOracle({ chain: oracleClient, layers, datasetEpoch: EPOCH, wallet: stack.wallet, ttlSeconds: 3600 });
 const ONE = 10n ** 18n;

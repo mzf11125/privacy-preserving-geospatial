@@ -69,461 +69,380 @@
   },
   "perPlot": {
     "count": 58,
-    "medianGas": 55179505,
-    "p95Gas": 1018952230,
-    "maxGas": 1071624573,
+    "medianGas": 1957488,
+    "p95Gas": 591584925,
+    "maxGas": 593706477,
     "lossLayerOnly": {
-      "medianGas": 356680,
-      "p95Gas": 1513891,
-      "maxGas": 12073432
+      "medianGas": 327750,
+      "p95Gas": 1938201,
+      "maxGas": 3809024
     },
     "note": "all three layers use whole polygon PARTS (unclipped) that touch the plot bbox, which is what a bbox index would hand to an on-chain routine; lossLayerOnly counts the post-2020 loss layer alone",
-    "medianM": 5705
+    "medianM": 186
   },
   "rows": [
     {
       "id": "compliant-000",
       "category": "compliant",
       "n": 4,
-      "M": 0,
+      "M": 61069,
       "Mloss": 0,
-      "estGas": 163812,
+      "estGas": 589077636,
       "estGasLossLayerOnly": 163812
     },
     {
       "id": "compliant-001",
       "category": "compliant",
       "n": 4,
-      "M": 0,
+      "M": 61549,
       "Mloss": 0,
-      "estGas": 163812,
+      "estGas": 593706477,
       "estGasLossLayerOnly": 163812
     },
     {
       "id": "compliant-002",
       "category": "compliant",
       "n": 4,
-      "M": 12944,
+      "M": 0,
       "Mloss": 0,
-      "estGas": 124988200,
+      "estGas": 163812,
       "estGasLossLayerOnly": 163812
     },
     {
       "id": "compliant-003",
       "category": "compliant",
       "n": 4,
-      "M": 0,
+      "M": 186,
       "Mloss": 0,
-      "estGas": 163812,
+      "estGas": 1957488,
       "estGasLossLayerOnly": 163812
     },
     {
       "id": "compliant-004",
       "category": "compliant",
       "n": 4,
-      "M": 961,
+      "M": 669,
       "Mloss": 0,
-      "estGas": 9431136,
+      "estGas": 6615258,
       "estGasLossLayerOnly": 163812
     },
     {
       "id": "compliant-005",
       "category": "compliant",
       "n": 4,
-      "M": 18399,
+      "M": 0,
       "Mloss": 0,
-      "estGas": 177593039,
+      "estGas": 163812,
       "estGasLossLayerOnly": 163812
     },
     {
       "id": "compliant-006",
       "category": "compliant",
       "n": 4,
-      "M": 17346,
+      "M": 61069,
       "Mloss": 0,
-      "estGas": 167438521,
+      "estGas": 589077636,
       "estGasLossLayerOnly": 163812
     },
     {
       "id": "compliant-007",
       "category": "compliant",
       "n": 4,
-      "M": 4896,
+      "M": 178,
       "Mloss": 0,
-      "estGas": 47377981,
+      "estGas": 1880340,
       "estGasLossLayerOnly": 163812
     },
     {
       "id": "compliant-008",
       "category": "compliant",
       "n": 4,
-      "M": 8437,
+      "M": 61069,
       "Mloss": 0,
-      "estGas": 81525320,
+      "estGas": 589077636,
       "estGasLossLayerOnly": 163812
     },
     {
       "id": "compliant-009",
       "category": "compliant",
       "n": 4,
-      "M": 11503,
+      "M": 0,
       "Mloss": 0,
-      "estGas": 111092036,
+      "estGas": 163812,
       "estGasLossLayerOnly": 163812
     },
     {
       "id": "compliant-010",
       "category": "compliant",
       "n": 4,
-      "M": 4560,
+      "M": 206,
       "Mloss": 0,
-      "estGas": 44137793,
+      "estGas": 2150356,
       "estGasLossLayerOnly": 163812
     },
     {
       "id": "compliant-011",
       "category": "compliant",
       "n": 4,
-      "M": 54639,
+      "M": 0,
       "Mloss": 0,
-      "estGas": 527070466,
+      "estGas": 163812,
       "estGasLossLayerOnly": 163812
     },
     {
       "id": "non_compliant-012",
       "category": "non_compliant",
       "n": 4,
-      "M": 111108,
-      "Mloss": 73,
-      "estGas": 1071624573,
-      "estGasLossLayerOnly": 867782
+      "M": 61147,
+      "Mloss": 78,
+      "estGas": 589829823,
+      "estGasLossLayerOnly": 915999
     },
     {
       "id": "non_compliant-013",
       "category": "non_compliant",
       "n": 4,
-      "M": 54765,
-      "Mloss": 126,
-      "estGas": 528285537,
-      "estGasLossLayerOnly": 1378883
+      "M": 119,
+      "Mloss": 64,
+      "estGas": 1311379,
+      "estGasLossLayerOnly": 780991
     },
     {
       "id": "non_compliant-014",
       "category": "non_compliant",
       "n": 4,
-      "M": 106072,
-      "Mloss": 34,
-      "estGas": 1023060325,
-      "estGasLossLayerOnly": 491688
+      "M": 20,
+      "Mloss": 20,
+      "estGas": 356680,
+      "estGasLossLayerOnly": 356680
     },
     {
       "id": "non_compliant-015",
       "category": "non_compliant",
       "n": 4,
-      "M": 217,
-      "Mloss": 140,
-      "estGas": 2256434,
-      "estGasLossLayerOnly": 1513891
+      "M": 66,
+      "Mloss": 66,
+      "estGas": 800278,
+      "estGasLossLayerOnly": 800278
     },
     {
       "id": "non_compliant-016",
       "category": "non_compliant",
       "n": 4,
-      "M": 1041,
-      "Mloss": 685,
-      "estGas": 10202609,
-      "estGasLossLayerOnly": 6769553
+      "M": 61139,
+      "Mloss": 70,
+      "estGas": 589752676,
+      "estGasLossLayerOnly": 838851
     },
     {
       "id": "non_compliant-017",
       "category": "non_compliant",
       "n": 4,
-      "M": 54765,
-      "Mloss": 57,
-      "estGas": 528285537,
-      "estGasLossLayerOnly": 713487
+      "M": 184,
+      "Mloss": 184,
+      "estGas": 1938201,
+      "estGasLossLayerOnly": 1938201
     },
     {
       "id": "non_compliant-018",
       "category": "non_compliant",
       "n": 4,
-      "M": 1966,
-      "Mloss": 109,
-      "estGas": 19122770,
-      "estGasLossLayerOnly": 1214945
+      "M": 64,
+      "Mloss": 64,
+      "estGas": 780991,
+      "estGasLossLayerOnly": 780991
     },
     {
       "id": "non_compliant-019",
       "category": "non_compliant",
       "n": 4,
-      "M": 6879,
-      "Mloss": 56,
-      "estGas": 66500877,
-      "estGasLossLayerOnly": 703843
+      "M": 61246,
+      "Mloss": 177,
+      "estGas": 590784521,
+      "estGasLossLayerOnly": 1870697
     },
     {
       "id": "non_compliant-020",
       "category": "non_compliant",
       "n": 4,
-      "M": 10150,
-      "Mloss": 35,
-      "estGas": 98044493,
-      "estGasLossLayerOnly": 501332
+      "M": 5116,
+      "Mloss": 79,
+      "estGas": 49499533,
+      "estGasLossLayerOnly": 925642
     },
     {
       "id": "non_compliant-021",
       "category": "non_compliant",
       "n": 4,
-      "M": 14052,
-      "Mloss": 42,
-      "estGas": 135673106,
-      "estGasLossLayerOnly": 568836
+      "M": 61447,
+      "Mloss": 378,
+      "estGas": 592722848,
+      "estGasLossLayerOnly": 3809024
     },
     {
       "id": "non_compliant-022",
       "category": "non_compliant",
       "n": 4,
-      "M": 10062,
-      "Mloss": 73,
-      "estGas": 97195873,
-      "estGasLossLayerOnly": 867782
+      "M": 61248,
+      "Mloss": 179,
+      "estGas": 590803808,
+      "estGasLossLayerOnly": 1889984
     },
     {
       "id": "non_compliant-023",
       "category": "non_compliant",
       "n": 4,
-      "M": 54682,
-      "Mloss": 43,
-      "estGas": 527485133,
-      "estGasLossLayerOnly": 578479
+      "M": 53,
+      "Mloss": 53,
+      "estGas": 674913,
+      "estGasLossLayerOnly": 674913
     },
     {
       "id": "boundary_overlap-024",
       "category": "boundary_overlap",
       "n": 4,
-      "M": 60190,
-      "Mloss": 62,
-      "estGas": 580601073,
-      "estGasLossLayerOnly": 761704
+      "M": 5893,
+      "Mloss": 43,
+      "estGas": 56992468,
+      "estGasLossLayerOnly": 578479
     },
     {
       "id": "boundary_overlap-025",
       "category": "boundary_overlap",
       "n": 4,
-      "M": 28374,
-      "Mloss": 28,
-      "estGas": 273786122,
-      "estGasLossLayerOnly": 433828
+      "M": 40,
+      "Mloss": 40,
+      "estGas": 549549,
+      "estGasLossLayerOnly": 549549
     },
     {
       "id": "boundary_overlap-026",
       "category": "boundary_overlap",
       "n": 4,
-      "M": 27,
-      "Mloss": 27,
-      "estGas": 424184,
-      "estGasLossLayerOnly": 424184
+      "M": 61086,
+      "Mloss": 17,
+      "estGas": 589241575,
+      "estGasLossLayerOnly": 327750
     },
     {
       "id": "boundary_overlap-027",
       "category": "boundary_overlap",
       "n": 4,
-      "M": 26,
-      "Mloss": 26,
-      "estGas": 414541,
-      "estGasLossLayerOnly": 414541
+      "M": 9,
+      "Mloss": 9,
+      "estGas": 250603,
+      "estGasLossLayerOnly": 250603
     },
     {
       "id": "boundary_overlap-028",
       "category": "boundary_overlap",
       "n": 4,
-      "M": 3475,
-      "Mloss": 46,
-      "estGas": 33674686,
-      "estGasLossLayerOnly": 607409
+      "M": 12,
+      "Mloss": 12,
+      "estGas": 279533,
+      "estGasLossLayerOnly": 279533
     },
     {
       "id": "boundary_overlap-029",
       "category": "boundary_overlap",
       "n": 4,
-      "M": 9958,
-      "Mloss": 16,
-      "estGas": 96192957,
-      "estGasLossLayerOnly": 318107
+      "M": 61095,
+      "Mloss": 26,
+      "estGas": 589328365,
+      "estGasLossLayerOnly": 414541
     },
     {
       "id": "boundary_overlap-030",
       "category": "boundary_overlap",
       "n": 4,
-      "M": 4592,
-      "Mloss": 32,
-      "estGas": 44446382,
-      "estGasLossLayerOnly": 472401
+      "M": 61095,
+      "Mloss": 26,
+      "estGas": 589328365,
+      "estGasLossLayerOnly": 414541
     },
     {
       "id": "boundary_overlap-031",
       "category": "boundary_overlap",
       "n": 4,
-      "M": 44,
-      "Mloss": 44,
-      "estGas": 588122,
-      "estGasLossLayerOnly": 588122
+      "M": 19,
+      "Mloss": 19,
+      "estGas": 347037,
+      "estGasLossLayerOnly": 347037
     },
     {
       "id": "boundary_overlap-032",
       "category": "boundary_overlap",
       "n": 4,
-      "M": 46,
-      "Mloss": 46,
-      "estGas": 607409,
-      "estGasLossLayerOnly": 607409
+      "M": 33,
+      "Mloss": 33,
+      "estGas": 482045,
+      "estGasLossLayerOnly": 482045
     },
     {
       "id": "boundary_overlap-033",
       "category": "boundary_overlap",
       "n": 4,
-      "M": 98,
-      "Mloss": 26,
-      "estGas": 1108867,
-      "estGasLossLayerOnly": 414541
+      "M": 7413,
+      "Mloss": 44,
+      "estGas": 71650461,
+      "estGasLossLayerOnly": 588122
     },
     {
       "id": "boundary_overlap-034",
       "category": "boundary_overlap",
       "n": 4,
-      "M": 14030,
-      "Mloss": 20,
-      "estGas": 135460951,
-      "estGasLossLayerOnly": 356680
+      "M": 112,
+      "Mloss": 112,
+      "estGas": 1243875,
+      "estGasLossLayerOnly": 1243875
     },
     {
       "id": "boundary_overlap-035",
       "category": "boundary_overlap",
       "n": 4,
-      "M": 76458,
-      "Mloss": 1235,
-      "estGas": 737480178,
-      "estGasLossLayerOnly": 12073432
+      "M": 5054,
+      "Mloss": 17,
+      "estGas": 48901641,
+      "estGasLossLayerOnly": 327750
     },
     {
       "id": "boundary_overlap-036",
       "category": "boundary_overlap",
       "n": 4,
-      "M": 5705,
-      "Mloss": 101,
-      "estGas": 55179505,
-      "estGasLossLayerOnly": 1137797
+      "M": 61100,
+      "Mloss": 31,
+      "estGas": 589376582,
+      "estGasLossLayerOnly": 462758
     },
     {
       "id": "boundary_overlap-037",
       "category": "boundary_overlap",
       "n": 4,
-      "M": 20,
-      "Mloss": 12,
-      "estGas": 356680,
-      "estGasLossLayerOnly": 279533
+      "M": 1469,
+      "Mloss": 5,
+      "estGas": 14329992,
+      "estGasLossLayerOnly": 212029
     },
     {
       "id": "boundary_overlap-038",
       "category": "boundary_overlap",
       "n": 4,
-      "M": 10261,
-      "Mloss": 97,
-      "estGas": 99114913,
-      "estGasLossLayerOnly": 1099224
+      "M": 25,
+      "Mloss": 25,
+      "estGas": 404898,
+      "estGasLossLayerOnly": 404898
     },
     {
       "id": "boundary_overlap-039",
       "category": "boundary_overlap",
       "n": 4,
-      "M": 54665,
-      "Mloss": 20,
-      "estGas": 527321195,
-      "estGasLossLayerOnly": 356680
+      "M": 7428,
+      "Mloss": 46,
+      "estGas": 71795113,
+      "estGasLossLayerOnly": 607409
     },
     {
       "id": "adjacent_to_loss-040",
-      "category": "adjacent_to_loss",
-      "n": 4,
-      "M": 7207,
-      "Mloss": 0,
-      "estGas": 69663917,
-      "estGasLossLayerOnly": 163812
-    },
-    {
-      "id": "adjacent_to_loss-041",
-      "category": "adjacent_to_loss",
-      "n": 4,
-      "M": 793,
-      "Mloss": 32,
-      "estGas": 7811042,
-      "estGasLossLayerOnly": 472401
-    },
-    {
-      "id": "adjacent_to_loss-042",
-      "category": "adjacent_to_loss",
-      "n": 4,
-      "M": 10,
-      "Mloss": 10,
-      "estGas": 260246,
-      "estGasLossLayerOnly": 260246
-    },
-    {
-      "id": "adjacent_to_loss-043",
-      "category": "adjacent_to_loss",
-      "n": 4,
-      "M": 1273,
-      "Mloss": 0,
-      "estGas": 12439882,
-      "estGasLossLayerOnly": 163812
-    },
-    {
-      "id": "adjacent_to_loss-044",
-      "category": "adjacent_to_loss",
-      "n": 4,
-      "M": 263,
-      "Mloss": 0,
-      "estGas": 2700031,
-      "estGasLossLayerOnly": 163812
-    },
-    {
-      "id": "adjacent_to_loss-045",
-      "category": "adjacent_to_loss",
-      "n": 4,
-      "M": 105646,
-      "Mloss": 29,
-      "estGas": 1018952230,
-      "estGasLossLayerOnly": 443471
-    },
-    {
-      "id": "adjacent_to_loss-046",
-      "category": "adjacent_to_loss",
-      "n": 4,
-      "M": 22694,
-      "Mloss": 0,
-      "estGas": 219011514,
-      "estGasLossLayerOnly": 163812
-    },
-    {
-      "id": "adjacent_to_loss-047",
-      "category": "adjacent_to_loss",
-      "n": 4,
-      "M": 220,
-      "Mloss": 0,
-      "estGas": 2285364,
-      "estGasLossLayerOnly": 163812
-    },
-    {
-      "id": "adjacent_to_loss-048",
-      "category": "adjacent_to_loss",
-      "n": 4,
-      "M": 10225,
-      "Mloss": 0,
-      "estGas": 98767750,
-      "estGasLossLayerOnly": 163812
-    },
-    {
-      "id": "adjacent_to_loss-049",
       "category": "adjacent_to_loss",
       "n": 4,
       "M": 0,
@@ -532,82 +451,163 @@
       "estGasLossLayerOnly": 163812
     },
     {
+      "id": "adjacent_to_loss-041",
+      "category": "adjacent_to_loss",
+      "n": 4,
+      "M": 19,
+      "Mloss": 19,
+      "estGas": 347037,
+      "estGasLossLayerOnly": 347037
+    },
+    {
+      "id": "adjacent_to_loss-042",
+      "category": "adjacent_to_loss",
+      "n": 4,
+      "M": 94,
+      "Mloss": 0,
+      "estGas": 1070293,
+      "estGasLossLayerOnly": 163812
+    },
+    {
+      "id": "adjacent_to_loss-043",
+      "category": "adjacent_to_loss",
+      "n": 4,
+      "M": 0,
+      "Mloss": 0,
+      "estGas": 163812,
+      "estGasLossLayerOnly": 163812
+    },
+    {
+      "id": "adjacent_to_loss-044",
+      "category": "adjacent_to_loss",
+      "n": 4,
+      "M": 518,
+      "Mloss": 0,
+      "estGas": 5159102,
+      "estGasLossLayerOnly": 163812
+    },
+    {
+      "id": "adjacent_to_loss-045",
+      "category": "adjacent_to_loss",
+      "n": 4,
+      "M": 61069,
+      "Mloss": 0,
+      "estGas": 589077636,
+      "estGasLossLayerOnly": 163812
+    },
+    {
+      "id": "adjacent_to_loss-046",
+      "category": "adjacent_to_loss",
+      "n": 4,
+      "M": 0,
+      "Mloss": 0,
+      "estGas": 163812,
+      "estGasLossLayerOnly": 163812
+    },
+    {
+      "id": "adjacent_to_loss-047",
+      "category": "adjacent_to_loss",
+      "n": 4,
+      "M": 114,
+      "Mloss": 114,
+      "estGas": 1263162,
+      "estGasLossLayerOnly": 1263162
+    },
+    {
+      "id": "adjacent_to_loss-048",
+      "category": "adjacent_to_loss",
+      "n": 4,
+      "M": 28,
+      "Mloss": 28,
+      "estGas": 433828,
+      "estGasLossLayerOnly": 433828
+    },
+    {
+      "id": "adjacent_to_loss-049",
+      "category": "adjacent_to_loss",
+      "n": 4,
+      "M": 6280,
+      "Mloss": 214,
+      "estGas": 60724470,
+      "estGasLossLayerOnly": 2227503
+    },
+    {
       "id": "adjacent_to_loss-050",
       "category": "adjacent_to_loss",
       "n": 4,
-      "M": 105445,
+      "M": 0,
       "Mloss": 0,
-      "estGas": 1017013903,
+      "estGas": 163812,
       "estGasLossLayerOnly": 163812
     },
     {
       "id": "adjacent_to_loss-051",
       "category": "adjacent_to_loss",
       "n": 4,
-      "M": 54692,
-      "Mloss": 53,
-      "estGas": 527581567,
-      "estGasLossLayerOnly": 674913
+      "M": 149,
+      "Mloss": 0,
+      "estGas": 1600681,
+      "estGasLossLayerOnly": 163812
     },
     {
       "id": "protected_or_baseline-061",
       "category": "protected_or_baseline",
       "n": 4,
-      "M": 424,
+      "M": 5696,
       "Mloss": 0,
-      "estGas": 4252621,
+      "estGas": 55092715,
       "estGasLossLayerOnly": 163812
     },
     {
       "id": "protected_or_baseline-062",
       "category": "protected_or_baseline",
       "n": 4,
-      "M": 886,
+      "M": 61329,
       "Mloss": 0,
-      "estGas": 8707879,
+      "estGas": 591584925,
       "estGasLossLayerOnly": 163812
     },
     {
       "id": "protected_or_baseline-063",
       "category": "protected_or_baseline",
       "n": 4,
-      "M": 4736,
+      "M": 5358,
       "Mloss": 0,
-      "estGas": 45835034,
+      "estGas": 51833240,
       "estGasLossLayerOnly": 163812
     },
     {
       "id": "protected_or_baseline-064",
       "category": "protected_or_baseline",
       "n": 4,
-      "M": 1058,
+      "M": 55,
       "Mloss": 0,
-      "estGas": 10366547,
+      "estGas": 694200,
       "estGasLossLayerOnly": 163812
     },
     {
       "id": "protected_or_baseline-065",
       "category": "protected_or_baseline",
       "n": 4,
-      "M": 1528,
+      "M": 1885,
       "Mloss": 0,
-      "estGas": 14898953,
+      "estGas": 18341653,
       "estGasLossLayerOnly": 163812
     },
     {
       "id": "protected_or_baseline-066",
       "category": "protected_or_baseline",
       "n": 4,
-      "M": 370,
+      "M": 25,
       "Mloss": 0,
-      "estGas": 3731876,
+      "estGas": 404898,
       "estGasLossLayerOnly": 163812
     }
   ],
   "layerStorage": {
-    "lossVertices": 756195,
-    "slotsAt4VerticesPerWord": 189049,
-    "gasAt22100PerSstore": 4177982900,
+    "lossVertices": 954014,
+    "slotsAt4VerticesPerWord": 238504,
+    "gasAt22100PerSstore": 5270938400,
     "note": "one-off cost to hold only the post-2020 loss layer; baseline and protected layers excluded; layer epochs would need re-storing"
   },
   "context": {

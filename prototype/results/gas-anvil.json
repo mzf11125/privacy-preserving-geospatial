@@ -5,36 +5,36 @@
     {
       "run": 0,
       "viaMockEntryPoint": 112813,
-      "direct": 87306
-    },
-    {
-      "run": 1,
-      "viaMockEntryPoint": 112825,
       "direct": 87294
     },
     {
-      "run": 2,
-      "viaMockEntryPoint": 112813,
-      "direct": 87306
-    },
-    {
-      "run": 3,
+      "run": 1,
       "viaMockEntryPoint": 112801,
       "direct": 87282
     },
     {
+      "run": 2,
+      "viaMockEntryPoint": 112801,
+      "direct": 87294
+    },
+    {
+      "run": 3,
+      "viaMockEntryPoint": 112801,
+      "direct": 87294
+    },
+    {
       "run": 4,
-      "viaMockEntryPoint": 112825,
-      "direct": 87306
+      "viaMockEntryPoint": 112813,
+      "direct": 87294
     }
   ],
   "medianGas": {
-    "viaMockEntryPoint": 112813,
-    "direct": 87306
+    "viaMockEntryPoint": 112801,
+    "direct": 87294
   },
   "deployGas": {
     "entryPoint": 368355,
-    "policyWallet": 3353780
+    "policyWallet": 3353768
   },
   "notes": [
     "gasUsed is from transaction receipts and includes the 21000 intrinsic cost. viaMockEntryPoint uses the MockEntryPoint of this repo, NOT the canonical ERC-4337 EntryPoint, so it omits bundler overhead and EntryPoint gas accounting.",
@@ -51,15 +51,15 @@
       },
       {
         "gwei": 10,
-        "viaMockEntryPointUsd": 3.3844,
-        "directUsd": 2.6192
+        "viaMockEntryPointUsd": 3.384,
+        "directUsd": 2.6188
       },
       {
         "gwei": 30,
-        "viaMockEntryPointUsd": 10.1532,
-        "directUsd": 7.8575
+        "viaMockEntryPointUsd": 10.1521,
+        "directUsd": 7.8565
       }
     ]
   },
-  "verifyOnlyEstimateGas": 25500
+  "verifyOnlyEstimateGas": 25470
 }
