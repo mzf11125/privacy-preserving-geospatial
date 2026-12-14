@@ -14,12 +14,12 @@
   <!-- Outer Layer 1: Untrusted Agent (x: 10 to 145, width: 135) -->
   <rect x="10" y="10" width="138" height="250" rx="4" fill="#fafafa" stroke="#000000" stroke-width="1.2"/>
   <rect x="10" y="10" width="138" height="24" rx="4" fill="#ebebeb" stroke="#000000" stroke-width="1.2"/>
-  <text x="79" y="26" font-family="Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#000000">Layer 1: Untrusted Prep</text>
+  <text x="79" y="26" font-family="Helvetica, Arial, sans-serif" font-size="8.5" font-weight="normal" text-anchor="middle" fill="#000000">Layer 1: Untrusted Prep</text>
   <text x="79" y="44" font-family="Helvetica, Arial, sans-serif" font-size="7" font-style="italic" text-anchor="middle" fill="#4f4f4f">Deterministic Stub Sandbox</text>
 
   <!-- Inside Layer 1: Inputs Box -->
   <rect x="16" y="52" width="126" height="68" rx="3" fill="#ffffff" stroke="#737373" stroke-width="0.8"/>
-  <text x="22" y="64" font-family="Helvetica, Arial, sans-serif" font-size="7.5" font-weight="bold" fill="#000000">Heterogeneous Inputs</text>
+  <text x="22" y="64" font-family="Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" fill="#000000">Heterogeneous Inputs</text>
   <text x="22" y="77" font-family="Helvetica, Arial, sans-serif" font-size="7" fill="#242424">• Farm polygons (GeoJSON/GPS)</text>
   <text x="22" y="89" font-family="Helvetica, Arial, sans-serif" font-size="7" fill="#242424">• FFB delivery manifests</text>
   <text x="22" y="101" font-family="Helvetica, Arial, sans-serif" font-size="7" fill="#242424">• Mill intake logs, weigh tickets</text>
@@ -30,7 +30,7 @@
 
   <!-- Inside Layer 1: AI Agent Processing -->
   <rect x="16" y="134" width="126" height="64" rx="3" fill="#ffffff" stroke="#737373" stroke-width="0.8"/>
-  <text x="22" y="146" font-family="Helvetica, Arial, sans-serif" font-size="7.5" font-weight="bold" fill="#000000">Workflow Automation</text>
+  <text x="22" y="146" font-family="Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" fill="#000000">Workflow Automation</text>
   <text x="22" y="158" font-family="Helvetica, Arial, sans-serif" font-size="7" fill="#242424">• Optical character recognition</text>
   <text x="22" y="170" font-family="Helvetica, Arial, sans-serif" font-size="7" fill="#242424">• Entity and date extraction</text>
   <text x="22" y="182" font-family="Helvetica, Arial, sans-serif" font-size="7" fill="#242424">• Unit normalization</text>
@@ -41,15 +41,15 @@
 
   <!-- Inside Layer 1: Output Bundle -->
   <rect x="16" y="210" width="126" height="42" rx="3" fill="#ebebeb" stroke="#000000" stroke-width="1"/>
-  <text x="79" y="223" font-family="Helvetica, Arial, sans-serif" font-size="7.5" font-weight="bold" text-anchor="middle" fill="#000000">Evidence Bundle</text>
+  <text x="79" y="223" font-family="Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" text-anchor="middle" fill="#000000">Evidence Bundle</text>
   <text x="79" y="235" font-family="monospace, Courier" font-size="7" text-anchor="middle" fill="#000000">evidenceHash, escrowId</text>
   <text x="79" y="246" font-family="monospace, Courier" font-size="7" text-anchor="middle" fill="#000000">payee, amount</text>
 
 
   <!-- Trust Boundary 1 (Vertical dashed line between Layer 1 and Layer 2) -->
   <line x1="162" y1="10" x2="162" y2="260" stroke="#000000" stroke-width="1.4" stroke-dasharray="4,3"/>
-  <rect x="153" y="115" width="18" height="70" rx="2" fill="#ffffff" stroke="#000000" stroke-width="0.8"/>
-  <text x="162" y="152" font-family="Helvetica, Arial, sans-serif" font-size="6.5" font-weight="bold" text-anchor="middle" fill="#000000" transform="rotate(-90 162 150)">TRUST BOUNDARY</text>
+  <rect x="153" y="109" width="18" height="82" rx="2" fill="#ffffff" stroke="#000000" stroke-width="0.8"/>
+  <text x="162" y="152" font-family="Helvetica, Arial, sans-serif" font-size="6.6" font-weight="normal" text-anchor="middle" fill="#000000" transform="rotate(-90 162 150)">TRUST BOUNDARY</text>
 
   <!-- Arrow crossing Trust Boundary 1 -->
   <line x1="142" y1="231" x2="178" y2="231" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
@@ -58,43 +58,43 @@
   <!-- Layer 2: GIS Verification (x: 180 to 326, width: 146) -->
   <rect x="180" y="10" width="146" height="250" rx="4" fill="#fafafa" stroke="#000000" stroke-width="1.2"/>
   <rect x="180" y="10" width="146" height="24" rx="4" fill="#ebebeb" stroke="#000000" stroke-width="1.2"/>
-  <text x="253" y="26" font-family="Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#000000">Layer 2: Verification</text>
+  <text x="253" y="26" font-family="Helvetica, Arial, sans-serif" font-size="8.5" font-weight="normal" text-anchor="middle" fill="#000000">Layer 2: Verification</text>
   <text x="253" y="44" font-family="Helvetica, Arial, sans-serif" font-size="7" font-style="italic" text-anchor="middle" fill="#4f4f4f">GIS Engine &amp; Noir Prover (Node.js)</text>
 
   <!-- Inside Layer 2: Reference Spatial Datasets -->
   <rect x="186" y="52" width="134" height="54" rx="3" fill="#ffffff" stroke="#737373" stroke-width="0.8"/>
-  <text x="191" y="64" font-family="Helvetica, Arial, sans-serif" font-size="7.5" font-weight="bold" fill="#000000">Reference Data Layers</text>
-  <text x="191" y="76" font-family="Helvetica, Arial, sans-serif" font-size="6.1" fill="#242424">• JRC GFC2020 v4 (~83 m, 15 ha min)</text>
-  <text x="191" y="88" font-family="Helvetica, Arial, sans-serif" font-size="6.1" fill="#242424">• Hansen v1.13 loss 2021-25, 8x8 tiles</text>
-  <text x="191" y="100" font-family="Helvetica, Arial, sans-serif" font-size="6.1" fill="#242424">• Descals age; OSM &amp; opt-in proxy</text>
+  <text x="191" y="64" font-family="Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" fill="#000000">Reference Data Layers</text>
+  <text x="191" y="76" font-family="Helvetica, Arial, sans-serif" font-size="6.6" fill="#242424">• JRC GFC2020 v4 (~83 m, 15 ha)</text>
+  <text x="191" y="88" font-family="Helvetica, Arial, sans-serif" font-size="6.6" fill="#242424">• Hansen v1.13 (2021-25, 8x8)</text>
+  <text x="191" y="100" font-family="Helvetica, Arial, sans-serif" font-size="6.6" fill="#242424">• Descals age, OSM, proxy</text>
 
   <!-- Arrow down to GIS Engine -->
   <line x1="253" y1="106" x2="253" y2="116" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 
   <!-- Inside Layer 2: Verification Engine -->
   <rect x="186" y="118" width="134" height="72" rx="3" fill="#ffffff" stroke="#737373" stroke-width="0.8"/>
-  <text x="191" y="130" font-family="Helvetica, Arial, sans-serif" font-size="7.5" font-weight="bold" fill="#000000">Dual Verification Paths</text>
-  <text x="191" y="142" font-family="Helvetica, Arial, sans-serif" font-size="6.1" fill="#242424">• Oracle: spatial, cap (oracle only),</text>
-  <text x="191" y="152" font-family="Helvetica, Arial, sans-serif" font-size="6.1" fill="#242424">  opt-in legality proxy (sees coords)</text>
-  <text x="191" y="164" font-family="Helvetica, Arial, sans-serif" font-size="6.2" fill="#242424">• ZK Noir UltraHonk: 32x32, &lt;=16v</text>
-  <text x="191" y="174" font-family="Helvetica, Arial, sans-serif" font-size="6.2" fill="#242424">  (Spatial no-loss only, hidden from</text>
-  <text x="191" y="184" font-family="Helvetica, Arial, sans-serif" font-size="6.2" fill="#242424">  chain observers)</text>
+  <text x="191" y="130" font-family="Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" fill="#000000">Dual Verification Paths</text>
+  <text x="191" y="142" font-family="Helvetica, Arial, sans-serif" font-size="6.6" fill="#242424">• Oracle: spatial, cap,</text>
+  <text x="191" y="152" font-family="Helvetica, Arial, sans-serif" font-size="6.6" fill="#242424">  legality proxy (sees coords)</text>
+  <text x="191" y="164" font-family="Helvetica, Arial, sans-serif" font-size="6.6" fill="#242424">• ZK UltraHonk: 32x32, &lt;=16v</text>
+  <text x="191" y="174" font-family="Helvetica, Arial, sans-serif" font-size="6.6" fill="#242424">  (Spatial no-loss only, hidden from</text>
+  <text x="191" y="184" font-family="Helvetica, Arial, sans-serif" font-size="6.6" fill="#242424">  chain observers)</text>
 
   <!-- Arrow down to EIP-712 Signer -->
   <line x1="253" y1="190" x2="253" y2="198" stroke="#000000" stroke-width="1" marker-end="url(#arrow)"/>
 
   <!-- Inside Layer 2: EIP-712 Attestor / ZK Proof Box -->
   <rect x="186" y="200" width="134" height="54" rx="3" fill="#ebebeb" stroke="#000000" stroke-width="1"/>
-  <text x="253" y="209" font-family="Helvetica, Arial, sans-serif" font-size="7.5" font-weight="bold" text-anchor="middle" fill="#000000">Attestation or ZK Proof</text>
+  <text x="253" y="209" font-family="Helvetica, Arial, sans-serif" font-size="7.5" font-weight="normal" text-anchor="middle" fill="#000000">Attestation or ZK Proof</text>
   <text x="253" y="223" font-family="monospace, Courier" font-size="6.6" text-anchor="middle" fill="#000000">EIP-712 Verdict (oracle)</text>
   <text x="253" y="234" font-family="monospace, Courier" font-size="6.6" text-anchor="middle" fill="#000000">UltraHonk Proof (10,304 B)</text>
-  <text x="253" y="245" font-family="Helvetica, Arial, sans-serif" font-size="6.6" text-anchor="middle" fill="#4f4f4f">Public: (C, R, epoch, areaClass, bind)</text>
+  <text x="253" y="245" font-family="Helvetica, Arial, sans-serif" font-size="6.6" text-anchor="middle" fill="#4f4f4f">PI: (C, R, epoch, class, bind)</text>
 
 
   <!-- Trust Boundary 2 (Vertical dashed line between Layer 2 and Layer 3) -->
   <line x1="340" y1="10" x2="340" y2="260" stroke="#000000" stroke-width="1.4" stroke-dasharray="4,3"/>
-  <rect x="331" y="115" width="18" height="70" rx="2" fill="#ffffff" stroke="#000000" stroke-width="0.8"/>
-  <text x="340" y="152" font-family="Helvetica, Arial, sans-serif" font-size="5.6" font-weight="bold" text-anchor="middle" fill="#000000" transform="rotate(-90 340 150)">ONCHAIN BOUNDARY</text>
+  <rect x="331" y="109" width="18" height="82" rx="2" fill="#ffffff" stroke="#000000" stroke-width="0.8"/>
+  <text x="340" y="152" font-family="Helvetica, Arial, sans-serif" font-size="6.6" font-weight="normal" text-anchor="middle" fill="#000000" transform="rotate(-90 340 150)">ONCHAIN BOUNDARY</text>
 
   <!-- Arrow crossing Trust Boundary 2 -->
   <line x1="320" y1="224" x2="356" y2="224" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
@@ -103,33 +103,33 @@
   <!-- Layer 3: Ethereum Enforcement (x: 356 to 494, width: 138) -->
   <rect x="356" y="10" width="138" height="250" rx="4" fill="#fafafa" stroke="#000000" stroke-width="1.2"/>
   <rect x="356" y="10" width="138" height="24" rx="4" fill="#ebebeb" stroke="#000000" stroke-width="1.2"/>
-  <text x="425" y="26" font-family="Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#000000">Layer 3: Enforcement</text>
+  <text x="425" y="26" font-family="Helvetica, Arial, sans-serif" font-size="8.5" font-weight="normal" text-anchor="middle" fill="#000000">Layer 3: Enforcement</text>
   <text x="425" y="44" font-family="Helvetica, Arial, sans-serif" font-size="7" font-style="italic" text-anchor="middle" fill="#4f4f4f">Smart Account and Escrow</text>
 
   <!-- Inside Layer 3: Policy Wallet -->
   <rect x="362" y="52" width="126" height="130" rx="3" fill="#ffffff" stroke="#000000" stroke-width="1"/>
-  <text x="425" y="65" font-family="Helvetica, Arial, sans-serif" font-size="7.8" font-weight="bold" text-anchor="middle" fill="#000000">PolicyWallet (ERC-4337)</text>
+  <text x="425" y="65" font-family="Helvetica, Arial, sans-serif" font-size="7.8" font-weight="normal" text-anchor="middle" fill="#000000">PolicyWallet (ERC-4337)</text>
   <line x1="362" y1="70" x2="488" y2="70" stroke="#d3d3d3" stroke-width="0.8"/>
-  <text x="368" y="82" font-family="Helvetica, Arial, sans-serif" font-size="7" font-weight="bold" fill="#000000">Onchain Policy Checks:</text>
+  <text x="368" y="82" font-family="Helvetica, Arial, sans-serif" font-size="7" font-weight="normal" fill="#000000">Onchain Policy Checks:</text>
   <text x="368" y="95" font-family="monospace, Courier" font-size="6.8" fill="#242424">1. verdict == Pass</text>
   <text x="368" y="107" font-family="monospace, Courier" font-size="6.8" fill="#242424">2. now &lt;= expiry</text>
   <text x="368" y="119" font-family="monospace, Courier" font-size="6.8" fill="#242424">3. epochValid[epoch]</text>
   <text x="368" y="131" font-family="monospace, Courier" font-size="6.8" fill="#242424">4. payeeWhitelisted[to]</text>
-  <text x="368" y="143" font-family="monospace, Courier" font-size="6.2" fill="#242424">5. payloadHashOf(...) binding</text>
-  <text x="368" y="155" font-family="monospace, Courier" font-size="5.9" fill="#242424">6. !consumed[hash] &amp; ecrecover</text>
+  <text x="368" y="143" font-family="monospace, Courier" font-size="6.6" fill="#242424">5. payloadHashOf() bind</text>
+  <text x="368" y="155" font-family="monospace, Courier" font-size="6.6" fill="#242424">6. !consumed &amp; ecrecover</text>
   <text x="368" y="168" font-family="monospace, Courier" font-size="6.6" fill="#242424">ZK: settleWithProof()</text>
-  <text x="368" y="177" font-family="Helvetica, Arial, sans-serif" font-size="6.2" fill="#4f4f4f">13 checks, registerPlot, verifier</text>
+  <text x="368" y="177" font-family="Helvetica, Arial, sans-serif" font-size="6.6" fill="#4f4f4f">13 checks, registerPlot, verifier</text>
 
   <!-- Arrow down to Escrow -->
   <line x1="425" y1="182" x2="425" y2="192" stroke="#000000" stroke-width="1.2" marker-end="url(#arrow)"/>
-  <text x="432" y="189" font-family="Helvetica, Arial, sans-serif" font-size="6.5" font-weight="bold" fill="#000000">release</text>
+  <text x="432" y="189" font-family="Helvetica, Arial, sans-serif" font-size="6.6" font-weight="normal" fill="#000000">release</text>
 
   <!-- Inside Layer 3: Escrow / Settlement -->
   <rect x="362" y="194" width="126" height="64" rx="3" fill="#ebebeb" stroke="#000000" stroke-width="1"/>
-  <text x="425" y="207" font-family="Helvetica, Arial, sans-serif" font-size="7.8" font-weight="bold" text-anchor="middle" fill="#000000">Escrow Contract</text>
+  <text x="425" y="207" font-family="Helvetica, Arial, sans-serif" font-size="7.8" font-weight="normal" text-anchor="middle" fill="#000000">Escrow Contract</text>
   <line x1="362" y1="214" x2="488" y2="214" stroke="#b4b4b4" stroke-width="0.8"/>
   <text x="425" y="224" font-family="Helvetica, Arial, sans-serif" font-size="7" text-anchor="middle" fill="#242424">Move funds to whitelisted mill</text>
-  <text x="425" y="234" font-family="Helvetica, Arial, sans-serif" font-size="7" font-weight="bold" text-anchor="middle" fill="#000000">Deterministic Settlement</text>
-  <text x="425" y="244" font-family="Helvetica, Arial, sans-serif" font-size="6.2" text-anchor="middle" fill="#4f4f4f">Oracle receipts: 87k-142k gas</text>
-  <text x="425" y="253" font-family="Helvetica, Arial, sans-serif" font-size="6.2" text-anchor="middle" fill="#4f4f4f">ZK forge delta: 2.81M gas</text>
+  <text x="425" y="234" font-family="Helvetica, Arial, sans-serif" font-size="7" font-weight="normal" text-anchor="middle" fill="#000000">Deterministic Settlement</text>
+  <text x="425" y="244" font-family="Helvetica, Arial, sans-serif" font-size="6.6" text-anchor="middle" fill="#4f4f4f">Oracle receipts: 87k-142k gas</text>
+  <text x="425" y="253" font-family="Helvetica, Arial, sans-serif" font-size="6.6" text-anchor="middle" fill="#4f4f4f">ZK forge delta: 2.81M gas</text>
 </svg>

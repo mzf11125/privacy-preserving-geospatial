@@ -14,19 +14,30 @@
     },
     "errors": 0,
     "bothNoLoss": 32,
-    "bothLoss": 26,
-    "vectorLossZkNoLoss": 2,
+    "bothLoss": 24,
+    "vectorLossZkNoLoss": 4,
     "zkLossVectorNoLoss": 0,
     "circuitEqualsRaster": 60,
     "disagreements": [
       {
-        "id": "boundary_overlap-035",
+        "id": "boundary_overlap-028",
         "category": "boundary_overlap",
         "vector": "loss",
-        "overlapHa": 0.0244,
+        "overlapHa": 0.0349,
         "features": 1,
         "zk": "no-loss",
-        "covered": 42,
+        "covered": 49,
+        "lossCells": 0,
+        "cause": "overlap below one cell (0.0772 ha) and no loss cell centre inside the plot"
+      },
+      {
+        "id": "boundary_overlap-034",
+        "category": "boundary_overlap",
+        "vector": "loss",
+        "overlapHa": 0.0207,
+        "features": 1,
+        "zk": "no-loss",
+        "covered": 49,
         "lossCells": 0,
         "cause": "overlap below one cell (0.0772 ha) and no loss cell centre inside the plot"
       },
@@ -34,12 +45,23 @@
         "id": "boundary_overlap-037",
         "category": "boundary_overlap",
         "vector": "loss",
-        "overlapHa": 0.0332,
+        "overlapHa": 0.0529,
         "features": 1,
         "zk": "no-loss",
-        "covered": 20,
+        "covered": 56,
         "lossCells": 0,
         "cause": "overlap below one cell (0.0772 ha) and no loss cell centre inside the plot"
+      },
+      {
+        "id": "boundary_overlap-038",
+        "category": "boundary_overlap",
+        "vector": "loss",
+        "overlapHa": 0.0884,
+        "features": 1,
+        "zk": "no-loss",
+        "covered": 16,
+        "lossCells": 0,
+        "cause": "overlap above one cell but no loss cell centre inside the plot (raster sampling)"
       }
     ]
   },

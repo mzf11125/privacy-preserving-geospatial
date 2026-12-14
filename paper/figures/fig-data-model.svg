@@ -16,7 +16,7 @@
 <g id="a_node1"><a xlink:title="__main__.Attestation&#10;&#10;Attestation(payload: &#39;bytes&#39;, verdict: &#39;Verdict&#39;, ruleset: &#39;Ruleset&#39;)&#10;">
 <polygon fill="white" stroke="black" points="244.44,-231.75 141.44,-231.75 141.44,-154.75 244.44,-154.75 244.44,-231.75"/>
 <polygon fill="none" stroke="black" points="149.44,-210.5 149.44,-227.75 236.44,-227.75 236.44,-210.5 149.44,-210.5"/>
-<text xml:space="preserve" text-anchor="start" x="162.19" y="-216.72" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.50">Attestation</text>
+<text xml:space="preserve" text-anchor="start" x="162.19" y="-216.72" font-family="Helvetica,sans-Serif" font-weight="normal" font-size="9.50">Attestation</text>
 <polygon fill="none" stroke="black" points="149.44,-193.25 149.44,-210.5 194.44,-210.5 194.44,-193.25 149.44,-193.25"/>
 <text xml:space="preserve" text-anchor="start" x="152.44" y="-198.5" font-family="Helvetica,sans-Serif" font-size="9.50">payload</text>
 <polygon fill="none" stroke="black" points="194.44,-193.25 194.44,-210.5 236.44,-210.5 236.44,-193.25 194.44,-193.25"/>
@@ -38,7 +38,7 @@
 <g id="a_node5"><a xlink:title="__main__.Ruleset&#10;&#10;Ruleset(id: &#39;str&#39;, legal: &#39;bool&#39;)&#10;">
 <polygon fill="white" stroke="black" points="262.44,-146.75 189.44,-146.75 189.44,-87 262.44,-87 262.44,-146.75"/>
 <polygon fill="none" stroke="black" points="197.44,-125.5 197.44,-142.75 254.44,-142.75 254.44,-125.5 197.44,-125.5"/>
-<text xml:space="preserve" text-anchor="start" x="205.31" y="-131.72" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.50">Ruleset</text>
+<text xml:space="preserve" text-anchor="start" x="205.31" y="-131.72" font-family="Helvetica,sans-Serif" font-weight="normal" font-size="9.50">Ruleset</text>
 <polygon fill="none" stroke="black" points="197.44,-108.25 197.44,-125.5 227.44,-125.5 227.44,-108.25 197.44,-108.25"/>
 <text xml:space="preserve" text-anchor="start" x="207.94" y="-113.5" font-family="Helvetica,sans-Serif" font-size="9.50">id</text>
 <polygon fill="none" stroke="black" points="227.44,-108.25 227.44,-125.5 254.44,-125.5 254.44,-108.25 227.44,-108.25"/>
@@ -68,7 +68,7 @@
 <g id="a_node7"><a xlink:title="__main__.Verdict&#10;&#10;Verdict(status: &#39;str&#39;, plot: &#39;Plot&#39;)&#10;">
 <polygon fill="white" stroke="black" points="343.31,-146.75 266.56,-146.75 266.56,-87 343.31,-87 343.31,-146.75"/>
 <polygon fill="none" stroke="black" points="274.56,-125.5 274.56,-142.75 335.31,-142.75 335.31,-125.5 274.56,-125.5"/>
-<text xml:space="preserve" text-anchor="start" x="285.81" y="-131.72" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.50">Verdict</text>
+<text xml:space="preserve" text-anchor="start" x="285.81" y="-131.72" font-family="Helvetica,sans-Serif" font-weight="normal" font-size="9.50">Verdict</text>
 <polygon fill="none" stroke="black" points="274.56,-108.25 274.56,-125.5 310.56,-125.5 310.56,-108.25 274.56,-108.25"/>
 <text xml:space="preserve" text-anchor="start" x="277.56" y="-113.5" font-family="Helvetica,sans-Serif" font-size="9.50">status</text>
 <polygon fill="none" stroke="black" points="310.56,-108.25 310.56,-125.5 335.31,-125.5 335.31,-108.25 310.56,-108.25"/>
@@ -98,7 +98,7 @@
 <g id="a_node2"><a xlink:title="__main__.Epoch&#10;&#10;Epoch(id: &#39;int&#39;, root: &#39;bytes&#39;)&#10;">
 <polygon fill="white" stroke="black" points="323.19,-223.12 248.69,-223.12 248.69,-163.38 323.19,-163.38 323.19,-223.12"/>
 <polygon fill="none" stroke="black" points="256.69,-201.88 256.69,-219.12 315.19,-219.12 315.19,-201.88 256.69,-201.88"/>
-<text xml:space="preserve" text-anchor="start" x="269.44" y="-208.1" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.50">Epoch</text>
+<text xml:space="preserve" text-anchor="start" x="269.44" y="-208.1" font-family="Helvetica,sans-Serif" font-weight="normal" font-size="9.50">Epoch</text>
 <polygon fill="none" stroke="black" points="256.69,-184.62 256.69,-201.88 282.19,-201.88 282.19,-184.62 256.69,-184.62"/>
 <text xml:space="preserve" text-anchor="start" x="264.94" y="-189.88" font-family="Helvetica,sans-Serif" font-size="9.50">id</text>
 <polygon fill="none" stroke="black" points="282.19,-184.62 282.19,-201.88 315.19,-201.88 315.19,-184.62 282.19,-184.62"/>
@@ -116,7 +116,7 @@
 <g id="a_node3"><a xlink:title="__main__.Plot&#10;&#10;Plot(id: &#39;str&#39;, cmt: &#39;bytes&#39;)&#10;">
 <polygon fill="white" stroke="black" points="321.81,-79 248.06,-79 248.06,-19.25 321.81,-19.25 321.81,-79"/>
 <polygon fill="none" stroke="black" points="256.06,-57.75 256.06,-75 313.81,-75 313.81,-57.75 256.06,-57.75"/>
-<text xml:space="preserve" text-anchor="start" x="274.06" y="-63.98" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.50">Plot</text>
+<text xml:space="preserve" text-anchor="start" x="274.06" y="-63.98" font-family="Helvetica,sans-Serif" font-weight="normal" font-size="9.50">Plot</text>
 <polygon fill="none" stroke="black" points="256.06,-40.5 256.06,-57.75 280.81,-57.75 280.81,-40.5 256.06,-40.5"/>
 <text xml:space="preserve" text-anchor="start" x="263.94" y="-45.75" font-family="Helvetica,sans-Serif" font-size="9.50">id</text>
 <polygon fill="none" stroke="black" points="280.81,-40.5 280.81,-57.75 313.81,-57.75 313.81,-40.5 280.81,-40.5"/>
@@ -134,7 +134,7 @@
 <g id="a_node4"><a xlink:title="__main__.PolicyWalletState&#10;&#10;PolicyWalletState(owner: &#39;str&#39;, atts: &#39;list[Attestation]&#39;)&#10;">
 <polygon fill="white" stroke="black" points="158.19,-299.5 23.69,-299.5 23.69,-239.75 158.19,-239.75 158.19,-299.5"/>
 <polygon fill="none" stroke="black" points="31.69,-278.25 31.69,-295.5 150.19,-295.5 150.19,-278.25 31.69,-278.25"/>
-<text xml:space="preserve" text-anchor="start" x="42.94" y="-284.48" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.50">PolicyWalletState</text>
+<text xml:space="preserve" text-anchor="start" x="42.94" y="-284.48" font-family="Helvetica,sans-Serif" font-weight="normal" font-size="9.50">PolicyWalletState</text>
 <polygon fill="none" stroke="black" points="31.69,-261 31.69,-278.25 67.69,-278.25 67.69,-261 31.69,-261"/>
 <text xml:space="preserve" text-anchor="start" x="34.69" y="-266.25" font-family="Helvetica,sans-Serif" font-size="9.50">owner</text>
 <polygon fill="none" stroke="black" points="67.69,-261 67.69,-278.25 150.19,-278.25 150.19,-261 67.69,-261"/>
@@ -161,7 +161,7 @@
 <g id="a_node6"><a xlink:title="__main__.Tile&#10;&#10;Tile(key: &#39;int&#39;, epoch: &#39;Epoch&#39;)&#10;">
 <polygon fill="white" stroke="black" points="265.19,-299.5 178.69,-299.5 178.69,-239.75 265.19,-239.75 265.19,-299.5"/>
 <polygon fill="none" stroke="black" points="186.69,-278.25 186.69,-295.5 257.19,-295.5 257.19,-278.25 186.69,-278.25"/>
-<text xml:space="preserve" text-anchor="start" x="212.19" y="-284.48" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.50">Tile</text>
+<text xml:space="preserve" text-anchor="start" x="212.19" y="-284.48" font-family="Helvetica,sans-Serif" font-weight="normal" font-size="9.50">Tile</text>
 <polygon fill="none" stroke="black" points="186.69,-261 186.69,-278.25 221.94,-278.25 221.94,-261 186.69,-261"/>
 <text xml:space="preserve" text-anchor="start" x="195.31" y="-266.25" font-family="Helvetica,sans-Serif" font-size="9.50">key</text>
 <polygon fill="none" stroke="black" points="221.94,-261 221.94,-278.25 257.19,-278.25 257.19,-261 221.94,-261"/>
@@ -203,7 +203,7 @@
 <g id="a_node8"><a xlink:title="__main__.ZKProof&#10;&#10;ZKProof(cmt: &#39;bytes&#39;, plot: &#39;Plot&#39;)&#10;">
 <polygon fill="white" stroke="black" points="185.81,-146.75 112.06,-146.75 112.06,-87 185.81,-87 185.81,-146.75"/>
 <polygon fill="none" stroke="black" points="120.06,-125.5 120.06,-142.75 177.81,-142.75 177.81,-125.5 120.06,-125.5"/>
-<text xml:space="preserve" text-anchor="start" x="126.81" y="-131.72" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="9.50">ZKProof</text>
+<text xml:space="preserve" text-anchor="start" x="126.81" y="-131.72" font-family="Helvetica,sans-Serif" font-weight="normal" font-size="9.50">ZKProof</text>
 <polygon fill="none" stroke="black" points="120.06,-108.25 120.06,-125.5 144.81,-125.5 144.81,-108.25 120.06,-108.25"/>
 <text xml:space="preserve" text-anchor="start" x="123.06" y="-113.5" font-family="Helvetica,sans-Serif" font-size="9.50">cmt</text>
 <polygon fill="none" stroke="black" points="144.81,-108.25 144.81,-125.5 177.81,-125.5 177.81,-108.25 144.81,-108.25"/>

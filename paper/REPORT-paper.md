@@ -210,3 +210,29 @@ Supersedes the flat 30.6 rows of paper-yield-ceiling above. Per number table (ol
 
 Page budget (kept 6 pages, secondary numbers only): dropped the 270, 390, 840 stress counts after the 2025 loss ("stricter" kept), i7-11800H and the 8 to 9 ms verify time, 133,883 tiles and 64 valid windows, the 55M gas native bound, "about 330 m jitter", "transaction" before gas. Caveats kept.
 Build: `rm main.pdf main.log`, pdflatex, bibtex, pdflatex, pdflatex with `-halt-on-error`, exit statuses 0 0 0 0, fresh PDF, 6 pages, 0 undefined, 0 Overfull, no em dash or semicolon in added prose, title, Table II and the privacy sentences identical to 9044624, fig-arch 0.85 textwidth, fig-scenarios columnwidth.
+
+## Paper polish pass (post PR #40, `04e78e7`)
+
+Build: `pdflatex, bibtex, pdflatex, pdflatex` and `paper/make-anon.sh build`. Result: both `main.pdf` and `main-anon.pdf` are 6 pages, 0 warnings, 0 overfull boxes, 0 undefined references, 0 bib warnings, and 0 anon grep hits on both tex and pdf.
+
+### Changed numbers (before vs after)
+
+| Item | Old (`04e78e7`) | New | Source |
+|---|---|---|---|
+| ZK package tests | 23 | 24 | PR #40 `tree.js` fix + empty-tile test (`npm test`) |
+| Evaluation Forge tests | not stated | 52 | `(cd prototype/eval && forge test)` |
+| Noir tests | 81 (not rerun) | 81 (pass) | PR #40 verification report |
+| Corpus ZK agreement (regenerated corpus) | 60/67 fit, 58 agree, 2 FN | 60/67 fit, 56 agree, 4 FN | `prototype/eval/zk/out/agree.json`, `agree-corpus.json`, `agree-random.json` | `node eval/zk/agree.mjs` (both phases, exit 0) |
+| Combined ZK false negatives | 13 of 335 (3.9%) | 15 of 335 (4.5%) | Recomputed: (24+4)+(296+11)=335 loss plots, 4+11=15 FN |
+| Scenario A gas (Anvil) | 108,001 to 108,025 | 108,001 | `prototype/results/scenarios-anvil.json` |
+| Scenario A gas (Sepolia) | not run | 194,017 | `prototype/results/scenarios-sepolia.json` |
+| Oracle direct median (Anvil) | 87,306 | 87,294 | `prototype/results/eval/feasibility.json` (7 runs) |
+| Oracle MockEntryPoint median (Anvil) | 112,801 | 112,789 | `prototype/results/eval/feasibility.json` (7 runs) |
+| Oracle direct median (Sepolia) | not run | 179,702 | `prototype/results/gas-sepolia.json` (5 runs) |
+| Oracle MockEntryPoint median (Sepolia) | not run | 205,621 | `prototype/results/gas-sepolia.json` (5 runs) |
+| Oracle verify estimate (Sepolia) | not run | 29,941 | `prototype/results/gas-sepolia.json` |
+| ZK `settleWithProof` (Sepolia) | not run | 4,403,718 | `prototype/results/zk-sepolia.json` |
+| HonkVerifier deploy (Sepolia) | not run | 37,699,622 | `prototype/results/zk-sepolia.json` (7.1x Anvil 5,294,624, cause unconfirmed) |
+| PolicyWallet deploy (Sepolia) | not run | 23,299,522 | `prototype/results/zk-sepolia.json` |
+| Total Sepolia ETH spent | 0 (not run) | 0.0154 ETH | `prototype/SEPOLIA-REPORT.md` (0.0649 to 0.0495) |
+| Hostile 30 manifests | 14/3/5/3/5 (prior) | 14/3/2/7/4 (evasion shift 1,781 m) | `prototype/results/eval/adversarial.json` on regenerated corpus |
