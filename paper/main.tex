@@ -40,7 +40,7 @@ EUDR compliance, zero-knowledge proofs, UltraHonk, geospatial verification, ERC-
 \label{sec:intro}
 
 \subsection{The EUDR Challenge}
-Regulation (EU) 2023/1115 (EUDR) \cite{reg20231115} mandates proof that production parcels had no deforestation after December 31, 2020. Regulation (EU) 2025/2650 \cite{reg20252650} deferred application to December 30, 2026 (large operators) and June 30, 2027 (micro and small enterprises). Measured privacy applies only to the spatial conjunct for plots fitting the $32 \times 32$ window against chain observers and counterparties, leaving the registration anchor, area class, tile fetch region, and oracle path exposed.
+Regulation (EU) 2023/1115 (EUDR) \cite{reg20231115} mandates proof that production parcels had no deforestation after December 31, 2020. Regulation (EU) 2025/2650 \cite{reg20252650} deferred application to December 30, 2026 (large operators) and June 30, 2027 (micro and small enterprises).
 
 Under Article 2(28) \cite{reg20231115}, plots above 4~ha need six digit polygons and smaller plots a point. Article 3 requires deforestation free, legally produced commodities. Articles 2(3) and 2(4) set the December 31, 2020 cutoff and forest definition (0.5~ha, 10\% canopy, 5~m trees). One noncompliant plot blocks a shipment \cite{gaveau2022}.
 
@@ -303,7 +303,7 @@ For O2, verdicts and proofs bound to escrow without on chain coordinates, with 2
 For O3, checks ran within EIP-170 (24,245~B verifier) on Anvil and Sepolia, blocking all 25 on chain mutants and 54 ZK cheats across circuit and wallet.
 
 \subsection{Threats to Validity and Limitations}
-All plots are synthetic or anchored near features, not field samples, so rates do not reflect smallholders. A single test oracle key signs every verdict, risking false Pass attestations if compromised. ZK covers only spatial no loss, leaving production and legality on the oracle. Registration and epoch roots are owner trusted, and Poseidon2 omits domain tags. JRC uses 83~m and 15~ha blobs, Hansen includes rotation without field validation, Descals ends in 2021 (2.65/4.89~yr RMSE), and legality leaves 74 percent of Riau concessions unknown without BPN, Satu Peta, or KLHK data. Sepolia used a mock EntryPoint without ERC-7562 tracing or mainnet economics, and the $7.1\times$ deploy gap is unconfirmed.
+All plots are synthetic or anchored near features, not field samples, so rates do not reflect smallholders. A single test oracle key signs every verdict, risking false Pass attestations if compromised. ZK covers only spatial no loss, leaving production and legality on the oracle. Measured privacy applies only to the spatial conjunct for plots fitting the $32 \times 32$ window against chain observers and counterparties, leaving the registration anchor, area class, tile fetch region, and oracle path exposed. Registration and epoch roots are owner trusted, and Poseidon2 omits domain tags. JRC uses 83~m and 15~ha blobs, Hansen includes rotation without field validation, Descals ends in 2021 (2.65/4.89~yr RMSE), and legality leaves 74 percent of Riau concessions unknown without BPN, Satu Peta, or KLHK data. Sepolia used a mock EntryPoint without ERC-7562 tracing or mainnet economics, and the $7.1\times$ deploy gap is unconfirmed.
 
 \section{Conclusion}
 \label{sec:conclusion}
