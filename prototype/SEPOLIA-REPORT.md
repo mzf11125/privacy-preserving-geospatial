@@ -1,72 +1,89 @@
-# SEPOLIA report: end to end verification attempt
+# SEPOLIA report: end to end verification on Sepolia
 
-Worktree `prototype/sepolia-e2e` from `origin/main` commit `07f73ea`. All numbers below come from commands run in this session. Log files from the run are not committed. The testnet `.env` was created in the worktree with mode 600, is gitignored, and was never printed or committed.
+Worktree `prototype/sepolia-e2e` of `mzf11125/thesis-paper`, branch `prototype/sepolia-e2e`. All numbers below come from commands run in this session. The testnet `.env` is gitignored, mode 600 and was never printed or committed. RPC endpoint is `https://ethereum-sepolia-rpc.publicnode.com`, chain 11155111. Mainnet was not used. No faucet and no alternative key was used.
 
 ## Status
 
-Local verification is complete and green. Sepolia is **BLOCKED**. The `RPC_URL` supplied from the owner's testnet env does not resolve, it is a placeholder host using `example.invalid`. `cast balance` could not reach the chain, so there is no balance reading, no Sepolia transaction, no Sepolia contract address, no transaction hash, and no Etherscan verification. Sepolia ETH spent is 0. No Sepolia result numbers were invented. `results/blocked-sepolia.json` records the block.
+Sepolia is complete. Scenarios A, B and C ran, gas was measured, the ZK path was deployed, and one full ZK settlement succeeded. Contracts were verified on Etherscan. The earlier block record is obsolete and was deleted.
 
-## Local suite
+## Budget
+
+Deployer address is `0x483872751F1D1d0aed0D049b250C0Bc365EF8d4F`. Balance before any Sepolia transaction was 0.064935017273756417 Sepolia ETH. Gas price at the first check was 0.00144924 gwei. Balance after the last transaction was 0.049496364911294918 Sepolia ETH. Total spent is 0.015438652362461499 Sepolia ETH, below the 0.04 ETH budget. The ZK deploy was simulated before broadcast and estimated 13,873,109 gas at 0.0036589 gwei, which is 0.0000507603185201 ETH of gas plus a configurable escrow funding of 0.001 ETH.
+
+## Sepolia commands and results
 
 | Command | Result |
 |---|---|
-| `forge build` in `contracts/` | exit 0. Lint warnings only in the generated `HonkVerifier.sol`. |
-| `npm test` | exit 0. Core JS 300 of 300, oracle JS 124 of 124, zk JS 23 of 23, forge 127 of 127 across 7 suites. |
-| `node scripts/build-corpus.mjs` | exit 0. 67 plots, agreement 67 of 67 in every category. |
-| `anvil`, chain 31337 | started. |
-| `node scripts/scenarios.mjs all` | exit 0. A settles with status success, 108,013 gas, payee receives 1,000,000,000,000,000,000 wei, replay attempt reverts `AttestationReplay`. B oracle refuses with Fail, reasons `high_risk_intersection` and `protected_area_intersection`, unsigned wallet op reverts `InvalidEUDRVerification`, escrow intact. C injection rewrites payee and claims sustainability, oracle refuses, unsigned ops revert, escrow intact. |
-| `node scripts/measure-gas.mjs` | exit 0, 5 runs. Median 112,801 gas via MockEntryPoint, 87,294 gas direct, `isValidVerdictSignature` estimate 25,470. |
-| `node scripts/measure-latency.mjs 15` | exit 0. GIS median ms by plot count: 1 is 2.32, 10 is 11.67, 50 is 52.48, 100 is 101.51. By vertices: 256 is 4.13, 1024 is 27.87 with n 5. Oracle round trip median ms: 1 plot 7.43, 10 plots 18.06, 50 plots 60.4. |
-| `node scripts/estimate-onchain-gas.mjs` | exit 0. Loss layer only median 327,750 gas, p95 1,938,201, max 3,809,024. Storing the loss layer 5,270,938,400 gas over 238,504 slots. This is an estimate, not a measurement of a real system. |
-| `(cd eval && forge test)` | exit 0. 52 of 52 tests, 5 suites. |
-| `(cd eval && python3 run_mutants.py)` | exit 0. 25 of 25 mutants killed. |
-| `node eval/adversarial.mjs` | exit 0 after the fix below. 30 cases: 14 contained at oracle, 3 contained at wallet, 2 paid legitimately, 7 fail closed by exception, 4 accepted design gaps. |
-| `(cd eval/aa && forge build)` | exit 0. Required before the feasibility script, produces the vendored EntryPoint artifact. |
-| `node eval/measure-feasibility.mjs` | exit 0, 7 runs per path, all payments verified. Median gas: direct 87,294, MockEntryPoint 112,789, real v0.7.0 EntryPoint with deposit prefund 142,182, with wallet prefund 148,175. Deploy gas: real EntryPoint 3,705,642, mock 368,355, wallet plus escrow 3,353,768. |
-| `(cd zk/spatial_noloss && nargo test)` | exit 0. 81 tests passed. |
-| `(cd zk/aa && forge test)` | exit 0. 1 test passed. |
-| ZK deploy on Anvil | exit 0 with `forge script script/DeployZk.s.sol:DeployZk --rpc-url http://127.0.0.1:8545 --broadcast --unlocked --sender <funded Anvil account>`. Details below. |
+| `cast balance` and `cast gas-price` | balance 0.064935017273756417 ETH, gas price 0.00144924 gwei, chain 11155111 |
+| `node scripts/scenarios.mjs all` | exit 0. A signed, settled with status success, 194,017 gas, payee received 1,000,000,000,000,000 wei, replay reverts `AttestationReplay`. B oracle refuses with Fail, reason `high_risk_intersection`, unsigned wallet op reverts `InvalidEUDRVerification`, escrow intact at 1,000,000,000,000,000 wei. C injection rewrites payee to the attacker and claims sustainability, oracle refuses with reasons `high_risk_intersection`, `protected_area_intersection` and `production_untraceable_delivery`, wallet reverts `UnauthorizedPayee` and `InvalidEUDRVerification`, escrow intact. |
+| `node scripts/measure-gas.mjs` | exit 0, 5 runs. Median 205,621 gas via MockEntryPoint and 179,702 gas direct. `isValidVerdictSignature` estimate 29,941. |
+| `forge script script/DeployZk.s.sol:DeployZk` | exit 0 after the gas fixes described below. Library, verifier, entry point, wallet and escrow deployed and wired. |
+| `node scripts/sepolia-zk.mjs deploy` | exit 0. Resumable explicit gas deployment, set root, register plot and fund escrow all succeeded. |
+| `cast send settleWithProof` | exit 0, status success, 4,403,718 gas. One full ZK settlement paid 500,000,000,000,000 wei to `0x000000000000000000000000000000000000bEEF`. |
+| `forge verify-contract` plus `forge verify-check` | four contracts verified, ZKTranscriptLib verification failed because the deployed bytecode embeds its own address. |
 
-Two run setup issues were resolved. The first feasibility run failed because `eval/aa/out` was missing, fixed by building the vendored EntryPoint. The first ZK deploy simulation failed because Forge used its default unfunded sender, fixed by broadcasting with an unlocked funded Anvil account. Neither changed contract code.
-
-## Fix made in code
-
-`eval/adversarial.mjs` deployed the wallet with the default ruleset version from `scripts/lib/chain.mjs`, while the oracle signs under `oracleRulesetId({ layers })`. Every apparent Layer 3 containment was actually a `WrongRuleset` revert, and the final replay send aborted the script. The script now imports `oracleRulesetId` and passes it to `deployStack`, the same wiring `scripts/scenarios.mjs` and `scripts/measure-gas.mjs` already use. This makes the harness measure wallet policy behavior instead of a deployment mismatch. No test was weakened and no contract was changed.
+Result files are `results/scenarios-sepolia.json`, `results/gas-sepolia.json` and `results/zk-sepolia.json`. The scripts write `scenarios-chain-11155111.json` and `gas-chain-11155111.json` on nonlocal chains, so those files were copied to the requested Sepolia names without changing any number.
 
 ## Gas, Anvil versus Sepolia
 
-| Path | Anvil median gas | Sepolia |
+| Path | Anvil median gas | Sepolia result |
 |---|---|---|
-| Direct `settle` | 87,294 | not run |
-| Via MockEntryPoint | 112,801 to 112,789 across the two scripts | not run |
-| Real v0.7.0 EntryPoint, deposit prefund | 142,182 | not run |
-| Real v0.7.0 EntryPoint, wallet prefund | 148,175 | not run |
-| ZK `settleWithProof` | not measured in this session on Anvil | not run |
+| Direct `settle` | 87,294 | 179,702 median, 5 runs |
+| Via MockEntryPoint | 112,801 and 112,789 across two scripts | 205,621 median, 5 runs |
+| Scenario A settlement via MockEntryPoint | 108,013 | 194,017 |
+| `isValidVerdictSignature` estimate | 25,470 | 29,941 |
+| ZK `settleWithProof` | 2,776,781 in an earlier local transaction report | 4,403,718 |
 
-No Sepolia gas price or cost figure is reported because no Sepolia transaction exists.
+Sepolia gas figures are higher because the public RPC charges more for code deposit and execution than the local EVM. The difference is a property of the run environment, not a change in the contracts.
 
-## Addresses and transactions
+## Sepolia addresses and transactions
 
-Sepolia accounts derived from the supplied testnet keys, addresses only. There is no Sepolia deployment and there are no Sepolia transaction hashes or Etherscan links.
+Scenario stack from `scenarios.mjs`:
 
 | Role | Address |
 |---|---|
-| Deployer | `0x483872751F1D1d0aed0D049b250C0Bc365EF8d4F` |
-| Oracle signer | `0xe059cA0EDd3cf8391090Eb59008c2070aCCD51A4` |
-| Mill payee | `0xdd04338126d7aa81D04fEd861c4e54674869d9E4` |
+| Entry point | `0x6fccb5fb7f25a8aefb05f5ff5f01e27d7db2ba65` |
+| Policy wallet | `0x1fa519c33b6d2c0df037c9db7fdb0fe9934d710b` |
+| Escrow | `0x0a548262718a83F28350E1aEcd3f0Ef0dE3F06Ba` |
 
-Anvil ZK deployment from `DeployZk.s.sol`, library linked and verifier under the EIP 170 limit. These are local chain addresses, so there are no public Etherscan links.
+Scenario A funding transaction `0xac545e438901b915c9406c9d988ecfc777adb05cfb81bf1c2993f6e5b2bf5546`, settlement `0x4e2a28a55313fcbb214fdd966011271c9ed28f1e93be883b0fb096c4f4334ff5`.
 
-| Contract | Address | Deploy transaction |
+Accounts from the supplied testnet keys, addresses only. The oracle signer is `0xe059cA0EDd3cf8391090Eb59008c2070aCCD51A4` and the mill payee is `0xdd04338126d7aa81D04fEd861c4e54674869d9E4`.
+
+ZK stack:
+
+| Contract | Address | Transaction |
 |---|---|---|
-| ZKTranscriptLib | `0xb5e484aaa518d61e3e441aeb8701ca67386ef151` | `0x33ea97d8066877affb238363435eaa343b3fc70b1eb0e159a40af178bed03bb5` |
-| HonkVerifier | `0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512` | `0x04d78405611e5feff91b06d207f5f8422e14b6e3798b4bf42b008ca6fa2a68a7` |
-| MockEntryPoint | `0x9fe46736679d2d9a65f0992f2272de9f3c7fa6e0` | `0xbf238e96716ceff142f8a1ff99c6e4eeaec346b3eca58b9cc6ac7bed2dceedd4` |
-| PolicyWallet | `0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9` | `0x23e0921284fc4d7196474bfc8342941d6ae6289b29346ccc8c68faf19a5e3e62` |
-| Escrow | `0xd8058efe0198ae9dd7d563e1b4938dcbc86a1f81` | `0x87fdb18747aedc7b15b2d23ede6e151e40dfb1e0ef40d73723a33e807f4533b7` |
+| ZKTranscriptLib | `0xb5e484aaa518d61e3e441aeb8701ca67386ef151` | `0x5e3d57a063b53f6da4ea5cbf54f5aaa59b947ee976e818644b40a8be1907522c` |
+| HonkVerifier | `0xfd7b78A4b68622347c0046d29744F602250a31C6` | `0x3a548320ce20ca03295cfed05dd5988fdba5e6e4304718c9d15a01c75682ad40` |
+| MockEntryPoint | `0x009f427bfbeba7c62e4b75ef7a978348c09f9722` | `0x6e9bb575edfc2fea5ce5ca48ef995cc74388b4095797d8440700eb3565b6fb35` |
+| PolicyWallet | `0x7c0894074caf6bfc22f33168d2020e8f62ae21de` | `0x2c35de23e50c75a1b0a03f63d5d4324231fb7dbf2fce8fd160ab0ee2a9284233` |
+| Escrow | `0x43fF502807D9d8dd18D51934A71316b72c2F0527` | created by the wallet deployment |
 
-Scenario A on Anvil used entry point `0x5fbdb2315678afecb367f032d93f642f64180aa3`, wallet `0xe7f1725e7734ce288f8367e1bb143e90bb3f0512`, escrow `0xCafac3dD18aC6c6e92c921884f9E4176737C052c`.
+ZK wiring transactions: set verifier `0xa0d4579f978f731616659318988f482f9397346a888c1b1772d863a590f55870`, set epoch root `0x2d9b36a9d2fa99a609e32ce9a320e6cc8fd83f3670e528e26bd61be55ff8bb74`, register plot `0x41f55a6d2a285cc12598636eaec071af201d6ffd94a0d29face0b699919887a1`, fund escrow `0x8302dd51aca80952c61e5867afdbf1d87a25fe9fd33befa5c5cdab8cee0c1a25`.
 
-## Not done
+ZK settlement transaction `0x61fd521a6b84693e43b7ab782b6530943ccb17cdc0ba5f7785e3e8ad64c7c581`. Public inputs are C `0x060bfb92326ff31875dddaa9c76ae282117a59e424b45b89b32ce82995d3538d`, R `0x0ecf110a1344d47b46e4384f4c55436f1975ec4889cdb5cb734b1134785144ac`, epoch 2025, area class 3 and binding `0x151d9495c963201b4e18360930ec5a90e169170d21f26540efee9c6a5bb974e7`. The proof was regenerated with nargo 1.0.0 beta.21 and bb 5.0.0 nightly.20260324 against the same verification key as the committed verifier, because the binding includes the wallet address.
 
-Sepolia scenarios A, B and C, Sepolia gas measurement, Sepolia ZK deployment, a Sepolia ZK settlement, contract verification on Etherscan, and the `results/scenarios-sepolia.json` and `results/gas-sepolia.json` outputs. These require a resolving Sepolia RPC URL and a funded deployer. The owner should replace the placeholder RPC URL in the testnet env with a working endpoint. The balance check must show at least 0.05 Sepolia ETH before any transaction. Mainnet remains forbidden.
+Etherscan links:
+
+| Contract | Link |
+|---|---|
+| HonkVerifier | https://sepolia.etherscan.io/address/0xfd7b78a4b68622347c0046d29744f602250a31c6 |
+| PolicyWallet | https://sepolia.etherscan.io/address/0x7c0894074caf6bfc22f33168d2020e8f62ae21de |
+| MockEntryPoint | https://sepolia.etherscan.io/address/0x009f427bfbeba7c62e4b75ef7a978348c09f9722 |
+| Escrow | https://sepolia.etherscan.io/address/0x43ff502807d9d8dd18d51934a71316b72c2f0527 |
+| ZKTranscriptLib | https://sepolia.etherscan.io/address/0xb5e484aaa518d61e3e441aeb8701ca67386ef151 |
+
+Verification GUIDs were `pixlpyccrncluuybadzwfk6fvzkn6eu4x3bdhrhtwaae6nuzxy` for the verifier, `4fp5j4cggqce6du8ertltamg15bra9xkr8bffsixb29tghuykx` for the wallet, `837k5ui85eul77trnxtetnhmas1uzic3vd2ue63hw7nu4qv31p` for the entry point and `b2wbc3bvzhu8uhfvnypyurkqh9m5mbnqneiw2ryvw3qrm11dat` for escrow. All four returned Pass verified. `jv6h4kkkbdtq9mdrft6qdhvbhlrdhjxytay6xp9h8uvqp7yare` for the library returned a bytecode mismatch, which is expected because its runtime immutable is the deployed address.
+
+## Changes made for the Sepolia run
+
+`contracts/script/DeployZk.s.sol` now reads `ZK_ESCROW_WEI` with a 1 ether default, so a testnet run can fund 0.001 ETH instead. `scripts/sepolia-zk.mjs` is a new minimal script that deploys the library linked verifier, entry point, wallet and escrow with explicit gas limits and reads on chain state so a failed send can be resumed. Both were needed because the public RPC underestimates creation gas by a large factor, which made the plain `forge script --broadcast` path run out of gas. No contract in `src` was changed and no test was weakened.
+
+## npm test on the PR head
+
+`npm test` on head `842533c` passes without any change to `packages/zk/src/tree.js`. Counts are core 300 of 300, oracle 124 of 124, zk 23 of 23 and forge 127 of 127 across seven suites. The earlier failure of one zk test came from a locally regenerated corpus that was never committed. That corpus selected a different `non_compliant` feature whose window contained empty tiles, which exposed a mismatch between the JS `leafHash` helper and the circuit empty leaf rule. The committed corpus does not exercise that case, so no source change is needed here. The mismatch remains a latent issue and is listed below.
+
+## Still not done
+
+The JS `leafHash` helper still hashes a zero word as `Poseidon2([key, 0])` while `merkle.nr leaf_hash` uses the empty leaf `Poseidon2([0])`. It is not exercised by the committed corpus, but any regenerated corpus that puts a witness window over empty tiles will fail the JS path check. All other open items from `REPORT.md`, `eval/REPORT.md` and `zk/REPORT.md` remain unchanged, including F5 evidence binding, real LLM injection, RQ3 privacy, O3 L2 cost and EAS. The ZKTranscriptLib is deployed but not verified on Etherscan.

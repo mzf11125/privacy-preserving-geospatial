@@ -1,0 +1,60 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "library": "0xb5e484aaa518d61e3e441aeb8701ca67386ef151",
+  "honkVerifier": {
+    "address": "0xfd7b78A4b68622347c0046d29744F602250a31C6",
+    "hash": "0x3a548320ce20ca03295cfed05dd5988fdba5e6e4304718c9d15a01c75682ad40",
+    "gasUsed": "37699622"
+  },
+  "mockEntryPoint": {
+    "address": "0x009f427bfbeba7c62e4b75ef7a978348c09f9722",
+    "hash": "0x6e9bb575edfc2fea5ce5ca48ef995cc74388b4095797d8440700eb3565b6fb35",
+    "gasUsed": "2461041"
+  },
+  "policyWallet": {
+    "address": "0x7c0894074caf6bfc22f33168d2020e8f62ae21de",
+    "hash": "0x2c35de23e50c75a1b0a03f63d5d4324231fb7dbf2fce8fd160ab0ee2a9284233",
+    "gasUsed": "23299522"
+  },
+  "escrow": "0x43fF502807D9d8dd18D51934A71316b72c2F0527",
+  "calls": {
+    "setVerifier": {
+      "alreadySet": true
+    },
+    "setRoot": {
+      "hash": "0x2d9b36a9d2fa99a609e32ce9a320e6cc8fd83f3670e528e26bd61be55ff8bb74",
+      "gasUsed": "127950"
+    },
+    "register": {
+      "hash": "0x41f55a6d2a285cc12598636eaec071af201d6ffd94a0d29face0b699919887a1",
+      "gasUsed": "127883"
+    },
+    "fund": {
+      "hash": "0x8302dd51aca80952c61e5867afdbf1d87a25fe9fd33befa5c5cdab8cee0c1a25",
+      "gasUsed": "354679"
+    }
+  },
+  "runtimeBytes": {
+    "honkVerifier": 24245,
+    "policyWallet": 12627
+  },
+  "pi": [
+    "0x060bfb92326ff31875dddaa9c76ae282117a59e424b45b89b32ce82995d3538d",
+    "0x0ecf110a1344d47b46e4384f4c55436f1975ec4889cdb5cb734b1134785144ac",
+    "0x00000000000000000000000000000000000000000000000000000000000007e9",
+    "0x0000000000000000000000000000000000000000000000000000000000000003",
+    "0x0e4bfa1109f07b4ee20d8b3625a25855990a52176adaa3cd657f729d0509be33"
+  ],
+  "settlement": {
+    "tx": "0x61fd521a6b84693e43b7ab782b6530943ccb17cdc0ba5f7785e3e8ad64c7c581",
+    "gasUsed": "4403718",
+    "status": "success",
+    "payee": "0x000000000000000000000000000000000000beef",
+    "amountWei": "500000000000000",
+    "escrowId": "0x697f52b06463f17ad0995bc70cff9574177c4a9d9e720d1d78e52cb0b018c5be",
+    "binding": "0x0e4bfa1109f07b4ee20d8b3625a25855990a52176adaa3cd657f729d0509be33",
+    "proofBytes": 10304
+  },
+  "spentNote": "see report"
+}
