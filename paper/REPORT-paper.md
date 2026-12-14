@@ -222,7 +222,7 @@ Build: `pdflatex, bibtex, pdflatex, pdflatex` and `paper/make-anon.sh build`. Re
 | ZK package tests | 23 | 24 | PR #40 `tree.js` fix + empty-tile test (`npm test`) |
 | Evaluation Forge tests | not stated | 52 | `(cd prototype/eval && forge test)` |
 | Noir tests | 81 (not rerun) | 81 (pass) | PR #40 verification report |
-| Corpus ZK agreement (regenerated corpus) | 60/67 fit, 58 agree, 2 FN | 60/67 fit, 56 agree, 4 FN | Recomputed via `buildWitness` + `rasterVerdict` + `vectorVerdict` on current `data/corpus/corpus.geojson` |
+| Corpus ZK agreement (regenerated corpus) | 60/67 fit, 58 agree, 2 FN | 60/67 fit, 56 agree, 4 FN | `prototype/eval/zk/out/agree.json`, `agree-corpus.json`, `agree-random.json` | `node eval/zk/agree.mjs` (both phases, exit 0) |
 | Combined ZK false negatives | 13 of 335 (3.9%) | 15 of 335 (4.5%) | Recomputed: (24+4)+(296+11)=335 loss plots, 4+11=15 FN |
 | Scenario A gas (Anvil) | 108,001 to 108,025 | 108,001 | `prototype/results/scenarios-anvil.json` |
 | Scenario A gas (Sepolia) | not run | 194,017 | `prototype/results/scenarios-sepolia.json` |
