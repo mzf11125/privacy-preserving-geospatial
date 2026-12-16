@@ -1,5 +1,7 @@
 import { privateKeyToAccount } from 'viem/accounts';
-import { EIP712_DEFINITION, typedDataDigest, recoverAttestationSigner } from './eip712.js';
+import {
+  EIP712_DEFINITION, ledgerDomain, typedDataDigest, recoverAttestationSigner,
+} from './eip712.js';
 import { dossierHashValid } from './dossier.js';
 
 /**
@@ -10,27 +12,21 @@ import { dossierHashValid } from './dossier.js';
  * later change to the dossier breaks the approval. Only addresses on the
  * approver list may sign, and the oracle key (which signs verdicts) may not,
  * so the two duties stay separate. Approval is workflow state and is excluded
- * from dossier_hash. The on chain AttestationLedger only knows the attestor
- * key; it does not check the approver signature. That check is made here in
- * core before the attestor signs the anchor.
+ * from dossier_hash. The signature uses the ledger EIP-712 domain, the same
+ * domain the AttestationLedger uses in approvalDigest, so a core signed
+ * approval is accepted by the contract. Core also checks approval before the
+ * attestor signs the anchor.
  */
-export const APPROVAL_DOMAIN = { name: 'GeoTraceDossierApproval', version: '1' };
 // Shared interface with the contracts task:
 // DossierApproval(bytes32 dossierHash,address approver,uint256 deadline)
-export const DOSSIER_APPROVAL_TYPES = {
-  DossierApproval: [
-    { name: 'dossierHash', type: 'bytes32' },
-    { name: 'approver', type: 'address' },
-    { name: 'deadline', type: 'uint256' },
-  ],
-};
+export const DOSSIER_APPROVAL_TYPES = EIP712_DEFINITION.dossierApproval.types;
 
 const norm = (a) => String(a || '').toLowerCase();
 export const approvalDeadline = (dossier) => Math.floor(Date.parse(dossier.approved_at || 0) / 1000);
 
 export function buildDossierApprovalTypedData(dossier, { chainId, verifyingContract, deadline }) {
   return {
-    domain: { ...APPROVAL_DOMAIN, chainId, verifyingContract },
+    domain: ledgerDomain({ chainId, verifyingContract }),
     types: DOSSIER_APPROVAL_TYPES,
     primaryType: 'DossierApproval',
     message: {

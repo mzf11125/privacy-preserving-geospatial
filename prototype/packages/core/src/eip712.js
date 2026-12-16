@@ -11,11 +11,17 @@ export const ZERO_ADDRESS = '0x0000000000000000000000000000000000000000';
  * Domain `name`/`version` are fixed by the contracts; chainId and
  * verifyingContract are supplied at build time.
  */
-const { PlotRegistry, AttestationLedger } = eip712Json;
+const { PlotRegistry, AttestationLedger, DossierApproval } = eip712Json;
 export const EIP712_DEFINITION = {
   plotRegistry: { domain: { name: PlotRegistry.domain.name, version: PlotRegistry.domain.version }, primaryType: PlotRegistry.primaryType, types: PlotRegistry.types },
   attestationLedger: { domain: { name: AttestationLedger.domain.name, version: AttestationLedger.domain.version }, primaryType: AttestationLedger.primaryType, types: AttestationLedger.types },
+  dossierApproval: { domain: { name: DossierApproval.domain.name, version: DossierApproval.domain.version }, primaryType: DossierApproval.primaryType, types: DossierApproval.types },
 };
+
+/** One domain for the ledger and its approvals, matching EIP712("GeoTraceAttestationLedger", "1"). */
+export const ledgerDomain = ({ chainId, verifyingContract }) => ({
+  ...EIP712_DEFINITION.attestationLedger.domain, chainId, verifyingContract,
+});
 
 /** On-chain plotId: keccak256 of the human plot_id string. */
 export const plotIdToBytes32 = (plotId) => keccakText(plotId);
@@ -88,7 +94,7 @@ export function buildDossierAttestationTypedData(input, { chainId, verifyingCont
   const verdictCode = input.verdictCode ?? VERDICT_CODE[input.verdict] ?? Number(input.verdict);
   const idHash = input.shipmentIdHash ?? shipmentIdHash(input.shipmentId, input.salt);
   return {
-    domain: { ...def.domain, chainId, verifyingContract },
+    domain: ledgerDomain({ chainId, verifyingContract }),
     types: def.types,
     primaryType: def.primaryType,
     message: {
