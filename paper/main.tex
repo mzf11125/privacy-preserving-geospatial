@@ -29,18 +29,18 @@
 \maketitle
 
 \begin{abstract}
-European Union Regulation 2023/1115 requires proof that palm oil parcels had no deforestation after December 31, 2020, yet publishing coordinates exposes supplier maps. This paper evaluates a three layer Ethereum architecture with untrusted preparation, off chain verification, and an ERC-4337 smart account. For plots inside a 32 by 32 cell window with at most 16 vertices, a Noir UltraHonk zero knowledge circuit proved spatial no loss against a depth 24 Poseidon2 tree, hiding coordinates and publishing a two bit area class. Larger plots used an oracle path with a Descals derived production ceiling and an opt in legality proxy. A Shapely reimplementation agreed on all vector verdicts across 67 corpus and 1,500 anchored stress plots. On the current corpus, 60 of 67 corpus plots fit the window, with 56 agreeing and 4 subcell false negatives, and 559 of 1,500 stress plots fit with 11 false negatives, totaling 15 across 335 loss plots (4.5 percent). The 976,932 gate circuit proved in 7.30 to 7.73 seconds with 1.56 to 1.58 gigabytes of memory and settled for 2,805,604 local forge gas. On Sepolia, scenario A settled in 194,017 gas, oracle medians were 179,702 direct and 205,621 via MockEntryPoint, and one zero knowledge settlement used 4,403,718 gas, with 0.0154 test ether spent in total. Privacy covered only window plots against chain observers and counterparties, leaving registration, area class, tile queries, and the oracle path exposed. No production deployment was tested.
+European Union (EU) Deforestation Regulation (EUDR) 2023/1115 requires proof that palm oil parcels had no deforestation after December 31, 2020, yet publishing coordinates exposes supplier maps. This paper evaluates a three layer Ethereum architecture with untrusted preparation, off chain verification, and an Ethereum Request for Comments (ERC) 4337 smart account. For plots inside a 32 by 32 cell window with at most 16 vertices, a Noir UltraHonk zero knowledge (ZK) circuit proved spatial no loss against a depth 24 Poseidon2 tree, hiding coordinates and publishing a two bit area class. Larger plots used an oracle path with a Descals derived production ceiling and an opt in legality proxy. A Shapely reimplementation agreed on all vector verdicts across 67 corpus and 1,500 anchored stress plots. On the current corpus, 60 of 67 corpus plots fit the window, with 56 agreeing and 4 subcell false negatives, and 559 of 1,500 stress plots fit with 11 false negatives, totaling 15 across 335 loss plots (4.5 percent). The 976,932 gate circuit proved in 7.30 to 7.73 seconds with 1.56 to 1.58 gigabytes of memory and settled for 2,805,604 local forge gas. On Sepolia, scenario A settled in 194,017 gas, oracle medians were 179,702 direct and 205,621 via MockEntryPoint, and one ZK settlement used 4,403,718 gas, with 0.0154 test ether spent in total. Privacy covered only window plots against chain observers and counterparties, leaving registration, area class, tile queries, and the oracle path exposed. No production deployment was tested.
 \end{abstract}
 
 \begin{IEEEkeywords}
-EUDR compliance, zero-knowledge proofs, UltraHonk, geospatial verification, ERC-4337, palm oil supply chains.
+EUDR compliance, ZK proofs, UltraHonk, geospatial verification, ERC-4337, palm oil supply chains.
 \end{IEEEkeywords}
 
 \section{Introduction and Problem Statement}
 \label{sec:intro}
 
 \subsection{The EUDR Challenge}
-Regulation (EU) 2023/1115 (EUDR) \cite{reg20231115} mandates proof that production parcels had no deforestation after December 31, 2020. Regulation (EU) 2025/2650 \cite{reg20252650} deferred application to December 30, 2026 (large operators) and June 30, 2027 (micro and small enterprises).
+EU Regulation 2023/1115 \cite{reg20231115} mandates proof that production parcels had no deforestation after December 31, 2020. EU Regulation 2025/2650 \cite{reg20252650} deferred application to December 30, 2026 (large operators) and June 30, 2027 (micro and small enterprises).
 
 Under Article 2(28) \cite{reg20231115}, plots above 4~ha need six digit polygons and smaller plots a point. Article 3 requires deforestation free, legally produced commodities. Articles 2(3) and 2(4) set the December 31, 2020 cutoff and forest definition (0.5~ha, 10\% canopy, 5~m trees). One noncompliant plot blocks a shipment \cite{gaveau2022}.
 
@@ -58,8 +58,8 @@ Existing approaches fall into three categories (Table~\ref{tab:lit_gap}) and non
 Approach & Capabilities & Shortcomings \\
 \midrule
 Blockchain \cite{caro2018, kamilaris2019} & Custody and audit history. & No spatial check, public coords. \\
-GIS/RS \cite{hansen2013, berger2025, freitasbeyer2025} & Polygon vs forest loss. & Centralized, unbound output. \\
-Agentic LLM \cite{touloupou2026, owasp2025llm} & Manifest extraction. & Non-deterministic, injectable. \\
+Geographic Information System (GIS) and Remote Sensing (RS) \cite{hansen2013, berger2025, freitasbeyer2025} & Polygon vs forest loss. & Centralized, unbound output. \\
+Agentic Large Language Model (LLM) \cite{touloupou2026, owasp2025llm} & Manifest extraction. & Non-deterministic, injectable. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -75,7 +75,7 @@ We contribute a three layer architecture with dual verification and ERC-4337 enf
 \section{Research Objectives and Success Criteria}
 \label{sec:objectives}
 
-O1 (Verification) checks parcels against forest loss via vector GIS and ZK proofs. O2 (Attestation and Proof) binds verdicts or proofs to settlements without on-chain coordinates. O3 (Enforcement) blocks unverified, replayed, or misdirected settlements within gas and EIP-170 limits.
+O1 (Verification) checks parcels against forest loss via vector GIS and ZK proofs. O2 (Attestation and Proof) binds verdicts or proofs to settlements without on-chain coordinates. O3 (Enforcement) blocks unverified, replayed, or misdirected settlements within gas and Ethereum Improvement Proposal (EIP) 170 limits.
 
 \section{System Architecture}
 \label{sec:arch}
@@ -98,7 +98,7 @@ The architecture has three layers (Fig.~\ref{fig:arch}): untrusted Layer 1 prepa
 \end{figure*}
 
 \subsection{Layer 1: Compliance Data Preparation (Untrusted)}
-Layer 1 converts manifests and GPS surveys into unsigned evidence bundles. Failures hurt liveness, not soundness.
+Layer 1 converts manifests and Global Positioning System (GPS) surveys into unsigned evidence bundles. Failures hurt liveness, not soundness.
 
 \subsection{Layer 2: GIS Verification and Attestation}
 
@@ -116,7 +116,7 @@ Compliance is $\Phi_{\text{EUDR}} = \Phi_{\text{spatial}} \land \Phi_{\text{lega
 Limb & Rule and bound \\
 \midrule
 Spatial & Overlap $\le \tau$, 2020 baseline Review. \\
-Legality & Opt in \cite{penaalegria2024}: outside Natural Earth Review, OSM $\ge 0.999$ Fail, Greenpeace Pass, unknown Review. \\
+Legality & Opt in \cite{penaalegria2024}: outside Natural Earth Review, OpenStreetMap (OSM) $\ge 0.999$ Fail, Greenpeace Pass, unknown Review. \\
 Mass & Geodesic area, Descals 2024 age (2021 to current+1). Unrated no palm, cov $<0.99$, share $<0.8$, mixed, overlap, $>500$. Cuts 2, 7, 18 \cite{zhao2023}. \\
 Cap & Potentials \cite{permentan131}: 28, 35, 27~t FFB/ha/yr, 0 immature, above 2020 means \cite{zhao2023}, blocks 40 to 46~t \cite{monzon2023}. \\
 Binding & \texttt{+YIELD:}, \texttt{+FOREST:}, \texttt{+LOSS:}, optional \texttt{+LEGAL:}. Old ids \texttt{WrongRuleset}. Caps 2,000, 50, 500,000, 5~s. Outage 503, fault 500. \\
@@ -128,9 +128,9 @@ Binding & \texttt{+YIELD:}, \texttt{+FOREST:}, \texttt{+LOSS:}, optional \texttt
 JRC GFC2020 v4 \cite{bourgoin2026jrc, bourgoin2026} uses $9\times 9$ aggregation (~83~m, 15~ha blob, 2,646 features). Hansen \texttt{GFC-2025-v1.13} \cite{hansen2013, hansen2025data} (2021 to 2025, 17,283 features, under 5~ha dropped) includes rotation. Descals 2024 \cite{descals2024, descals2024data} (30~m, ends 2021) has 2.65/4.89~yr RMSE. Legality uses OSM ODbL 1.0 \cite{osm2026}, Greenpeace Nov 2020 \cite{greenpeace2020} (unverified licence), and Natural Earth 1:10m \cite{naturalearth2022}.
 
 \smallskip\noindent\textit{3) Confidentiality Boundary and Adversary Model:}
-Large parcels, legality, and production target a Trusted Execution Environment \cite{menetrey2022attest}, which is not implemented, so the oracle sees coordinates. Registrar and oracle are trusted for correctness, not for privacy, and we claim no confidentiality against them.
+Large parcels, legality, and production target a Trusted Execution Environment (TEE) \cite{menetrey2022attest}, which is not implemented, so the oracle sees coordinates. Registrar and oracle are trusted for correctness, not for privacy, and we claim no confidentiality against them.
 
-For plots inside the $32 \times 32$ window with at most 16 vertices, conditional on the zero knowledge property of Barretenberg UltraHonk (used, not reproved), any polynomial time chain observer or counterparty given $(C, R, \text{epoch}, \text{areaClass}, \text{binding})$ and a valid proof cannot distinguish which valid witness produced it. Hidden fields are vertices, $n$, salt, origin $(tx_0, ty_0)$, cell mask, exact count, tile keys, and Merkle paths (Fig.~\ref{fig:adversary}). This is computational, not information theoretic, and excludes the oracle path.
+For plots inside the $32 \times 32$ window with at most 16 vertices, conditional on the ZK property of Barretenberg UltraHonk (used, not reproved), any polynomial time chain observer or counterparty given $(C, R, \text{epoch}, \text{areaClass}, \text{binding})$ and a valid proof cannot distinguish which valid witness produced it. Hidden fields are vertices, $n$, salt, origin $(tx_0, ty_0)$, cell mask, exact count, tile keys, and Merkle paths (Fig.~\ref{fig:adversary}). This is computational, not information theoretic, and excludes the oracle path.
 
 \begin{figure*}[t]
 \centering
@@ -165,7 +165,7 @@ Enclave key extraction \cite{chuang2026, vanschaik2024, munoz2023} motivates ZK.
 \label{sec:proto}
 
 \subsection{Prototype Architecture and Implementation Facts}
-The prototype comprises a Node.js GIS oracle, a Noir circuit, and Solidity contracts (Fig.~\ref{fig:data_model}). All 81 Noir and 24 ZK package tests pass, including the empty leaf hash fix.
+The prototype has a Node.js GIS oracle, a Noir circuit, and Solidity contracts (Fig.~\ref{fig:data_model}). All 81 Noir and 24 ZK package tests pass, including the empty leaf hash fix.
 
 \begin{figure*}[t]
 \centering
@@ -260,7 +260,7 @@ Ratios (local) & $32.0\times$ forge delta, $21.6\times$ EntryPoint est. \\
 The Sepolia \texttt{HonkVerifier} deploy used 37,699,622 gas vs 5,294,624 on Anvil for the same 24,245~B runtime ($7.1\times$ higher, cause unconfirmed). Four contracts verified on Etherscan, while \texttt{ZKTranscriptLib} mismatched due to its embedded address.
 
 \subsection{RQ3: Confidentiality Boundary and Leakage}
-One 36 cell plot under three salts shares $R$, \texttt{epoch}, \texttt{areaClass}, and \texttt{binding}, with only $C$ and proof bytes changing (Table~\ref{tab:zk_leakage}). On the 2024 tile set, direct requests expose the 16 tile window, aligned $64 \times 64$ chunks expose 1 to 2 chunks, and decoy mode pads to $k = 8$ or $16$ (not PIR).
+One 36 cell plot under three salts shares $R$, \texttt{epoch}, \texttt{areaClass}, and \texttt{binding}, with only $C$ and proof bytes changing (Table~\ref{tab:zk_leakage}). On the 2024 tile set, direct requests expose the 16 tile window, aligned $64 \times 64$ chunks expose 1 to 2 chunks, and decoy mode pads to $k = 8$ or $16$, which is not private information retrieval (PIR).
 
 \begin{table}[t]
 \caption{ZK confidentiality boundary and leakage across adversaries.}
@@ -288,19 +288,23 @@ On ZK, 66 rows include 10 controls, 2 honest rejects, and 54 cheats (52 rejected
 \section{Discussion}
 \label{sec:discussion}
 
-For RQ1, Shapely matched all vector verdicts on 67 corpus and 1,500 stress plots as a consistency check. On the regenerated corpus, 60/67 (89.6\%) and 559/1,500 (37.3\%) fit, with 15 subcell false negatives of 335 loss plots (4.5\%), all erring toward no loss.
-
-For RQ2, proving took 7.30 to 7.73~s and 1.56 to 1.58~GB, and the 24,245~B verifier fit EIP-170. Local settlement took 2,805,604 gas ($32.0\times$ delta). Sepolia medians were 179,702 direct and 205,621 via MockEntryPoint gas, ZK settlement 4,403,718 gas (0.0154 ETH spent in total), and the cause of the $7.1\times$ deploy gap is unconfirmed.
-
-For RQ3, proofs hide geometry, salt, origin, and paths from observers and counterparties, but leak area class, timing, registration, and one of $k$ decoy chunks (not PIR), while the oracle sees coordinates.
-
-For RQ4, 25/25 on chain mutants died, 30 hostile manifests ran cleanly (14/3/2/7/4), 52/54 ZK cheats failed in circuit (2 on chain), 9 ZK mutants survived, and tail flips burned 5M gas.
-
 For O1, both vector GIS and ZK proofs checked parcels against forest loss, with Shapely matching all vector verdicts as a consistency check and 15 subcell false negatives across 335 loss plots.
 
 For O2, verdicts and proofs bound to escrow without on chain coordinates, with 253-bit binding and a 2-bit area class on the ZK path.
 
 For O3, checks met EIP-170 (24,245~B verifier) on Anvil and Sepolia, killing all 25 on chain mutants and blocking all 54 ZK cheats across circuit and wallet.
+
+\subsubsection{Vector and ZK Agreement (RQ1)}
+For RQ1, Shapely matched all vector verdicts on 67 corpus and 1,500 stress plots as a consistency check. On the regenerated corpus, 60/67 (89.6\%) and 559/1,500 (37.3\%) fit, with 15 subcell false negatives of 335 loss plots (4.5\%), all erring toward no loss.
+
+\subsubsection{Cost and Feasibility (RQ2)}
+For RQ2, proving took 7.30 to 7.73~s and 1.56 to 1.58~GB, and the 24,245~B verifier fit EIP-170. Local settlement took 2,805,604 gas ($32.0\times$ delta). Sepolia medians were 179,702 direct and 205,621 via MockEntryPoint gas, ZK settlement 4,403,718 gas (0.0154 ETH spent in total), and the cause of the $7.1\times$ deploy gap is unconfirmed.
+
+\subsubsection{Confidentiality and Leakage (RQ3)}
+For RQ3, proofs hide geometry, salt, origin, and paths from observers and counterparties, but leak area class, timing, registration, and one of $k$ decoy chunks (not PIR), while the oracle sees coordinates.
+
+\subsubsection{Soundness and Attacks (RQ4)}
+For RQ4, 25/25 on chain mutants died, 30 hostile manifests ran cleanly (14/3/2/7/4), 52/54 ZK cheats failed in circuit (2 on chain), 9 ZK mutants survived, and tail flips burned 5M gas.
 
 \subsection{Threats to Validity and Limitations}
 All plots are synthetic or anchored near features, not field samples, so rates do not reflect smallholders. A single test oracle key signs every verdict, risking false Pass attestations if compromised. ZK covers only spatial no loss, leaving production and legality on the oracle. Measured privacy applies only to the spatial conjunct for plots fitting the $32 \times 32$ window against chain observers and counterparties, leaving the registration anchor, area class, tile fetch region, and oracle path exposed. Registration and epoch roots are owner trusted, and Poseidon2 omits domain tags. JRC uses 83~m and 15~ha blobs, Hansen includes rotation without field validation, Descals ends in 2021 (2.65/4.89~yr RMSE), and legality leaves 74 percent of Riau concessions unknown without BPN, Satu Peta, or KLHK data. Sepolia used a mock EntryPoint without ERC-7562 tracing or mainnet economics, and the cause of the $7.1\times$ deploy gap is unconfirmed.
