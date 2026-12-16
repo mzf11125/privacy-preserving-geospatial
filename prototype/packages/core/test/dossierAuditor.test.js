@@ -16,6 +16,10 @@ import {
 import { computeGeoHash } from '../src/verify.js';
 import { square } from './fixtures.js';
 
+// Ciphertext is random base64. A fixed prefix character can equal the real
+// first character, which makes the tamper a no-op. Always change the byte.
+const tamperFirst = (s) => (s[0] === 'A' ? 'B' : 'A') + s.slice(1);
+
 const auditorA = generateAuditorKeyPair();
 const auditorB = generateAuditorKeyPair();
 const auditorC = generateAuditorKeyPair();
@@ -80,7 +84,7 @@ describe('auditor envelope encryption', () => {
   it('a tampered plot ciphertext fails authentication', () => {
     const d = finalize();
     const changed = structuredClone(d);
-    changed.plots.registry[0].encryptedSecret.ciphertext = 'A' + changed.plots.registry[0].encryptedSecret.ciphertext.slice(1);
+    changed.plots.registry[0].encryptedSecret.ciphertext = tamperFirst(changed.plots.registry[0].encryptedSecret.ciphertext);
     const report = auditDossierCoordinates(changed, { auditorId: auditorA.keyId, privateKey: auditorA.privateKey });
     expect(report.valid).toBe(false);
     expect(report.mismatches).toContain('P-0');
@@ -89,7 +93,7 @@ describe('auditor envelope encryption', () => {
   it('a tampered wrapped key fails authentication', () => {
     const d = finalize();
     const changed = structuredClone(d);
-    changed.plots.dataKeyWrapping[0].ciphertext = 'A' + changed.plots.dataKeyWrapping[0].ciphertext.slice(1);
+    changed.plots.dataKeyWrapping[0].ciphertext = tamperFirst(changed.plots.dataKeyWrapping[0].ciphertext);
     expect(verifyDossierCoordinates(changed, { auditorId: auditorA.keyId, privateKey: auditorA.privateKey })).toBe(false);
   });
 
@@ -97,10 +101,10 @@ describe('auditor envelope encryption', () => {
     const d = finalize();
     expect(dossierHashValid(d)).toBe(true);
     const changed = structuredClone(d);
-    changed.plots.registry[1].encryptedSecret.ciphertext = 'B' + changed.plots.registry[1].encryptedSecret.ciphertext.slice(1);
+    changed.plots.registry[1].encryptedSecret.ciphertext = tamperFirst(changed.plots.registry[1].encryptedSecret.ciphertext);
     expect(hashDossier(changed)).not.toBe(d.dossier_hash);
     const changedWrap = structuredClone(d);
-    changedWrap.plots.dataKeyWrapping[1].ciphertext = 'B' + changedWrap.plots.dataKeyWrapping[1].ciphertext.slice(1);
+    changedWrap.plots.dataKeyWrapping[1].ciphertext = tamperFirst(changedWrap.plots.dataKeyWrapping[1].ciphertext);
     expect(hashDossier(changedWrap)).not.toBe(d.dossier_hash);
   });
 

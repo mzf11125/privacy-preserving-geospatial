@@ -108,10 +108,10 @@ def build_svg() -> str:
     parts.append(txt(lx + 20, 44, "Envelope encrypted to", 8.0, "bold"))
     parts.append(txt(lx + 9, 53, "registered auditors:", 8.0, "bold"))
     parts.append(txt(lx + 9, 62, "(for example a third party", 8.0))
-    parts.append(txt(lx + 9, 71, "auditor & competent authority)", 8.0))
+    parts.append(txt(lx + 9, 71, "auditor and competent authority)", 8.0))
     parts.append(txt(lx + 9, 81, "• Plot coordinates", 8.0))
     parts.append(txt(lx + 9, 91, "• Harvest records, quantities", 8.0))
-    parts.append(txt(lx + 9, 101, "• Evidence & shipment ID", 8.0))
+    parts.append(txt(lx + 9, 101, "• Evidence and shipment ID", 8.0))
 
     # Plain in dossier line
     parts.append(txt(lx + 6, 116, "Plain: plot IDs, hashes, verdicts", 8.0))
@@ -147,7 +147,7 @@ def build_svg() -> str:
     # Approval & Anchoring
     parts.append(rect(mx, 112, mw, 64, fill="#ffffff", stroke="#222222", sw=1.0))
     parts.append(rect(mx, 112, mw, 15, fill="#e6e6e6", stroke="#222222", sw=1.0))
-    parts.append(txt(mx + mw / 2, 122.5, "Approval & anchoring", 8.5, "bold", anchor="middle"))
+    parts.append(txt(mx + mw / 2, 122.5, "Approval and anchoring", 8.5, "bold", anchor="middle"))
     parts.append(txt(mx + 6, 138, "Compliance officer:", 8.0, "bold"))
     parts.append(txt(mx + 86, 138, "approves dossier", 8.0))
     parts.append(txt(mx + 6, 151, "Attestor:", 8.0, "bold"))
@@ -175,7 +175,7 @@ def build_svg() -> str:
     parts.append(rect(rx, 132, rw, 44, fill="#f7f7f7", stroke="#222222", sw=1.0))
     parts.append(rect(rx, 132, rw, 15, fill="#dddddd", stroke="#222222", sw=1.0))
     parts.append(txt(rx + rw / 2, 142.5, "Buyer", 8.5, "bold", anchor="middle"))
-    parts.append(txt(rx + 8, 158, "Checks verdict & proof", 8.0))
+    parts.append(txt(rx + 8, 158, "Checks verdict and proof", 8.0))
     parts.append(txt(rx + 8, 169, "on chain", 8.0))
 
     # Arrow: Public chain -> Buyer
