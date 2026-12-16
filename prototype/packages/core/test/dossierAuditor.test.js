@@ -16,9 +16,15 @@ import {
 import { computeGeoHash } from '../src/verify.js';
 import { square } from './fixtures.js';
 
-// Ciphertext is random base64. A fixed prefix character can equal the real
-// first character, which makes the tamper a no-op. Always change the byte.
-const tamperFirst = (s) => (s[0] === 'A' ? 'B' : 'A') + s.slice(1);
+// Tamper on the raw bytes, not on a base64 character. Changing a fixed base64
+// character could decode to the same bytes when that character was already
+// present. XOR on the first decoded byte is always a different ciphertext.
+const tamperBytes = (base64) => {
+  const raw = Buffer.from(base64, 'base64');
+  if (raw.length === 0) throw new Error('empty ciphertext cannot be tampered');
+  raw[0] ^= 0x01;
+  return raw.toString('base64');
+};
 
 const auditorA = generateAuditorKeyPair();
 const auditorB = generateAuditorKeyPair();
@@ -84,7 +90,7 @@ describe('auditor envelope encryption', () => {
   it('a tampered plot ciphertext fails authentication', () => {
     const d = finalize();
     const changed = structuredClone(d);
-    changed.plots.registry[0].encryptedSecret.ciphertext = tamperFirst(changed.plots.registry[0].encryptedSecret.ciphertext);
+    changed.plots.registry[0].encryptedSecret.ciphertext = tamperBytes(changed.plots.registry[0].encryptedSecret.ciphertext);
     const report = auditDossierCoordinates(changed, { auditorId: auditorA.keyId, privateKey: auditorA.privateKey });
     expect(report.valid).toBe(false);
     expect(report.mismatches).toContain('P-0');
@@ -93,7 +99,7 @@ describe('auditor envelope encryption', () => {
   it('a tampered wrapped key fails authentication', () => {
     const d = finalize();
     const changed = structuredClone(d);
-    changed.plots.dataKeyWrapping[0].ciphertext = tamperFirst(changed.plots.dataKeyWrapping[0].ciphertext);
+    changed.plots.dataKeyWrapping[0].ciphertext = tamperBytes(changed.plots.dataKeyWrapping[0].ciphertext);
     expect(verifyDossierCoordinates(changed, { auditorId: auditorA.keyId, privateKey: auditorA.privateKey })).toBe(false);
   });
 
@@ -101,10 +107,10 @@ describe('auditor envelope encryption', () => {
     const d = finalize();
     expect(dossierHashValid(d)).toBe(true);
     const changed = structuredClone(d);
-    changed.plots.registry[1].encryptedSecret.ciphertext = tamperFirst(changed.plots.registry[1].encryptedSecret.ciphertext);
+    changed.plots.registry[1].encryptedSecret.ciphertext = tamperBytes(changed.plots.registry[1].encryptedSecret.ciphertext);
     expect(hashDossier(changed)).not.toBe(d.dossier_hash);
     const changedWrap = structuredClone(d);
-    changedWrap.plots.dataKeyWrapping[1].ciphertext = tamperFirst(changedWrap.plots.dataKeyWrapping[1].ciphertext);
+    changedWrap.plots.dataKeyWrapping[1].ciphertext = tamperBytes(changedWrap.plots.dataKeyWrapping[1].ciphertext);
     expect(hashDossier(changedWrap)).not.toBe(d.dossier_hash);
   });
 
