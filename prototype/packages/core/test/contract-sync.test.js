@@ -26,6 +26,13 @@ describe('core copies match contracts/abi (drift guard)', () => {
     expect(VERDICT_CODE).toEqual({ Pass: 0, Review: 1, Fail: 2 });
   });
 
+  it('DossierApproval type copy is present and matches the shared shape', () => {
+    expect(EIP712_DEFINITION.dossierApproval.primaryType).toBe('DossierApproval');
+    expect(EIP712_DEFINITION.dossierApproval.types.DossierApproval.map((t) => t.type))
+      .toEqual(['bytes32', 'address', 'uint256']);
+    expect(EIP712_DEFINITION.dossierApproval.domain.name).toBe('GeoTraceAttestationLedger');
+  });
+
   it('domain names match the contracts', () => {
     expect(EIP712_DEFINITION.plotRegistry.domain.name).toBe('GeoTracePlotRegistry');
     expect(EIP712_DEFINITION.attestationLedger.domain.name).toBe('GeoTraceAttestationLedger');
