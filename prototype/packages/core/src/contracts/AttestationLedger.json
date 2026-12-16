@@ -35,19 +35,14 @@
           "internalType": "bytes32"
         },
         {
-          "name": "shipmentId",
-          "type": "string",
-          "internalType": "string"
+          "name": "shipmentIdHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
         },
         {
           "name": "verdict",
-          "type": "string",
-          "internalType": "string"
-        },
-        {
-          "name": "plotCount",
-          "type": "uint256",
-          "internalType": "uint256"
+          "type": "uint8",
+          "internalType": "enum AttestationLedger.Verdict"
         },
         {
           "name": "deadline",
@@ -230,14 +225,14 @@
           "internalType": "uint64"
         },
         {
-          "name": "shipmentId",
-          "type": "string",
-          "internalType": "string"
+          "name": "shipmentIdHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
         },
         {
           "name": "verdict",
-          "type": "string",
-          "internalType": "string"
+          "type": "uint8",
+          "internalType": "enum AttestationLedger.Verdict"
         }
       ],
       "stateMutability": "view"
@@ -253,16 +248,16 @@
           "internalType": "bytes32"
         },
         {
-          "name": "shipmentId",
-          "type": "string",
+          "name": "shipmentIdHash",
+          "type": "bytes32",
           "indexed": false,
-          "internalType": "string"
+          "internalType": "bytes32"
         },
         {
           "name": "verdict",
-          "type": "string",
+          "type": "uint8",
           "indexed": false,
-          "internalType": "string"
+          "internalType": "enum AttestationLedger.Verdict"
         },
         {
           "name": "signer",

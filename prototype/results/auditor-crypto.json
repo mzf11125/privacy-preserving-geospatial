@@ -1,0 +1,11 @@
+{
+  "plots": 67,
+  "algorithm": "aes-256-gcm, x25519/hkdf-sha256 data key wrapping",
+  "medianCiphertextBytes": 407,
+  "minCiphertextBytes": 379,
+  "maxCiphertextBytes": 463,
+  "medianEncryptMs": 0.0218,
+  "medianDecryptMs": 0.0182,
+  "measuredLocally": true,
+  "keysGeneratedAtRuntime": true
+}
