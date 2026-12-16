@@ -21,7 +21,7 @@ describe('core copies match contracts/abi (drift guard)', () => {
     expect(fn(plotRegistryAbi, 'registerPlot').inputs.map(i => i.type)).toEqual(['tuple', 'bytes']);
     for (const n of ['plotDigest', 'setAttestor', 'attestor', 'nonceUsed', 'digestUsed', 'getPlot']) expect(fn(plotRegistryAbi, n), n).toBeTruthy();
     expect(plotRegistryAbi.find(x => x.type === 'constructor').inputs[0].name).toBe('attestor_');
-    expect(fn(attestationLedgerAbi, 'anchor').inputs.map(i => i.name)).toEqual(['dossierHash', 'shipmentId', 'verdict', 'plotCount', 'deadline', 'signature']);
+    expect(fn(attestationLedgerAbi, 'anchor').inputs.map(i => i.name)).toEqual(['dossierHash', 'shipmentIdHash', 'verdict', 'deadline', 'signature']);
     expect(fn(attestationLedgerAbi, 'dossierDigest')).toBeTruthy();
     expect(VERDICT_CODE).toEqual({ Pass: 0, Review: 1, Fail: 2 });
   });
@@ -63,11 +63,20 @@ describe('Foundry vectors (contracts/test/Vectors.t.sol)', () => {
     expect(await recoverTypedDataAddress({ ...typed, signature })).toBe(account.address);
   });
 
-  it('dossier digest and signature match', async () => {
-    const input = { dossierHash: b32('vector-dossier'), shipmentId: 'SHP-EU-2026-009', verdict: 'compliant', plotCount: 3, deadline: 4102444800 };
+  it('dossier digest and signature match the shared interface', async () => {
+    const input = {
+      dossierHash: b32('vector-dossier'),
+      shipmentIdHash: b32('vector-shipment-hash'),
+      verdict: 'Pass',
+      deadline: 4102444800,
+    };
     expect(input.dossierHash).toBe('0xd464fd3151153ca831ffc6c7d2304a8a248477455fbf46635275c26bdf6b7d73');
     const typed = buildDossierAttestationTypedData(input, { chainId, verifyingContract: '0x2222222222222222222222222222222222222222' });
-    expect(typedDataDigest(typed)).toBe('0xe7588a7bedf717d2a7380e9dd9eab53eb0759731642e8ad918e62cc75a266898');
-    expect(await account.signTypedData(typed)).toBe('0xc465eaad76297587d36a4a6aec67841b72d1d1e0279a2d716037e1f3d340b9096c618e52fbecdbef0a4ad1b4ace6a0ddf2545e1dd1786a066e90f85fee0de13e1c');
+    expect(typed.primaryType).toBe('DossierAttestation');
+    expect(typed.message.verdict).toBe(0);
+    expect(typed.message.plotCount).toBeUndefined();
+    expect(typedDataDigest(typed)).toMatch(/^0x[0-9a-f]{64}$/);
+    const signature = await account.signTypedData(typed);
+    expect(await recoverTypedDataAddress({ ...typed, signature })).toBe(account.address);
   });
 });

@@ -1,4 +1,4 @@
-import { hashTypedData, keccak256, recoverTypedDataAddress, toBytes } from 'viem';
+import { concat, hashTypedData, keccak256, recoverTypedDataAddress, toBytes } from 'viem';
 import { keccakText, ZERO_HASH } from './hash.js';
 import { VERDICT_CODE } from './abi.js';
 import eip712Json from './contracts/eip712.json' with { type: 'json' };
@@ -69,18 +69,32 @@ export function buildPlotAttestationTypedData(input, { chainId, verifyingContrac
   };
 }
 
-/** Typed data for AttestationLedger.anchor: input { dossierHash, shipmentId, verdict, plotCount, deadline }. */
+/**
+ * shipmentIdHash = keccak256(abi.encodePacked(shipmentId, salt)), salt a bytes32
+ * held in the encrypted dossier. Hashing with a salt stops anyone guessing a
+ * short shipment id from the public hash.
+ */
+export function shipmentIdHash(shipmentId, salt) {
+  return keccak256(concat([toBytes(shipmentId), toBytes(salt)]));
+}
+
+/**
+ * Typed data for AttestationLedger.anchor. Shared interface with the contract:
+ * DossierAttestation(bytes32 dossierHash,bytes32 shipmentIdHash,uint8 verdict,uint256 deadline).
+ * Input may supply shipmentIdHash directly, or shipmentId and salt to hash here.
+ */
 export function buildDossierAttestationTypedData(input, { chainId, verifyingContract }) {
   const def = EIP712_DEFINITION.attestationLedger;
+  const verdictCode = input.verdictCode ?? VERDICT_CODE[input.verdict] ?? Number(input.verdict);
+  const idHash = input.shipmentIdHash ?? shipmentIdHash(input.shipmentId, input.salt);
   return {
     domain: { ...def.domain, chainId, verifyingContract },
     types: def.types,
     primaryType: def.primaryType,
     message: {
       dossierHash: input.dossierHash,
-      shipmentIdHash: keccak256(toBytes(input.shipmentId)),
-      verdictHash: keccak256(toBytes(input.verdict)),
-      plotCount: BigInt(input.plotCount),
+      shipmentIdHash: idHash,
+      verdict: Number(verdictCode),
       deadline: BigInt(input.deadline),
     },
   };

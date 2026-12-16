@@ -101,9 +101,9 @@ describe('eip712', () => {
   });
 
   it('builds dossier typed data', () => {
-    const typed = buildDossierAttestationTypedData({ dossierHash: '0x' + 'ab'.repeat(32), shipmentId: 'S', verdict: 'Approved', plotCount: 3, deadline: 5 }, ctx);
+    const typed = buildDossierAttestationTypedData({ dossierHash: '0x' + 'ab'.repeat(32), shipmentIdHash: '0x' + 'cd'.repeat(32), verdict: 'Pass', deadline: 5 }, ctx);
     expect(typed.primaryType).toBe('DossierAttestation');
-    expect(typed.message.plotCount).toBe(3n);
+    expect(typed.message.verdict).toBe(0);
     expect(typedDataDigest(typed)).toMatch(/^0x[0-9a-f]{64}$/);
   });
 });
