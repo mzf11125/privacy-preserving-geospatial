@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Architecture diagram for the EUDR palm oil compliance system.
 
-Grayscale, 7.10 in wide (511.2 pt) by 2.47 in tall (178 pt), designed for
+Grayscale, 7.10 in wide (511.2 pt) by 2.50 in tall (180 pt), designed for
 full text width in a two-column IEEE paper with minimum 8.0 pt text.
 Uses plain Python to build an SVG and converts it to fig-arch.pdf with
 cairosvg (fonts embedded).
@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 PDF = HERE / "fig-arch.pdf"
 
 W = 511.2  # 7.10 in at 72 pt/in
-H = 178.0  # 2.47 in at 72 pt/in
+H = 180.0  # 2.50 in at 72 pt/in
 
 
 def txt(
@@ -87,50 +87,47 @@ def build_svg() -> str:
         rect(0, 0, W, H, fill="#ffffff", stroke="none", sw=0, rx=0),
     ]
 
-    # Column headers / zone backgrounds (subtle)
-    # Left: Off-chain private (x=2..154)
-    # Middle: Checking & approval (x=166..342)
-    # Right: Public chain (x=354..509)
-
     # Vertical dashed trust/chain boundaries
     parts.append(
-        '<line x1="160" y1="4" x2="160" y2="174" stroke="#888888" stroke-width="1.0" stroke-dasharray="3 3"/>'
+        '<line x1="169" y1="4" x2="169" y2="176" stroke="#888888" stroke-width="1.0" stroke-dasharray="3 3"/>'
     )
     parts.append(
-        '<line x1="348" y1="4" x2="348" y2="174" stroke="#888888" stroke-width="1.0" stroke-dasharray="3 3"/>'
+        '<line x1="351" y1="4" x2="351" y2="176" stroke="#888888" stroke-width="1.0" stroke-dasharray="3 3"/>'
     )
 
     # --- LEFT COLUMN: OFF-CHAIN PRIVATE SIDE ---
-    lx, lw = 4.0, 150.0
-    parts.append(rect(lx, 4, lw, 102, fill="#ffffff", stroke="#222222", sw=1.1))
+    lx, lw = 4.0, 160.0
+    parts.append(rect(lx, 4, lw, 118, fill="#ffffff", stroke="#222222", sw=1.1))
     parts.append(rect(lx, 4, lw, 16, fill="#e6e6e6", stroke="#222222", sw=1.1))
     parts.append(txt(lx + lw / 2, 15, "Off-chain private side", 9.0, "bold", anchor="middle"))
-    parts.append(txt(lx + 6, 30, "Shipment dossier (per shipment)", 8.0, "bold"))
+    parts.append(txt(lx + 6, 29, "Shipment dossier (per shipment)", 8.0, "bold"))
 
     # Encrypted sub-box
-    parts.append(rect(lx + 5, 34, lw - 10, 48, fill="#f2f2f2", stroke="#444444", sw=0.9))
-    parts.append(lock_icon(lx + 9, 37))
-    parts.append(txt(lx + 20, 45, "Encrypted to auditors:", 8.0, "bold"))
-    parts.append(txt(lx + 10, 56, "• Plot coordinates", 8.0))
-    parts.append(txt(lx + 10, 67, "• Harvest records, quantities", 8.0))
-    parts.append(txt(lx + 10, 78, "• Evidence & shipment ID", 8.0))
+    parts.append(rect(lx + 5, 33, lw - 10, 72, fill="#f2f2f2", stroke="#444444", sw=0.9))
+    parts.append(lock_icon(lx + 9, 36))
+    parts.append(txt(lx + 20, 44, "Envelope encrypted to", 8.0, "bold"))
+    parts.append(txt(lx + 9, 53, "registered auditors:", 8.0, "bold"))
+    parts.append(txt(lx + 9, 62, "(for example a third party", 8.0))
+    parts.append(txt(lx + 9, 71, "auditor & competent authority)", 8.0))
+    parts.append(txt(lx + 9, 81, "• Plot coordinates", 8.0))
+    parts.append(txt(lx + 9, 91, "• Harvest records, quantities", 8.0))
+    parts.append(txt(lx + 9, 101, "• Evidence & shipment ID", 8.0))
 
     # Plain in dossier line
-    parts.append(txt(lx + 6, 93, "Plain: plot IDs, hashes,", 8.0))
-    parts.append(txt(lx + 6, 102, "per-plot verdicts", 8.0))
+    parts.append(txt(lx + 6, 116, "Plain: plot IDs, hashes, verdicts", 8.0))
 
     # Role: Auditor (bottom left)
-    parts.append(rect(lx, 122, lw, 52, fill="#f7f7f7", stroke="#222222", sw=1.0))
-    parts.append(rect(lx, 122, lw, 15, fill="#dddddd", stroke="#222222", sw=1.0))
-    parts.append(txt(lx + lw / 2, 132.5, "Auditor (registered key)", 8.5, "bold", anchor="middle"))
-    parts.append(txt(lx + 6, 148, "Decrypts dossier fields", 8.0))
-    parts.append(txt(lx + 6, 159, "Checks hashes vs. chain", 8.0))
+    parts.append(rect(lx, 132, lw, 44, fill="#f7f7f7", stroke="#222222", sw=1.0))
+    parts.append(rect(lx, 132, lw, 15, fill="#dddddd", stroke="#222222", sw=1.0))
+    parts.append(txt(lx + lw / 2, 142.5, "Auditor (registered in PlotRegistry)", 8.0, "bold", anchor="middle"))
+    parts.append(txt(lx + 6, 158, "Decrypts dossier fields", 8.0))
+    parts.append(txt(lx + 6, 169, "Checks hashes vs. chain", 8.0))
 
     # Arrow: Dossier -> Auditor
-    parts.append(arrow(lx + lw / 2, 106, lx + lw / 2, 121))
+    parts.append(arrow(lx + lw / 2, 122, lx + lw / 2, 131))
 
     # --- MIDDLE COLUMN: CHECKING & APPROVAL ---
-    mx, mw = 166.0, 176.0
+    mx, mw = 174.0, 172.0
 
     # Oracle path
     parts.append(rect(mx, 4, mw, 48, fill="#ffffff", stroke="#222222", sw=1.0))
@@ -148,16 +145,17 @@ def build_svg() -> str:
     parts.append(txt(mx + 6, 94, "without showing the plot", 8.0))
 
     # Approval & Anchoring
-    parts.append(rect(mx, 114, mw, 60, fill="#ffffff", stroke="#222222", sw=1.0))
-    parts.append(rect(mx, 114, mw, 15, fill="#e6e6e6", stroke="#222222", sw=1.0))
-    parts.append(txt(mx + mw / 2, 124.5, "Approval & anchoring", 8.5, "bold", anchor="middle"))
-    parts.append(txt(mx + 6, 140, "Compliance officer:", 8.0, "bold"))
-    parts.append(txt(mx + 6, 150, "approves dossier", 8.0))
-    parts.append(txt(mx + 6, 161, "Attestor:", 8.0, "bold"))
-    parts.append(txt(mx + 44, 161, "anchors dossier hash", 8.0))
+    parts.append(rect(mx, 112, mw, 64, fill="#ffffff", stroke="#222222", sw=1.0))
+    parts.append(rect(mx, 112, mw, 15, fill="#e6e6e6", stroke="#222222", sw=1.0))
+    parts.append(txt(mx + mw / 2, 122.5, "Approval & anchoring", 8.5, "bold", anchor="middle"))
+    parts.append(txt(mx + 6, 138, "Compliance officer:", 8.0, "bold"))
+    parts.append(txt(mx + 86, 138, "approves dossier", 8.0))
+    parts.append(txt(mx + 6, 151, "Attestor:", 8.0, "bold"))
+    parts.append(txt(mx + 44, 151, "anchors dossier hash", 8.0))
+    parts.append(txt(mx + 6, 165, "Chain checks the approver list", 8.0, "bold"))
 
     # --- RIGHT COLUMN: PUBLIC CHAIN & BUYER ---
-    rx, rw = 354.0, 153.0
+    rx, rw = 356.0, 151.0
     parts.append(rect(rx, 4, rw, 114, fill="#ffffff", stroke="#222222", sw=1.2))
     parts.append(rect(rx, 4, rw, 16, fill="#d9d9d9", stroke="#222222", sw=1.2))
     parts.append(txt(rx + rw / 2, 15, "Public chain", 9.0, "bold", anchor="middle"))
@@ -174,22 +172,22 @@ def build_svg() -> str:
     parts.append(txt(rx + rw / 2, 109, "Area class and timing are public", 8.0, "bold", anchor="middle"))
 
     # Role: Buyer (bottom right)
-    parts.append(rect(rx, 130, rw, 44, fill="#f7f7f7", stroke="#222222", sw=1.0))
-    parts.append(rect(rx, 130, rw, 15, fill="#dddddd", stroke="#222222", sw=1.0))
-    parts.append(txt(rx + rw / 2, 140.5, "Buyer", 8.5, "bold", anchor="middle"))
-    parts.append(txt(rx + 8, 156, "Checks verdict & proof", 8.0))
-    parts.append(txt(rx + 8, 167, "on chain", 8.0))
+    parts.append(rect(rx, 132, rw, 44, fill="#f7f7f7", stroke="#222222", sw=1.0))
+    parts.append(rect(rx, 132, rw, 15, fill="#dddddd", stroke="#222222", sw=1.0))
+    parts.append(txt(rx + rw / 2, 142.5, "Buyer", 8.5, "bold", anchor="middle"))
+    parts.append(txt(rx + 8, 158, "Checks verdict & proof", 8.0))
+    parts.append(txt(rx + 8, 169, "on chain", 8.0))
 
     # Arrow: Public chain -> Buyer
-    parts.append(arrow(rx + rw / 2, 118, rx + rw / 2, 129))
+    parts.append(arrow(rx + rw / 2, 118, rx + rw / 2, 131))
 
     # --- CROSS-COLUMN ARROWS ---
     # Left -> Oracle
     parts.append(arrow(lx + lw, 28, mx - 1, 28))
     # Left -> ZK
-    parts.append(arrow(lx + lw, 78, mx - 1, 78))
-    # Left -> Approval (elbow-free diagonal or clean horizontal from bottom of dossier)
-    parts.append(arrow(lx + lw, 100, mx - 1, 138))
+    parts.append(arrow(lx + lw, 80, mx - 1, 80))
+    # Left -> Approval
+    parts.append(arrow(lx + lw, 112, mx - 1, 140))
 
     # Oracle -> Public chain
     parts.append(arrow(mx + mw, 28, rx - 1, 28))
