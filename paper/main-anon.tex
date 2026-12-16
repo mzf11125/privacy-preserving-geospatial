@@ -16,7 +16,7 @@
 \pdfsuppresswarningpagegroup=1
 \begin{document}
 
-\title{A Privacy-Preserving Geospatial Compliance Architecture for EUDR-Compliant Palm Oil Supply Chains on Ethereum}
+\title{A Privacy-Preserving Geospatial Compliance Architecture for EUDR Due Diligence in Palm Oil Supply Chains on Ethereum}
 
 \author{\IEEEauthorblockN{Anonymous Author(s)}}
 
@@ -27,7 +27,7 @@ The EU Deforestation Regulation (EUDR) asks the operators that place palm oil on
 \end{abstract}
 
 \begin{IEEEkeywords}
-EUDR compliance, ZK proofs, UltraHonk, geospatial verification, ERC-4337, palm oil supply chains.
+EUDR due diligence, ZK proofs, UltraHonk, geospatial verification, ERC-4337, palm oil supply chains.
 \end{IEEEkeywords}
 
 \section{Introduction}
@@ -206,7 +206,7 @@ For ZK, we ran 66 test cases, made up of 10 controls, 2 honest plots that are ri
 \section{Discussion}
 \label{sec:discussion}
 \subsection{Vector and ZK Agreement (RQ1)}
-Mostly, but only for plots that fit the window. The ZK check missed 15 of 335 loss plots (4.5 percent), and the window covers 90 percent of the corpus but only 37 percent of the stress plots. Every miss lets a bad plot pass, so a compliance gate needs a second check.
+Mostly, but only for plots that fit the window. The ZK check missed 15 of 335 loss plots (4.5 percent), and the window covers 90 percent of the corpus but only 37 percent of the stress plots. Every miss lets a bad plot pass, so a due diligence check needs a second check.
 
 \subsection{Cost and Feasibility (RQ2)}
 A ZK settlement costs far more than an oracle approval (Table~\ref{tab:cost}), and a proof takes several seconds to make. The verifier fits the EIP-170 size limit.
@@ -224,7 +224,7 @@ One test key signs every oracle verdict, and the AttestationLedger's oracle addr
 
 \section{Conclusion}
 \label{sec:conclusion}
-We tested a three layer EUDR architecture with vector GIS, an encrypted dossier, a ZK proof, and an ERC-4337 wallet. The proof protects small plots from chain observers, but it missed 4.5 percent of loss plots and costs far more than the oracle path. Future work includes official land registries, newer age data, observed yields, ZK production checks, TEEs, larger windows, and PIR. The design could serve many operators as a shared compliance service, but it remains a prototype.
+We tested a three layer EUDR due diligence architecture with vector GIS, an encrypted dossier, a ZK proof, and an ERC-4337 wallet. The proof protects small plots from chain observers, but it missed 4.5 percent of loss plots and costs far more than the oracle path. Future work includes official land registries, newer age data, observed yields, ZK production checks, TEEs, larger windows, and PIR. The design could serve many operators as a shared compliance service, but it remains a prototype.
 
 \section*{Author Contributions}
 Withheld for double blind review.
