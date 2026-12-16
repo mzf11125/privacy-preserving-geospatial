@@ -67,6 +67,16 @@ contract PlotRegistry is EIP712 {
     mapping(address => mapping(uint256 => bool)) public nonceUsed;
     mapping(bytes32 => bool) public digestUsed;
 
+    /// @notice Owner-managed auditor registry. The dossier names the ids its
+    /// encrypted data key was wrapped for; the core checks the public keys here
+    /// before encrypting. Deactivating only blocks NEW dossiers; dossiers already
+    /// shared with an auditor stay readable by the key they were made for.
+    struct Auditor {
+        bytes pubKey;
+        bool active;
+    }
+    mapping(bytes32 => Auditor) private auditors;
+
     event PlotRegistered(
         bytes32 indexed plotId,
         bytes32 geoHash,
@@ -81,6 +91,8 @@ contract PlotRegistry is EIP712 {
     /// @dev `verifier` is the attestor that signed the override.
     event OverrideRecorded(bytes32 indexed plotId, address indexed verifier, bytes32 reasonHash);
     event AttestorSet(address indexed previousAttestor, address indexed newAttestor);
+    event AuditorAdded(bytes32 indexed id, bytes pubKey);
+    event AuditorDeactivated(bytes32 indexed id);
 
     error PlotAlreadyExists(bytes32 plotId);
     error PlotNotFound(bytes32 plotId);
@@ -93,6 +105,8 @@ contract PlotRegistry is EIP712 {
     error InvalidSigner();
     error SignatureReplayed(bytes32 digest);
     error NotRegistrant(address caller, address expected);
+    error AuditorNotFound(bytes32 id);
+    error InvalidAuditorKey();
 
     constructor(address attestor_) EIP712("GeoTracePlotRegistry", "1") {
         if (attestor_ == address(0)) revert InvalidAttestor();
@@ -106,6 +120,27 @@ contract PlotRegistry is EIP712 {
         if (newAttestor == address(0)) revert InvalidAttestor();
         emit AttestorSet(attestor, newAttestor);
         attestor = newAttestor;
+    }
+
+    /// @notice Add or reactivate an auditor with a fresh public encryption key.
+    function addAuditor(bytes32 id, bytes calldata pubKey) external {
+        if (msg.sender != owner) revert NotOwner(msg.sender);
+        if (pubKey.length == 0) revert InvalidAuditorKey();
+        auditors[id] = Auditor({pubKey: bytes(pubKey), active: true});
+        emit AuditorAdded(id, pubKey);
+    }
+
+    /// @notice Deactivate an auditor. Existing dossiers are unaffected.
+    function deactivateAuditor(bytes32 id) external {
+        if (msg.sender != owner) revert NotOwner(msg.sender);
+        if (auditors[id].pubKey.length == 0) revert AuditorNotFound(id);
+        auditors[id].active = false;
+        emit AuditorDeactivated(id);
+    }
+
+    function auditor(bytes32 id) external view returns (bytes memory pubKey, bool active) {
+        Auditor memory a = auditors[id];
+        return (a.pubKey, a.active);
     }
 
     /// @notice EIP-712 digest the attestor must sign for `input`.
