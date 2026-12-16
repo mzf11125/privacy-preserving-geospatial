@@ -218,13 +218,13 @@ A small plot stays hidden from chain observers and counterparties apart from the
 Nearly. The tests caught every on chain mutant, and the circuit and wallet stopped every tested cheat. Of 30 ZK mutants, 9 survived (one real weakness, two equivalent to the original code, six unexplained), and the fraud plot shows that spoofed locations need an audit.
 
 \subsection{Threats to Validity}
-Our plots are synthetic or placed near known features, so the rates do not describe smallholders. We tested no real service or users, so a shared compliance service looks technically possible but remains unproven. The age data end in 2021. Legality leaves 74 percent of Riau concessions unknown because official land agency data were not available. Sepolia used a mock EntryPoint, and we did not study mainnet costs.
+Our plots are synthetic or placed near known features, so the rates do not describe smallholders. The age data end in 2021. Legality leaves 74 percent of Riau concessions unknown because official land agency data were not available. Sepolia used a mock EntryPoint, and we did not study mainnet costs.
 
 One test key signs every oracle verdict, and the AttestationLedger's oracle address is set by its owner and must match the wallet's oracle. The dossier has one approver, and we did not test several approvers, key rotation, or reencryption of auditor keys. A deactivated auditor keeps access to dossiers already shared with it. The ZK path covers only the spatial check, and its privacy holds only for window plots. The PlotRegistry owner controls plot registration and map roots, and the forest map is coarse.
 
 \section{Conclusion}
 \label{sec:conclusion}
-We tested a three layer EUDR architecture with vector GIS, an encrypted dossier, a ZK proof, and an ERC-4337 wallet. The proof protects small plots from chain observers, but it missed 4.5 percent of loss plots and costs far more than the oracle path. A shared compliance service is plausible but untested. Future work includes official land registries, newer age data, observed yields, ZK production checks, TEEs, larger windows, and PIR.
+We tested a three layer EUDR architecture with vector GIS, an encrypted dossier, a ZK proof, and an ERC-4337 wallet. The proof protects small plots from chain observers, but it missed 4.5 percent of loss plots and costs far more than the oracle path. Future work includes official land registries, newer age data, observed yields, ZK production checks, TEEs, larger windows, and PIR. The design could serve many operators as a shared compliance service, but it remains a prototype.
 
 \section*{Author Contributions}
 M. Z. Fatonie: conceptualization, methodology, software, investigation, data curation, and writing.
