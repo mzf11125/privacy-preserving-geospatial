@@ -87,7 +87,7 @@
       ]
     },
     "typeString": "DossierAttestation(bytes32 dossierHash,bytes32 shipmentIdHash,uint8 verdict,uint256 deadline)",
-    "anchorArgs": "anchor(bytes32 dossierHash, bytes32 shipmentIdHash, uint8 verdict, uint256 deadline, bytes signature)"
+    "anchorArgs": "anchor(bytes32 dossierHash,bytes32 shipmentIdHash,uint8 verdict,uint256 deadline,Approval approval,bytes signature)"
   },
   "DossierApproval": {
     "domain": {

@@ -21,7 +21,7 @@ describe('core copies match contracts/abi (drift guard)', () => {
     expect(fn(plotRegistryAbi, 'registerPlot').inputs.map(i => i.type)).toEqual(['tuple', 'bytes']);
     for (const n of ['plotDigest', 'setAttestor', 'attestor', 'nonceUsed', 'digestUsed', 'getPlot']) expect(fn(plotRegistryAbi, n), n).toBeTruthy();
     expect(plotRegistryAbi.find(x => x.type === 'constructor').inputs[0].name).toBe('attestor_');
-    expect(fn(attestationLedgerAbi, 'anchor').inputs.map(i => i.name)).toEqual(['dossierHash', 'shipmentIdHash', 'verdict', 'deadline', 'signature']);
+    expect(fn(attestationLedgerAbi, 'anchor').inputs.map(i => i.name)).toEqual(['dossierHash', 'shipmentIdHash', 'verdict', 'deadline', 'approval', 'signature']);
     expect(fn(attestationLedgerAbi, 'dossierDigest')).toBeTruthy();
     expect(VERDICT_CODE).toEqual({ Pass: 0, Review: 1, Fail: 2 });
   });
