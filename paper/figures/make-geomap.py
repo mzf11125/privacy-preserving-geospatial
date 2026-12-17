@@ -215,14 +215,13 @@ def main():
     forest = load(LAYERS / "layer_forest_baseline.geojson", clip)
     prot = load(LAYERS / "layer_protected.geojson", clip)
 
-    fig = plt.figure(figsize=(3.3, 4.9))
+    fig = plt.figure(figsize=(3.3, 4.05))
     gs = gridspec.GridSpec(
-        3, 1, figure=fig, height_ratios=[1.0, 0.13, 0.09], hspace=0.06,
-        left=0.055, right=0.985, top=0.975, bottom=0.035,
+        2, 1, figure=fig, height_ratios=[1.0, 0.14], hspace=0.05,
+        left=0.055, right=0.985, top=0.98, bottom=0.04,
     )
     ax = fig.add_subplot(gs[0])
     leg = fig.add_subplot(gs[1])
-    note = fig.add_subplot(gs[2])
 
     ax.set_facecolor("#FFFFFF")
     ax.add_collection(patches(land, facecolor=COL_LAND, edgecolor=COL_EDGE, linewidths=0.4, zorder=1))
@@ -254,7 +253,7 @@ def main():
         ax.spines[sp].set_linewidth(0.45)
         ax.spines[sp].set_color("#666666")
     ax.annotate(
-        "N", xy=(0.94, 0.94), xytext=(0.94, 0.83), xycoords="axes fraction",
+        "N", xy=(0.96, 0.18), xytext=(0.96, 0.08), xycoords="axes fraction",
         textcoords="axes fraction", ha="center", va="center", fontsize=7.0,
         arrowprops=dict(arrowstyle="-|>", lw=0.7, color="#333333"), zorder=8,
     )
@@ -275,14 +274,6 @@ def main():
     leg.axis("off")
     leg.legend(handles=handles, loc="center", frameon=False, ncol=2, fontsize=7.0,
                handlelength=1.0, columnspacing=0.7, labelspacing=0.3, borderpad=0.0)
-    note.axis("off")
-    note.text(
-        0.5, 0.90,
-        "Three invalid plots lie outside Riau and are not placed.\n"
-        "Sources: Hansen GFC 2025, JRC GFC2020, OSM,\n"
-        "corpus labels with 2025 engine overrides.",
-        transform=note.transAxes, ha="center", va="top", fontsize=7.0,
-    )
 
     FIG.parent.mkdir(parents=True, exist_ok=True)
     PREVIEW.parent.mkdir(parents=True, exist_ok=True)
