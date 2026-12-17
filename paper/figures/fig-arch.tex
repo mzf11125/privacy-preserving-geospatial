@@ -1,0 +1,99 @@
+\begin{tikzpicture}[x=1cm, y=1cm]
+  % Vertical trust and chain boundaries
+  \draw[dashed, line width=0.4pt, draw=black!60] (5.95, 0.00) -- (5.95, 6.25);
+  \draw[dashed, line width=0.4pt, draw=black!60] (12.45, 0.00) -- (12.45, 6.25);
+
+  % Column headers (palm paper phasebox style)
+  \node[phasebox, minimum width=5.60cm, minimum height=0.52cm] (h1) at (2.80, 6.00) {\textbf{Layer 1: private data}};
+  \node[phasebox, minimum width=5.80cm, minimum height=0.52cm] (h2) at (9.20, 6.00) {\textbf{Layer 2: checking and approval}};
+  \node[phasebox, minimum width=5.20cm, minimum height=0.52cm] (h3) at (15.40, 6.00) {\textbf{Layer 3: public chain}};
+
+  % --- LAYER 1: PRIVATE DATA ---
+  \node[offbox, minimum width=5.60cm, minimum height=3.95cm, text width=5.25cm, align=left, anchor=south] (dossier) at (2.80, 1.65) {};
+  \node[font=\footnotesize, anchor=north west, align=left] at (0.15, 5.52) {\textbf{Shipment dossier (per shipment)}};
+
+  \node[verifierbox, fill=black!12, minimum width=5.20cm, minimum height=2.55cm, text width=4.90cm, align=left, anchor=north] (enc) at (2.80, 5.08) {%
+    \textbf{Envelope encrypted to}\\[-1pt]
+    \textbf{registered auditors:}\\[-1pt]
+    {\scriptsize (e.g., third party auditor, authority)}\\[2pt]
+    $\bullet$ Plot coordinates, salt\\[-1pt]
+    $\bullet$ Harvest records, quantities\\[-1pt]
+    $\bullet$ Evidence, shipment ID%
+  };
+
+  \node[font=\footnotesize, anchor=north west, text width=5.25cm, align=left] at (0.15, 2.42) {Plain: plot IDs, hashes, plot verdicts};
+
+  \node[offbox, minimum width=5.60cm, minimum height=1.10cm, text width=5.25cm, align=center, anchor=south] (auditor) at (2.80, 0.00) {%
+    \textbf{Auditor (in PlotRegistry)}\\[1pt]
+    Decrypts dossier fields;\\[-1pt]
+    checks hashes vs.\ chain%
+  };
+
+  % --- LAYER 2: CHECKING AND APPROVAL ---
+  \node[offbox, minimum width=5.80cm, minimum height=1.40cm, text width=5.45cm, align=center, anchor=south] (oracle) at (9.20, 4.20) {%
+    \textbf{Oracle path}\\[1pt]
+    Checks rules, signs verdict\\[2pt]
+    \fcolorbox{black!70}{black!12}{\parbox{4.8cm}{\centering\scriptsize\textbf{Oracle sees coordinates}}}%
+  };
+
+  \node[verifierbox, minimum width=5.80cm, minimum height=1.35cm, text width=5.45cm, align=center, anchor=south] (zk) at (9.20, 2.65) {%
+    \textbf{ZK path: window plots (small plots)}\\[2pt]
+    Proves no forest loss\\[-1pt]
+    without showing the plot%
+  };
+
+  \node[offbox, minimum width=5.80cm, minimum height=2.40cm, text width=5.45cm, align=left, anchor=south] (approval) at (9.20, 0.00) {%
+    \textbf{Approval and anchoring}\\[2pt]
+    \textbf{Compliance officer:} approves\\[1pt]
+    \textbf{Attestor (signs the anchor):}\\[-1pt]
+    anchors dossier hash\\[2pt]
+    \textbf{Chain checks the approver list}%
+  };
+
+  % --- LAYER 3: PUBLIC CHAIN ---
+  \node[onbox, minimum width=5.20cm, minimum height=4.15cm, text width=4.85cm, align=left, anchor=south] (chain) at (15.40, 1.45) {%
+    \textbf{AttestationLedger, PlotRegistry}\\[1pt]
+    $\bullet$ Commitment, nullifier\\[-1pt]
+    $\bullet$ Proof, verdict\\[-1pt]
+    $\bullet$ Dossier hash, shipment ID hash\\[-1pt]
+    $\bullet$ Block time\\[2pt]
+    \fcolorbox{black!70}{black!10}{\parbox{4.55cm}{\centering\scriptsize\textbf{Area class and timing are public}}}\\[3pt]
+    \rule{4.75cm}{0.4pt}\\[2pt]
+    \textbf{PolicyWallet with escrow}\\[1pt]
+    Releases payment only after\\[-1pt]
+    a valid verdict or proof%
+  };
+
+  \node[onbox, minimum width=5.20cm, minimum height=1.00cm, text width=4.85cm, align=center, anchor=south] (buyer) at (15.40, 0.00) {%
+    \textbf{Buyer}\\[1pt]
+    Checks verdict, proof on chain%
+  };
+
+  % --- NUMBERED ARROWS 1 TO 5 ---
+  % 1: Layer 1 -> Layer 2 checking (Oracle + ZK)
+  \draw[line width=0.5pt, draw=black!85] (5.60, 4.10) -- (5.95, 4.10);
+  \draw[line width=0.5pt, draw=black!85] (5.95, 3.32) -- (5.95, 4.90);
+  \draw[diagarrow] (5.95, 4.90) -- (6.30, 4.90);
+  \draw[diagarrow] (5.95, 3.32) -- (6.30, 3.32);
+  \node[stepbadge] at (5.95, 4.10) {1};
+
+  % 2: Layer 1 -> Layer 2 approval
+  \draw[diagarrow] (5.60, 2.05) -- (6.30, 1.45);
+  \node[stepbadge] at (5.95, 1.75) {2};
+
+  % 3: Layer 2 -> Layer 3 public chain
+  \draw[line width=0.5pt, draw=black!85] (12.10, 4.90) -- (12.45, 4.90);
+  \draw[line width=0.5pt, draw=black!85] (12.10, 3.32) -- (12.45, 3.32);
+  \draw[line width=0.5pt, draw=black!85] (12.10, 1.20) -- (12.45, 1.20);
+  \draw[line width=0.5pt, draw=black!85] (12.45, 1.20) -- (12.45, 4.90);
+  \draw[diagarrow] (12.45, 3.55) -- (12.80, 3.55);
+  \node[stepbadge] at (12.45, 3.55) {3};
+
+  % 4: Layer 3 PolicyWallet -> Buyer
+  \draw[diagarrow] (15.40, 1.45) -- (15.40, 1.00);
+  \node[stepbadge] at (15.80, 1.23) {4};
+
+  % 5: Layer 1 dossier -> Auditor
+  \draw[diagarrow] (2.80, 1.65) -- (2.80, 1.10);
+  \node[stepbadge] at (3.20, 1.38) {5};
+\end{tikzpicture}
