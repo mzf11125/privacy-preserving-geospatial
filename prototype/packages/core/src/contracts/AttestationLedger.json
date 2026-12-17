@@ -14,6 +14,19 @@
     },
     {
       "type": "function",
+      "name": "APPROVAL_TYPEHASH",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
       "name": "DOSSIER_TYPEHASH",
       "inputs": [],
       "outputs": [
@@ -27,6 +40,19 @@
     },
     {
       "type": "function",
+      "name": "addApprover",
+      "inputs": [
+        {
+          "name": "approver",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
       "name": "anchor",
       "inputs": [
         {
@@ -35,24 +61,41 @@
           "internalType": "bytes32"
         },
         {
-          "name": "shipmentId",
-          "type": "string",
-          "internalType": "string"
+          "name": "shipmentIdHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
         },
         {
           "name": "verdict",
-          "type": "string",
-          "internalType": "string"
-        },
-        {
-          "name": "plotCount",
-          "type": "uint256",
-          "internalType": "uint256"
+          "type": "uint8",
+          "internalType": "enum AttestationLedger.Verdict"
         },
         {
           "name": "deadline",
           "type": "uint256",
           "internalType": "uint256"
+        },
+        {
+          "name": "approval",
+          "type": "tuple",
+          "internalType": "struct AttestationLedger.Approval",
+          "components": [
+            {
+              "name": "approver",
+              "type": "address",
+              "internalType": "address"
+            },
+            {
+              "name": "deadline",
+              "type": "uint256",
+              "internalType": "uint256"
+            },
+            {
+              "name": "signature",
+              "type": "bytes",
+              "internalType": "bytes"
+            }
+          ]
         },
         {
           "name": "signature",
@@ -62,6 +105,54 @@
       ],
       "outputs": [],
       "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "approvalDigest",
+      "inputs": [
+        {
+          "name": "dossierHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "approver",
+          "type": "address",
+          "internalType": "address"
+        },
+        {
+          "name": "deadline",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "approvers",
+      "inputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
     },
     {
       "type": "function",
@@ -99,19 +190,14 @@
           "internalType": "bytes32"
         },
         {
-          "name": "shipmentId",
-          "type": "string",
-          "internalType": "string"
+          "name": "shipmentIdHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
         },
         {
           "name": "verdict",
-          "type": "string",
-          "internalType": "string"
-        },
-        {
-          "name": "plotCount",
-          "type": "uint256",
-          "internalType": "uint256"
+          "type": "uint8",
+          "internalType": "enum AttestationLedger.Verdict"
         },
         {
           "name": "deadline",
@@ -192,6 +278,32 @@
     },
     {
       "type": "function",
+      "name": "oracle",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "owner",
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
       "name": "registry",
       "inputs": [],
       "outputs": [
@@ -202,6 +314,32 @@
         }
       ],
       "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "removeApprover",
+      "inputs": [
+        {
+          "name": "approver",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
+      "name": "setOracle",
+      "inputs": [
+        {
+          "name": "oracle_",
+          "type": "address",
+          "internalType": "address"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
     },
     {
       "type": "function",
@@ -230,17 +368,43 @@
           "internalType": "uint64"
         },
         {
-          "name": "shipmentId",
-          "type": "string",
-          "internalType": "string"
+          "name": "shipmentIdHash",
+          "type": "bytes32",
+          "internalType": "bytes32"
         },
         {
           "name": "verdict",
-          "type": "string",
-          "internalType": "string"
+          "type": "uint8",
+          "internalType": "uint8"
         }
       ],
       "stateMutability": "view"
+    },
+    {
+      "type": "event",
+      "name": "ApproverAdded",
+      "inputs": [
+        {
+          "name": "approver",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "ApproverRemoved",
+      "inputs": [
+        {
+          "name": "approver",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
     },
     {
       "type": "event",
@@ -253,16 +417,16 @@
           "internalType": "bytes32"
         },
         {
-          "name": "shipmentId",
-          "type": "string",
+          "name": "shipmentIdHash",
+          "type": "bytes32",
           "indexed": false,
-          "internalType": "string"
+          "internalType": "bytes32"
         },
         {
           "name": "verdict",
-          "type": "string",
+          "type": "uint8",
           "indexed": false,
-          "internalType": "string"
+          "internalType": "uint8"
         },
         {
           "name": "signer",
@@ -286,6 +450,19 @@
       "anonymous": false
     },
     {
+      "type": "event",
+      "name": "OracleSet",
+      "inputs": [
+        {
+          "name": "oracle",
+          "type": "address",
+          "indexed": true,
+          "internalType": "address"
+        }
+      ],
+      "anonymous": false
+    },
+    {
       "type": "error",
       "name": "AlreadyAttested",
       "inputs": [
@@ -295,6 +472,48 @@
           "internalType": "bytes32"
         }
       ]
+    },
+    {
+      "type": "error",
+      "name": "ApprovalExpired",
+      "inputs": [
+        {
+          "name": "deadline",
+          "type": "uint256",
+          "internalType": "uint256"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "ApproverIsAttestor",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "ApproverIsOracle",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "ApproverNotListed",
+      "inputs": [
+        {
+          "name": "approver",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
+    },
+    {
+      "type": "error",
+      "name": "InvalidAddress",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidApprover",
+      "inputs": []
     },
     {
       "type": "error",
@@ -310,6 +529,17 @@
       "type": "error",
       "name": "InvalidSigner",
       "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "NotOwner",
+      "inputs": [
+        {
+          "name": "caller",
+          "type": "address",
+          "internalType": "address"
+        }
+      ]
     },
     {
       "type": "error",
@@ -333,6 +563,5 @@
         }
       ]
     }
-  ],
-  "bytecodeSize": 7112
+  ]
 }

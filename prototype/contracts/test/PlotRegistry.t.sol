@@ -18,6 +18,10 @@ contract PlotRegistryTest is Test {
 
     event OverrideRecorded(bytes32 indexed plotId, address indexed verifier, bytes32 reasonHash);
     event AttestorSet(address indexed previousAttestor, address indexed newAttestor);
+    event AuditorAdded(bytes32 indexed id, bytes pubKey);
+    event AuditorDeactivated(bytes32 indexed id);
+
+    bytes32 constant AUDITOR_ID = keccak256("auditor-1");
 
     function setUp() public {
         attestor = vm.addr(attestorKey);
@@ -335,6 +339,76 @@ contract PlotRegistryTest is Test {
         assertEq(version, "1");
         assertEq(chainId, block.chainid);
         assertEq(vc, address(registry));
+    }
+
+    // ---- auditor registry (addenda 2/5/6: real auditor role) -----------
+
+    function test_addAuditor_ownerOnly() public {
+        bytes memory key = hex"02aaaa0001";
+        vm.prank(relayer);
+        vm.expectRevert(abi.encodeWithSelector(PlotRegistry.NotOwner.selector, relayer));
+        registry.addAuditor(AUDITOR_ID, key);
+
+        vm.expectEmit(true, false, false, true);
+        emit AuditorAdded(AUDITOR_ID, key);
+        vm.prank(owner);
+        registry.addAuditor(AUDITOR_ID, key);
+
+        (bytes memory stored, bool active) = registry.auditor(AUDITOR_ID);
+        assertEq(stored, key);
+        assertTrue(active);
+    }
+
+    function test_addAuditor_emptyKeyReverts() public {
+        vm.prank(owner);
+        vm.expectRevert(PlotRegistry.InvalidAuditorKey.selector);
+        registry.addAuditor(AUDITOR_ID, "");
+    }
+
+    function test_deactivateAuditor_ownerOnly() public {
+        bytes memory key = hex"02aaaa0001";
+        vm.prank(owner);
+        registry.addAuditor(AUDITOR_ID, key);
+
+        vm.prank(relayer);
+        vm.expectRevert(abi.encodeWithSelector(PlotRegistry.NotOwner.selector, relayer));
+        registry.deactivateAuditor(AUDITOR_ID);
+        (, bool active) = registry.auditor(AUDITOR_ID);
+        assertTrue(active);
+    }
+
+    function test_deactivateAuditor_readFlagAndEvent() public {
+        bytes memory key = hex"02aaaa0001";
+        vm.prank(owner);
+        registry.addAuditor(AUDITOR_ID, key);
+
+        vm.expectEmit(true, false, false, false);
+        emit AuditorDeactivated(AUDITOR_ID);
+        vm.prank(owner);
+        registry.deactivateAuditor(AUDITOR_ID);
+
+        (bytes memory stored, bool active) = registry.auditor(AUDITOR_ID);
+        assertEq(stored, key);
+        assertFalse(active);
+    }
+
+    function test_addAuditor_reactivatesWithNewKey() public {
+        bytes memory oldKey = hex"02aaaa0001";
+        bytes memory newKey = hex"03bbbb0002";
+        vm.startPrank(owner);
+        registry.addAuditor(AUDITOR_ID, oldKey);
+        registry.deactivateAuditor(AUDITOR_ID);
+        registry.addAuditor(AUDITOR_ID, newKey);
+        vm.stopPrank();
+        (bytes memory stored, bool active) = registry.auditor(AUDITOR_ID);
+        assertEq(stored, newKey);
+        assertTrue(active);
+    }
+
+    function test_deactivateAuditor_unknownReverts() public {
+        vm.prank(owner);
+        vm.expectRevert(abi.encodeWithSelector(PlotRegistry.AuditorNotFound.selector, AUDITOR_ID));
+        registry.deactivateAuditor(AUDITOR_ID);
     }
 
     // ---- fuzz ----------------------------------------------------------

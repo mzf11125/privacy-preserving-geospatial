@@ -1,10 +1,4 @@
 {
-  "_comment": "Exact EIP-712 definitions matching PlotRegistry.sol / AttestationLedger.sol. Domain: name+version fixed, chainId = target chain, verifyingContract = deployed address of THAT contract. Verdict enum: Pass=0, Review=1, Fail=2. locationHash = keccak256(utf8(location)); shipmentIdHash/verdictHash = keccak256(utf8(string)). uint256/uint32/uint16 values may be bigint or decimal strings in viem.",
-  "verdict": {
-    "Pass": 0,
-    "Review": 1,
-    "Fail": 2
-  },
   "PlotRegistry": {
     "domain": {
       "name": "GeoTracePlotRegistry",
@@ -83,12 +77,8 @@
           "type": "bytes32"
         },
         {
-          "name": "verdictHash",
-          "type": "bytes32"
-        },
-        {
-          "name": "plotCount",
-          "type": "uint256"
+          "name": "verdict",
+          "type": "uint8"
         },
         {
           "name": "deadline",
@@ -96,8 +86,41 @@
         }
       ]
     },
-    "typeString": "DossierAttestation(bytes32 dossierHash,bytes32 shipmentIdHash,bytes32 verdictHash,uint256 plotCount,uint256 deadline)",
-    "anchorArgs": "anchor(bytes32 dossierHash, string shipmentId, string verdict, uint256 plotCount, uint256 deadline, bytes signature)"
+    "typeString": "DossierAttestation(bytes32 dossierHash,bytes32 shipmentIdHash,uint8 verdict,uint256 deadline)",
+    "anchorArgs": "anchor(bytes32 dossierHash,bytes32 shipmentIdHash,uint8 verdict,uint256 deadline,Approval approval,bytes signature)"
+  },
+  "DossierApproval": {
+    "domain": {
+      "name": "GeoTraceAttestationLedger",
+      "version": "1",
+      "chainId": "<chainId>",
+      "verifyingContract": "<AttestationLedger address>"
+    },
+    "primaryType": "DossierApproval",
+    "types": {
+      "DossierApproval": [
+        {
+          "name": "dossierHash",
+          "type": "bytes32"
+        },
+        {
+          "name": "approver",
+          "type": "address"
+        },
+        {
+          "name": "deadline",
+          "type": "uint256"
+        }
+      ]
+    },
+    "typeString": "DossierApproval(bytes32 dossierHash,address approver,uint256 deadline)",
+    "approvalArgs": "anchor(bytes32 dossierHash,bytes32 shipmentIdHash,uint8 verdict,uint256 deadline,Approval approval,bytes signature)"
+  },
+  "_comment": "Exact EIP-712 definitions matching PlotRegistry.sol / AttestationLedger.sol. Domain: name+version fixed, chainId = target chain, verifyingContract = deployed address of THAT contract. Verdict enum: Pass=0, Review=1, Fail=2. locationHash = keccak256(utf8(location)); shipmentIdHash/verdictHash = keccak256(utf8(string)). uint256/uint32/uint16 values may be bigint or decimal strings in viem.",
+  "verdict": {
+    "Pass": 0,
+    "Review": 1,
+    "Fail": 2
   },
   "EUDRComplianceVerdict": {
     "_comment": "Paper B. Matches contracts/src/EUDRVerdictVerifier.sol. Domain verifyingContract = the PolicyWallet that will consume the verdict. payloadHash = keccak256(abi.encode(PAYLOAD_TYPEHASH, evidenceHash, escrowId, payee, amount)).",

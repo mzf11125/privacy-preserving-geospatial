@@ -27,6 +27,24 @@
     },
     {
       "type": "function",
+      "name": "addAuditor",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        },
+        {
+          "name": "pubKey",
+          "type": "bytes",
+          "internalType": "bytes"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
+    },
+    {
+      "type": "function",
       "name": "attestor",
       "inputs": [],
       "outputs": [
@@ -37,6 +55,43 @@
         }
       ],
       "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "auditor",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pubKey",
+          "type": "bytes",
+          "internalType": "bytes"
+        },
+        {
+          "name": "active",
+          "type": "bool",
+          "internalType": "bool"
+        }
+      ],
+      "stateMutability": "view"
+    },
+    {
+      "type": "function",
+      "name": "deactivateAuditor",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ],
+      "outputs": [],
+      "stateMutability": "nonpayable"
     },
     {
       "type": "function",
@@ -444,6 +499,38 @@
     },
     {
       "type": "event",
+      "name": "AuditorAdded",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        },
+        {
+          "name": "pubKey",
+          "type": "bytes",
+          "indexed": false,
+          "internalType": "bytes"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
+      "name": "AuditorDeactivated",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "bytes32",
+          "indexed": true,
+          "internalType": "bytes32"
+        }
+      ],
+      "anonymous": false
+    },
+    {
+      "type": "event",
       "name": "EIP712DomainChanged",
       "inputs": [],
       "anonymous": false
@@ -536,7 +623,23 @@
     },
     {
       "type": "error",
+      "name": "AuditorNotFound",
+      "inputs": [
+        {
+          "name": "id",
+          "type": "bytes32",
+          "internalType": "bytes32"
+        }
+      ]
+    },
+    {
+      "type": "error",
       "name": "InvalidAttestor",
+      "inputs": []
+    },
+    {
+      "type": "error",
+      "name": "InvalidAuditorKey",
       "inputs": []
     },
     {
@@ -664,6 +767,5 @@
         }
       ]
     }
-  ],
-  "bytecodeSize": 10309
+  ]
 }

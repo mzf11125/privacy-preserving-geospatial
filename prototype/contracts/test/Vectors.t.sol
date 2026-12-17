@@ -5,13 +5,19 @@ import {Test} from "forge-std/Test.sol";
 import {PlotRegistry} from "../src/PlotRegistry.sol";
 import {AttestationLedger} from "../src/AttestationLedger.sol";
 
-/// Hard-coded output of `node script/sign-example.mjs` (viem signTypedData).
-/// If this fails after changing a typehash/domain, regenerate the vector with the script
-/// and update the constants below — and tell the backend/JS agents.
+/// Hard-coded output of a viem signTypedData run against the current EIP-712
+/// type hashes (regenerated 16 Dec 2026 after the minimum-public-data change).
+/// If this fails after changing a typehash/domain, regenerate the vector and
+/// update the constants below, and tell the backend/JS agents.
 contract VectorsTest is Test {
     address constant ATTESTOR = 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266; // anvil key #0 (public)
+    address constant APPROVER = 0x70997970C51812dc3A010C7d01b50e0d17dc79C8; // anvil key #1 (public)
     address constant REGISTRY = 0x1111111111111111111111111111111111111111;
     address constant LEDGER = 0x2222222222222222222222222222222222222222;
+
+    bytes32 constant HASH = 0xd464fd3151153ca831ffc6c7d2304a8a248477455fbf46635275c26bdf6b7d73;
+    bytes32 constant SHIP_HASH = 0xca1f5c6d0848b504190e6aa5d570a990785f8d6463b342f89f086741fa4c1826;
+    uint256 constant DEADLINE = 4102444800;
 
     PlotRegistry registry;
     AttestationLedger ledger;
@@ -23,6 +29,7 @@ contract VectorsTest is Test {
         deployCodeTo("AttestationLedger.sol:AttestationLedger", abi.encode(REGISTRY), LEDGER);
         registry = PlotRegistry(REGISTRY);
         ledger = AttestationLedger(LEDGER);
+        ledger.addApprover(APPROVER);
     }
 
     function _plot() internal pure returns (PlotRegistry.PlotInput memory) {
@@ -37,7 +44,7 @@ contract VectorsTest is Test {
             overrideReasonHash: 0xcc07e0940ad02bed0c21cb3d990b2a8642b7d5239721198e2140a10ea4c32a5c,
             registrant: address(0),
             nonce: 7,
-            deadline: 4102444800
+            deadline: DEADLINE
         });
     }
 
@@ -51,16 +58,25 @@ contract VectorsTest is Test {
     }
 
     function test_viemDossierVector() public {
-        bytes32 h = 0xd464fd3151153ca831ffc6c7d2304a8a248477455fbf46635275c26bdf6b7d73;
         assertEq(
-            ledger.dossierDigest(h, "SHP-EU-2026-009", "compliant", 3, 4102444800),
-            0xe7588a7bedf717d2a7380e9dd9eab53eb0759731642e8ad918e62cc75a266898
+            ledger.dossierDigest(HASH, SHIP_HASH, AttestationLedger.Verdict.Pass, DEADLINE),
+            0x09520abfb34c4b1a07c6659c6d4968583058eb389bde68b4f17a71f2ae366e94
+        );
+        assertEq(
+            ledger.approvalDigest(HASH, APPROVER, DEADLINE),
+            0x950a9ced35722da34c88b5ae1a7640bbb676ebdc201a91bdf3c8ddc27341a022
         );
         bytes memory sig =
-            hex"c465eaad76297587d36a4a6aec67841b72d1d1e0279a2d716037e1f3d340b9096c618e52fbecdbef0a4ad1b4ace6a0ddf2545e1dd1786a066e90f85fee0de13e1c";
-        ledger.anchor(h, "SHP-EU-2026-009", "compliant", 3, 4102444800, sig);
-        (bool exists, address signer,,,) = ledger.verify(h);
+            hex"d57fb572bcc4f561820aefcb6e313306d6d004927e9e5824e7cf020af135b7bf5b4c7721522d1593d758017575e7906d846b28e8d69dc976967bab23e191b1371b";
+        bytes memory approvalSig =
+            hex"1f05a3dca5d6a2bb5bd00303857e25a116ef18de3856f29acd944c94b05acbcf3bb9593b045c66b6e0f37eb4a249152fab5f3fff93a150dad2571d0a091d07631b";
+        AttestationLedger.Approval memory approval =
+            AttestationLedger.Approval({approver: APPROVER, deadline: DEADLINE, signature: approvalSig});
+        ledger.anchor(HASH, SHIP_HASH, AttestationLedger.Verdict.Pass, DEADLINE, approval, sig);
+        (bool exists, address signer,, bytes32 shipHash, uint8 verdict) = ledger.verify(HASH);
         assertTrue(exists);
         assertEq(signer, ATTESTOR);
+        assertEq(shipHash, SHIP_HASH);
+        assertEq(verdict, 0);
     }
 }

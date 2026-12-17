@@ -8,6 +8,8 @@ export * from './yieldCap.js';
 export * from './legality.js';
 export * from './rulesetCompose.js';
 export * from './dossier.js';
+export * from './auditorCrypto.js';
+export * from './dossierApproval.js';
 export * from './gates.js';
 export * from './agentWork.js';
 export * from './abi.js';
