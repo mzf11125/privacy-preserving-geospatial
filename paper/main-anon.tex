@@ -7,6 +7,16 @@
 \usepackage{textcomp}
 \usepackage{xcolor}
 \usepackage{booktabs}
+% This TeX Live ships array 2026/01 with a 2025 kernel. Silence only that
+% package version check while array loads, then restore it.
+\makeatletter
+\let\@savedneedsf@rmat\@needsf@rmat
+\def\@needsf@rmat[#1]{}
+\makeatother
+\usepackage{array}
+\makeatletter
+\let\@needsf@rmat\@savedneedsf@rmat
+\makeatother
 \usepackage{url}
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,calc,patterns}
@@ -138,7 +148,7 @@ The minimum data we put on chain is $C$, $R$, the epoch, the proof, the nullifie
 \label{tab:zk_leakage}
 \centering
 \footnotesize
-\begin{tabular}{p{1.7cm}p{1.7cm}p{1.7cm}p{1.7cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{1.7cm}}
 \toprule
 Party & Learns & Hidden & Not protected \\
 \midrule
@@ -174,7 +184,7 @@ A second implementation in Shapely 2.2.0 and pyproj agrees with the main GIS cod
 \label{tab:resolution}
 \centering
 \footnotesize
-\begin{tabular}{p{1.7cm}p{5.2cm}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{5.2cm}}
 \toprule
 Item & Measured value \\
 \midrule
