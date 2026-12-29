@@ -39,6 +39,8 @@
 \renewcommand{\textfraction}{0.07}
 \renewcommand{\floatpagefraction}{0.75}
 \pdfsuppresswarningpagegroup=1
+% One percent line spacing keeps the six page limit after the RQ4 additions.
+\linespread{0.99}
 \begin{document}
 
 \title{A Privacy-Preserving Geospatial Compliance Architecture for EUDR Due Diligence in Palm Oil Supply Chains on Ethereum}
@@ -230,7 +232,7 @@ Table~\ref{tab:zk_leakage} gives the boundary. First, we proved one 36 cell plot
 \subsection{RQ4: Soundness and Mutants}
 A mutant is a deliberate small code break that tests should catch, and on chain the tests caught all 25. We ran 30 hostile manifests on the 2025 corpus. 26 were handled correctly, and 4 exposed design gaps, including a fraud plot that we shifted by 1,781~m until it passed. Fuzzing with 600 manifests gave no uncaught error, and none of 21 hostile geometries got a signed verdict.
 
-For ZK, we ran 66 test cases (10 controls, 2 honest plots that are rightly rejected, and 54 cheating attempts). The circuit rejected 52 cheats and the chain blocked the other 2. Of 30 ZK mutants, the tests caught 21 and 9 survived: one real weakness, two equivalent to the original code, and six we cannot yet explain. None of 389 altered proofs verified. For the last 128, the verifier ran out of gas at the 5 million gas cap, so they are not clean rejections.
+For ZK, we ran 66 test cases (10 controls, 2 honest plots that are rightly rejected, and 54 cheating attempts). The circuit rejected 52 cheats and the chain blocked the other 2. Of 30 ZK mutants, our first tests caught 21 and 9 survived. We studied each survivor. Four showed missing tests, so we added one test for each, and the tests now catch 25. The other five change nothing, because another rule in the circuit already rejects the same inputs. None of 389 altered proofs verified. We reran the last 128 with caps of 30 and 100 million gas, and none verified. These proofs hold a point that is not on the curve, and the failed curve call uses nearly all the gas it is given, so a rejection can cost the sender the whole gas limit. An honest proof uses about 2.89 million gas in the verifier.
 
 \section{Discussion}
 \label{sec:discussion}
@@ -244,7 +246,7 @@ For RQ2, a ZK settlement costs far more than an oracle approval (Table~\ref{tab:
 For RQ3, a small plot stays hidden from chain observers and counterparties apart from the items in Section~\ref{sec:public}. The oracle path hides nothing from the oracle, and only registered auditors can open the dossier.
 
 \subsection{Soundness and Attacks}
-For RQ4, the system is nearly sound. The tests caught every on chain mutant, and the circuit and wallet stopped every tested cheat. Of 30 ZK mutants, 9 survived (one real weakness, two equivalent to the original code, six unexplained), and the fraud plot shows that spoofed locations need an audit.
+For RQ4, the system is nearly sound. The tests caught every on chain mutant, and the circuit and wallet stopped every tested cheat. Of 30 ZK mutants, the tests catch 25 after four additions, and the other five are equivalent to the original code. The fraud plot shows that spoofed locations need an audit.
 
 \subsection{Threats to Validity}
 Our plots are synthetic or placed near known features, so the rates do not describe smallholders. The age data end in 2021, and legality leaves 74 percent of Riau concessions unknown for lack of official data. Sepolia used a mock EntryPoint and prices new state far above Anvil, so its gas does not predict mainnet costs.
