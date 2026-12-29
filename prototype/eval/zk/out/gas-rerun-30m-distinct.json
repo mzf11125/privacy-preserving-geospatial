@@ -1,0 +1,5028 @@
+{
+  "summary": {
+    "cap": 30000000,
+    "verifier": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+    "rpc": "http://127.0.0.1:8545",
+    "flips": 128,
+    "flipsVerified": 0,
+    "honestControls": 10,
+    "honestVerified": 10,
+    "resultsByError": {
+      "EVM error OutOfGas": 64,
+      "ShpleminiFailed()": 64,
+      "verify=true": 10
+    },
+    "gasMinMaxFlips": [
+      29993517,
+      30000000
+    ],
+    "gasHonest": [
+      2888723,
+      2888723,
+      2888879,
+      2888627,
+      2888771,
+      2888555,
+      2888747,
+      2888543,
+      2888795,
+      2888747
+    ]
+  },
+  "results": [
+    {
+      "id": "F000",
+      "kind": "flip",
+      "pos": 10176,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F001",
+      "kind": "flip",
+      "pos": 10177,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F002",
+      "kind": "flip",
+      "pos": 10178,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F003",
+      "kind": "flip",
+      "pos": 10179,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F004",
+      "kind": "flip",
+      "pos": 10180,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F005",
+      "kind": "flip",
+      "pos": 10181,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F006",
+      "kind": "flip",
+      "pos": 10182,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F007",
+      "kind": "flip",
+      "pos": 10183,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F008",
+      "kind": "flip",
+      "pos": 10184,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F009",
+      "kind": "flip",
+      "pos": 10185,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F010",
+      "kind": "flip",
+      "pos": 10186,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F011",
+      "kind": "flip",
+      "pos": 10187,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F012",
+      "kind": "flip",
+      "pos": 10188,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F013",
+      "kind": "flip",
+      "pos": 10189,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F014",
+      "kind": "flip",
+      "pos": 10190,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F015",
+      "kind": "flip",
+      "pos": 10191,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F016",
+      "kind": "flip",
+      "pos": 10192,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F017",
+      "kind": "flip",
+      "pos": 10193,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F018",
+      "kind": "flip",
+      "pos": 10194,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F019",
+      "kind": "flip",
+      "pos": 10195,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F020",
+      "kind": "flip",
+      "pos": 10196,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F021",
+      "kind": "flip",
+      "pos": 10197,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F022",
+      "kind": "flip",
+      "pos": 10198,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F023",
+      "kind": "flip",
+      "pos": 10199,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F024",
+      "kind": "flip",
+      "pos": 10200,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F025",
+      "kind": "flip",
+      "pos": 10201,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F026",
+      "kind": "flip",
+      "pos": 10202,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F027",
+      "kind": "flip",
+      "pos": 10203,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F028",
+      "kind": "flip",
+      "pos": 10204,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F029",
+      "kind": "flip",
+      "pos": 10205,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F030",
+      "kind": "flip",
+      "pos": 10206,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F031",
+      "kind": "flip",
+      "pos": 10207,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F032",
+      "kind": "flip",
+      "pos": 10208,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F033",
+      "kind": "flip",
+      "pos": 10209,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F034",
+      "kind": "flip",
+      "pos": 10210,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F035",
+      "kind": "flip",
+      "pos": 10211,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F036",
+      "kind": "flip",
+      "pos": 10212,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F037",
+      "kind": "flip",
+      "pos": 10213,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F038",
+      "kind": "flip",
+      "pos": 10214,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F039",
+      "kind": "flip",
+      "pos": 10215,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F040",
+      "kind": "flip",
+      "pos": 10216,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F041",
+      "kind": "flip",
+      "pos": 10217,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F042",
+      "kind": "flip",
+      "pos": 10218,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F043",
+      "kind": "flip",
+      "pos": 10219,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F044",
+      "kind": "flip",
+      "pos": 10220,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F045",
+      "kind": "flip",
+      "pos": 10221,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F046",
+      "kind": "flip",
+      "pos": 10222,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F047",
+      "kind": "flip",
+      "pos": 10223,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F048",
+      "kind": "flip",
+      "pos": 10224,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F049",
+      "kind": "flip",
+      "pos": 10225,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F050",
+      "kind": "flip",
+      "pos": 10226,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F051",
+      "kind": "flip",
+      "pos": 10227,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F052",
+      "kind": "flip",
+      "pos": 10228,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F053",
+      "kind": "flip",
+      "pos": 10229,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F054",
+      "kind": "flip",
+      "pos": 10230,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F055",
+      "kind": "flip",
+      "pos": 10231,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F056",
+      "kind": "flip",
+      "pos": 10232,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F057",
+      "kind": "flip",
+      "pos": 10233,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F058",
+      "kind": "flip",
+      "pos": 10234,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F059",
+      "kind": "flip",
+      "pos": 10235,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F060",
+      "kind": "flip",
+      "pos": 10236,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F061",
+      "kind": "flip",
+      "pos": 10237,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F062",
+      "kind": "flip",
+      "pos": 10238,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F063",
+      "kind": "flip",
+      "pos": 10239,
+      "cap": 30000000,
+      "verified": false,
+      "result": "EVM error OutOfGas",
+      "gasUsed": 30000000,
+      "error": "EVM error OutOfGas",
+      "rawRevert": "",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 30000000,
+          "error": "out of gas",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 27202286,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 424910,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F064",
+      "kind": "flip",
+      "pos": 10240,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F065",
+      "kind": "flip",
+      "pos": 10241,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F066",
+      "kind": "flip",
+      "pos": 10242,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807646,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F067",
+      "kind": "flip",
+      "pos": 10243,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F068",
+      "kind": "flip",
+      "pos": 10244,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807646,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F069",
+      "kind": "flip",
+      "pos": 10245,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F070",
+      "kind": "flip",
+      "pos": 10246,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F071",
+      "kind": "flip",
+      "pos": 10247,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F072",
+      "kind": "flip",
+      "pos": 10248,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F073",
+      "kind": "flip",
+      "pos": 10249,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F074",
+      "kind": "flip",
+      "pos": 10250,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F075",
+      "kind": "flip",
+      "pos": 10251,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F076",
+      "kind": "flip",
+      "pos": 10252,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F077",
+      "kind": "flip",
+      "pos": 10253,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F078",
+      "kind": "flip",
+      "pos": 10254,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F079",
+      "kind": "flip",
+      "pos": 10255,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F080",
+      "kind": "flip",
+      "pos": 10256,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F081",
+      "kind": "flip",
+      "pos": 10257,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F082",
+      "kind": "flip",
+      "pos": 10258,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F083",
+      "kind": "flip",
+      "pos": 10259,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F084",
+      "kind": "flip",
+      "pos": 10260,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F085",
+      "kind": "flip",
+      "pos": 10261,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F086",
+      "kind": "flip",
+      "pos": 10262,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F087",
+      "kind": "flip",
+      "pos": 10263,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F088",
+      "kind": "flip",
+      "pos": 10264,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F089",
+      "kind": "flip",
+      "pos": 10265,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F090",
+      "kind": "flip",
+      "pos": 10266,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F091",
+      "kind": "flip",
+      "pos": 10267,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F092",
+      "kind": "flip",
+      "pos": 10268,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F093",
+      "kind": "flip",
+      "pos": 10269,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F094",
+      "kind": "flip",
+      "pos": 10270,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F095",
+      "kind": "flip",
+      "pos": 10271,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F096",
+      "kind": "flip",
+      "pos": 10272,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F097",
+      "kind": "flip",
+      "pos": 10273,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F098",
+      "kind": "flip",
+      "pos": 10274,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F099",
+      "kind": "flip",
+      "pos": 10275,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F100",
+      "kind": "flip",
+      "pos": 10276,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F101",
+      "kind": "flip",
+      "pos": 10277,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F102",
+      "kind": "flip",
+      "pos": 10278,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807670,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F103",
+      "kind": "flip",
+      "pos": 10279,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F104",
+      "kind": "flip",
+      "pos": 10280,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F105",
+      "kind": "flip",
+      "pos": 10281,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F106",
+      "kind": "flip",
+      "pos": 10282,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F107",
+      "kind": "flip",
+      "pos": 10283,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F108",
+      "kind": "flip",
+      "pos": 10284,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F109",
+      "kind": "flip",
+      "pos": 10285,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F110",
+      "kind": "flip",
+      "pos": 10286,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F111",
+      "kind": "flip",
+      "pos": 10287,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F112",
+      "kind": "flip",
+      "pos": 10288,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F113",
+      "kind": "flip",
+      "pos": 10289,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F114",
+      "kind": "flip",
+      "pos": 10290,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F115",
+      "kind": "flip",
+      "pos": 10291,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F116",
+      "kind": "flip",
+      "pos": 10292,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F117",
+      "kind": "flip",
+      "pos": 10293,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F118",
+      "kind": "flip",
+      "pos": 10294,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F119",
+      "kind": "flip",
+      "pos": 10295,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F120",
+      "kind": "flip",
+      "pos": 10296,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F121",
+      "kind": "flip",
+      "pos": 10297,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F122",
+      "kind": "flip",
+      "pos": 10298,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F123",
+      "kind": "flip",
+      "pos": 10299,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F124",
+      "kind": "flip",
+      "pos": 10300,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F125",
+      "kind": "flip",
+      "pos": 10301,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F126",
+      "kind": "flip",
+      "pos": 10302,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "F127",
+      "kind": "flip",
+      "pos": 10303,
+      "cap": 30000000,
+      "verified": false,
+      "result": "ShpleminiFailed()",
+      "gasUsed": 29993517,
+      "error": "execution reverted: custom error 0xa5d82e8a",
+      "rawRevert": "0xa5d82e8a",
+      "failingSubcalls": [
+        {
+          "depth": 0,
+          "to": "0xe7f1725e7734ce288f8367e1bb143e90bb3f0512",
+          "type": "CALL",
+          "gasUsed": 29993517,
+          "error": "execution reverted",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000007",
+          "type": "STATICCALL",
+          "gasUsed": 26807658,
+          "error": "precompiled failed",
+          "revertReason": ""
+        },
+        {
+          "depth": 1,
+          "to": "0x0000000000000000000000000000000000000006",
+          "type": "STATICCALL",
+          "gasUsed": 418744,
+          "error": "precompiled failed",
+          "revertReason": ""
+        }
+      ],
+      "traceErr": ""
+    },
+    {
+      "id": "H00",
+      "kind": "honest-control",
+      "pos": null,
+      "cap": 30000000,
+      "verified": true,
+      "result": "verify=true",
+      "gasUsed": 2888723,
+      "error": "",
+      "rawRevert": "",
+      "failingSubcalls": [],
+      "traceErr": ""
+    },
+    {
+      "id": "H01",
+      "kind": "honest-control",
+      "pos": null,
+      "cap": 30000000,
+      "verified": true,
+      "result": "verify=true",
+      "gasUsed": 2888723,
+      "error": "",
+      "rawRevert": "",
+      "failingSubcalls": [],
+      "traceErr": ""
+    },
+    {
+      "id": "H02",
+      "kind": "honest-control",
+      "pos": null,
+      "cap": 30000000,
+      "verified": true,
+      "result": "verify=true",
+      "gasUsed": 2888879,
+      "error": "",
+      "rawRevert": "",
+      "failingSubcalls": [],
+      "traceErr": ""
+    },
+    {
+      "id": "H03",
+      "kind": "honest-control",
+      "pos": null,
+      "cap": 30000000,
+      "verified": true,
+      "result": "verify=true",
+      "gasUsed": 2888627,
+      "error": "",
+      "rawRevert": "",
+      "failingSubcalls": [],
+      "traceErr": ""
+    },
+    {
+      "id": "H04",
+      "kind": "honest-control",
+      "pos": null,
+      "cap": 30000000,
+      "verified": true,
+      "result": "verify=true",
+      "gasUsed": 2888771,
+      "error": "",
+      "rawRevert": "",
+      "failingSubcalls": [],
+      "traceErr": ""
+    },
+    {
+      "id": "H05",
+      "kind": "honest-control",
+      "pos": null,
+      "cap": 30000000,
+      "verified": true,
+      "result": "verify=true",
+      "gasUsed": 2888555,
+      "error": "",
+      "rawRevert": "",
+      "failingSubcalls": [],
+      "traceErr": ""
+    },
+    {
+      "id": "H06",
+      "kind": "honest-control",
+      "pos": null,
+      "cap": 30000000,
+      "verified": true,
+      "result": "verify=true",
+      "gasUsed": 2888747,
+      "error": "",
+      "rawRevert": "",
+      "failingSubcalls": [],
+      "traceErr": ""
+    },
+    {
+      "id": "H07",
+      "kind": "honest-control",
+      "pos": null,
+      "cap": 30000000,
+      "verified": true,
+      "result": "verify=true",
+      "gasUsed": 2888543,
+      "error": "",
+      "rawRevert": "",
+      "failingSubcalls": [],
+      "traceErr": ""
+    },
+    {
+      "id": "H08",
+      "kind": "honest-control",
+      "pos": null,
+      "cap": 30000000,
+      "verified": true,
+      "result": "verify=true",
+      "gasUsed": 2888795,
+      "error": "",
+      "rawRevert": "",
+      "failingSubcalls": [],
+      "traceErr": ""
+    },
+    {
+      "id": "H09",
+      "kind": "honest-control",
+      "pos": null,
+      "cap": 30000000,
+      "verified": true,
+      "result": "verify=true",
+      "gasUsed": 2888747,
+      "error": "",
+      "rawRevert": "",
+      "failingSubcalls": [],
+      "traceErr": ""
+    }
+  ]
+}
