@@ -699,3 +699,45 @@ fn same_class_different_counts_give_identical_public_inputs_except_c() {
     run(ka);
     run(kb);
 }
+
+// --- Survivor resolution tests: should_fail cases that pass on the real circuit and kill the surviving mutants ---
+
+#[test(should_fail)]
+fn m04_zero_area_degenerate_all_vertices_equal_fails() {
+    // Every edge has zero length, so assert_simple skips all pair checks, while on_edge counts the
+    // single centre (125,125) as inside (count 1 => class 0). Only assert(area2 != 0) rejects it.
+    let x = [125, 125, 125, 0, 0, 0, 0, 0];
+    let y = [125, 125, 125, 0, 0, 0, 0, 0];
+    run(make(4, 6, x, y, 3, [0, 0, 0, 0], 1));
+}
+
+#[test(should_fail)]
+fn m15_area_class_above_2_bits_wraps_u32_fails() {
+    // 2^32 has low 2 bits 00 (true class 0); with the 2 bit range check dropped, `as u32`
+    // truncates it to 0 and assert_class accepts the 16 cell square.
+    let (x, y) = square();
+    let mut k = make(4, 6, x, y, 4, [0, 0, 0, 0], 16);
+    k.area_class = 0x100000000;
+    run(k);
+}
+
+#[test(should_fail)]
+fn m16_loss_cell_on_right_edge_counts_inside() {
+    // Rectangle x=125..625, y=3000..3625. Loss cells (2,12) and (2,13) have centres (625,3125)
+    // and (625,3375) exactly on the right edge. The paper counts boundary centres as inside, so
+    // the honest circuit must reject. With on_edge = false, parity counts only four clean cells.
+    let x = [125, 625, 625, 125, 0, 0, 0, 0];
+    let y = [3000, 3000, 3625, 3625, 0, 0, 0, 0];
+    let mut words: [Field; 16] = [0; 16];
+    words[4] = bit(2, 4) + bit(2, 5); // tile (0,1): cells (2,12) and (2,13)
+    run(make_full(4, 6, pad8(x), pad8(y), 4, words, 0));
+}
+
+#[test(should_fail)]
+fn m29_binding_above_253_bits_fails() {
+    // 2^253 is below the BN254 field modulus but above the 253 bit keccak mask enforced on chain.
+    let (x, y) = square();
+    let mut k = make(4, 6, x, y, 4, [0, 0, 0, 0], 16);
+    k.binding = 0x2000000000000000000000000000000000000000000000000000000000000000;
+    run(k);
+}

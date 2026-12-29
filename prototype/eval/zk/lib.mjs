@@ -72,8 +72,8 @@ export function firstError(out) {
   const lines = out.split('\n').map(s => s.replace(/\x1b\[[0-9;]*m/g, '').trim()).filter(Boolean);
   const i = lines.findIndex(l => /^error:/i.test(l));
   let msg = i >= 0 ? lines[i].replace(/^error:\s*/i, '') : lines.slice(-3).join(' | ');
-  // where: the first "┌─ src/...:line" after error
-  const loc = lines.find(l => /┌─/.test(l));
+  // where: the first "┌─ src/...:line" after the error (skip compiler warnings above it)
+  const loc = i >= 0 ? lines.slice(i).find(l => /┌─/.test(l)) : lines.find(l => /┌─/.test(l));
   return (msg + (loc ? ' @ ' + loc.replace(/.*┌─\s*/, '') : '')).slice(0, 220);
 }
 

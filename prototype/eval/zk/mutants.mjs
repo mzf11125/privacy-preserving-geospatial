@@ -1,7 +1,7 @@
 // ZK-EVAL part 1b: mutation test of the circuit. One constraint removed or weakened per scratch copy.
 // For each mutant: (1) the repo's own `nargo test` (81 tests, only for mutants that survive the cheats), (2) every cheating prover of cheats.mjs.
 // "caught by tests" = at least one of the 42 tests fails. "exploit" = a cheat the real circuit rejects is accepted by the mutant.
-import { cpSync, rmSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { cpSync, rmSync, readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import path from 'node:path';
@@ -41,7 +41,19 @@ const M = [
   ['M30 drop window origin 12 bit range', 'main.nr', '    tx0.assert_max_bit_size::<12>();\n    ty0.assert_max_bit_size::<12>();\n', ''],
   ['M22 Merkle path direction ignored', 'merkle.nr', 'let l = if idx[i] { sib } else { h };\n        let rr = if idx[i] { h } else { sib };', 'let l = h;\n        let rr = sib;'],
 ];
-const only = process.env.ONLY ? new Set(process.env.ONLY.split(',')) : null;
+// Choose mutants by id: --only=M04,M10 or --only M04,M10 (ONLY env var also works).
+// Results always go to out/mutants-v3.json by default, never overwriting the earlier result files.
+const argv = process.argv.slice(2);
+const argVal = (flag) => {
+  const i = argv.findIndex(a => a === flag || a.startsWith(flag + '='));
+  if (i < 0) return null;
+  return argv[i].includes('=') ? argv[i].slice(argv[i].indexOf('=') + 1) : argv[i + 1];
+};
+const onlyArg = argVal('--only') || process.env.ONLY;
+const only = onlyArg ? new Set(onlyArg.split(',').map(s => s.trim()).filter(Boolean)) : null;
+const outArg = argVal('--out') || 'out/mutants-v3.json';
+if (/(^|\/)mutants(-v1)?\.json$/.test(outArg)) throw new Error('refusing to overwrite earlier result file: ' + outArg);
+const OUT_FILE = path.isAbsolute(outArg) ? outArg : path.join(HERE, outArg);
 const ctx = await loadContext();
 const cheats = await buildCheats(ctx);
 const out = [];
@@ -80,9 +92,7 @@ const list = M.filter(m => !only || only.has(m[0].split(' ')[0]));
 let idx = 0;
 async function worker() { while (idx < list.length) { const m = list[idx++]; const r = await one(m); out.push(r); console.error(r.id, r.result, r.caughtByTests === undefined ? '' : `tests failed ${r.testsFailed}`, (r.exploitsAccepted || []).join(','), r.survived ? 'SURVIVED' : ''); } }
 await worker();
-import { existsSync } from 'node:fs';
-const file = path.join(HERE, 'out/mutants.json');
-const prev = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')).filter(p => !out.some(o => o.id === p.id) && p.v2) : [];
-const merged = [...prev, ...out.map(o => ({ ...o, v2: true }))].sort((a, b) => a.id.localeCompare(b.id));
-writeFileSync(file, JSON.stringify(merged, null, 2));
+const prev = existsSync(OUT_FILE) ? JSON.parse(readFileSync(OUT_FILE, 'utf8')).filter(p => !out.some(o => o.id === p.id)) : [];
+const merged = [...prev, ...out.map(o => ({ ...o, v3: true }))].sort((a, b) => a.id.localeCompare(b.id));
+writeFileSync(OUT_FILE, JSON.stringify(merged, null, 2));
 await closeHash();
