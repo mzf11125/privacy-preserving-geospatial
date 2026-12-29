@@ -244,7 +244,7 @@ For RQ2, a ZK settlement costs far more than an oracle approval (Table~\ref{tab:
 For RQ3, a small plot stays hidden from chain observers and counterparties apart from the items in Section~\ref{sec:public}. The oracle path hides nothing from the oracle, and only registered auditors can open the dossier.
 
 \subsection{Soundness and Attacks}
-For RQ4, the system is nearly sound. The tests caught every on chain mutant, and the circuit and wallet stopped every tested cheat. Of 30 ZK mutants, the tests catch 25 after four additions, and the other five are equivalent to the original code. The fraud plot shows that spoofed locations need an audit.
+For RQ4, every tested attack on the proof failed, but false location data can still pass. The tests caught every on chain mutant. Of 30 ZK mutants, the tests catch 25 after four additions, and the other five are equivalent to the original code. The fraud plot shows that spoofed locations need an audit.
 
 \subsection{Threats to Validity}
 Our plots are synthetic or placed near known features, so the rates do not describe smallholders. The age data end in 2021, and legality leaves 74 percent of Riau concessions unknown for lack of official data. Sepolia used a mock EntryPoint and prices new state far above Anvil, so its gas does not predict mainnet costs.
