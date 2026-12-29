@@ -139,7 +139,7 @@ Table~\ref{tab:zk_leakage} states the privacy boundary. Keeping large plots, leg
 
 For a plot inside the window, the ZK proof hides the corners and their number, the salt, the window position, and the tile data. This holds against chain observers and counterparties, such as the buyer or mill that receives payment. We assume that the proof system (Barretenberg UltraHonk) is zero knowledge, as its authors state, and do not reprove it. Then an observer with realistic computing power cannot tell which corners and salt were used from the public values and a valid proof.
 
-Some things remain public. The chain shows the area class, the transaction time, the sender and payee, and the escrow amount, which can hint at volume. It shows the nullifier, the tag that the wallet derives from $C$ and the escrow ID. The nullifier shows when a registered plot settles an escrow but adds no link beyond the public $C$. Registering $C$ links it to the registering account, and the tile server sees which map chunk was fetched.
+Some things remain public. The chain shows the area class, the transaction time, the sender and payee, and the escrow amount, which can hint at volume. It shows the nullifier, the tag that the wallet derives from $C$ and the escrow ID. Registering $C$ links it to the registering account, and the tile server sees which map chunk was fetched.
 
 The minimum data we put on chain is $C$, $R$, the epoch, the proof, the nullifier, the binding, the verdict and its signature, the dossier hash, the shipment ID hash, and the block time. The shipment ID hash mixes the ID with a secret salt, so the plain ID and plot count stay off chain. The public time is the block time, not the harvest time, and harvest dates stay encrypted. The claim year can be read from the public rules version, so we treat it as public.
 
@@ -222,7 +222,7 @@ ZK gas, Sepolia & 4,403,718 to settle, 37,699,622 to deploy the verifier, 23,299
 \end{tabular}
 \end{table}
 
-Deploying the verifier on Sepolia used 37,699,622 gas, against 5,294,624 on Anvil for the same code, which is 7.1 times more. Both are receipt figures for the same contracts, so the gap comes from the network. Gas estimates for small test deployments, which we did not send, show higher prices on Sepolia for stored code, new contracts, and new storage slots, which explains the verifier gap to within 1 percent.
+Deploying the verifier on Sepolia used 37,699,622 gas, against 5,294,624 on Anvil for the same code, which is 7.1 times more. Both are receipt figures for the same contracts, so the gap comes from the network. Gas estimates for small test deployments, which we did not send, show higher prices on Sepolia for stored code, new contracts, and new storage slots, which explains the verifier gap to within 1 percent. We did not find which rule sets these prices.
 
 \subsection{RQ3: Confidentiality and Leakage}
 Table~\ref{tab:zk_leakage} gives the boundary. First, we proved one 36 cell plot under three different salts. Only $C$ and the proof bytes changed, while $R$, the epoch, the area class, and the binding stayed the same, so $C$ and the proof bytes alone do not link two proofs of one plot. The nullifier and the registered $C$ still show when the same plot is used again. Second, on the 2024 tile set, asking for tiles directly exposes the whole 16 tile window, asking for 64 by 64 chunks exposes 1 or 2 chunks, and decoy mode adds fake requests so that the server sees 8 or 16 chunk keys. This helps but is not private information retrieval (PIR), which hides what is fetched.
