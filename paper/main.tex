@@ -39,6 +39,10 @@
 \renewcommand{\textfraction}{0.07}
 \renewcommand{\floatpagefraction}{0.75}
 \pdfsuppresswarningpagegroup=1
+\setlength{\floatsep}{8pt}
+\setlength{\textfloatsep}{10pt}
+\setlength{\dblfloatsep}{8pt}
+\setlength{\dbltextfloatsep}{10pt}
 \begin{document}
 
 \title{A Privacy-Preserving Geospatial Compliance Architecture for EUDR Due Diligence in Palm Oil Supply Chains on Ethereum}
@@ -48,7 +52,7 @@
 \maketitle
 
 \begin{abstract}
-The EU Deforestation Regulation (EUDR) asks the operators that place palm oil on the EU market to prove that the land was not deforested after 2020 and to give the exact location of every plot. Publishing the locations shows who supplies whom. This paper tests a prototype that checks plots against a forest loss map without publishing them. A small plot (at most 16 corners, inside a window of 32 by 32 map cells) is checked with a zero knowledge proof, a method that proves a statement without showing the facts behind it. A larger plot is checked by a server that sees its coordinates. On 67 corpus plots and 1,500 stress plots (test sets described in Section~\ref{sec:eval}), the proof missed 15 of 335 plots with forest loss that fit the window (4.5 percent). Making one proof took 7.30 to 7.73 seconds. On a public Ethereum test network, a payment released by a proof cost 4,403,718 gas (the Ethereum fee unit), against 194,017 for a payment approved by the server. Privacy holds only for small plots, only against people who watch the blockchain, and only if the proof system is as private as its authors state. We did not test a production deployment.
+The EU Deforestation Regulation (EUDR) requires palm oil operators on the EU market to prove no deforestation after 2020 and give exact plot locations, which exposes suppliers. This prototype checks plots against a forest loss map without publishing them. Small plots use a zero knowledge proof, which proves a statement without showing the facts behind it. Larger plots go to a server that sees their coordinates. On the test plots (Section~\ref{sec:eval}), the proof missed 4.5 percent of loss plots and took 7.30 to 7.73~s to make. On a public Ethereum test network, a proof released a payment for 4,403,718 gas (the Ethereum fee unit), against 194,017 for a server approved payment. Privacy holds only for small plots, only against chain observers, and only if the proof system is as private as its authors state.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -57,59 +61,43 @@ EUDR due diligence, ZK proofs, UltraHonk, geospatial verification, ERC-4337, pal
 
 \section{Introduction}
 \label{sec:intro}
+The EU Deforestation Regulation (EUDR), Regulation (EU) 2023/1115 \cite{reg20231115}, requires operators placing palm oil on the EU market to prove no deforestation after December 31, 2020 (Articles 2(13), 3) and give every plot location in a due diligence statement, as a polygon above 4~ha and a point for smaller plots (Articles 4, 9, 2(28)). Publishing exact locations shows who supplies whom, so others could copy a supplier network. The maximum fine must be at least 4 percent of annual EU turnover, with confiscation of goods and revenue and exclusion from public procurement and funding (Article 25). Large and medium operators and traders are covered from December 30, 2026, micro and small operators from June 30, 2027 (timber stays on December 30, 2026) \cite{reg20252650}. Smallholders are likely hit hardest, because one review reports high traceability costs, insecure land tenure, weak extension services, and poor digital access \cite{judijanto2025}.
 
-The EU Deforestation Regulation (EUDR), Regulation (EU) 2023/1115 \cite{reg20231115}, asks for two things that pull in opposite directions. The operator that places palm oil on the EU market, or exports it, must prove that the land was not deforested after December 31, 2020 (Articles 2(13) and 3). It must also give the exact location of every plot in a due diligence statement (Articles 4 and 9), as a polygon (a shape drawn with corner points) for plots above 4~ha and as one point for smaller plots (Article 2(28)). Sharing exact locations with every buyer and regulator shows who supplies whom, so others could copy a supplier network.
+Four groups of prior work miss the same combination of geospatial checking, confidentiality, and deterministic settlement. Blockchain systems \cite{caro2018, kamilaris2019} log custody and audit history but check no map and expose coordinates. Geographic Information System (GIS) tools \cite{hansen2013, berger2025, freitasbeyer2025} compare plots with forest loss but are centralized and unlinked to payment. Agentic Large Language Model (LLM) tools \cite{touloupou2026, owasp2025llm} read shipping documents but vary and can be steered by hostile text. Earlier zero knowledge (ZK) work, which proves a statement without showing the facts behind it, protects link confidentiality \cite{jurayeva2026zksc} or proves a point location \cite{ernstberger2025zklp}, not forest loss over a committed plot. We therefore design a shared compliance service on Ethereum, a public ledger anyone can read and nobody can quietly alter. Many exporters share one checker, one shipment dossier (a shipment's plots and verdicts), and one audit trail, with coordinates open only to an auditor.
 
-The stakes are high. For companies, the maximum fine must be at least 4 percent of annual EU turnover, and other penalties include confiscation of the goods and the revenue and temporary exclusion from public procurement and funding (Article 25). The rules apply from December 30, 2026 to large and medium operators and traders, and from June 30, 2027 to micro and small operators (timber stays on December 30, 2026) \cite{reg20252650}. Smallholders are likely hit hardest, because one review reports high traceability costs, insecure land tenure, weak extension services, and poor digital access \cite{judijanto2025}.
-
-We therefore design a shared compliance service. Many exporters can share one checker, one shipment dossier (a shipment's plots and verdicts), and one audit trail. Take an EU operator, the buyer, that sources palm oil from an exporter. The exporter proves, plot by plot and without a map, that none was deforested, and the buyer can check the verdict and proof on chain. An auditor can open the encrypted coordinates, and nobody else can. The main limit is that the checking server sees large plots, so only small plots stay hidden. This is a prototype, not a live service.
-
-A hash is a short fingerprint of a record. The same data always gives the same hash, a small change gives a completely different one, and the data cannot be read back. A hash therefore shows that a record is unchanged without revealing it. A digital signature on the hash shows who approved the record, and a timestamp shows when.
-
-We keep these fingerprints on Ethereum, a public blockchain, which is a shared ledger that anyone can read and nobody can quietly alter. It only proves that records are unchanged and never stores sensitive data. Coordinates, harvest dates, quantities, and evidence stay off chain in the encrypted dossier, which only registered auditors can open.
-
-A gap remains. A hash cannot show that a plot is free of deforestation unless someone checks the map. We close the gap in two ways. For large plots, a checking server called an oracle reads the coordinates and signs a verdict. For small plots, a zero knowledge (ZK) proof lets the exporter show that no forest loss lies inside the plot without revealing the plot. A pass then releases the escrowed payment, which is money that a contract holds until the checks pass. A programmable wallet, called a smart account (ERC-4337), makes the release.
-
-Three pieces make the ZK proof work, a witness, a commitment, and a map root. The witness is the secret that the prover knows and never shows. It holds the plot corners, a random salt, and the map tiles with their Merkle paths. The salt stops guessing of the shape, and a Merkle path is short evidence that a tile belongs to the published map. The commitment $C$ is the public hash of the corners and the salt, registered on chain beforehand. Anyone can see $C$, but nobody can read the corners from it. The map root $R$ is one fingerprint of the whole published map, so everyone checks against the same map.
-
-The proof says two things. First, the prover knows corners and a salt whose hash is $C$. Second, no map cell inside that shape shows forest loss under the root $R$. The verifier sees only $C$, $R$, a few more public values, and the proof. It learns that the statement is true and nothing about the witness. Because $C$ ties the proof to the registered shape, the exporter cannot swap in another shape afterwards. An audit must still check the shape against the real land.
-
-The design is needed because existing work falls into four groups, and none combines geospatial checking, confidentiality, and deterministic settlement. Blockchain systems \cite{caro2018, kamilaris2019} record custody and audit history, but they do not check locations on a map and they expose coordinates. Geographic Information System (GIS) tools \cite{hansen2013, berger2025, freitasbeyer2025} compare plots with forest loss, but they are centralized and not tied to a payment. Agentic Large Language Model (LLM) tools \cite{touloupou2026, owasp2025llm} read shipping documents, but their answers vary and hostile text can steer them. Earlier ZK work protects link confidentiality \cite{jurayeva2026zksc} or proves a point location \cite{ernstberger2025zklp}, not forest loss over a committed plot.
-
-This paper asks four questions. (RQ1) Do vector GIS and ZK verdicts agree on forest loss? (RQ2) What do the checks cost in gas, memory, and time? (RQ3) What do the ZK proof and the dossier hide, and what do they still leak? (RQ4) Does the system stay sound when users cheat or send hostile inputs?
-
-We contribute a three layer architecture with two checking paths, an encrypted shipment dossier with separate roles, payment release through an ERC-4337 wallet, and a ZK circuit written in Noir and proved with UltraHonk. Code, data, and results are open\footnote{\url{https://github.com/mzf11125/thesis-paper}}, with more than 750 automated tests and end to end runs on Sepolia, a public Ethereum test network.
+A hash alone cannot show that a plot is free of deforestation unless someone checks the map. We close this gap in two ways and ask four questions. (RQ1) Do vector GIS and ZK verdicts agree on forest loss? (RQ2) What do the checks cost in gas, memory, and time? (RQ3) What do the ZK proof and the dossier hide, and what do they still leak? (RQ4) Does the system stay sound when users cheat or send hostile inputs? We contribute a three layer architecture with two checking paths, an encrypted dossier with separate roles, payment release through an ERC-4337 wallet, and a Noir ZK circuit proved with UltraHonk. The prototype has more than 750 automated tests and end to end runs on Sepolia, a public Ethereum test network.
 
 \section{System Architecture}
 \label{sec:arch}
 
 \subsection{Overview and Roles}
-The architecture has three layers (Fig.~\ref{fig:arch}). Layer 1 holds the private data. It gathers shipping documents and Global Positioning System (GPS) surveys of the plots into evidence packs that nobody has signed. We do not trust it, so it can block a payment but cannot force one. Layer 2 checks the evidence with vector GIS, where the oracle sees the coordinates, or with the ZK circuit, and packs the results into an encrypted dossier. Layer 3 is a wallet that releases the escrowed funds on a signed oracle approval or a ZK proof.
+The architecture has three layers (Fig.~\ref{fig:arch}). Layer 1 holds private shipping documents and Global Positioning System (GPS) surveys in unsigned evidence packs. We do not trust it, so it can block a payment but cannot force one. Layer 2 checks evidence with vector GIS, where the oracle (a server that reads coordinates) sees them, or with the ZK circuit, and builds the encrypted dossier. Layer 3 releases escrowed funds, which a contract holds until checks pass, on a signed oracle approval or a ZK proof.
 
 \begin{figure*}[t]
 \centering
 \input{figures/fig-arch.tex}
-\caption{The three layers. Arrow 1 sends private plot data to the oracle or ZK path, and arrow 2 sends the dossier hash for approval and anchoring. Arrow 3 records the verdict or proof and the hashes on the public chain, and arrow 4 releases payment after a pass, which the buyer can check. Arrow 5 gives the auditor the encrypted dossier to open and check against the chain.}
+\caption{The three layers. Arrows 1 and 2 send plot data for checking and the dossier hash for approval, arrow 3 records the verdict or proof on chain, arrow 4 releases payment, and arrow 5 gives the auditor the dossier.}
 \label{fig:arch}
 \end{figure*}
 
 \subsection{Compliance Checks and Data}
-A plot passes only if it passes three checks. It must show no forest loss after 2020 (the spatial check). The regulation defines forest as land of more than 0.5~ha with trees above 5~m and canopy above 10 percent (Article 2(4)). The land must be legally held (the legality check, which is optional, following \cite{penaalegria2024}). The claimed harvest must not be more than the plot could produce (the production check, also called mass balance). The signed verdict is Pass, Review (a person checks it), or Fail, and it does not say which check failed.
+A plot passes three checks. The spatial check requires no forest loss after 2020, defined as land above 0.5~ha with trees above 5~m and canopy above 10 percent (Article 2(4)). The legality check requires legal land tenure, following \cite{penaalegria2024} (optional). The production check, or mass balance, caps the claimed harvest at what the plot could produce. The signed verdict is Pass, Review (human check), or Fail, without saying which check failed.
 
-The spatial check passes a plot when forest loss covers at most 0.1~ha and 5 percent of it. The production check compares the claimed harvest, in kilograms of fresh fruit bunches (FFB), with a cap. The cap is the most the plot could yield, 28, 35, or 27~t per ha per year by palm age \cite{permentan131}, and up to 46~t for company estates \cite{monzon2023}. The legality check sends a plot outside the Natural Earth land map to Review and fails a plot 99.9 percent or more inside an OpenStreetMap (OSM) protected area.
+The spatial check allows at most 0.1~ha and 5 percent forest loss. The production cap is 28, 35, or 27~t of fresh fruit bunches (FFB) per ha per year by palm age \cite{permentan131}, and up to 46~t for company estates \cite{monzon2023}. The legality check sends plots outside the Natural Earth land map to Review and fails plots 99.9 percent or more inside an OpenStreetMap (OSM) protected area.
 
-The Joint Research Centre (JRC) GFC2020 v4 forest map \cite{bourgoin2026jrc, bourgoin2026} uses 83~m blocks and patches of at least 15~ha, which leaves 2,646 shapes. Hansen \cite{hansen2013, hansen2025data} records forest loss from 2021 to 2025 and counts replanting as loss. Descals 2024 \cite{descals2024, descals2024data} gives planting age at 30~m up to 2021, with an average error of 2.65 years overall and 4.89 years for smallholders. Legality uses OSM \cite{osm2026}, a Greenpeace concession map \cite{greenpeace2020} (licence unverified), and Natural Earth \cite{naturalearth2022}.
+JRC GFC2020 v4 \cite{bourgoin2026jrc, bourgoin2026} uses 83~m blocks and patches of at least 15~ha, leaving 2,646 shapes. Hansen \cite{hansen2013, hansen2025data} records forest loss from 2021 to 2025 and counts replanting as loss. Descals 2024 \cite{descals2024, descals2024data} gives planting age at 30~m up to 2021, with mean error 2.65 years overall and 4.89 years for smallholders. Legality uses OSM \cite{osm2026}, a Greenpeace concession map \cite{greenpeace2020} (licence unverified), and Natural Earth \cite{naturalearth2022}.
 
 \subsection{Shipment Dossier}
-Each shipment gets one off chain dossier. It lists every plot with its ID, verdict, risk score, fingerprints of its shape and evidence, the rules version, and the datasets. Anything that could reveal a location, supplier, or trade volume is encrypted, and the rest stays plain (Table~\ref{tab:dossier_fields}). One random data key locks the sensitive fields, and that key is locked again for each chosen auditor, so any listed auditor can open the dossier and nobody else can.
+Each shipment gets one off chain dossier with encrypted and plain fields (Table~\ref{tab:dossier_fields}). A hash is a short fingerprint of a record. The same data gives the same hash, a small change gives a different one, and the data cannot be read back. One random data key locks the sensitive fields, and that key is locked again for each chosen auditor.
 
-Four parties act on the dossier. Under the EUDR the operator carries the due diligence duty \cite{reg20231115}, so its compliance officer approves the dossier by signing its hash (EIP-712). The signer must be on the AttestationLedger owner's list and cannot be the oracle key. The attestor, whose key is registered on chain, then writes the dossier hash, a hash of the shipment ID, and the verdict into the AttestationLedger, which checks the approval first. Auditors, registered with their public keys in the PlotRegistry contract, can decrypt the dossier and check it. The buyer relies on the verdict, and on the proof when the ZK path was used, both on chain. The ciphertext never goes on chain, because a later key leak would expose every plot permanently.
+Under the EUDR the operator bears the due diligence duty \cite{reg20231115}, so its compliance officer signs the dossier hash (EIP-712). The signer must be on the AttestationLedger owner's list and cannot be the oracle key. The attestor writes the dossier hash, a hash of the shipment ID, and the verdict into the AttestationLedger after checking approval. Registered PlotRegistry auditors decrypt the dossier, and the buyer checks the verdict and ZK proof on chain. The ciphertext never goes on chain, because a later key leak would expose every plot permanently.
 
 \begin{table}[tbp]
 \caption{Encrypted and plain dossier fields.}
 \label{tab:dossier_fields}
 \centering
 \footnotesize
+\renewcommand{\arraystretch}{0.9}
 \begin{tabular}{p{3.0cm}p{1.5cm}p{3.0cm}}
 \toprule
 Field & Storage & Why \\
@@ -126,28 +114,25 @@ Approval, auditor list & Plain & They show who signed and who can open. \\
 
 \subsection{Zero Knowledge Proof}
 \label{sec:zk_proof}
-The circuit proves that no map cell inside a plot of 3 to 16 corners shows forest loss in the map version (the epoch) with root $R$. A cell is 1/4000 degree wide (about 28~m), and the private window is 4 by 4 tiles, or 32 by 32 cells. The circuit tests the middle point of each of the 1,024 cells, and an edge point counts as inside.
+The circuit proves that no map cell inside a plot of 3 to 16 corners shows forest loss in the map version (the epoch) with root $R$. The witness is the secret the prover never shows: corners, salt, and map tiles with Merkle paths, short proofs of tile membership in the published map. The salt stops guessing of the shape. The commitment $C$ is the public hash of corners and salt, registered on chain so nobody can read the corners. The map root $R$ is one fingerprint of the whole map, so all checks use the same map. A cell is 1/4000 degree wide (about 28~m), and the private window is 4 by 4 tiles, or 32 by 32 cells. The circuit tests the middle point of each of the 1,024 cells, counting an edge point as inside.
 
-The proof has five public values, which are $C$, $R$, the epoch, the area class, and the binding. The area class is a rough size category with four levels, and it is public by design because the on chain checks use it. We chose its bounds on the 559 stress plots that fit the window (Section~\ref{sec:eval}), the same plots we evaluate on, so they are untested. The binding hashes the wallet, payee, amount, and escrow, so a proof cannot be reused. The wallet also records a nullifier from $C$ and the escrow ID, so one plot cannot settle an escrow twice.
+The five public values are $C$, $R$, the epoch, a four level area class, and the binding. The area class is public because on chain checks use it. We chose its bounds on the 559 fitting stress plots (Section~\ref{sec:eval}), the same plots we evaluate on, so they are untested. The binding hashes wallet, payee, amount, and escrow so a proof cannot be reused, and the wallet records a nullifier from $C$ and the escrow ID so one plot cannot settle an escrow twice.
 
 \subsection{Smart Wallet and Escrow}
-Layer 3 is a \texttt{PolicyWallet}, a smart account that follows ERC-4337 \cite{erc4337}. For an oracle verdict it checks the signature, expiry, map version, payee, and replay. The signed message follows EIP-712 \cite{erc712} and fixes the evidence, escrow, payee, and amount. For a ZK proof it runs 13 checks, including the caller, the expiry, and the nullifier, and then calls the verifier contract \cite{aztec2026bbsolidity}. We did not trace its ERC-7562 rules \cite{erc7562}.
+Layer 3 is a \texttt{PolicyWallet}, a smart account (a programmable wallet) following ERC-4337 \cite{erc4337}. For an oracle verdict it checks signature, expiry, map version, payee, and replay. The signed message follows EIP-712 \cite{erc712} and fixes evidence, escrow, payee, and amount. For a ZK proof it runs 13 checks, including caller, expiry, and nullifier, then calls the verifier \cite{aztec2026bbsolidity}. We did not trace its ERC-7562 rules \cite{erc7562}.
 
 \subsection{What Stays Private and What Is Public}
 \label{sec:public}
-Table~\ref{tab:zk_leakage} states the privacy boundary. Keeping large plots, legality, and production data private would need a Trusted Execution Environment (TEE), a hardware isolated place to run code \cite{menetrey2022attest}. TEEs have suffered key extraction attacks \cite{chuang2026}. We built none, so the oracle sees the coordinates. We trust the PlotRegistry owner and the oracle to answer correctly, but not to keep data secret.
+Table~\ref{tab:zk_leakage} states the privacy boundary. Hiding large plots, legality, and production data would need a Trusted Execution Environment (TEE), a hardware isolated place to run code \cite{menetrey2022attest}, but TEEs have suffered key extraction attacks \cite{chuang2026}. We built none, so the oracle sees the coordinates. We trust the PlotRegistry owner and the oracle to answer correctly, but not to keep data secret.
 
-For a plot inside the window, the ZK proof hides the corners and their number, the salt, the window position, and the tile data. This holds against chain observers and counterparties, such as the buyer or mill that receives payment. We assume that the proof system (Barretenberg UltraHonk) is zero knowledge, as its authors state, and do not reprove it. Then an observer with realistic computing power cannot tell which corners and salt were used from the public values and a valid proof.
-
-Some things remain public. The chain shows the area class, the transaction time, the sender and payee, and the escrow amount, which can hint at volume. It shows the nullifier, the tag that the wallet derives from $C$ and the escrow ID. Registering $C$ links it to the registering account, and the tile server sees which map chunk was fetched.
-
-The minimum data we put on chain is $C$, $R$, the epoch, the proof, the nullifier, the binding, the verdict and its signature, the dossier hash, the shipment ID hash, and the block time. The shipment ID hash mixes the ID with a secret salt, so the plain ID and plot count stay off chain. The public time is the block time, not the harvest time, and harvest dates stay encrypted. The claim year can be read from the public rules version, so we treat it as public.
+For a plot inside the window, the ZK proof hides corners, their number, salt, window position, and tile data from chain observers and counterparties. We assume Barretenberg UltraHonk is zero knowledge, as its authors state, and do not reprove it, so realistic observers cannot recover corners and salt. The chain stores only the proof, public values, verdict and signature, dossier and shipment ID hashes, and block time, and links $C$ to the registering account. The shipment ID hash uses a secret salt, so the plain ID, plot count, and harvest dates stay off chain, and the claim year can be read from the public rules version, so we treat it as public.
 
 \begin{table}[tbp]
 \caption{What the ZK path reveals, hides, and leaves unprotected.}
 \label{tab:zk_leakage}
 \centering
 \footnotesize
+\renewcommand{\arraystretch}{0.9}
 \begin{tabular}{>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{1.7cm}}
 \toprule
 Party & Learns & Hidden & Not protected \\
@@ -159,23 +144,55 @@ Tile server & Which map chunks were requested. & Corners, salt, $C$. & The chunk
 \end{tabular}
 \end{table}
 
-\section{Prototype and Scenarios}
-\label{sec:proto}
-The prototype has a Node.js GIS oracle, a Noir circuit, and Solidity contracts (Ethereum's contract language). It uses Noir 1.0.0-beta.21 and Barretenberg 5.0.0-nightly.20260324 \cite{noir2026docs, aztec2026bb, aztec2026uhonk}. It commits to the corners with Poseidon2, a hash built for ZK circuits \cite{grassi2023poseidon2}, on the BN254 curve. The map is stored as 8 by 8 cell tiles in a sparse Merkle tree of depth 24, with tiles found by a Morton key that interleaves their coordinates. For epoch 2025 the tree holds 163,984 occupied tiles and 4,781,486 loss cells.
+\section{Research Method}
+\label{sec:method}
 
-We ran three scenarios on Anvil (a local test chain) and Sepolia. In A, a compliant plot settles. In B, the plot has forest loss after 2020, so the oracle refuses to sign and the wallet also reverts. In C, someone changes the payee, and both the oracle and the wallet refuse it. On Anvil, scenario A settled a 1.0~ETH payment in 108,001 gas, and the direct oracle call had a median of 87,294 gas over 7 runs. On Sepolia, scenario A settled 0.001~ETH in 194,017 gas. With the legality check on, scenario A would go to Review, because 11 of the 12 corpus plots labelled compliant match no concession record.
+\subsection{Design Science Research}
+We follow Design Science Research (DSR), which builds an artifact to solve a practical problem and evaluates it \cite{vaishnavi2015dsr}. With no human users, we measure technical efficacy rather than production effectiveness \cite{hevner2004ds}. Figure~\ref{fig:method} shows our five Vaishnavi and Kuechler steps and outputs.
+
+\begin{figure*}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig-research-method.pdf}
+\caption{The five Design Science Research steps, the knowledge flows between them, and the outputs. Adapted from \cite{vaishnavi2015dsr}.}
+\label{fig:method}
+\end{figure*}
+
+In the first step, awareness of the problem, we noted that the EUDR duty exposes supplier locations, that prior work falls into four groups (Section~\ref{sec:intro}), and that none solves all three needs, so we set RQ1 to RQ4 and proposed a shared compliance service. In the second step, suggestion, we chose the oracle for large plots and a ZK proof for small plots in three layers. In the third step, development, we built the Node.js GIS oracle, the Noir circuit, the Solidity contracts, and the encrypted dossier. In the fourth step, evaluation, we used the 67 corpus plots, 1,500 stress plots, and Shapely 2.2.0 and pyproj code for RQ1, gas, time, and memory for RQ2, salt and tile fetch tests for RQ3, and mutants, hostile inputs, and altered proofs for RQ4. In the fifth step, conclusion, we stated the answers and the limits.
+
+Two cases of circumscription show tests returning to the design or narrowing a claim. An independent Shapely check found 6 disagreements in 45,000 verdicts on one plot, because the GIS engine summed per feature overlaps instead of their union. We switched to the union, added a regression test, and corrected the claim. The ZK cheat suite found a self intersecting polygon passing the circuit, so we added in circuit simplicity and a fifth public binding input to the circuit and wallet.
+
+\subsection{Prototype Setup and Scenarios}
+The prototype has a Node.js GIS oracle, a Noir circuit, and Solidity contracts (Ethereum's contract language), using Noir 1.0.0-beta.21 and Barretenberg 5.0.0-nightly.20260324 \cite{noir2026docs, aztec2026bb, aztec2026uhonk}. It commits to corners with Poseidon2, a hash built for ZK circuits \cite{grassi2023poseidon2}, on BN254. Tiles of 8 by 8 cells sit in a depth 24 sparse Merkle tree indexed by a Morton key, holding 163,984 occupied tiles and 4,781,486 loss cells for epoch 2025.
+
+We ran three scenarios on Anvil (a local test chain) and Sepolia. In A a compliant plot settles. In B forest loss after 2020 stops the oracle signature and the wallet. In C a changed payee is refused by both. Scenario A settled 1.0~ETH in 108,001 gas on Anvil, with a median of 87,294 gas over 7 runs for the direct oracle call, and 0.001~ETH in 194,017 gas on Sepolia. With legality on, it goes to Review, because 11 of the 12 compliant corpus plots match no concession record.
+
+\subsection{Data and Reproducibility}
+\label{sec:repro}
+Data layers are Hansen Global Forest Change GFC-2025-v1.13 (2026, loss 2021 to 2025), JRC GFC2020 v4 (2026, 83~m blocks, 15~ha patches), OpenStreetMap protected areas (Overpass 2026-11-10, ODbL 1.0), Descals et al. planting age v1.2 (2024, 30~m, to 2021), Natural Earth 1:10m Admin 0 Countries v5.1.1 (2022), and the Greenpeace Indonesia concession map (November 2020, licence unverified). \texttt{node scripts/build-corpus.mjs} builds the 67 corpus plots with mulberry32 seed 20261130, and \texttt{node eval/dump-engine.mjs --regenerate-random} builds the 1,500 stress plots with seed 20261201 near mapped features (about 330~m jitter, sides 170~m to 1.7~km). Tools are Node.js v24.18.0, Noir \texttt{nargo} 1.0.0-beta.21, Barretenberg \texttt{bb} 5.0.0-nightly.20260324, Foundry \texttt{forge} and \texttt{anvil} 1.5.1-stable, solc 0.8.38, Shapely 2.2.0, and pyproj.
+
+From \texttt{prototype}, run these commands.
+{\scriptsize\begin{verbatim}
+npm install
+(cd contracts && forge build)
+npm test
+node scripts/build-corpus.mjs
+nice -n 10 node eval/dump-engine.mjs
+(cd zk/spatial_noloss && nargo test)
+node eval/zk/agree.mjs
+\end{verbatim}}
+The repo keeps four derived vector layers, both plot sets, the epoch 2025 tile tree (\texttt{data/zk/tiles.bin}), result JSON files, and source code. Raw 639~MB Hansen tiles, 437~MB 10~m JRC GeoTIFFs, Descals rasters, and the Greenpeace shapefile are not kept. Sepolia gas, proving time and memory, and wall clock timing cannot be repeated exactly, because network state and hardware differ. The tile privacy, latency, and gas suites were not rerun on epoch 2025.
 
 \section{Results}
 \label{sec:eval}
-The corpus is 67 labelled test plots, rebuilt against the 2025 loss layer (the older build is the 2024 corpus). The stress plots are 1,500 generated test plots near mapped features. Agreement tests use the 2025 map version and the other measurements the 2024 version, with the same circuit and verifier code.
+The corpus is 67 labelled plots rebuilt against the 2025 loss layer (the older build is 2024), and the stress plots are 1,500 generated plots near mapped features. Agreement tests use 2025 data, other measurements 2024 data, with the same circuit and verifier code.
 
 \subsection{RQ1: Vector and ZK Agreement}
-A second implementation in Shapely 2.2.0 and pyproj agrees with the main GIS code on every verdict for all 1,567 plots, which only shows that two programs agree. Fig.~\ref{fig:geomap} maps the plots, and Table~\ref{tab:resolution} shows how much map choices matter.
+A second Shapely 2.2.0 and pyproj implementation agrees on all 1,567 verdicts, which only shows that two programs agree (Fig.~\ref{fig:geomap}, Table~\ref{tab:resolution}).
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=0.82\columnwidth]{figures/fig-geomap.pdf}
-\caption{Corpus plots in Riau. Sources are Hansen GFC 2025, JRC GFC2020, OSM, and corpus labels with 2025 engine overrides. Three invalid plots lie outside Riau and are not placed.}
+\caption{Corpus plots in Riau from Hansen GFC 2025, JRC GFC2020, OSM, and corpus labels with 2025 engine overrides. Three invalid plots lie outside Riau.}
 \label{fig:geomap}
 \end{figure}
 
@@ -184,6 +201,7 @@ A second implementation in Shapely 2.2.0 and pyproj agrees with the main GIS cod
 \label{tab:resolution}
 \centering
 \footnotesize
+\renewcommand{\arraystretch}{0.9}
 \begin{tabular}{>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{5.2cm}}
 \toprule
 Item & Measured value \\
@@ -196,25 +214,26 @@ Baseline & Swapping the baseline map raises stress plots from 71 to 282 Pass and
 \end{tabular}
 \end{table}
 
-For the ZK path, 60 of the 67 corpus plots (89.6 percent) fit the window, and for 56 of them the ZK verdict agrees with the vector verdict. The other 4 are false negatives, plots with forest loss that the ZK check passes because a small loss falls between cell centres. Of the 1,500 stress plots, 559 (37.3 percent) fit and 941 do not, so the ZK path covers about 90 percent of the corpus but only 37 percent of the stress plots. The 4 corpus and 11 stress misses make 15 false negatives among the 335 loss plots that fit (4.5 percent). On the 2024 corpus, 13 plots were missed (3.9 percent). The finer counts in Table~\ref{tab:resolution} come from a 2024 corpus run, because the raw 10~m tiles are not in the repository.
+For the ZK path, 60 of 67 corpus plots (89.6 percent) fit the window and 56 agree with the vector verdict. The other 4 are false negatives, where a small loss falls between cell centres. Of 1,500 stress plots, 559 (37.3 percent) fit and 941 do not, so coverage is about 90 percent of the corpus but 37 percent of stress plots. The 4 corpus and 11 stress misses make 15 false negatives among the 335 loss plots that fit (4.5 percent), against 13 (3.9 percent) on the 2024 corpus. The finer counts in Table~\ref{tab:resolution} come from a 2024 run, because raw 10~m tiles are not in the repository.
 
-We also ran the age, yield, and legality rules. At claim year 2021 on the 2024 corpus, Descals rated 22 of 34 palm corpus plots and 283 of 454 stress plots, and the rest were rejected. When the claimed yield was 0.5 or 1.0 times the cap, none of the plots was over the cap, and 45 were left unrated because Descals gave no age. When it was 1.01 or 2.0 times the cap, 18 plots were over the cap and 63 of 67 went to Review. The legality check put 288 stress plots (19 percent) outside the land map and failed 59. On the 1,500 stress plots the 2025 verdicts were 866 Pass, 619 Review, and 15 Fail.
+Age, yield, and legality rules were also run. At claim year 2021 on the 2024 corpus, Descals rated 22 of 34 palm corpus plots and 283 of 454 stress plots, and the rest were rejected. At 0.5 or 1.0 times the cap none was over it, and 45 were unrated for lack of age. At 1.01 or 2.0 times the cap, 18 were over it and 63 of 67 went to Review. Legality put 288 stress plots (19 percent) outside the land map and failed 59. On the 1,500 stress plots the 2025 verdicts were 866 Pass, 619 Review, and 15 Fail.
 
 \subsection{RQ2: Cost and Feasibility}
-All Sepolia runs together spent 0.0154 ETH of test ether. We measured the dossier locally on the 67 corpus plots. Encrypting a plot with X25519 and AES-256-GCM gave a median ciphertext of 407~B (range 379 to 463~B) and median times of 0.0218~ms to encrypt and 0.0182~ms to decrypt. Anchoring a dossier cost 113,458 gas, including the hashed shipment ID and the on chain approval check. An earlier AttestationLedger design cost 128,122 gas without them, for a reason we did not study.
+Sepolia runs spent 0.0154 ETH. Locally on 67 corpus plots, X25519 and AES-256-GCM gave a median ciphertext of 407~B (379 to 463~B) and median times of 0.0218~ms to encrypt and 0.0182~ms to decrypt. Anchoring a dossier cost 113,458 gas, including the hashed shipment ID and on chain approval check. An earlier AttestationLedger design cost 128,122 gas without them, for a reason we did not study.
 
 \begin{table}[tbp]
 \caption{Cost of the oracle and ZK paths. Gas is the Ethereum fee unit.}
 \label{tab:cost}
 \centering
 \footnotesize
+\renewcommand{\arraystretch}{0.9}
 \begin{tabular}{p{1.8cm}p{5.1cm}}
 \toprule
 Item & Value \\
 \midrule
-Oracle, Anvil & 87,294 gas for the direct call, 112,789 through a mock EntryPoint (a test copy of the standard entry contract), and 142,182 through EntryPoint v0.7.0. A Foundry test measured 87,789. \\
+Oracle, Anvil & 87,294 gas direct, 112,789 through a mock EntryPoint (a test copy of the standard entry contract), 142,182 through EntryPoint v0.7.0. A Foundry test measured 87,789. \\
 Oracle, Sepolia & 179,702 gas direct, 205,621 through the mock EntryPoint. \\
-Circuit & 976,932 gates, 7.30 to 7.73~s and 1.56 to 1.58~GB to prove, proof of 10,304~B, public values of 160~B. \\
+Circuit & 976,932 gates, 7.30 to 7.73~s and 1.56 to 1.58~GB to prove, 10,304~B proof, 160~B public values. \\
 Verifier size & 24,245~B, under the 24,576~B contract size limit of EIP-170 \cite{eip170}. \\
 ZK gas, local & 2,712,830 to verify (96.69 percent of settlement), 2,805,604 to settle (32.0 times the oracle Foundry delta), 3,066,335 estimated through EntryPoint (21.6 times the oracle estimate). \\
 ZK gas, Sepolia & 4,403,718 to settle, 37,699,622 to deploy the verifier, 23,299,522 to deploy the wallet. \\
@@ -222,38 +241,41 @@ ZK gas, Sepolia & 4,403,718 to settle, 37,699,622 to deploy the verifier, 23,299
 \end{tabular}
 \end{table}
 
-Deploying the verifier on Sepolia used 37,699,622 gas, against 5,294,624 on Anvil for the same code, which is 7.1 times more. Both are receipt figures for the same contracts, so the gap comes from the network. Gas estimates for small test deployments, which we did not send, show higher prices on Sepolia for stored code, new contracts, and new storage slots, which explains the verifier gap to within 1 percent. We did not find which rule sets these prices.
+Sepolia verifier deployment costs 7.1 times the Anvil figure of 5,294,624 gas for the same code. Small deployment estimates we did not send show higher prices for code, contracts, and slots, explaining the gap to within 1 percent. We did not find which rule sets these prices.
 
 \subsection{RQ3: Confidentiality and Leakage}
-Table~\ref{tab:zk_leakage} gives the boundary. First, we proved one 36 cell plot under three different salts. Only $C$ and the proof bytes changed, while $R$, the epoch, the area class, and the binding stayed the same, so $C$ and the proof bytes alone do not link two proofs of one plot. The nullifier and the registered $C$ still show when the same plot is used again. Second, on the 2024 tile set, asking for tiles directly exposes the whole 16 tile window, asking for 64 by 64 chunks exposes 1 or 2 chunks, and decoy mode adds fake requests so that the server sees 8 or 16 chunk keys. This helps but is not private information retrieval (PIR), which hides what is fetched.
+Proving one 36 cell plot under three salts changed only $C$ and the proof bytes, while $R$, the epoch, the area class, and the binding stayed the same, so those alone do not link proofs of one plot. The nullifier and registered $C$ still show repeat use. On the 2024 tile set, direct requests expose the whole 16 tile window, 64 by 64 chunks expose 1 or 2 chunks, and decoy mode adds fake requests so the server sees 8 or 16 chunk keys. This is not private information retrieval (PIR), which hides what is fetched.
 
 \subsection{RQ4: Soundness and Mutants}
-A mutant is a deliberate small code break that tests should catch, and on chain the tests caught all 25. We ran 30 hostile manifests on the 2025 corpus. 26 were handled correctly, and 4 exposed design gaps, including a fraud plot that we shifted by 1,781~m until it passed. Fuzzing with 600 manifests gave no uncaught error, and none of 21 hostile geometries got a signed verdict.
+On chain the tests caught all 25 mutants (deliberate small code breaks). Of 30 hostile manifests on the 2025 corpus, 26 were handled correctly and 4 exposed design gaps, including a fraud plot shifted by 1,781~m until it passed. Fuzzing 600 manifests gave no uncaught error, and none of 21 hostile geometries got a signed verdict.
 
-For ZK, we ran 66 test cases (10 controls, 2 honest plots that are rightly rejected, and 54 cheating attempts). The circuit rejected 52 cheats and the chain blocked the other 2. Of 30 ZK mutants, our first tests caught 21 and 9 survived. We studied each survivor. Four showed missing tests, so we added one test for each, and the tests now catch 25. The other five change nothing, because another rule in the circuit already rejects the same inputs. None of 389 altered proofs verified. We reran the last 128 with caps of 30 and 100 million gas, and none verified. These proofs hold a point that is not on the curve, and the failed curve call uses nearly all the gas it is given, so a rejection can cost the sender the whole gas limit.
+For ZK, we ran 66 test cases (10 controls, 2 honest plots rightly rejected, 54 cheating attempts). The circuit rejected 52 cheats and the chain blocked the other 2. Of 30 ZK mutants, our first tests caught 21 and 9 survived. Four survivors showed missing tests, so we added one test for each and now catch 25. The other five change nothing, because another circuit rule already rejects the same inputs. Of 389 altered proofs, none verified, including the last 128 rerun with caps of 30 and 100 million gas. These proofs hold a point not on the curve, and the failed curve call uses nearly all the gas given, so a rejection can cost the sender the whole gas limit.
 
 \section{Discussion}
 \label{sec:discussion}
-\subsection{Vector and ZK Agreement}
-For RQ1, the two verdicts mostly agree, but only for plots that fit the window. The ZK check missed 15 of 335 loss plots (4.5 percent), and the window covers 90 percent of the corpus but only 37 percent of the stress plots. Every miss lets a bad plot pass.
+\subsection{RQ1: Vector and ZK Agreement}
+For RQ1, vector GIS and ZK verdicts agree on 56 of 60 fitting corpus plots, but the ZK check missed 15 of 335 loss plots (4.5 percent) and covers only 37 percent of the stress plots. The window bound causes the gap, and every miss lets a bad plot pass.
 
-\subsection{Cost and Feasibility}
-For RQ2, a ZK settlement costs far more than an oracle approval (Table~\ref{tab:cost}), and a proof takes several seconds to make.
+\subsection{RQ2: Cost and Feasibility}
+For RQ2, a ZK settlement costs far more than an oracle approval (Table~\ref{tab:cost}), and making one proof takes 7.30 to 7.73~s with 1.56 to 1.58~GB of memory. Verifier gas dominates.
 
-\subsection{Confidentiality and Leakage}
-For RQ3, a small plot stays hidden from chain observers and counterparties apart from the items in Section~\ref{sec:public}. The oracle path hides nothing from the oracle, and only registered auditors can open the dossier.
+\subsection{RQ3: Confidentiality and Leakage}
+For RQ3, a small plot stays hidden from chain observers and counterparties apart from the items in Section~\ref{sec:public}, but the oracle sees large plots and only registered auditors can open the dossier.
 
-\subsection{Soundness and Attacks}
-For RQ4, every tested attack on the proof failed, but false location data can still pass. The tests caught every on chain mutant. Of 30 ZK mutants, the tests catch 25 after four additions, and the other five are equivalent to the original code. The fraud plot shows that spoofed locations need an audit.
+\subsection{RQ4: Soundness and Attacks}
+For RQ4, every tested attack on the proof failed, but false location data can still pass and an altered proof can consume the whole gas limit. The tests caught all 25 on chain mutants and 25 of 30 ZK mutants after four additions. The fraud plot shows that spoofed locations need an audit.
 
 \subsection{Threats to Validity}
-Our plots are synthetic or placed near known features, so the rates do not describe smallholders. The age data end in 2021, and legality leaves 74 percent of Riau concessions unknown for lack of official data. Sepolia used a mock EntryPoint and prices new state far above Anvil, so its gas does not predict mainnet costs.
+Plots are synthetic or placed near known features, so the rates do not describe smallholders. Age data end in 2021, and legality leaves 74 percent of Riau concessions unknown for lack of official data. Sepolia used a mock EntryPoint and prices new state far above Anvil, so its gas does not predict mainnet costs.
 
 One test key signs every oracle verdict, and the AttestationLedger's oracle address must match the wallet's. The dossier has one approver, and we did not test several approvers, key rotation, or reencryption. A deactivated auditor keeps access to dossiers already shared. The ZK path covers only the spatial check and window plots, and the PlotRegistry owner controls plot registration.
 
 \section{Conclusion}
 \label{sec:conclusion}
-We tested a three layer EUDR due diligence architecture with GIS, an encrypted dossier, a ZK proof, and an ERC-4337 wallet. The proof protects small plots from chain observers, but it missed 4.5 percent of loss plots and costs far more gas. Future work includes official land registries, newer age data, observed yields, ZK production checks, TEEs, larger windows, and PIR. The design could serve many operators as a shared compliance service, but it remains a prototype.
+For RQ1, the ZK check missed 4.5 percent of loss plots and covers only 37 percent of stress plots. For RQ2, a ZK settlement cost 4,403,718 gas on Sepolia and 7.30 to 7.73~s to prove. For RQ3, the ZK proof hides small plots from chain observers and counterparties, but area class, timing, nullifier, registration, and tile queries stay public. For RQ4, all tested proof attacks failed and all 25 on chain mutants were caught, but false locations can still pass and altered proofs can exhaust the gas limit. Future work includes official land registries, newer age data, observed yields, ZK production checks, TEEs, larger windows, and PIR. It remains a prototype, not a production deployment.
+
+\section*{Data Availability}
+External data sources are listed in Section~\ref{sec:repro}. Prototype code and results are not yet public.
 
 \section*{Author Contributions}
 M. Z. Fatonie: conceptualization, methodology, software, investigation, data curation, and writing.
